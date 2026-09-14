@@ -93,9 +93,30 @@
       "Chyceno " + Object.keys(caught).length + " z " + LOCATIONS.length;
   }
 
+  // For eventOnly locations without one fixed site (e.g. "parni-sobota"), gate
+  // against the nearest upcoming event's own coordinates instead of the
+  // location's generic placeholder point, when the event has real coordinates.
+  function catchTarget(loc) {
+    if (loc.status === "eventOnly") {
+      var withCoords = upcomingEventsFor(loc.id).filter(function (e) {
+        return typeof e.lat === "number" && typeof e.lon === "number";
+      });
+      if (withCoords.length) {
+        if (!userPos) return withCoords[0];
+        return withCoords.reduce(function (best, e) {
+          var dBest = haversineKm(userPos.lat, userPos.lon, best.lat, best.lon);
+          var dE = haversineKm(userPos.lat, userPos.lon, e.lat, e.lon);
+          return dE < dBest ? e : best;
+        });
+      }
+    }
+    return loc;
+  }
+
   function distanceKm(loc) {
     if (!userPos) return null;
-    return haversineKm(userPos.lat, userPos.lon, loc.lat, loc.lon);
+    var target = catchTarget(loc);
+    return haversineKm(userPos.lat, userPos.lon, target.lat, target.lon);
   }
 
   function distanceLabel(loc) {
@@ -269,6 +290,12 @@
     var items = events
       .map(function (e) {
         var d = new Date(e.date + "T00:00:00");
+        var hasCoords = typeof e.lat === "number" && typeof e.lon === "number";
+        var place = "";
+        if (hasCoords && userPos) {
+          var eKm = haversineKm(userPos.lat, userPos.lon, e.lat, e.lon);
+          place = "~" + eKm.toFixed(eKm < 1 ? 2 : 1) + " km daleko";
+        }
         return (
           '<button type="button" class="event-card" data-cal="1"><div class="event-date"><span class="day">' +
           d.getDate() +
@@ -277,7 +304,8 @@
           "</span></div>" +
           '<div class="event-body"><p class="title">' +
           (e.title || loc.name) +
-          "</p></div></button>"
+          (place ? '</p><p class="place">' + place + "</p>" : "</p>") +
+          "</div></button>"
         );
       })
       .join("");

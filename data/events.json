@@ -5,7 +5,10 @@
     "date": "2026-09-26",
     "title": "Nostalgická jízda Hydrou do Trutnova",
     "desc": "Motorový vůz Hydra vyráží z Prahy-Vysočan do Trutnova a zpět.",
-    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm",
+    "lat": 50.5605,
+    "lon": 15.9128,
+    "coordsApprox": true
   },
   {
     "id": "parni-sobota-2026-10-03-letohrad",
@@ -13,7 +16,10 @@
     "date": "2026-10-03",
     "title": "Podorlická parní sobota v Letohradě",
     "desc": "Dvanáct historických strojů — parních lokomotiv i motoráků — v depu a na trati kolem Letohradu.",
-    "source": "https://www.cysnews.cz/parni-vlaky/podorlicka-parni-sobota-v-letohrade/"
+    "source": "https://www.cysnews.cz/parni-vlaky/podorlicka-parni-sobota-v-letohrade/",
+    "lat": 50.0217,
+    "lon": 16.4444,
+    "coordsApprox": true
   },
   {
     "id": "luzna-2026-10-03",
@@ -37,7 +43,10 @@
     "date": "2026-10-10",
     "title": "Nostalgická jízda Hydrou do Chomutova",
     "desc": "Motorový vůz Hydra vyráží z Prahy-Bubnů do Chomutova a zpět.",
-    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm",
+    "lat": 50.4605,
+    "lon": 13.4176,
+    "coordsApprox": true
   },
   {
     "id": "posazavsky-pacifik-2026-10-17",
@@ -53,7 +62,10 @@
     "date": "2026-10-17",
     "title": "Rožnovské parní léto",
     "desc": "Parní spoje mezi Valašským Meziříčím a Rožnovem pod Radhoštěm.",
-    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm",
+    "lat": 49.4592,
+    "lon": 18.1478,
+    "coordsApprox": true
   },
   {
     "id": "parni-sobota-2026-12-05-certovske",
@@ -61,7 +73,10 @@
     "date": "2026-12-05",
     "title": "Čertovské jízdy (Kolínská řepařská drážka), 5.–6. 12.",
     "desc": "Mikulášské parní jízdy na úzkokolejné řepařské dráze u Kolína.",
-    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
+    "lat": 50.0281,
+    "lon": 15.1998,
+    "coordsApprox": true
   },
   {
     "id": "parni-sobota-2026-12-12-svarakovy",
@@ -69,7 +84,8 @@
     "date": "2026-12-12",
     "title": "Svařákový vlak",
     "desc": "Adventní parní zvláštní vlak — trasa a provozovatel se každý rok mění, sledujte aktuální kalendář.",
-    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
+    "verifyNote": "Trasa se každý rok mění, žádné pevné místo — souřadnice zatím nelze přiřadit."
   },
   {
     "id": "zubacka-2026-12-29",
