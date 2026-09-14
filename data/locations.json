@@ -2,15 +2,16 @@
   {
     "id": "ntm",
     "name": "Nár. technické muzeum – Doprava",
-    "code": "354.1 \"Papoušek\"",
-    "wheel": "0-8-0T, parní",
-    "built": "1929",
-    "operator": "ČSD / NTM Praha",
-    "lat": 50.1013,
-    "lon": 14.4173,
+    "code": "375.007 \"Hrboun\"",
+    "wheel": "2-6-4 (1'C2'), parní",
+    "built": "1911",
+    "operator": "ČSD (historicky) / NTM Praha",
+    "lat": 50.0976,
+    "lon": 14.4248,
     "rarity": "common",
     "status": "permanent",
-    "desc": "Dopravní hala Technického muzea v Praze skrývá střídající se parní velikány pod jednou prosklenou střechou — nejsnazší první úlovek v celé zemi."
+    "desc": "Dopravní hala Technického muzea v Praze skrývá střídající se parní velikány pod jednou prosklenou střechou — nejsnazší první úlovek v celé zemi.",
+    "source": "ntm.cz — dlouholetým centrálním exponátem haly je 375.007 \"Hrboun\" (1911); \"Papoušek\" je přezdívka řady 477.0, ta je vystavená v Lužné, ne v NTM"
   },
   {
     "id": "luzna",
@@ -19,11 +20,12 @@
     "wheel": "2-4-2, parní",
     "built": "1947",
     "operator": "České dráhy",
-    "lat": 50.1075,
-    "lon": 13.7975,
+    "lat": 50.1456,
+    "lon": 13.7756,
     "rarity": "rare",
     "status": "permanent",
-    "desc": "Funkční točna proměněná v muzeum — jedna z největších sbírek historických lokomotiv v zemi pod jednou střechou výtopny."
+    "desc": "Funkční točna proměněná v muzeum — jedna z největších sbírek historických lokomotiv v zemi pod jednou střechou výtopny.",
+    "source": "cdnostalgie.cz — 9. května 255, Lužná"
   },
   {
     "id": "krimov",
@@ -32,11 +34,12 @@
     "wheel": "0-6-0, parní",
     "built": "1896",
     "operator": "Spolek LOKO-MOTIV",
-    "lat": 50.5686,
-    "lon": 13.1975,
+    "lat": 50.486,
+    "lon": 13.3015,
     "rarity": "legendary",
     "status": "byArrangement",
-    "desc": "Nejstarší provozuschopná lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896, který při životě udržují dobrovolníci hluboko v Krušných horách."
+    "desc": "Nejstarší provozuschopná lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896, který při životě udržují dobrovolníci hluboko v Krušných horách.",
+    "source": "loko-motiv.cz"
   },
   {
     "id": "zubacka",
@@ -45,11 +48,12 @@
     "wheel": "ozubnicová dráha",
     "built": "1902",
     "operator": "České dráhy",
-    "lat": 50.7772,
-    "lon": 15.3735,
+    "lat": 50.7697,
+    "lon": 15.3655,
     "rarity": "rare",
     "status": "seasonal",
-    "desc": "Jediná ozubnicová dráha v České republice — horská trať tak strmá, že vlaky potřebují na kolejnici zuby, aby ji vyšplhaly."
+    "desc": "Jediná ozubnicová dráha v České republice — horská trať tak strmá, že vlaky potřebují na kolejnici zuby, aby ji vyšplhaly.",
+    "verifyNote": "Zdroje se rozcházejí, zda ozubnici využívají všechny pravidelné vlaky, nebo jen cca 60 ročních historických/parních jízd — ověřit přímo u zubacka.cz."
   },
   {
     "id": "parni-sobota",
@@ -79,18 +83,17 @@
   },
   {
     "id": "jhmd-uzkokolejka",
-    "name": "Jindřichohradecké místní dráhy (JHMD) – úzkokolejka Jindřichův Hradec–Nová Bystřice",
+    "name": "Jindřichohradecké úzkokolejky (JHMD)",
     "code": "úzkokolejka 760 mm",
     "wheel": "úzkorozchodná trať, parní i motorová trakce",
     "built": "1897",
-    "operator": "JHMD a.s.",
+    "operator": "Gepard Express (provozovatel od 2025/2026, dříve JHMD a.s.)",
     "lat": 49.1549,
     "lon": 15.0042,
     "rarity": "rare",
     "status": "seasonal",
-    "desc": "Přes sto let staré úzké koleje z Jindřichova Hradce mířily kdysi do Nové Bystřice i Obrataně a dodnes po nich hrkotá parní i motorová nostalgie jihočeskou krajinou.",
-    "source": "https://cs.wikipedia.org/wiki/Jind%C5%99ichohradeck%C3%A9_m%C3%ADstn%C3%AD_dr%C3%A1hy",
-    "verifyNote": "Trať prošla v roce 2022 konkurzem; k 2024 obnoven provoz jen na části sítě (Nová Bystřice–Hůrky) — ověřit aktuální rozsah."
+    "desc": "Přes sto let staré úzké koleje z Jindřichova Hradce mířily kdysi do Nové Bystřice i Obrataně a od jara 2026 na nich pod novým provozovatelem opět pravidelně hrkotá parní i motorová nostalgie jihočeskou krajinou.",
+    "source": "jindrichohradecky.denik.cz — trať prošla insolvencí (2022), v roce 2025 nejezdila vůbec, od jara 2026 obnoven provoz na obou větvích pod novou značkou a provozovatelem Gepard Express"
   },
   {
     "id": "osoblazska-uzkokolejka",
@@ -98,13 +101,13 @@
     "code": "úzkokolejka 760 mm",
     "wheel": "úzkorozchodná trať, parní i motorová trakce",
     "built": "1898",
-    "operator": "České dráhy (parní jízdy ve spolupráci s regionálními spolky)",
+    "operator": "Osoblažská úzkorozchodná dráha, o.p.s. (OUD) ve spolupráci se Slezskými zemskými drahami",
     "lat": 50.2,
     "lon": 17.574,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejdelší úzkokolejka v Česku se plouží slezskou krajinou k moravsko-slezskému výběžku už přes 125 let a od června do září ji o vybraných dnech ovládne funící parní lokomotiva.",
-    "source": "https://www.osoblazsko.com/parni-vlaky-szd/"
+    "source": "ceskenoviny.cz — provoz převzala OUD od Českých drah v prosinci 2025"
   },
   {
     "id": "muzeum-frydlantske-drahy",
@@ -113,13 +116,12 @@
     "wheel": "úzkorozchodná trať Frýdlant–Heřmanice, provoz 1900–1976",
     "built": "1900",
     "operator": "Spolek Frýdlantské okresní dráhy",
-    "lat": 50.9203,
-    "lon": 15.0824,
+    "lat": 50.9206,
+    "lon": 15.0666,
     "rarity": "legendary",
     "status": "seasonal",
     "desc": "V bývalé výtopně zaniklé úzkokolejky Heřmaničky ukrývají frýdlantští nadšenci vagony i lokomotivu, které kdysi vozily uhlí a cestující do Heřmanic. Muzeum ožívá jen o letních sobotách od června do srpna.",
-    "source": "https://www.kudyznudy.cz/aktivity/muzeum-frydlantske-drahy-uzkorozchodne-trate-z-f",
-    "verifyNote": "Souřadnice odhadnuté podle obce, ne přesná poloha budovy — ověřit."
+    "source": "mesto-frydlant.cz — muzeum sídlí v bývalé výtopně F.O.D. přímo ve Frýdlantu (Žitavská 867), ne v obci Heřmanice"
   },
   {
     "id": "vytopna-jaromer",
@@ -155,14 +157,14 @@
     "code": "lokomotivní depo, sbírka historických kolejových vozidel",
     "wheel": "sbírka různých rozchodů a trakcí",
     "built": "1939",
-    "operator": "Kolej-klub, z.s.",
-    "lat": 50.5852,
-    "lon": 15.1547,
+    "operator": "Kolej-klub, z.s. (společně s Klubem přátel železnic Českého ráje)",
+    "lat": 50.5888,
+    "lon": 15.1287,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V turnovském depu ze 30. let minulého století opravují a sbírají nadšenci z Kolej-klubu lokomotivy a vagony, které by jinak skončily ve šrotu. Do dep se dostanete hlavně při výjimečných dnech otevřených dveří.",
-    "source": "https://kolejklub.cz/depo-turnov/",
-    "verifyNote": "Souřadnice odhadnuté podle obce, ne přesná poloha depa — ověřit."
+    "source": "kolejklub.cz",
+    "verifyNote": "Souřadnice zpřesněny na základě jediného mapového záznamu (depo cca 1,5–2 km od hlavního nádraží Turnov) — doporučeno ověřit v terénu. Přesná dělba provozu mezi Kolej-klubem a Klubem přátel železnic Českého ráje není z veřejných zdrojů jasná."
   },
   {
     "id": "zeleznicni-muzeum-moravskoslezske",
@@ -171,12 +173,12 @@
     "wheel": "expozice, mj. i o Osoblažské úzkokolejce",
     "built": "2012",
     "operator": "Železniční muzeum moravskoslezské, o.p.s.",
-    "lat": 49.8385,
-    "lon": 18.2773,
+    "lat": 49.8289,
+    "lon": 18.2825,
     "rarity": "common",
     "status": "permanent",
     "desc": "V historické odbavovací budově nádraží Ostrava-střed vypráví muzeum příběh slezských a moravských železnic i sousední osoblažské úzkokolejky. Ideální první zastávka pro rodinu ze severní Moravy.",
-    "source": "https://www.zmms.cz/cs/kontakty"
+    "source": "zmms.cz — Frýdlantská 499/5, Ostrava-střed"
   },
   {
     "id": "elinka-tabor-bechyne",
@@ -185,12 +187,12 @@
     "wheel": "historický elektrický motorový vůz, první elektrifikovaná trať v Rakousku-Uhersku",
     "built": "1903",
     "operator": "Národní technické muzeum / České dráhy (nostalgické jízdy)",
-    "lat": 49.4144,
-    "lon": 14.6578,
+    "lat": 49.414,
+    "lon": 14.677,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Elinka, nejstarší provozuschopný elektrický vůz v Česku z roku 1903, jezdí po vůbec první čistě elektrifikované trati v celém Rakousku-Uhersku mezi Táborem a Bechyní. Na její nostalgické jízdy se čeká celý rok.",
-    "source": "https://www.kudyznudy.cz/ceska-nej/dopravni/trat-tabor-bechyne"
+    "source": "kudyznudy.cz — souřadnice opraveny na nádraží Tábor, odkud jízdy vyjíždějí (jezdí jen o sobotách, 4.7.–29.8.2026)"
   },
   {
     "id": "posazavsky-pacifik",
@@ -204,7 +206,7 @@
     "rarity": "rare",
     "status": "eventOnly",
     "desc": "Z pražského nádraží Braník vyráží o vybraných letních víkendech parní Posázavský pacifik, legendární trať, kterou kdysi provoněl kouř z lokomotivy i český tramping.",
-    "source": "https://www.kudyznudy.cz/aktivity/posazavsky-pacifik-cesta-za-nostalgii-a-zazitky"
+    "source": "kudyznudy.cz"
   },
   {
     "id": "imc-plzen-nezvestice",
@@ -213,13 +215,12 @@
     "wheel": "rychlíková parní lokomotiva",
     "built": "1947",
     "operator": "Iron Monument Club Plzeň, z.s.",
-    "lat": 49.641,
-    "lon": 13.518,
+    "lat": 49.6433,
+    "lon": 13.5183,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V depu u Nezvěstic na Plzeňsku pečuje Iron Monument Club o sesterský stroj proslulé třídy Šlechtična – rychlíkovou lokomotivu 475.111 z roku 1947, kterou spolek příležitostně vypravuje na západočeské tratě.",
-    "source": "https://imcplzen.cz/",
-    "verifyNote": "Souřadnice odhadnuté podle obce, ne přesná poloha depa — ověřit."
+    "source": "imcplzen.cz — adresa č.p. 175, Nezvěstice"
   },
   {
     "id": "muzeum-kraslicke-drahy",
@@ -228,13 +229,13 @@
     "wheel": "expozice o trati Sokolov–Kraslice–Klingenthal",
     "built": "—",
     "operator": "Železniční muzeum Kraslice, z.ú.",
-    "lat": 50.3167,
-    "lon": 12.5167,
+    "lat": 50.3307,
+    "lon": 12.5031,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Na nádraží v Kraslicích připomíná malé muzeum zaniklou dráhu do saského Klingenthalu i každodenní dřinu pohraniční železnice. Otvírá jen o sobotách mezi dubnem a říjnem.",
-    "source": "https://www.muzeumkraslice.cz/",
-    "verifyNote": "Rok založení muzea nedohledán — ověřit přímo na webu."
+    "source": "muzeumkraslice.cz — adresa Kapitána Jaroše 713/9, Kraslice",
+    "verifyNote": "Rok založení muzea nedohledán ani po druhém ověřovacím kole (expozice ve dvou místnostech bývalé nádražní restaurace) — ověřit přímo s provozovatelem."
   },
   {
     "id": "kpkv-brno-depo",
@@ -243,13 +244,12 @@
     "wheel": "sbírka parních, motorových a elektrických lokomotiv",
     "built": "1954",
     "operator": "Klub přátel kolejových vozidel Brno (KPKV)",
-    "lat": 49.2103,
-    "lon": 16.6497,
+    "lat": 49.1824,
+    "lon": 16.6155,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V brněnském depu shromáždil Klub přátel kolejových vozidel desítky parních i motorových strojů, včetně provozuschopné lokomotivy z roku 1954. Do sbírky nahlédnete jen při zvláštních jízdách a akcích pro nadšence.",
-    "source": "https://www.kpkv.net/",
-    "verifyNote": "Zdroje se rozcházejí mezi Brno-Maloměřice a Brno-Dolní nádraží — ověřit přesnou adresu depa."
+    "source": "cs.wikipedia.org — potvrzeno Brno-Dolní nádraží (ne Maloměřice, jak uváděl dřívější odhad)"
   },
   {
     "id": "cd-muzeum-depozitar-olomouc",
@@ -258,11 +258,11 @@
     "wheel": "sbírka parních, motorových a elektrických lokomotiv",
     "built": "1898",
     "operator": "ČD Muzeum / ČD Nostalgie",
-    "lat": 49.591,
-    "lon": 17.262,
+    "lat": 49.5922,
+    "lon": 17.2808,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V olomouckém depozitáři ČD Muzea dřímá nejstarší provozuschopná parní lokomotiva v Česku, Kocour z roku 1898, po boku slavné rychlíkové Rosničky. Brány se veřejnosti otevírají jen několikrát do roka.",
-    "source": "https://www.cdnostalgie.cz/expozice/depozitar-olomouc/o-depozitari/-37106/"
+    "source": "cdnostalgie.cz — adresa Táborská, u Hodolanského podjezdu, Olomouc"
   }
 ]

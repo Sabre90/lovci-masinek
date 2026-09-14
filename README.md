@@ -26,7 +26,7 @@ Then open http://localhost:8000
 
 ## Next steps
 
-- Verify the entries in `data/locations.json` carrying a `verifyNote` (approximate coordinates or an unconfirmed detail): `jhmd-uzkokolejka` (current operating scope after 2022 insolvency), `muzeum-frydlantske-drahy`, `depo-turnov-kolej-klub`, `imc-plzen-nezvestice`, `muzeum-kraslicke-drahy` (founding year), `kpkv-brno-depo` (exact depot address).
+- All 19 entries went through a verification pass (coordinates, operator, status) against current sources — 10 coordinate fixes and 2 operator changes were applied. Three entries still carry an unresolved `verifyNote`: `zubacka` (whether the cog mechanism is used by all trains or only ~60 special dates/year), `depo-turnov-kolej-klub` (coordinates from a single map listing, and which of two clubs runs what), `muzeum-kraslicke-drahy` (founding year not published anywhere found).
 - Real geolocation-gated catching (currently tap-to-confirm from anywhere, by design, to test the game loop first).
 - Manually-entered event calendar (e.g. "Parní sobota" dates).
 - Later: sync across devices, LOCOMOTIF affiliate link, photo-based catching.
