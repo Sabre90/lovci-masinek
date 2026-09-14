@@ -21,12 +21,12 @@ Then open http://localhost:8000
 - `index.html` — app shell
 - `css/style.css` — styles
 - `js/app.js` — app logic (tabs, catch flow, localStorage persistence, geolocation distance)
-- `data/locations.json` — the location roster (6 illustrative Czech locations so far — not yet a complete/verified list)
+- `data/locations.json` — the location roster (19 real Czech locations, geographically spread across the country; some carry a `verifyNote` field flagging coordinates or facts that came from an approximate/single source and should be double-checked before relying on them)
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA install + offline support
 
 ## Next steps
 
-- Expand `data/locations.json` to ~15–20 verified real locations (name, coordinates, description, status, source).
+- Verify the entries in `data/locations.json` carrying a `verifyNote` (approximate coordinates or an unconfirmed detail): `jhmd-uzkokolejka` (current operating scope after 2022 insolvency), `muzeum-frydlantske-drahy`, `depo-turnov-kolej-klub`, `imc-plzen-nezvestice`, `muzeum-kraslicke-drahy` (founding year), `kpkv-brno-depo` (exact depot address).
 - Real geolocation-gated catching (currently tap-to-confirm from anywhere, by design, to test the game loop first).
 - Manually-entered event calendar (e.g. "Parní sobota" dates).
 - Later: sync across devices, LOCOMOTIF affiliate link, photo-based catching.
