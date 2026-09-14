@@ -52,8 +52,8 @@
     "lon": 15.3655,
     "rarity": "rare",
     "status": "seasonal",
-    "desc": "Jediná ozubnicová dráha v České republice — horská trať tak strmá, že vlaky potřebují na kolejnici zuby, aby ji vyšplhaly.",
-    "verifyNote": "Zdroje se rozcházejí, zda ozubnici využívají všechny pravidelné vlaky, nebo jen cca 60 ročních historických/parních jízd — ověřit přímo u zubacka.cz."
+    "desc": "Nejstrmější železniční trať v Česku vede přes hory pomocí ozubnice systému Abt – dnešní pravidelné spoje ji ale už nepotřebují. Ozubnice ožívá jen o vybraných historických a parních jízdách (cca 60 dní v roce), kdy tudy vyjede skutečná ozubnicová lokomotiva.",
+    "source": "zubacka.cz — \"Pravidelný provoz na trati Tanvald - Kořenov - Harrachov je dnes čistě adhezní, tedy bez použití ozubnice\"; ozubnici používají jen historické jízdy s lokomotivou T 426.0 \"Rakušanka\""
   },
   {
     "id": "parni-sobota",
@@ -157,14 +157,14 @@
     "code": "lokomotivní depo, sbírka historických kolejových vozidel",
     "wheel": "sbírka různých rozchodů a trakcí",
     "built": "1939",
-    "operator": "Kolej-klub, z.s. (společně s Klubem přátel železnic Českého ráje)",
+    "operator": "Klub přátel železnic Českého ráje (nájemce depa od ČD) ve spolupráci s Kolej-klubem, z.s.",
     "lat": 50.5888,
     "lon": 15.1287,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V turnovském depu ze 30. let minulého století opravují a sbírají nadšenci z Kolej-klubu lokomotivy a vagony, které by jinak skončily ve šrotu. Do dep se dostanete hlavně při výjimečných dnech otevřených dveří.",
-    "source": "kolejklub.cz",
-    "verifyNote": "Souřadnice zpřesněny na základě jediného mapového záznamu (depo cca 1,5–2 km od hlavního nádraží Turnov) — doporučeno ověřit v terénu. Přesná dělba provozu mezi Kolej-klubem a Klubem přátel železnic Českého ráje není z veřejných zdrojů jasná."
+    "source": "zdopravy.cz; kpzcr.cz/kontakt; kolejklub.cz — adresa Za Viaduktem, Turnov 511 01; depo si od ČD pronajímá Klub přátel železnic Českého ráje, Kolej-klub je spolupracující spolek se sídlem v Šumburku nad Desnou",
+    "verifyNote": "Adresa (Za Viaduktem, Turnov) potvrzena více zdroji, ale přesné GPS souřadnice z ní nebyly nezávisle geokódovány — doporučeno ověřit v terénu nebo mapovým nástrojem."
   },
   {
     "id": "zeleznicni-muzeum-moravskoslezske",
@@ -228,15 +228,14 @@
     "name": "Muzeum Kraslické dráhy",
     "code": "regionální železniční muzeum",
     "wheel": "expozice o trati Sokolov–Kraslice–Klingenthal",
-    "built": "—",
+    "built": "2010",
     "operator": "Železniční muzeum Kraslice, z.ú.",
     "lat": 50.3307,
     "lon": 12.5031,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Na nádraží v Kraslicích připomíná malé muzeum zaniklou dráhu do saského Klingenthalu i každodenní dřinu pohraniční železnice. Otvírá jen o sobotách mezi dubnem a říjnem.",
-    "source": "muzeumkraslice.cz — adresa Kapitána Jaroše 713/9, Kraslice",
-    "verifyNote": "Rok založení muzea nedohledán ani po druhém ověřovacím kole (expozice ve dvou místnostech bývalé nádražní restaurace) — ověřit přímo s provozovatelem."
+    "source": "cz-museums.cz (oficiální adresář muzeí ČR) — rok založení 2010; adresa Kapitána Jaroše 713/9, Kraslice dle muzeumkraslice.cz"
   },
   {
     "id": "kpkv-brno-depo",
