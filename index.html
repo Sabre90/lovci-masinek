@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vindobona</title>
+  <meta name="description" content="Sbírejte historické vlaky v Česku — navštivte muzea, výtopny a parní víkendové jízdy a doplňte si album." />
+  <meta name="theme-color" content="#1d4e71" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="wordmark">
+        <h1>Vindobona</h1>
+        <span class="sub">Prototyp</span>
+      </div>
+      <div class="progress-row">
+        <span class="progress-count" id="progressCount">Chyceno 0 z 0</span>
+        <div class="stamp-dots" id="stampDots" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel active" id="panel-explore">
+        <div class="section-label">Historické vlaky ve vašem okolí &middot; Česko</div>
+        <div class="card-list" id="exploreList"></div>
+      </section>
+
+      <section class="panel" id="panel-collection">
+        <div class="section-label">Váš album</div>
+        <div id="collectionArea"></div>
+      </section>
+
+      <section class="panel" id="panel-about">
+        <div class="about-copy">
+          <h2>O co jde</h2>
+          <p>Rychlý, funkční test jednoho nápadu: proměnit návštěvy skutečných historických vlaků – muzeí, výtopen, parních víkendových jízd – ve sběratelskou hru pro celou rodinu. Podobné je to japonským razítkovým knížkám, které mění cestu vlakem v lov na další razítko.</p>
+          <h2>Jak to (zatím) funguje</h2>
+          <ul>
+            <li>Procházejte skutečná místa na kartě <strong>Prozkoumat</strong>.</li>
+            <li>Otevřete si některé z nich, zjistěte, proč se vyplatí tam vyrazit, a klepněte na <strong>Chytit</strong>.</li>
+            <li>Ulovené lokomotivy zaplní váš album <strong>Sbírka</strong>, seřazené podle vzácnosti.</li>
+          </ul>
+          <div class="note-box">Tato verze zobrazuje šest skutečných míst spojených s historickými vlaky v Česku, aby otestovala hratelnost – zatím nejde o úplnou ani ověřenou databázi a chytání není vázané na polohu, takže to můžete zkusit odkudkoli. Vaše sbírka se ukládá pouze na tomto zařízení.</div>
+          <h2>Co bude dál</h2>
+          <p>Pokud vás to bude bavit, ostrá verze přidá ověřený celostátní seznam míst, chytání ověřené polohou a sezónní akce typu „parní sobota“, které se objeví jen v den, kdy skutečně jedou.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="Sekce">
+      <button role="tab" aria-selected="true" data-tab="explore">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
+        Prozkoumat
+      </button>
+      <button role="tab" aria-selected="false" data-tab="collection">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        Sbírka
+      </button>
+      <button role="tab" aria-selected="false" data-tab="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
+        O aplikaci
+      </button>
+    </nav>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="grabber"></div>
+      <div id="sheetContent"></div>
+    </div>
+
+    <div class="stamp-fx" id="stampFx"><div class="stamp-mark" id="stampMark">Chyceno!</div></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

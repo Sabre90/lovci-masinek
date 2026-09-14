@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ntm",
+    "name": "Nár. technické muzeum – Doprava",
+    "code": "354.1 \"Papoušek\"",
+    "wheel": "0-8-0T, parní",
+    "built": "1929",
+    "operator": "ČSD / NTM Praha",
+    "lat": 50.1013,
+    "lon": 14.4173,
+    "rarity": "common",
+    "status": "permanent",
+    "desc": "Dopravní hala Technického muzea v Praze skrývá střídající se parní velikány pod jednou prosklenou střechou — nejsnazší první úlovek v celé zemi."
+  },
+  {
+    "id": "luzna",
+    "name": "ČD Muzeum Lužná u Rakovníka",
+    "code": "475.1 \"Šlechtična\"",
+    "wheel": "2-4-2, parní",
+    "built": "1947",
+    "operator": "České dráhy",
+    "lat": 50.1075,
+    "lon": 13.7975,
+    "rarity": "rare",
+    "status": "permanent",
+    "desc": "Funkční točna proměněná v muzeum — jedna z největších sbírek historických lokomotiv v zemi pod jednou střechou výtopny."
+  },
+  {
+    "id": "krimov",
+    "name": "LOKO-MOTIV, výtopna Křimov",
+    "code": "kkStB řada 97",
+    "wheel": "0-6-0, parní",
+    "built": "1896",
+    "operator": "Spolek LOKO-MOTIV",
+    "lat": 50.5686,
+    "lon": 13.1975,
+    "rarity": "legendary",
+    "status": "byArrangement",
+    "desc": "Nejstarší provozuschopná lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896, který při životě udržují dobrovolníci hluboko v Krušných horách."
+  },
+  {
+    "id": "zubacka",
+    "name": "Zubačka Tanvald–Kořenov",
+    "code": "ozubnicový systém Abt",
+    "wheel": "ozubnicová dráha",
+    "built": "1902",
+    "operator": "České dráhy",
+    "lat": 50.7772,
+    "lon": 15.3735,
+    "rarity": "rare",
+    "status": "seasonal",
+    "desc": "Jediná ozubnicová dráha v České republice — horská trať tak strmá, že vlaky potřebují na kolejnici zuby, aby ji vyšplhaly."
+  },
+  {
+    "id": "parni-sobota",
+    "name": "Parní sobota",
+    "code": "liší se dle tratě",
+    "wheel": "parní zvláštní vlak",
+    "built": "—",
+    "operator": "Regionální spolky",
+    "lat": 49.8175,
+    "lon": 15.473,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "desc": "O vybraných sobotách vypravují heritage dráhy po celé zemi skutečné parní zvláštní vlaky — aktuální trasu na tento víkend sledujte v sezónním kalendáři."
+  },
+  {
+    "id": "nostalgic",
+    "name": "Nostalgická jízda ČD",
+    "code": "liší se",
+    "wheel": "objednávkový zvláštní vlak",
+    "built": "—",
+    "operator": "České dráhy",
+    "lat": 50.0596,
+    "lon": 14.4656,
+    "rarity": "common",
+    "status": "eventOnly",
+    "desc": "Placené nostalgické vlaky, které ČD vypravují přes léto na hlavních tratích — pohodlné, naplánované a snadno se k nim dá postavit celý výlet."
+  }
+]
