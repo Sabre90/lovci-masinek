@@ -2,6 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "vindobona_v1";
+  var CATCH_RADIUS_KM = 0.3; // must be within ~300m of a location to catch it
 
   var STATUS_LABEL = {
     permanent: "K vidění denně",
@@ -15,6 +16,8 @@
   var caught = {}; // id -> iso date string
   var userPos = null;
   var activeId = null;
+  // idle | requesting | granted | denied | unavailable | override
+  var locationState = "idle";
 
   function loadState() {
     try {
@@ -61,10 +64,25 @@
       "Chyceno " + Object.keys(caught).length + " z " + LOCATIONS.length;
   }
 
+  function distanceKm(loc) {
+    if (!userPos) return null;
+    return haversineKm(userPos.lat, userPos.lon, loc.lat, loc.lon);
+  }
+
   function distanceLabel(loc) {
-    if (!userPos) return "Pro vzdálenost povolte polohu";
-    var km = haversineKm(userPos.lat, userPos.lon, loc.lat, loc.lon);
-    return "~" + (km < 10 ? km.toFixed(1) : Math.round(km)) + " km daleko";
+    var km = distanceKm(loc);
+    if (km == null) {
+      if (locationState === "denied") return "Poloha nepovolena";
+      if (locationState === "unavailable") return "Poloha nedostupná";
+      if (locationState === "requesting" || locationState === "idle") return "Zjišťuji polohu…";
+      return "Pro vzdálenost povolte polohu";
+    }
+    return "~" + (km < 10 ? km.toFixed(km < 1 ? 2 : 1) : Math.round(km)) + " km daleko";
+  }
+
+  function canCatch(loc) {
+    var km = distanceKm(loc);
+    return km != null && km <= CATCH_RADIUS_KM;
   }
 
   function renderExplore() {
@@ -96,7 +114,7 @@
         '<span class="status-chip ' +
         (isCaught ? "status-caught" : "status-" + loc.status) +
         '">' +
-        (isCaught ? "✓ Chyceno" : STATUS_LABEL[loc.status]) +
+        (isCaught ? "✓ Chyceno" : !isCaught && canCatch(loc) ? "V dosahu" : STATUS_LABEL[loc.status]) +
         "</span>" +
         '<span class="dist">' +
         distanceLabel(loc) +
@@ -143,15 +161,47 @@
     area.appendChild(grid);
   }
 
-  function openSheet(id) {
-    activeId = id;
-    var loc = LOCATIONS.filter(function (l) {
-      return l.id === id;
-    })[0];
-    if (!loc) return;
-    var isCaught = !!caught[id];
-    var content = document.getElementById("sheetContent");
-    content.innerHTML =
+  function catchRowHTML(loc) {
+    var isCaught = !!caught[loc.id];
+    if (isCaught) {
+      return (
+        '<div class="catch-row"><button class="btn-catch" disabled>✓ Chyceno ' +
+        new Date(caught[loc.id]).toLocaleDateString("cs-CZ") +
+        "</button></div>"
+      );
+    }
+    var ready = canCatch(loc);
+    var label = "Chytit";
+    var helper = "Musíte být do " + Math.round(CATCH_RADIUS_KM * 1000) + " m od místa, abyste ho mohli chytit.";
+    if (!ready) {
+      var km = distanceKm(loc);
+      if (km != null) {
+        label = "Příliš daleko (" + (km < 10 ? km.toFixed(1) : Math.round(km)) + " km)";
+      } else if (locationState === "denied") {
+        label = "Povolte polohu";
+        helper = "Pro chytání povolte přístup k poloze ve svém prohlížeči.";
+      } else if (locationState === "unavailable") {
+        label = "Poloha nedostupná";
+        helper = "Vaše zařízení nepodporuje zjištění polohy — chytání na místě zatím nelze ověřit.";
+      } else {
+        label = "Zjišťuji polohu…";
+        helper = "Chvilku strpení, hledáme vaši polohu.";
+      }
+    }
+    return (
+      '<div class="catch-row"><button class="btn-catch" id="catchBtn"' +
+      (ready ? "" : " disabled") +
+      ">" +
+      label +
+      "</button></div>" +
+      '<p class="demo-note">' +
+      helper +
+      "</p>"
+    );
+  }
+
+  function sheetInnerHTML(loc) {
+    return (
       '<h2 id="sheetTitle">' +
       loc.name +
       '</h2><div class="code-row"><span class="code">' +
@@ -169,22 +219,35 @@
       STATUS_LABEL[loc.status] +
       '</div></div><div class="fact"><div class="k">Vzdálenost</div><div class="v">' +
       distanceLabel(loc) +
-      '</div></div></div><div class="catch-row">' +
-      (isCaught
-        ? '<button class="btn-catch" disabled>✓ Chyceno ' +
-          new Date(caught[id]).toLocaleDateString("cs-CZ") +
-          "</button>"
-        : '<button class="btn-catch" id="catchBtn">Chytit</button>') +
-      "</div>" +
-      (isCaught
-        ? ""
-        : '<p class="demo-note">Tip: chytání zatím není vázané na polohu, takže to můžete zkusit odkudkoli — do budoucna přibude ověření polohy na místě.</p>');
+      "</div></div></div>" +
+      catchRowHTML(loc)
+    );
+  }
 
-    if (!isCaught) {
-      document.getElementById("catchBtn").addEventListener("click", function () {
-        doCatch(loc);
-      });
+  function activeLocation() {
+    return LOCATIONS.filter(function (l) {
+      return l.id === activeId;
+    })[0];
+  }
+
+  function renderSheet() {
+    var loc = activeLocation();
+    if (!loc) return;
+    var content = document.getElementById("sheetContent");
+    content.innerHTML = sheetInnerHTML(loc);
+    if (!caught[loc.id]) {
+      var btn = document.getElementById("catchBtn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          doCatch(loc);
+        });
+      }
     }
+  }
+
+  function openSheet(id) {
+    activeId = id;
+    renderSheet();
     document.getElementById("scrim").classList.add("show");
     document.getElementById("sheet").classList.add("show");
   }
@@ -205,6 +268,7 @@
   }
 
   function doCatch(loc) {
+    if (!canCatch(loc)) return; // safety net — button should already be disabled
     caught[loc.id] = new Date().toISOString();
     saveState();
     var fx = document.getElementById("stampFx");
@@ -232,17 +296,48 @@
     if (tab === "collection") renderCollection();
   }
 
+  function onPositionUpdate() {
+    renderExplore();
+    if (activeId) renderSheet();
+  }
+
+  // For local testing without physically visiting a site: ?lat=..&lon=..
+  // overrides the device's real geolocation with a fixed test position.
+  function locationOverrideFromQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var lat = parseFloat(params.get("lat"));
+      var lon = parseFloat(params.get("lon"));
+      if (isFinite(lat) && isFinite(lon)) return { lat: lat, lon: lon };
+    } catch (e) {}
+    return null;
+  }
+
   function requestLocation() {
-    if (!("geolocation" in navigator)) return;
-    navigator.geolocation.getCurrentPosition(
+    var override = locationOverrideFromQuery();
+    if (override) {
+      userPos = override;
+      locationState = "override";
+      onPositionUpdate();
+      return;
+    }
+    if (!("geolocation" in navigator)) {
+      locationState = "unavailable";
+      onPositionUpdate();
+      return;
+    }
+    locationState = "requesting";
+    navigator.geolocation.watchPosition(
       function (pos) {
         userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        renderExplore();
+        locationState = "granted";
+        onPositionUpdate();
       },
-      function () {
-        /* zamítnuto nebo nedostupné — zůstává ruční režim */
+      function (err) {
+        locationState = err && err.code === 1 ? "denied" : "unavailable";
+        onPositionUpdate();
       },
-      { timeout: 6000 }
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
     );
   }
 
