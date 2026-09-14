@@ -18,7 +18,7 @@ Then open http://localhost:8000
 
 ### Testing geolocation gating without traveling
 
-Catching now requires being within 300m of a location's real coordinates (`CATCH_RADIUS_KM` in `js/app.js`). To test this locally without visiting all 19 sites, override the device position via query params, e.g. to simulate standing at the NTM Praha entrance:
+Catching now requires being within 300m of a location's real coordinates (`CATCH_RADIUS_KM` in `js/app.js`). To test this locally without visiting all the sites, override the device position via query params, e.g. to simulate standing at the NTM Praha entrance:
 
 ```
 http://localhost:8000/?lat=50.0976&lon=14.4248
@@ -29,13 +29,15 @@ http://localhost:8000/?lat=50.0976&lon=14.4248
 - `index.html` — app shell
 - `css/style.css` — styles
 - `js/app.js` — app logic (tabs, catch flow, localStorage persistence, geolocation distance)
-- `data/locations.json` — the location roster (19 real Czech locations, geographically spread across the country, verified against current sources)
+- `data/locations.json` — the location roster (42 real Czech locations: museums, preservation-society depots, narrow-gauge/heritage lines, and static monument locomotives, geographically spread across all 14 regions, verified against current sources)
 - `data/events.json` — real, dated upcoming events (Sept–Dec 2026), linked to whichever location actually matches; drives the Kalendář tab and each location's "Nejbližší termíny"
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA install + offline support
 
 ## Current state
 
-- **Locations**: all 19 verified once, then re-verified; only 2 entries still carry an open `verifyNote`: `depo-turnov-kolej-klub` (address confirmed — Za Viaduktem, Turnov — but GPS not independently geocoded) and `elinka-tabor-bechyne` (2026 season over, 2027 dates not announced yet — check back closer to summer).
+- **Real-world validation**: the local build was tried with Tomas's kid and the core "explore → catch → collect" loop held attention — the actual checkpoint the whole project plan was building toward.
+- **Locations**: 42 total, grown from an initial 19 in two research batches covering the regions we didn't have yet (Pardubický and Zlínský kraj went from zero entries to their first). 12 entries carry an open `verifyNote` — mostly "coordinates are town/station-level approximate, not independently geocoded" rather than anything doubtful about the place's existence. Two worth knowing about specifically: `depo-benesov-festival-parnich-lokomotiv` is a different real thing from `posazavsky-pacifik` despite the similar branding (different operator, different site) — flagged in its own note to avoid confusion; `elinka-tabor-bechyne`'s 2026 season is over and 2027 dates aren't announced yet.
+- Realistic total for Czech heritage-rail sites (counting every small club/depot and static monument) is likely 50-100+, so 42 is a strong sample, not a claim of completeness.
 - **Catching**: geolocation-gated to 300m, live via `watchPosition`. For event-only locations without one fixed site (`parni-sobota`, `nostalgic`), gating uses the nearest upcoming event's own coordinates instead of a placeholder point — see `catchTarget()` in `js/app.js`. One event (`Svařákový vlak`) still has no coordinates because its route changes every year.
 - **Calendar**: 10 real events populated manually from cd.cz / hravestroje.cz / organizer sites — no scraping/automation, re-check and re-populate by hand each season.
 
