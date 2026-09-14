@@ -1,0 +1,82 @@
+[
+  {
+    "id": "nostalgic-2026-09-26",
+    "locationId": "nostalgic",
+    "date": "2026-09-26",
+    "title": "Nostalgická jízda Hydrou do Trutnova",
+    "desc": "Motorový vůz Hydra vyráží z Prahy-Vysočan do Trutnova a zpět.",
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+  },
+  {
+    "id": "parni-sobota-2026-10-03-letohrad",
+    "locationId": "parni-sobota",
+    "date": "2026-10-03",
+    "title": "Podorlická parní sobota v Letohradě",
+    "desc": "Dvanáct historických strojů — parních lokomotiv i motoráků — v depu a na trati kolem Letohradu.",
+    "source": "https://www.cysnews.cz/parni-vlaky/podorlicka-parni-sobota-v-letohrade/"
+  },
+  {
+    "id": "luzna-2026-10-03",
+    "locationId": "luzna",
+    "date": "2026-10-03",
+    "title": "Historickým vlakem z Prahy do Lužné u Rakovníka",
+    "desc": "ČD Nostalgie vypravuje zvláštní vlak přímo k točně a sbírce lokomotiv v Lužné.",
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+  },
+  {
+    "id": "zubacka-2026-10-10",
+    "locationId": "zubacka",
+    "date": "2026-10-10",
+    "title": "Parní vlak na Zubačce Kořenov–Harrachov",
+    "desc": "Parní jízdy po ozubnicové dráze, odjezdy 10:07, 11:07, 12:07, 14:07 a 15:07.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "nostalgic-2026-10-10",
+    "locationId": "nostalgic",
+    "date": "2026-10-10",
+    "title": "Nostalgická jízda Hydrou do Chomutova",
+    "desc": "Motorový vůz Hydra vyráží z Prahy-Bubnů do Chomutova a zpět.",
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+  },
+  {
+    "id": "posazavsky-pacifik-2026-10-17",
+    "locationId": "posazavsky-pacifik",
+    "date": "2026-10-17",
+    "title": "Parní vlak z Prahy-Braníku na Posázavský pacifik",
+    "desc": "Parní lokomotiva 431.032 \"Ventilovka\" s historickými vozy — jízdy přes Měchenický most do Čisovic a přes davelské tunely a Žampašský viadukt do Jílového u Prahy. Nástup pouze v Braníku.",
+    "source": "https://valenta-rail.cz/vyletni-vlaky/posazavsky-pacifik/"
+  },
+  {
+    "id": "nostalgic-2026-10-17-roznov",
+    "locationId": "nostalgic",
+    "date": "2026-10-17",
+    "title": "Rožnovské parní léto",
+    "desc": "Parní spoje mezi Valašským Meziříčím a Rožnovem pod Radhoštěm.",
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm"
+  },
+  {
+    "id": "parni-sobota-2026-12-05-certovske",
+    "locationId": "parni-sobota",
+    "date": "2026-12-05",
+    "title": "Čertovské jízdy (Kolínská řepařská drážka), 5.–6. 12.",
+    "desc": "Mikulášské parní jízdy na úzkokolejné řepařské dráze u Kolína.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "parni-sobota-2026-12-12-svarakovy",
+    "locationId": "parni-sobota",
+    "date": "2026-12-12",
+    "title": "Svařákový vlak",
+    "desc": "Adventní parní zvláštní vlak — trasa a provozovatel se každý rok mění, sledujte aktuální kalendář.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "zubacka-2026-12-29",
+    "locationId": "zubacka",
+    "date": "2026-12-29",
+    "title": "Vánoční parní jízdy na Zubačce, 29.–30. 12.",
+    "desc": "Sváteční parní provoz na ozubnicové dráze Kořenov–Harrachov mezi svátky.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  }
+]

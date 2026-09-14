@@ -1,10 +1,11 @@
-const CACHE = "vindobona-v2";
+const CACHE = "vindobona-v3";
 const ASSETS = [
   ".",
   "index.html",
   "css/style.css",
   "js/app.js",
   "data/locations.json",
+  "data/events.json",
   "manifest.webmanifest",
 ];
 

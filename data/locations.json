@@ -192,7 +192,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Elinka, nejstarší provozuschopný elektrický vůz v Česku z roku 1903, jezdí po vůbec první čistě elektrifikované trati v celém Rakousku-Uhersku mezi Táborem a Bechyní. Na její nostalgické jízdy se čeká celý rok.",
-    "source": "kudyznudy.cz — souřadnice opraveny na nádraží Tábor, odkud jízdy vyjíždějí (jezdí jen o sobotách, 4.7.–29.8.2026)"
+    "source": "kudyznudy.cz — souřadnice opraveny na nádraží Tábor, odkud jízdy vyjíždějí (jezdí jen o sobotách, 4.7.–29.8.2026)",
+    "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé."
   },
   {
     "id": "posazavsky-pacifik",

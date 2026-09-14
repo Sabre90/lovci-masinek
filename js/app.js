@@ -13,6 +13,7 @@
   var RARITY_LABEL = { common: "Běžný", rare: "Vzácný", legendary: "Legendární" };
 
   var LOCATIONS = [];
+  var EVENTS = [];
   var caught = {}; // id -> iso date string
   var userPos = null;
   var activeId = null;
@@ -44,6 +45,34 @@
       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
       Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  var MONTHS_CZ = ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"];
+
+  function locationById(id) {
+    return LOCATIONS.filter(function (l) {
+      return l.id === id;
+    })[0];
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function upcomingEvents() {
+    var today = todayISO();
+    return EVENTS.filter(function (e) {
+      return e.date >= today;
+    }).sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+  }
+
+  function upcomingEventsFor(locId) {
+    return upcomingEvents().filter(function (e) {
+      return e.locationId === locId;
+    });
   }
 
   function el(tag, cls, html) {
@@ -161,6 +190,40 @@
     area.appendChild(grid);
   }
 
+  function renderCalendar() {
+    var area = document.getElementById("calendarArea");
+    var events = upcomingEvents();
+    if (events.length === 0) {
+      area.innerHTML =
+        '<div class="empty-state">Momentálně nemáme žádné potvrzené nadcházející termíny.<br>Zkuste to prosím později.</div>';
+      return;
+    }
+    var list = el("div", "event-list");
+    events.forEach(function (e) {
+      var loc = locationById(e.locationId);
+      var d = new Date(e.date + "T00:00:00");
+      var card = el("button", "event-card");
+      card.setAttribute("type", "button");
+      card.innerHTML =
+        '<div class="event-date"><span class="day">' +
+        d.getDate() +
+        '</span><span class="mon">' +
+        MONTHS_CZ[d.getMonth()] +
+        "</span></div>" +
+        '<div class="event-body"><p class="title">' +
+        (e.title || (loc ? loc.name : "")) +
+        '</p><p class="place">' +
+        (loc ? loc.name : "") +
+        "</p></div>";
+      card.addEventListener("click", function () {
+        if (loc) openSheet(loc.id);
+      });
+      list.appendChild(card);
+    });
+    area.innerHTML = "";
+    area.appendChild(list);
+  }
+
   function catchRowHTML(loc) {
     var isCaught = !!caught[loc.id];
     if (isCaught) {
@@ -200,6 +263,31 @@
     );
   }
 
+  function upcomingEventsHTML(loc) {
+    var events = upcomingEventsFor(loc.id);
+    if (events.length === 0) return "";
+    var items = events
+      .map(function (e) {
+        var d = new Date(e.date + "T00:00:00");
+        return (
+          '<button type="button" class="event-card" data-cal="1"><div class="event-date"><span class="day">' +
+          d.getDate() +
+          '</span><span class="mon">' +
+          MONTHS_CZ[d.getMonth()] +
+          "</span></div>" +
+          '<div class="event-body"><p class="title">' +
+          (e.title || loc.name) +
+          "</p></div></button>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="event-upcoming"><p class="fact-label">Nejbližší termíny</p><div class="event-list">' +
+      items +
+      "</div></div>"
+    );
+  }
+
   function sheetInnerHTML(loc) {
     return (
       '<h2 id="sheetTitle">' +
@@ -220,6 +308,7 @@
       '</div></div><div class="fact"><div class="k">Vzdálenost</div><div class="v">' +
       distanceLabel(loc) +
       "</div></div></div>" +
+      upcomingEventsHTML(loc) +
       catchRowHTML(loc)
     );
   }
@@ -294,6 +383,7 @@
       b.setAttribute("aria-selected", b.getAttribute("data-tab") === tab ? "true" : "false");
     });
     if (tab === "collection") renderCollection();
+    if (tab === "calendar") renderCalendar();
   }
 
   function onPositionUpdate() {
@@ -364,15 +454,24 @@
     registerServiceWorker();
   }
 
-  fetch("data/locations.json")
-    .then(function (r) {
+  Promise.all([
+    fetch("data/locations.json").then(function (r) {
       return r.json();
-    })
-    .then(function (data) {
-      LOCATIONS = data;
+    }),
+    fetch("data/events.json")
+      .then(function (r) {
+        return r.json();
+      })
+      .catch(function () {
+        return [];
+      }),
+  ])
+    .then(function (results) {
+      LOCATIONS = results[0];
+      EVENTS = results[1];
       start();
     })
     .catch(function (err) {
-      console.error("Nepodařilo se načíst seznam lokací", err);
+      console.error("Nepodařilo se načíst data aplikace", err);
     });
 })();

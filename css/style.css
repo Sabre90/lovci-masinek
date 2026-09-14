@@ -240,6 +240,43 @@ main { flex: 1; padding: 16px 16px 96px; }
 .stamp-card .when { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); }
 .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+.event-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+.event-card:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.event-date {
+  flex: none;
+  width: 54px;
+  text-align: center;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+.event-date .day { font-size: 1.1rem; font-weight: 600; display: block; }
+.event-date .mon { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.event-body { flex: 1; min-width: 0; }
+.event-body .title { font-size: 0.9rem; font-weight: 500; margin: 0 0 2px; }
+.event-body .place { font-size: 0.76rem; color: var(--muted); }
+.event-upcoming { margin: 14px 0; }
+.event-upcoming .fact-label {
+  font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px;
+}
+
 .about-copy { font-size: 0.92rem; line-height: 1.65; }
 .about-copy h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin: 22px 0 8px; }
 .about-copy p { margin: 0 0 12px; }
