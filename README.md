@@ -16,6 +16,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000
 
+**If you already have a tab open from a previous session and it shows stale data (old location count, etc.)**: a normal reload won't pick up code/data changes in an already-running tab — a static PWA's JS only fetches data once at startup. Close and reopen the tab (or hard-refresh) once; the service worker is now network-first (see `sw.js`), so after that one reload, every subsequent normal reload will always show current data.
+
 ### Testing geolocation gating without traveling
 
 Catching now requires being within 300m of a location's real coordinates (`CATCH_RADIUS_KM` in `js/app.js`). To test this locally without visiting all the sites, override the device position via query params, e.g. to simulate standing at the NTM Praha entrance:

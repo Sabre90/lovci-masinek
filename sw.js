@@ -1,4 +1,4 @@
-const CACHE = "vindobona-v8";
+const CACHE = "vindobona-v9";
 const ASSETS = [
   ".",
   "index.html",
@@ -24,20 +24,20 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Network-first: while actively developing, a reload should always show
+// current data. Cache is only a fallback for when the network is down
+// (real offline support), not a way to speed up normal loads.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
