@@ -219,6 +219,8 @@ main { flex: 1; padding: 16px 16px 96px; }
   justify-content: center;
 }
 .stamp-card.locked { opacity: 0.55; }
+.stamp-card.caught { cursor: pointer; }
+.stamp-card.caught:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .rosette {
   width: 46px;
   height: 46px;
@@ -385,6 +387,19 @@ nav.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offse
 }
 .btn-catch:active { transform: translateY(1px); }
 .btn-catch[disabled] { background: var(--brass); cursor: default; }
+.btn-uncatch {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  padding: 8px 0 0;
+  cursor: pointer;
+}
+.btn-uncatch:hover, .btn-uncatch:focus-visible { color: var(--ink); }
 .demo-note { font-size: 0.74rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
 
 .stamp-fx {

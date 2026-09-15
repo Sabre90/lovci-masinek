@@ -137,8 +137,27 @@
   function renderExplore() {
     var list = document.getElementById("exploreList");
     list.innerHTML = "";
-    LOCATIONS.forEach(function (loc) {
-      var isCaught = !!caught[loc.id];
+    // Only not-yet-caught locations — once caught, a location lives in Sbírka
+    // instead, so this list doesn't grow forever with things already found.
+    var items = LOCATIONS.filter(function (loc) {
+      return !caught[loc.id];
+    });
+    // Nearest first. Locations we can't measure yet (no fix or no userPos)
+    // sort to the end, keeping their original relative order.
+    items.sort(function (a, b) {
+      var da = distanceKm(a);
+      var db = distanceKm(b);
+      if (da == null && db == null) return 0;
+      if (da == null) return 1;
+      if (db == null) return -1;
+      return da - db;
+    });
+    if (items.length === 0) {
+      list.innerHTML =
+        '<div class="empty-state">Chytili jste je všechny! Podívejte se do <strong>Sbírky</strong>.</div>';
+      return;
+    }
+    items.forEach(function (loc) {
       var card = el("button", "loco-card");
       card.setAttribute("type", "button");
       card.setAttribute("data-id", loc.id);
@@ -161,9 +180,9 @@
         "</p>" +
         '<div class="meta-row">' +
         '<span class="status-chip ' +
-        (isCaught ? "status-caught" : "status-" + loc.status) +
+        (canCatch(loc) ? "status-caught" : "status-" + loc.status) +
         '">' +
-        (isCaught ? "✓ Chyceno" : !isCaught && canCatch(loc) ? "V dosahu" : STATUS_LABEL[loc.status]) +
+        (canCatch(loc) ? "V dosahu" : STATUS_LABEL[loc.status]) +
         "</span>" +
         '<span class="dist">' +
         distanceLabel(loc) +
@@ -204,6 +223,13 @@
         (isCaught ? loc.name : "Zatím nechyceno") +
         "</div>" +
         (isCaught ? '<div class="when">' + new Date(caught[loc.id]).toLocaleDateString("cs-CZ") + "</div>" : "");
+      if (isCaught) {
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.addEventListener("click", function () {
+          openSheet(loc.id);
+        });
+      }
       grid.appendChild(card);
     });
     area.innerHTML = "";
@@ -261,7 +287,7 @@
       return (
         '<div class="catch-row"><button class="btn-catch" disabled>✓ Chyceno ' +
         new Date(caught[loc.id]).toLocaleDateString("cs-CZ") +
-        "</button></div>"
+        '</button></div><button type="button" class="btn-uncatch" id="uncatchBtn">Vrátit zpět do Prozkoumat (chyba)</button>'
       );
     }
     var ready = canCatch(loc);
@@ -371,6 +397,13 @@
           doCatch(loc);
         });
       }
+    } else {
+      var unbtn = document.getElementById("uncatchBtn");
+      if (unbtn) {
+        unbtn.addEventListener("click", function () {
+          doUncatch(loc);
+        });
+      }
     }
   }
 
@@ -412,6 +445,18 @@
       renderCollection();
       showToast("Přidáno do sbírky: " + loc.name);
     }, 260);
+  }
+
+  function doUncatch(loc) {
+    delete caught[loc.id];
+    saveState();
+    renderDots();
+    closeSheet();
+    window.setTimeout(function () {
+      renderExplore();
+      renderCollection();
+      showToast("Vráceno zpět do Prozkoumat: " + loc.name);
+    }, 200);
   }
 
   function selectTab(tab) {
