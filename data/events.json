@@ -88,5 +88,29 @@
     "title": "Vánoční parní jízdy na Zubačce, 29.–30. 12.",
     "desc": "Sváteční parní provoz na ozubnicové dráze Kořenov–Harrachov mezi svátky.",
     "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "kralovicky-rychlik-2026-11-16",
+    "locationId": "kralovicky-rychlik",
+    "date": "2026-11-16",
+    "title": "Kralovický rychlík — jízda Praha–Kralovice u Rakovníka",
+    "desc": "Jedna z jen pěti letošních jízd historického motorového vozu na severní Plzeňsko a zpět.",
+    "source": "https://kzc.cz/download/kalendar_2026.pdf"
+  },
+  {
+    "id": "kralovicky-rychlik-2026-12-04",
+    "locationId": "kralovicky-rychlik",
+    "date": "2026-12-04",
+    "title": "Kralovický rychlík — jízda Praha–Kralovice u Rakovníka",
+    "desc": "Poslední letošní jízda historického motorového vozu na severní Plzeňsko a zpět.",
+    "source": "https://kzc.cz/download/kalendar_2026.pdf"
+  },
+  {
+    "id": "mochovsky-motoracek-2026-12-05",
+    "locationId": "mochovsky-motoracek",
+    "date": "2026-12-05",
+    "title": "Mochovský motoráček — jediná letošní jízda",
+    "desc": "Praha-Vysočany – Čelákovice – Mochov a zpět, s několika jízdami mezi Mochovem a Čelákovicemi během dne.",
+    "source": "https://kzc.cz/download/kalendar_2026.pdf"
   }
 ]
