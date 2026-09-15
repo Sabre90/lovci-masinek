@@ -2,9 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "vindobona_v1";
-  var API_KEY_STORAGE_KEY = "vindobona_anthropic_key";
   var CATCH_RADIUS_KM = 0.3; // must be within ~300m of a location to catch it
-  var RECOGNIZE_MODEL = "claude-haiku-4-5-20251001";
 
   var STATUS_LABEL = {
     permanent: "K vidění denně",
@@ -36,20 +34,6 @@
     } catch (e) {}
   }
 
-  function loadApiKey() {
-    try {
-      return window.localStorage.getItem(API_KEY_STORAGE_KEY) || "";
-    } catch (e) {
-      return "";
-    }
-  }
-  function saveApiKey(key) {
-    try {
-      if (key) window.localStorage.setItem(API_KEY_STORAGE_KEY, key);
-      else window.localStorage.removeItem(API_KEY_STORAGE_KEY);
-    } catch (e) {}
-  }
-
   function haversineKm(lat1, lon1, lat2, lon2) {
     var R = 6371,
       toRad = function (d) {
@@ -64,106 +48,6 @@
   }
 
   var MONTHS_CZ = ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"];
-
-  // Opens the native camera (on mobile) via a throwaway file input.
-  // Resolves with the picked File, or rejects with Error("no file") if the
-  // user cancels — that rejection is expected and handled quietly upstream.
-  function pickPhoto() {
-    return new Promise(function (resolve, reject) {
-      var input = document.createElement("input");
-      input.type = "file";
-      input.accept = "image/*";
-      input.capture = "environment";
-      input.addEventListener("change", function () {
-        if (input.files && input.files[0]) resolve(input.files[0]);
-        else reject(new Error("no file"));
-      });
-      input.click();
-    });
-  }
-
-  function fileToBase64(file) {
-    return new Promise(function (resolve, reject) {
-      var reader = new FileReader();
-      reader.onload = function () {
-        var match = /^data:([^;]+);base64,(.*)$/.exec(reader.result || "");
-        if (!match) {
-          reject(new Error("Nepodařilo se načíst fotku."));
-          return;
-        }
-        resolve({ mediaType: match[1], data: match[2] });
-      };
-      reader.onerror = function () {
-        reject(new Error("Nepodařilo se načíst fotku."));
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  // Sends the photo to Claude with context about what's expected at this
-  // location, asking for a simple ANO/NE verdict + one-sentence reason.
-  // This is a loose sanity check, not strict per-locomotive identification —
-  // GPS proximity is still what actually gates catching.
-  function recognizeTrain(loc, mediaType, base64Data) {
-    var apiKey = loadApiKey();
-    var prompt =
-      'Uživatel právě vyfotil vlak/lokomotivu/vagon na místě "' +
-      loc.name +
-      '". Očekávaný exponát: ' +
-      loc.code +
-      ", " +
-      loc.wheel +
-      ". Popis místa: " +
-      loc.desc +
-      " Podívej se na fotku a posuď, zda věrohodně ukazuje historický vlak, lokomotivu, vagon nebo železniční místo odpovídající popisu výše (nemusí to být přesně tenhle konkrétní kus, stačí že jde o hodnověrnou fotku historického vlaku na takovém místě). Odpověz PŘESNĚ ve dvou řádcích: první řádek jen ANO nebo NE, druhý řádek jedna krátká věta v češtině s odůvodněním.";
-    return fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
-      body: JSON.stringify({
-        model: RECOGNIZE_MODEL,
-        max_tokens: 200,
-        messages: [
-          {
-            role: "user",
-            content: [
-              { type: "image", source: { type: "base64", media_type: mediaType, data: base64Data } },
-              { type: "text", text: prompt },
-            ],
-          },
-        ],
-      }),
-    })
-      .then(function (r) {
-        if (!r.ok) {
-          return r
-            .json()
-            .catch(function () {
-              return null;
-            })
-            .then(function (body) {
-              var msg = (body && body.error && body.error.message) || "HTTP " + r.status;
-              throw new Error(msg);
-            });
-        }
-        return r.json();
-      })
-      .then(function (data) {
-        var text = data && data.content && data.content[0] && data.content[0].text ? data.content[0].text.trim() : "";
-        var lines = text
-          .split("\n")
-          .map(function (s) {
-            return s.trim();
-          })
-          .filter(Boolean);
-        var verdict = (lines[0] || "").toUpperCase();
-        return { match: verdict.indexOf("ANO") === 0, note: lines[1] || text || "Bez odpovědi." };
-      });
-  }
 
   function locationById(id) {
     return LOCATIONS.filter(function (l) {
@@ -512,11 +396,8 @@
       );
     }
     var ready = canCatch(loc);
-    var hasKey = !!loadApiKey();
-    var label = hasKey ? "📷 Vyfotit a chytit" : "Chytit";
-    var helper = hasKey
-      ? "Musíte být do " + Math.round(CATCH_RADIUS_KM * 1000) + " m od místa. Appka vás vyzve k fotce a ověří ji AI."
-      : "Musíte být do " + Math.round(CATCH_RADIUS_KM * 1000) + " m od místa, abyste ho mohli chytit.";
+    var label = "Chytit";
+    var helper = "Musíte být do " + Math.round(CATCH_RADIUS_KM * 1000) + " m od místa, abyste ho mohli chytit.";
     if (!ready) {
       var km = distanceKm(loc);
       if (km != null) {
@@ -540,8 +421,7 @@
       "</button></div>" +
       '<p class="demo-note">' +
       helper +
-      "</p>" +
-      '<div id="recognizeStatus"></div>'
+      "</p>"
     );
   }
 
@@ -620,7 +500,7 @@
       var btn = document.getElementById("catchBtn");
       if (btn) {
         btn.addEventListener("click", function () {
-          attemptCatch(loc);
+          doCatch(loc);
         });
       }
     } else {
@@ -671,60 +551,6 @@
       renderCollection();
       showToast("Přidáno do sbírky: " + loc.name);
     }, 260);
-  }
-
-  function showRecognizeStatus(html, kind) {
-    var el2 = document.getElementById("recognizeStatus");
-    if (!el2) return;
-    el2.innerHTML = html;
-    el2.className = "recognize-status" + (kind ? " " + kind : "");
-  }
-
-  function offerManualCatch(loc, reasonText) {
-    showRecognizeStatus(
-      reasonText +
-        ' <button type="button" class="fallback-catch" id="fallbackCatchBtn">Přesto přidat do sbírky</button>',
-      "unsure"
-    );
-    var fallbackBtn = document.getElementById("fallbackCatchBtn");
-    if (fallbackBtn) {
-      fallbackBtn.addEventListener("click", function () {
-        doCatch(loc);
-      });
-    }
-  }
-
-  // Entry point for the catch button. With no API key configured, behaves
-  // exactly as before (GPS-only). With a key, opens the camera first and
-  // asks Claude for a loose sanity check before catching — never a hard
-  // block, since a wrong/failed AI call shouldn't cost someone a real catch.
-  function attemptCatch(loc) {
-    if (!canCatch(loc)) return;
-    if (!loadApiKey()) {
-      doCatch(loc);
-      return;
-    }
-    pickPhoto()
-      .then(function (file) {
-        showRecognizeStatus("Rozpoznávám fotku…", "loading");
-        return fileToBase64(file).then(function (img) {
-          return recognizeTrain(loc, img.mediaType, img.data);
-        });
-      })
-      .then(function (result) {
-        if (result.match) {
-          showRecognizeStatus("✓ " + result.note, "success");
-          window.setTimeout(function () {
-            doCatch(loc);
-          }, 700);
-        } else {
-          offerManualCatch(loc, "AI si nebylo jisté: " + result.note);
-        }
-      })
-      .catch(function (err) {
-        if (err && err.message === "no file") return; // user cancelled the camera
-        offerManualCatch(loc, "Rozpoznání se nepovedlo (" + (err.message || "chyba sítě") + ").");
-      });
   }
 
   function doUncatch(loc) {
@@ -802,31 +628,10 @@
     }
   }
 
-  function initApiKeySettings() {
-    var input = document.getElementById("apiKeyInput");
-    var saveBtn = document.getElementById("apiKeySave");
-    var status = document.getElementById("apiKeyStatus");
-    if (!input || !saveBtn) return;
-    var existing = loadApiKey();
-    if (existing) {
-      input.value = existing;
-      status.textContent = "Klíč je uložen — rozpoznávání fotkou je zapnuté.";
-      status.className = "settings-hint ok";
-    }
-    saveBtn.addEventListener("click", function () {
-      var value = input.value.trim();
-      saveApiKey(value);
-      status.textContent = value ? "Klíč uložen — rozpoznávání fotkou je zapnuté." : "Klíč odstraněn — chytání zpět jen podle polohy.";
-      status.className = "settings-hint" + (value ? " ok" : "");
-      renderSheet(); // refresh catch button label if a sheet is open
-    });
-  }
-
   function start() {
     loadState();
     renderDots();
     initFilterMenu();
-    initApiKeySettings();
     renderExploreFilters();
     renderExplore();
     renderCollection();
