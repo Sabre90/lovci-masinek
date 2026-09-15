@@ -252,6 +252,7 @@ main { flex: 1; padding: 16px 16px 96px; }
 .code-row .code { color: var(--ink); font-weight: 500; }
 .desc { font-size: 0.88rem; line-height: 1.5; color: var(--ink); margin: 0; }
 .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+.card-source { margin: 0; }
 .status-chip {
   font-size: 0.72rem;
   padding: 4px 9px;
@@ -337,13 +338,13 @@ main { flex: 1; padding: 16px 16px 96px; }
 .event-body { flex: 1; min-width: 0; }
 .event-body .title { font-size: 0.9rem; font-weight: 500; margin: 0 0 2px; }
 .event-body .place { font-size: 0.76rem; color: var(--muted); }
-.event-source-link {
+.source-link {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--enamel);
   text-decoration: none;
 }
-.event-source-link:hover, .event-source-link:focus-visible { text-decoration: underline; }
+.source-link:hover, .source-link:focus-visible { text-decoration: underline; }
 .event-upcoming { margin: 14px 0; }
 .event-upcoming .fact-label {
   font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;

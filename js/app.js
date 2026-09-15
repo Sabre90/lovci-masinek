@@ -244,8 +244,9 @@
       return;
     }
     items.forEach(function (loc) {
-      var card = el("button", "loco-card");
-      card.setAttribute("type", "button");
+      var card = el("div", "loco-card");
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
       card.setAttribute("data-id", loc.id);
       var reachable = canCatch(loc);
       var eventLabel = nextEventDateLabel(loc);
@@ -275,7 +276,9 @@
         "</span>" +
         '<span class="dist">' +
         distanceLabel(loc) +
-        "</span></div></div>";
+        "</span></div>" +
+        (loc.source ? '<div class="card-source">' + sourceLinkHTML(loc) + "</div>" : "") +
+        "</div>";
       card.addEventListener("click", function () {
         openSheet(loc.id);
       });
@@ -325,11 +328,24 @@
     area.appendChild(grid);
   }
 
+  // Many `source` strings were written as citations ("ntm.cz — note about X"
+  // or "a.cz; b.cz — note"), not clean URLs — take the first token before a
+  // list separator/annotation dash and make sure it has a scheme, so the
+  // link actually points somewhere instead of a broken relative path.
+  function sourceHref(str) {
+    if (!str) return null;
+    var token = str.split(/\s+—\s+|;/)[0].trim();
+    if (!token) return null;
+    if (!/^https?:\/\//i.test(token)) token = "https://" + token;
+    return token;
+  }
+
   function sourceLinkHTML(e) {
-    if (!e.source) return "";
+    var href = sourceHref(e.source);
+    if (!href) return "";
     return (
-      '<a class="event-source-link" href="' +
-      e.source +
+      '<a class="source-link" href="' +
+      href +
       '" target="_blank" rel="noopener" onclick="event.stopPropagation()">zdroj ↗</a>'
     );
   }
@@ -463,6 +479,7 @@
       '</div></div><div class="fact"><div class="k">Vzdálenost</div><div class="v">' +
       distanceLabel(loc) +
       "</div></div></div>" +
+      (loc.source ? '<p class="card-source">' + sourceLinkHTML(loc) + "</p>" : "") +
       upcomingEventsHTML(loc) +
       catchRowHTML(loc)
     );
