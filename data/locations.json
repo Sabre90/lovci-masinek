@@ -431,9 +431,8 @@
     "lon": 17.712959,
     "rarity": "common",
     "status": "permanent",
-    "desc": "Průmyslová lokomotiva Bufan stávala na podstavci před krnovským nádražím už od sedmdesátých let – po odyseji i krádeži se po opravě v roce 2022 vrátila na své místo k 150. výročí místní železnice.",
-    "source": "bruntalsky.denik.cz",
-    "verifyNote": "Nový zdroj (2026) naznačuje, že lokomotiva mohla být od podstavce v Krnově přemístěna do depa spolku v Kněževsi (Rakovnicko) — nepotvrzeno, doporučeno ověřit aktuální umístění před spoléháním na tento záznam."
+    "desc": "Průmyslová lokomotiva Bufan stávala na podstavci před krnovským nádražím už od sedmdesátých let – kvůli krádežím kovu ji v roce 2014 na sedm let odvezli k opravě do depa v Kněževsi, než se v červnu 2021 slavnostně vrátila zpět na své místo.",
+    "source": "bruntalsky.denik.cz; krnov.cz — potvrzeno: 2014–2021 dočasně v Kněževsi kvůli opravě, od června 2021 zpět na podstavci v Krnově"
   },
   {
     "id": "vagonarske-muzeum-studenka",
@@ -943,5 +942,20 @@
     "status": "seasonal",
     "desc": "Na nejstrmější adhezní trati na Moravě a ve Slezsku (sklon až 45 promile) vozí o letních víkendech výletníky nostalgická souprava s motorovou lokomotivou T 334.0966 a historickým vozem z roku 1948. Trať do Malé Morávky vzkřísil v roce 2018 mladý Slezský železniční spolek.",
     "source": "slezskyzeleznicnispolek.cz"
+  },
+  {
+    "id": "lokomotiva-ld2-litovel-predmesti",
+    "name": "Lokomotiva LD2 u nádraží Litovel-předměstí",
+    "code": "LD2 (Orenstein & Koppel, typ pro průmyslové vlečky)",
+    "wheel": "dieselová lokomotiva, 2 nápravy (B)",
+    "built": "1943",
+    "operator": "Město Litovel (pomníková lokomotiva)",
+    "lat": 49.694,
+    "lon": 17.071,
+    "rarity": "common",
+    "status": "permanent",
+    "desc": "Malá průmyslová lokomotiva LD2 z roku 1943 stojí volně přístupná hned vedle staniční budovy Litovel-předměstí. Desítky let vozila vápenec z lomů u Mladče a Vitošova pro místní agrochemický podnik a na své dnešní místo dojela naposledy vlastní silou začátkem 80. let.",
+    "source": "vlakemjednoduse.cz",
+    "verifyNote": "Souřadnice přibližné (na úrovni stanice)."
   }
 ]
