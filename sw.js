@@ -1,4 +1,4 @@
-const CACHE = "vindobona-v5";
+const CACHE = "vindobona-v6";
 const ASSETS = [
   ".",
   "index.html",

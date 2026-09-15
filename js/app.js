@@ -93,24 +93,23 @@
       "Chyceno " + Object.keys(caught).length + " z " + LOCATIONS.length;
   }
 
-  // For eventOnly locations without one fixed site (e.g. "parni-sobota"), gate
-  // against the nearest upcoming event's own coordinates instead of the
-  // location's generic placeholder point, when the event has real coordinates.
+  // A location is catchable either at its own home coordinates, or wherever an
+  // upcoming dated event places it (e.g. a depot's locomotive making a guest
+  // appearance at a festival in another city) — whichever is nearer. This
+  // covers both "no fixed site at all" placeholders (parni-sobota, nostalgic)
+  // and normal locations whose locomotive occasionally travels for an event.
   function catchTarget(loc) {
-    if (loc.status === "eventOnly") {
-      var withCoords = upcomingEventsFor(loc.id).filter(function (e) {
+    var candidates = [loc].concat(
+      upcomingEventsFor(loc.id).filter(function (e) {
         return typeof e.lat === "number" && typeof e.lon === "number";
-      });
-      if (withCoords.length) {
-        if (!userPos) return withCoords[0];
-        return withCoords.reduce(function (best, e) {
-          var dBest = haversineKm(userPos.lat, userPos.lon, best.lat, best.lon);
-          var dE = haversineKm(userPos.lat, userPos.lon, e.lat, e.lon);
-          return dE < dBest ? e : best;
-        });
-      }
-    }
-    return loc;
+      })
+    );
+    if (candidates.length === 1 || !userPos) return candidates[0];
+    return candidates.reduce(function (best, c) {
+      var dBest = haversineKm(userPos.lat, userPos.lon, best.lat, best.lon);
+      var dC = haversineKm(userPos.lat, userPos.lon, c.lat, c.lon);
+      return dC < dBest ? c : best;
+    });
   }
 
   function distanceKm(loc) {
