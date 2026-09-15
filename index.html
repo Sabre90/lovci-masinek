@@ -28,8 +28,14 @@
 
     <main>
       <section class="panel active" id="panel-explore">
-        <div class="section-label">Historické vlaky ve vašem okolí &middot; Česko</div>
-        <div class="filter-row" id="exploreFilters"></div>
+        <div class="section-head">
+          <div class="section-label">Historické vlaky ve vašem okolí &middot; Česko</div>
+          <button type="button" class="filter-btn" id="filterMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="exploreFilters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span id="filterActiveLabel"></span>
+          </button>
+        </div>
+        <div class="filter-menu" id="exploreFilters" hidden></div>
         <div class="card-list" id="exploreList"></div>
       </section>
 

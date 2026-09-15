@@ -98,18 +98,63 @@
     return loc.status === exploreFilter;
   }
 
+  function activeFilterOption() {
+    return FILTER_OPTIONS.filter(function (o) {
+      return o.key === exploreFilter;
+    })[0];
+  }
+
+  function closeFilterMenu() {
+    var menu = document.getElementById("exploreFilters");
+    var btn = document.getElementById("filterMenuBtn");
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  function openFilterMenu() {
+    var menu = document.getElementById("exploreFilters");
+    var btn = document.getElementById("filterMenuBtn");
+    menu.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+  }
+
   function renderExploreFilters() {
-    var wrap = document.getElementById("exploreFilters");
-    wrap.innerHTML = "";
+    var menu = document.getElementById("exploreFilters");
+    menu.innerHTML = "";
     FILTER_OPTIONS.forEach(function (opt) {
-      var chip = el("button", "filter-chip" + (exploreFilter === opt.key ? " active" : ""), opt.label);
-      chip.setAttribute("type", "button");
-      chip.addEventListener("click", function () {
+      var item = el(
+        "button",
+        exploreFilter === opt.key ? "active" : "",
+        '<span>' + opt.label + '</span><span class="check">✓</span>'
+      );
+      item.setAttribute("type", "button");
+      item.addEventListener("click", function () {
         exploreFilter = opt.key;
         renderExploreFilters();
         renderExplore();
+        closeFilterMenu();
       });
-      wrap.appendChild(chip);
+      menu.appendChild(item);
+    });
+    var label = document.getElementById("filterActiveLabel");
+    var active = activeFilterOption();
+    label.textContent = active && active.key !== "all" ? active.label : "";
+  }
+
+  function initFilterMenu() {
+    var btn = document.getElementById("filterMenuBtn");
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var menu = document.getElementById("exploreFilters");
+      if (menu.hidden) openFilterMenu();
+      else closeFilterMenu();
+    });
+    document.addEventListener("click", function (ev) {
+      var menu = document.getElementById("exploreFilters");
+      if (!menu.hidden && !menu.contains(ev.target) && ev.target !== btn) closeFilterMenu();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeFilterMenu();
     });
   }
 
@@ -569,6 +614,7 @@
   function start() {
     loadState();
     renderDots();
+    initFilterMenu();
     renderExploreFilters();
     renderExplore();
     renderCollection();
