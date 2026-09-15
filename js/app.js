@@ -210,6 +210,15 @@
     area.appendChild(grid);
   }
 
+  function sourceLinkHTML(e) {
+    if (!e.source) return "";
+    return (
+      '<a class="event-source-link" href="' +
+      e.source +
+      '" target="_blank" rel="noopener" onclick="event.stopPropagation()">zdroj ↗</a>'
+    );
+  }
+
   function renderCalendar() {
     var area = document.getElementById("calendarArea");
     var events = upcomingEvents();
@@ -222,8 +231,9 @@
     events.forEach(function (e) {
       var loc = locationById(e.locationId);
       var d = new Date(e.date + "T00:00:00");
-      var card = el("button", "event-card");
-      card.setAttribute("type", "button");
+      var card = el("div", "event-card");
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
       card.innerHTML =
         '<div class="event-date"><span class="day">' +
         d.getDate() +
@@ -234,6 +244,7 @@
         (e.title || (loc ? loc.name : "")) +
         '</p><p class="place">' +
         (loc ? loc.name : "") +
+        sourceLinkHTML(e) +
         "</p></div>";
       card.addEventListener("click", function () {
         if (loc) openSheet(loc.id);
@@ -296,7 +307,7 @@
           place = "~" + eKm.toFixed(eKm < 1 ? 2 : 1) + " km daleko";
         }
         return (
-          '<button type="button" class="event-card" data-cal="1"><div class="event-date"><span class="day">' +
+          '<div class="event-card"><div class="event-date"><span class="day">' +
           d.getDate() +
           '</span><span class="mon">' +
           MONTHS_CZ[d.getMonth()] +
@@ -304,7 +315,9 @@
           '<div class="event-body"><p class="title">' +
           (e.title || loc.name) +
           (place ? '</p><p class="place">' + place + "</p>" : "</p>") +
-          "</div></button>"
+          '<p class="place">' +
+          sourceLinkHTML(e) +
+          "</p></div></div>"
         );
       })
       .join("");

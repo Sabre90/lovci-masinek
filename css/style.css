@@ -271,6 +271,13 @@ main { flex: 1; padding: 16px 16px 96px; }
 .event-body { flex: 1; min-width: 0; }
 .event-body .title { font-size: 0.9rem; font-weight: 500; margin: 0 0 2px; }
 .event-body .place { font-size: 0.76rem; color: var(--muted); }
+.event-source-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--enamel);
+  text-decoration: none;
+}
+.event-source-link:hover, .event-source-link:focus-visible { text-decoration: underline; }
 .event-upcoming { margin: 14px 0; }
 .event-upcoming .fact-label {
   font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;
