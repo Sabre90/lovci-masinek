@@ -356,6 +356,72 @@ main { flex: 1; padding: 16px 16px 96px; }
 .about-copy p { margin: 0 0 12px; }
 .about-copy ul { margin: 0 0 12px; padding-left: 1.2em; }
 .about-copy li { margin-bottom: 6px; }
+.settings-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+}
+.settings-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.settings-row { display: flex; gap: 8px; }
+.settings-row input {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.settings-row input:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.btn-small {
+  flex: none;
+  background: var(--enamel);
+  color: var(--enamel-ink);
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.settings-hint { font-size: 0.76rem; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+.settings-hint.ok { color: var(--signal); }
+
+.recognize-status {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.recognize-status.loading { background: var(--surface-2); color: var(--muted); }
+.recognize-status.success { background: var(--signal-soft); color: var(--signal); }
+.recognize-status.unsure, .recognize-status.error { background: var(--brass-soft); color: var(--brass); }
+.recognize-status .fallback-catch {
+  display: block;
+  margin-top: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
 .note-box {
   background: var(--surface);
   border: 1px dashed var(--line);

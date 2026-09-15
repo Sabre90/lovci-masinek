@@ -4,7 +4,7 @@
 
 ## Status
 
-Local-only prototype. No backend, no build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage` (per-device, not synced).
+Local-only prototype. No backend, no build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage` (per-device, not synced). One optional exception to "no backend": if a viewer enters their own Anthropic API key (stored only in their browser), photo-based catch verification calls the Anthropic API directly from the client — see "Photo recognition" below.
 
 ## Run it locally
 
@@ -43,10 +43,12 @@ http://localhost:8000/?lat=50.0976&lon=14.4248
 - **Catching**: geolocation-gated to 300m, live via `watchPosition`. `catchTarget()` in `js/app.js` treats a location's home coordinates as just one candidate among any upcoming dated events with their own coordinates, and gates against whichever is nearest — this covers both generic no-fixed-site placeholders (`parni-sobota`, `nostalgic`) and a normal location's locomotive making a real guest appearance elsewhere (e.g. traveling to a festival in another city). One event (`Svařákový vlak`) still has no coordinates because its route changes every year.
 - **Calendar**: 10 real events populated manually from cd.cz / hravestroje.cz / organizer sites — no scraping/automation, re-check and re-populate by hand each season. Each event card shows a "zdroj ↗" link to its source when available.
 - **Content-accuracy policy**: when an event's exact locomotive isn't confirmed by an authoritative source, describe it generically ("veterans from the X collection") rather than naming a specific serial number that might not show up — real heritage-rail operators substitute equipment often (breakdowns, maintenance).
+- **Photo recognition (opt-in)**: set an Anthropic API key in the "O aplikaci" tab and the catch button becomes "📷 Vyfotit a chytit" — it opens the device camera, sends the photo straight from the browser to Claude (`claude-haiku-4-5-20251001`, model in `RECOGNIZE_MODEL` in `js/app.js`) with the location's name/code/description as context, and asks for a loose ANO/NE sanity check ("does this photo plausibly show a historic train/locomotive matching this place" — not strict per-serial-number identification). A match auto-catches; an unsure/failed result always offers a manual "Přesto přidat do sbírky" fallback, so a wrong or unreachable AI call never blocks a real catch. GPS proximity is still the actual gate — the photo step is an added layer, not a replacement. No key set → behaves exactly as before (pure GPS). The key lives only in that browser's `localStorage` and is sent directly to `api.anthropic.com`; the app has no server to route it through or log it.
 
 ## Next steps
 
 - Keep `data/events.json` topped up manually as dates pass or new ones are announced (nothing auto-expires or auto-fetches — by design, per the local-first/manual-first approach).
 - Consider a lightweight local admin UI for editing locations/events instead of hand-editing JSON, if that becomes the bottleneck.
 - A handful of leads were left unchased when a research pass ran out of search budget (see individual `verifyNote`s and the git history of the location-expansion commits for specifics) — worth another pass if pushing toward full completeness matters.
-- Later, once there's real usage to justify it: sync across devices (would need a backend — currently deliberately out of scope), LOCOMOTIF affiliate link, photo-based catching.
+- Photo recognition currently only sanity-checks "is this plausibly a historic train here" — it doesn't try to distinguish which specific locomotive at a multi-locomotive event (e.g. a festival) someone photographed. Extending that would mean either scoped-down candidate matching per location or a proper per-locomotive dataset — deliberately not attempted yet.
+- Later, once there's real usage to justify it: sync across devices (would need a backend — currently deliberately out of scope), LOCOMOTIF affiliate link.
