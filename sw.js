@@ -1,4 +1,4 @@
-const CACHE = "vindobona-v15";
+const CACHE = "vindobona-v16";
 const ASSETS = [
   ".",
   "index.html",
@@ -7,6 +7,10 @@ const ASSETS = [
   "data/locations.json",
   "data/events.json",
   "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {

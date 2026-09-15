@@ -323,6 +323,7 @@ main { flex: 1; padding: 16px 16px 96px; }
   color: inherit;
 }
 .event-card:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.event-card-static { cursor: default; }
 .event-date {
   flex: none;
   width: 54px;

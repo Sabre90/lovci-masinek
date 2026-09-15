@@ -26,6 +26,12 @@ Catching now requires being within 300m of a location's real coordinates (`CATCH
 http://localhost:8000/?lat=50.0976&lon=14.4248
 ```
 
+### PWA install / offline — what's actually verified vs. not
+
+Verified programmatically: `manifest.webmanifest` has every required field and all three icon sizes (192, 512, maskable) load; every file `sw.js` precaches (HTML, CSS, JS, both data files, all 4 icons) returns 200; `sw.js` has no syntax errors.
+
+**Not yet verified: a real install on a phone.** One real constraint to know about — `navigator.serviceWorker.register()` only works in a "secure context" (HTTPS, or `localhost`/`127.0.0.1`). Opening the app on your phone via the LAN address (`http://192.168.1.x:8000`) is plain HTTP, so most mobile browsers will silently refuse to register the service worker there — "Add to Home Screen" will still create an icon, but without the offline caching or a proper installed-app experience. Full PWA behavior needs either `http://localhost:8000` on the same machine (works, but not useful for a phone) or a real HTTPS deployment. Keep this in mind before concluding "it doesn't work" during LAN testing — it's this constraint, not a bug.
+
 ## Structure
 
 - `index.html` — app shell

@@ -165,6 +165,20 @@
     return e;
   }
 
+  // Custom role="button" elements (divs, since they contain nested links a
+  // <button> can't legally hold) don't get free keyboard activation the way
+  // a native <button> does — browsers only do that for real button/link
+  // elements. This wires Enter/Space to behave like a click, same as native.
+  function bindActivate(node, handler) {
+    node.addEventListener("click", handler);
+    node.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+        ev.preventDefault();
+        handler(ev);
+      }
+    });
+  }
+
   function renderDots() {
     var wrap = document.getElementById("stampDots");
     wrap.innerHTML = "";
@@ -279,7 +293,7 @@
         "</span></div>" +
         (loc.source ? '<div class="card-source">' + sourceLinkHTML(loc) + "</div>" : "") +
         "</div>";
-      card.addEventListener("click", function () {
+      bindActivate(card, function () {
         openSheet(loc.id);
       });
       list.appendChild(card);
@@ -318,7 +332,7 @@
       if (isCaught) {
         card.setAttribute("role", "button");
         card.setAttribute("tabindex", "0");
-        card.addEventListener("click", function () {
+        bindActivate(card, function () {
           openSheet(loc.id);
         });
       }
@@ -377,7 +391,7 @@
         (loc ? loc.name : "") +
         sourceLinkHTML(e) +
         "</p></div>";
-      card.addEventListener("click", function () {
+      bindActivate(card, function () {
         if (loc) openSheet(loc.id);
       });
       list.appendChild(card);
@@ -438,7 +452,7 @@
           place = "~" + eKm.toFixed(eKm < 1 ? 2 : 1) + " km daleko";
         }
         return (
-          '<div class="event-card"><div class="event-date"><span class="day">' +
+          '<div class="event-card event-card-static"><div class="event-date"><span class="day">' +
           d.getDate() +
           '</span><span class="mon">' +
           MONTHS_CZ[d.getMonth()] +
