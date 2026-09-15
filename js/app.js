@@ -75,6 +75,44 @@
     });
   }
 
+  function nextEventDateLabel(loc) {
+    var events = upcomingEventsFor(loc.id);
+    if (!events.length) return null;
+    var d = new Date(events[0].date + "T00:00:00");
+    return "Nejbližší termín: " + d.getDate() + ". " + (d.getMonth() + 1) + ".";
+  }
+
+  var exploreFilter = "all";
+  var FILTER_OPTIONS = [
+    { key: "all", label: "Vše" },
+    { key: "reach", label: "V dosahu" },
+    { key: "permanent", label: "Trvale" },
+    { key: "seasonal", label: "Sezónně" },
+    { key: "byArrangement", label: "Po domluvě" },
+    { key: "eventOnly", label: "Jen akce" },
+  ];
+
+  function matchesFilter(loc) {
+    if (exploreFilter === "all") return true;
+    if (exploreFilter === "reach") return canCatch(loc);
+    return loc.status === exploreFilter;
+  }
+
+  function renderExploreFilters() {
+    var wrap = document.getElementById("exploreFilters");
+    wrap.innerHTML = "";
+    FILTER_OPTIONS.forEach(function (opt) {
+      var chip = el("button", "filter-chip" + (exploreFilter === opt.key ? " active" : ""), opt.label);
+      chip.setAttribute("type", "button");
+      chip.addEventListener("click", function () {
+        exploreFilter = opt.key;
+        renderExploreFilters();
+        renderExplore();
+      });
+      wrap.appendChild(chip);
+    });
+  }
+
   function el(tag, cls, html) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -139,9 +177,10 @@
     list.innerHTML = "";
     // Only not-yet-caught locations — once caught, a location lives in Sbírka
     // instead, so this list doesn't grow forever with things already found.
-    var items = LOCATIONS.filter(function (loc) {
+    var uncaught = LOCATIONS.filter(function (loc) {
       return !caught[loc.id];
     });
+    var items = uncaught.filter(matchesFilter);
     // Nearest first. Locations we can't measure yet (no fix or no userPos)
     // sort to the end, keeping their original relative order.
     items.sort(function (a, b) {
@@ -154,13 +193,18 @@
     });
     if (items.length === 0) {
       list.innerHTML =
-        '<div class="empty-state">Chytili jste je všechny! Podívejte se do <strong>Sbírky</strong>.</div>';
+        uncaught.length === 0
+          ? '<div class="empty-state">Chytili jste je všechny! Podívejte se do <strong>Sbírky</strong>.</div>'
+          : '<div class="empty-state">Žádné místo neodpovídá filtru.<br>Zkuste jiný.</div>';
       return;
     }
     items.forEach(function (loc) {
       var card = el("button", "loco-card");
       card.setAttribute("type", "button");
       card.setAttribute("data-id", loc.id);
+      var reachable = canCatch(loc);
+      var eventLabel = nextEventDateLabel(loc);
+      var statusText = reachable ? "V dosahu" : eventLabel || STATUS_LABEL[loc.status];
       card.innerHTML =
         '<div class="sign"><h3>' +
         loc.name +
@@ -180,9 +224,9 @@
         "</p>" +
         '<div class="meta-row">' +
         '<span class="status-chip ' +
-        (canCatch(loc) ? "status-caught" : "status-" + loc.status) +
+        (reachable ? "status-caught" : "status-" + loc.status) +
         '">' +
-        (canCatch(loc) ? "V dosahu" : STATUS_LABEL[loc.status]) +
+        statusText +
         "</span>" +
         '<span class="dist">' +
         distanceLabel(loc) +
@@ -525,6 +569,7 @@
   function start() {
     loadState();
     renderDots();
+    renderExploreFilters();
     renderExplore();
     renderCollection();
 

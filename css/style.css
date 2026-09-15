@@ -129,6 +129,32 @@ main { flex: 1; padding: 16px 16px 96px; }
   margin: 4px 2px 10px;
 }
 
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+.filter-chip {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter-chip.active {
+  background: var(--enamel);
+  border-color: var(--enamel);
+  color: var(--enamel-ink);
+}
+.filter-chip:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+
 .card-list { display: flex; flex-direction: column; gap: 14px; }
 .loco-card {
   background: var(--surface);
