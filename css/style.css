@@ -371,6 +371,28 @@ main { flex: 1; padding: 16px 16px 96px; }
   margin-top: 6px;
 }
 
+.theme-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+}
+.theme-switch button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 6px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-switch button.active { background: var(--enamel); color: var(--enamel-ink); font-weight: 500; }
+.theme-switch button:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+
 nav.tabbar {
   position: fixed;
   left: 0;

@@ -641,10 +641,48 @@
     }
   }
 
+  var THEME_STORAGE_KEY = "vindobona_theme";
+
+  function initThemeSwitch() {
+    var wrap = document.getElementById("themeSwitch");
+    if (!wrap) return;
+    var current = "auto";
+    try {
+      var saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") current = saved;
+    } catch (e) {}
+
+    function applyActiveState() {
+      wrap.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-theme-choice") === current);
+      });
+    }
+    applyActiveState();
+
+    wrap.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        current = b.getAttribute("data-theme-choice");
+        if (current === "auto") {
+          document.documentElement.removeAttribute("data-theme");
+          try {
+            window.localStorage.removeItem(THEME_STORAGE_KEY);
+          } catch (e) {}
+        } else {
+          document.documentElement.setAttribute("data-theme", current);
+          try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, current);
+          } catch (e) {}
+        }
+        applyActiveState();
+      });
+    });
+  }
+
   function start() {
     loadState();
     renderProgress();
     initFilterMenu();
+    initThemeSwitch();
     renderExploreFilters();
     renderExplore();
     renderCollection();

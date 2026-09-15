@@ -14,6 +14,17 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <script>
+    // Applied synchronously before first paint so there's no flash of the
+    // wrong theme. "auto" (or no saved choice) means: no override, follow
+    // the OS prefers-color-scheme media query as before.
+    try {
+      var savedTheme = window.localStorage.getItem("vindobona_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
   <div class="app">
     <header class="top">
       <div class="wordmark">
@@ -60,6 +71,12 @@
             <li>Ulovené lokomotivy zaplní váš album <strong>Sbírka</strong>, seřazené podle vzácnosti.</li>
           </ul>
           <div class="note-box">Databáze obsahuje <span id="locationCountAbout">—</span> skutečných míst spojených s historickými vlaky v Česku – zatím nejde o úplný seznam a u pár míst ještě dolaďujeme přesné detaily. Chytit vlak jde jen na místě: aplikace ověří vaši polohu a tlačítko „Chytit" se odemkne, když jste do 300 m od cíle. Vaše sbírka se ukládá pouze na tomto zařízení.</div>
+          <h2>Vzhled</h2>
+          <div class="theme-switch" id="themeSwitch" role="group" aria-label="Vzhled">
+            <button type="button" data-theme-choice="auto">Automaticky</button>
+            <button type="button" data-theme-choice="light">Světlý</button>
+            <button type="button" data-theme-choice="dark">Tmavý</button>
+          </div>
           <h2>Co bude dál</h2>
           <p>V plánu je hlavně rozpoznávání vlaku podle fotky – to zatím čeká na nasazení appky online, protože by pro to musel mít API klíč každý uživatel zvlášť, což pro rodiny nedává smysl. Chytání zůstává zatím čistě podle polohy.</p>
         </div>
