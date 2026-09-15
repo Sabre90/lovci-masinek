@@ -179,15 +179,14 @@
     });
   }
 
-  function renderDots() {
-    var wrap = document.getElementById("stampDots");
-    wrap.innerHTML = "";
-    LOCATIONS.forEach(function (loc) {
-      var d = el("span", "stamp-dot" + (caught[loc.id] ? " on" : ""));
-      wrap.appendChild(d);
-    });
-    document.getElementById("progressCount").textContent =
-      "Chyceno " + Object.keys(caught).length + " z " + LOCATIONS.length;
+  function renderProgress() {
+    var caughtCount = Object.keys(caught).length;
+    var pct = LOCATIONS.length ? Math.round((caughtCount / LOCATIONS.length) * 100) : 0;
+    var fill = document.getElementById("progressBarFill");
+    if (fill) fill.style.width = pct + "%";
+    document.getElementById("progressCount").textContent = "Chyceno " + caughtCount + " z " + LOCATIONS.length;
+    var aboutCount = document.getElementById("locationCountAbout");
+    if (aboutCount) aboutCount.textContent = LOCATIONS.length;
   }
 
   // A location is catchable either at its own home coordinates, or wherever an
@@ -389,7 +388,7 @@
         (e.title || (loc ? loc.name : "")) +
         '</p><p class="place">' +
         (loc ? loc.name : "") +
-        sourceLinkHTML(e) +
+        (sourceLinkHTML(e) ? " &middot; " + sourceLinkHTML(e) : "") +
         "</p></div>";
       bindActivate(card, function () {
         if (loc) openSheet(loc.id);
@@ -558,7 +557,7 @@
     fx.classList.remove("play");
     void fx.offsetWidth;
     fx.classList.add("play");
-    renderDots();
+    renderProgress();
     closeSheet();
     window.setTimeout(function () {
       renderExplore();
@@ -570,7 +569,7 @@
   function doUncatch(loc) {
     delete caught[loc.id];
     saveState();
-    renderDots();
+    renderProgress();
     closeSheet();
     window.setTimeout(function () {
       renderExplore();
@@ -644,7 +643,7 @@
 
   function start() {
     loadState();
-    renderDots();
+    renderProgress();
     initFilterMenu();
     renderExploreFilters();
     renderExplore();

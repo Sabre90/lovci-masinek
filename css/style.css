@@ -105,16 +105,20 @@ header.top {
   font-size: 0.85rem;
   white-space: nowrap;
 }
-.stamp-dots { display: flex; gap: 5px; flex-wrap: wrap; }
-.stamp-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+.progress-bar {
+  flex: 1;
+  min-width: 60px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
 }
-.stamp-dot.on { background: var(--brass); border-color: var(--brass); transform: scale(1.15); }
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brass);
+  transition: width 0.3s ease;
+}
 
 main { flex: 1; padding: 16px 16px 96px; }
 .panel { display: none; }
@@ -520,6 +524,7 @@ nav.tabbar button:focus-visible { outline: 2px solid var(--brass); outline-offse
   border-radius: 8px;
   font-size: 0.85rem;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.2s, transform 0.2s;
   z-index: 41;
   max-width: 80%;
