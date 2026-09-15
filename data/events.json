@@ -12,14 +12,11 @@
   },
   {
     "id": "parni-sobota-2026-10-03-letohrad",
-    "locationId": "parni-sobota",
+    "locationId": "depo-letohrad-lzk",
     "date": "2026-10-03",
     "title": "Podorlická parní sobota v Letohradě",
     "desc": "Dvanáct historických strojů — parních lokomotiv i motoráků — v depu a na trati kolem Letohradu.",
-    "source": "https://www.cysnews.cz/parni-vlaky/podorlicka-parni-sobota-v-letohrade/",
-    "lat": 50.0217,
-    "lon": 16.4444,
-    "coordsApprox": true
+    "source": "https://www.cysnews.cz/parni-vlaky/podorlicka-parni-sobota-v-letohrade/"
   },
   {
     "id": "luzna-2026-10-03",
@@ -69,14 +66,11 @@
   },
   {
     "id": "parni-sobota-2026-12-05-certovske",
-    "locationId": "parni-sobota",
+    "locationId": "kolinska-reparska-drazka",
     "date": "2026-12-05",
-    "title": "Čertovské jízdy (Kolínská řepařská drážka), 5.–6. 12.",
+    "title": "Čertovské jízdy, 5.–6. 12.",
     "desc": "Mikulášské parní jízdy na úzkokolejné řepařské dráze u Kolína.",
-    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
-    "lat": 50.0281,
-    "lon": 15.1998,
-    "coordsApprox": true
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
   },
   {
     "id": "parni-sobota-2026-12-12-svarakovy",
