@@ -32,11 +32,18 @@ Verified programmatically: `manifest.webmanifest` has every required field and a
 
 **Not yet verified: a real install on a phone.** One real constraint to know about — `navigator.serviceWorker.register()` only works in a "secure context" (HTTPS, or `localhost`/`127.0.0.1`). Opening the app on your phone via the LAN address (`http://192.168.1.x:8000`) is plain HTTP, so most mobile browsers will silently refuse to register the service worker there — "Add to Home Screen" will still create an icon, but without the offline caching or a proper installed-app experience. Full PWA behavior needs either `http://localhost:8000` on the same machine (works, but not useful for a phone) or a real HTTPS deployment. Keep this in mind before concluding "it doesn't work" during LAN testing — it's this constraint, not a bug.
 
+### Editing data/locations.json and data/events.json without hand-editing JSON
+
+Open `admin.html` (e.g. http://localhost:8000/admin.html) — a standalone local tool, not linked from the main app (families never see it). It's a searchable list + edit form for both files, with the same validation the app itself needs (duplicate ids, missing required fields, invalid `status`/`rarity` values, out-of-Czech-Republic coordinates, events pointing at a location id that doesn't exist).
+
+In Chrome or Edge, "Otevřít locations.json"/"Otevřít events.json" opens the real file via the File System Access API, and "Uložit … →" writes straight back to it — no copy-paste, no manual file replacement. In other browsers (no File System Access API support) it still works for viewing/editing, but saving downloads a new file you'd need to move into `data/` yourself.
+
 ## Structure
 
 - `index.html` — app shell
 - `css/style.css` — styles
 - `js/app.js` — app logic (tabs, catch flow, localStorage persistence, geolocation distance)
+- `admin.html` — standalone local editor for locations.json/events.json (see above) — not part of the shipped family-facing app, not precached by the service worker
 - `data/locations.json` — the location roster (75 real Czech locations: museums, preservation-society depots, narrow-gauge/heritage lines, regular seasonal heritage-train services, and static monument locomotives, geographically spread across all 14 regions, verified against current sources)
 - `data/events.json` — real, dated upcoming events (Sept–Dec 2026), linked to whichever location actually matches; drives the Kalendář tab and each location's "Nejbližší termíny"
 - `manifest.webmanifest`, `sw.js`, `icons/` — PWA install + offline support
@@ -54,7 +61,7 @@ Verified programmatically: `manifest.webmanifest` has every required field and a
 ## Next steps
 
 - Keep `data/events.json` topped up manually as dates pass or new ones are announced (nothing auto-expires or auto-fetches — by design, per the local-first/manual-first approach).
-- Consider a lightweight local admin UI for editing locations/events instead of hand-editing JSON, if that becomes the bottleneck.
+- ~~Lightweight local admin UI~~ — done, see `admin.html` above.
 - A handful of leads were left unchased when a research pass ran out of search budget (see individual `verifyNote`s and the git history of the location-expansion commits for specifics) — worth another pass if pushing toward full completeness matters.
 - A real phone install/offline test is still owed — needs either `localhost` on that phone somehow or an actual HTTPS deployment to be conclusive.
 - Later, once there's real usage to justify it: sync across devices (would need a backend — currently deliberately out of scope), LOCOMOTIF affiliate link, photo-based catching (built once already, reverted — see git history — waiting on a backend so per-user API keys aren't needed).

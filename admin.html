@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vindobona — Admin</title>
+<style>
+  :root{
+    --ink:#16202b; --bg:#f6f1e4; --surface:#fffdf7; --surface-2:#efe8d4;
+    --enamel:#1d4e71; --enamel-ink:#f3ecd9; --brass:#b9832a; --brass-soft:#e9d3ab;
+    --signal:#3e7a52; --signal-soft:#d9ead9; --danger:#a4392a; --danger-soft:#f4dcd6;
+    --line:#ddd2b6; --muted:#7c7157;
+    font: 14px -apple-system, BlinkMacSystemFont, "Work Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); }
+  header { background:var(--enamel); color:var(--enamel-ink); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:1.1rem; margin:0; }
+  header .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  button {
+    font: inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); padding:7px 12px;
+  }
+  button.primary { background:var(--enamel); color:var(--enamel-ink); border-color:var(--enamel); }
+  button.danger { background:var(--danger-soft); color:var(--danger); border-color:var(--danger); }
+  button:disabled { opacity:.45; cursor:default; }
+  .layout { display:flex; height:calc(100vh - 53px); }
+  .col { display:flex; flex-direction:column; min-width:0; }
+  .sidebar { width:300px; flex:none; border-right:1px solid var(--line); background:var(--surface); overflow-y:auto; }
+  .main { flex:1; overflow-y:auto; padding:18px 22px; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { flex:1; border:none; border-radius:0; background:none; padding:10px; border-bottom:3px solid transparent; }
+  .tabs button.active { border-bottom-color:var(--brass); font-weight:600; }
+  .search { padding:10px; border-bottom:1px solid var(--line); }
+  .search input { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .list-item {
+    padding:9px 12px; border-bottom:1px solid var(--line); cursor:pointer; font-size:.85rem;
+  }
+  .list-item:hover { background:var(--surface-2); }
+  .list-item.active { background:var(--brass-soft); }
+  .list-item .id { display:block; font-family:monospace; font-size:.7rem; color:var(--muted); }
+  .empty-hint { padding:24px; color:var(--muted); text-align:center; line-height:1.6; }
+  .field { margin-bottom:12px; }
+  .field label { display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+  .field input, .field select, .field textarea {
+    width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--surface);
+  }
+  .field textarea { min-height:70px; resize:vertical; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .form-actions { display:flex; gap:8px; margin:18px 0 26px; padding-top:14px; border-top:1px solid var(--line); }
+  .validation { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:18px; }
+  .validation h2 { font-size:.85rem; margin:0 0 8px; }
+  .validation.ok { border-color:var(--signal); }
+  .validation ul { margin:0; padding-left:18px; font-size:.8rem; line-height:1.6; }
+  .validation.ok p { margin:0; color:var(--signal); font-size:.85rem; }
+  .badge { display:inline-block; font-size:.68rem; padding:2px 7px; border-radius:999px; background:var(--surface-2); color:var(--muted); margin-left:6px; }
+  .note { font-size:.78rem; color:var(--muted); line-height:1.6; }
+  .unsupported { max-width:520px; margin:60px auto; text-align:center; line-height:1.7; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚂 Vindobona — lokální admin</h1>
+  <div class="actions" id="headerActions"></div>
+</header>
+
+<div id="app"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUS_OPTIONS = ["permanent", "seasonal", "byArrangement", "eventOnly"];
+  var RARITY_OPTIONS = ["common", "rare", "legendary"];
+
+  var hasFsAccess = "showOpenFilePicker" in window;
+
+  var state = {
+    tab: "locations",
+    locations: [],
+    events: [],
+    locHandle: null,
+    evHandle: null,
+    selectedLocId: null,
+    selectedEventId: null,
+    search: "",
+  };
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function slugify(str) {
+    var map = { á: "a", č: "c", ď: "d", é: "e", ě: "e", í: "i", ň: "n", ó: "o", ř: "r", š: "s", ť: "t", ú: "u", ů: "u", ý: "y", ž: "z" };
+    return (str || "")
+      .toLowerCase()
+      .split("")
+      .map(function (ch) {
+        return map[ch] || ch;
+      })
+      .join("")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  // ---------- file IO ----------
+
+  function openFile(kind) {
+    if (hasFsAccess) {
+      window
+        .showOpenFilePicker({
+          types: [{ description: "JSON", accept: { "application/json": [".json"] } }],
+        })
+        .then(function (handles) {
+          var handle = handles[0];
+          return handle.getFile().then(function (file) {
+            return file.text().then(function (text) {
+              var data = JSON.parse(text);
+              if (kind === "locations") {
+                state.locations = data;
+                state.locHandle = handle;
+              } else {
+                state.events = data;
+                state.evHandle = handle;
+              }
+              render();
+            });
+          });
+        })
+        .catch(function (err) {
+          if (err && err.name !== "AbortError") alert("Nepodařilo se otevřít soubor: " + err.message);
+        });
+    } else {
+      var input = document.createElement("input");
+      input.type = "file";
+      input.accept = "application/json";
+      input.addEventListener("change", function () {
+        var file = input.files[0];
+        if (!file) return;
+        file.text().then(function (text) {
+          var data = JSON.parse(text);
+          if (kind === "locations") state.locations = data;
+          else state.events = data;
+          render();
+        });
+      });
+      input.click();
+    }
+  }
+
+  function saveFile(kind) {
+    var data = kind === "locations" ? state.locations : state.events;
+    var handle = kind === "locations" ? state.locHandle : state.evHandle;
+    var json = JSON.stringify(data, null, 2) + "\n";
+    if (hasFsAccess && handle) {
+      handle
+        .createWritable()
+        .then(function (writable) {
+          return writable.write(json).then(function () {
+            return writable.close();
+          });
+        })
+        .then(function () {
+          flash(kind === "locations" ? "Uloženo do locations.json" : "Uloženo do events.json");
+        })
+        .catch(function (err) {
+          alert("Uložení se nepovedlo: " + err.message);
+        });
+    } else {
+      var blob = new Blob([json], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = kind === "locations" ? "locations.json" : "events.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      flash("Staženo — nahraďte soubor v data/ ručně (prohlížeč nepodporuje přímý zápis).");
+    }
+  }
+
+  var flashTimer;
+  function flash(msg) {
+    var box = document.getElementById("flashMsg");
+    if (!box) return;
+    box.textContent = msg;
+    box.style.opacity = "1";
+    window.clearTimeout(flashTimer);
+    flashTimer = window.setTimeout(function () {
+      box.style.opacity = "0";
+    }, 2600);
+  }
+
+  // ---------- validation ----------
+
+  function validateLocations() {
+    var issues = [];
+    var ids = state.locations.map(function (l) {
+      return l.id;
+    });
+    var dupes = ids.filter(function (id, i) {
+      return ids.indexOf(id) !== i;
+    });
+    if (dupes.length) issues.push("Duplicitní id: " + Array.from(new Set(dupes)).join(", "));
+    state.locations.forEach(function (l) {
+      var missing = ["id", "name", "code", "wheel", "built", "operator", "lat", "lon", "rarity", "status", "desc"].filter(function (k) {
+        return l[k] === undefined || l[k] === "";
+      });
+      if (missing.length) issues.push('"' + (l.id || l.name || "?") + '": chybí ' + missing.join(", "));
+      if (l.status && STATUS_OPTIONS.indexOf(l.status) === -1) issues.push('"' + l.id + '": neplatný status "' + l.status + '"');
+      if (l.rarity && RARITY_OPTIONS.indexOf(l.rarity) === -1) issues.push('"' + l.id + '": neplatná rarity "' + l.rarity + '"');
+      if (typeof l.lat === "number" && (l.lat < 48 || l.lat > 51.2)) issues.push('"' + l.id + '": lat mimo hranice ČR');
+      if (typeof l.lon === "number" && (l.lon < 11.5 || l.lon > 19)) issues.push('"' + l.id + '": lon mimo hranice ČR');
+    });
+    var locIds = new Set(ids);
+    state.events.forEach(function (e) {
+      if (e.locationId && !locIds.has(e.locationId)) issues.push('Event "' + e.id + '" odkazuje na neexistující locationId "' + e.locationId + '"');
+    });
+    return issues;
+  }
+
+  function validateEvents() {
+    var issues = [];
+    var ids = state.events.map(function (e) {
+      return e.id;
+    });
+    var dupes = ids.filter(function (id, i) {
+      return ids.indexOf(id) !== i;
+    });
+    if (dupes.length) issues.push("Duplicitní id: " + Array.from(new Set(dupes)).join(", "));
+    var locIds = new Set(state.locations.map(function (l) { return l.id; }));
+    state.events.forEach(function (e) {
+      var missing = ["id", "locationId", "date", "title", "desc"].filter(function (k) {
+        return !e[k];
+      });
+      if (missing.length) issues.push('"' + (e.id || "?") + '": chybí ' + missing.join(", "));
+      if (e.locationId && state.locations.length && !locIds.has(e.locationId)) issues.push('"' + e.id + '": neexistující locationId "' + e.locationId + '"');
+      if (e.date && !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) issues.push('"' + e.id + '": datum není ve formátu YYYY-MM-DD');
+    });
+    return issues;
+  }
+
+  // ---------- rendering ----------
+
+  function render() {
+    renderHeader();
+    var app = document.getElementById("app");
+    app.innerHTML = "";
+    if (!hasFsAccess) {
+      var note = el(
+        "div",
+        "note",
+        "Prohlížeč nepodporuje přímý zápis na disk (File System Access API) — funguje jen Chrome/Edge na počítači. Otevřít a upravovat jde v každém prohlížeči, uložení ale stáhne soubor, který musíte ručně nahradit v <code>data/</code>."
+      );
+      note.style.padding = "8px 18px";
+      app.appendChild(note);
+    }
+    var layout = el("div", "layout");
+    layout.appendChild(buildSidebar());
+    layout.appendChild(buildMain());
+    app.appendChild(layout);
+  }
+
+  function renderHeader() {
+    var actions = document.getElementById("headerActions");
+    actions.innerHTML = "";
+    var openLocBtn = el("button", "", "Otevřít locations.json");
+    openLocBtn.addEventListener("click", function () {
+      openFile("locations");
+    });
+    var openEvBtn = el("button", "", "Otevřít events.json");
+    openEvBtn.addEventListener("click", function () {
+      openFile("events");
+    });
+    var flashMsg = el("span", "", "");
+    flashMsg.id = "flashMsg";
+    flashMsg.style.cssText = "font-size:.78rem;opacity:0;transition:opacity .3s;";
+    actions.appendChild(openLocBtn);
+    actions.appendChild(openEvBtn);
+    actions.appendChild(flashMsg);
+  }
+
+  function buildSidebar() {
+    var sidebar = el("div", "col sidebar");
+    var tabs = el("div", "tabs");
+    ["locations", "events"].forEach(function (t) {
+      var b = el("button", state.tab === t ? "active" : "", t === "locations" ? "Lokace (" + state.locations.length + ")" : "Eventy (" + state.events.length + ")");
+      b.addEventListener("click", function () {
+        state.tab = t;
+        state.search = "";
+        render();
+      });
+      tabs.appendChild(b);
+    });
+    sidebar.appendChild(tabs);
+
+    var searchWrap = el("div", "search");
+    var searchInput = el("input", "");
+    searchInput.placeholder = "Hledat...";
+    searchInput.value = state.search;
+    searchInput.addEventListener("input", function () {
+      state.search = searchInput.value;
+      renderList(listWrap);
+    });
+    searchWrap.appendChild(searchInput);
+    sidebar.appendChild(searchWrap);
+
+    var addBtn = el("button", "primary", state.tab === "locations" ? "+ Nová lokace" : "+ Nový event");
+    addBtn.style.margin = "10px";
+    addBtn.addEventListener("click", function () {
+      if (state.tab === "locations") {
+        state.selectedLocId = "__new__";
+      } else {
+        state.selectedEventId = "__new__";
+      }
+      render();
+    });
+    sidebar.appendChild(addBtn);
+
+    var listWrap = el("div", "");
+    sidebar.appendChild(listWrap);
+    renderList(listWrap);
+    return sidebar;
+  }
+
+  function renderList(container) {
+    container.innerHTML = "";
+    var items = state.tab === "locations" ? state.locations : state.events;
+    var q = state.search.trim().toLowerCase();
+    var filtered = items.filter(function (it) {
+      if (!q) return true;
+      var hay = ((it.name || it.title || "") + " " + (it.id || "")).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (state.tab === "events") {
+      filtered = filtered.slice().sort(function (a, b) {
+        return (a.date || "") < (b.date || "") ? -1 : 1;
+      });
+    }
+    if (filtered.length === 0) {
+      container.appendChild(el("div", "empty-hint", items.length === 0 ? "Nic není načtené — otevřete soubor nahoře." : "Nic neodpovídá hledání."));
+      return;
+    }
+    filtered.forEach(function (it) {
+      var isActive = state.tab === "locations" ? it.id === state.selectedLocId : it.id === state.selectedEventId;
+      var row = el(
+        "div",
+        "list-item" + (isActive ? " active" : ""),
+        (it.name || it.title || "(bez jména)") + '<span class="id">' + it.id + (it.date ? " · " + it.date : "") + "</span>"
+      );
+      row.addEventListener("click", function () {
+        if (state.tab === "locations") state.selectedLocId = it.id;
+        else state.selectedEventId = it.id;
+        render();
+      });
+      container.appendChild(row);
+    });
+  }
+
+  function buildMain() {
+    var main = el("div", "col main");
+    var issues = state.tab === "locations" ? validateLocations() : validateEvents();
+    var box = el("div", "validation" + (issues.length === 0 ? " ok" : ""));
+    if (issues.length === 0) {
+      box.appendChild(el("p", "", "✓ Žádné validační problémy."));
+    } else {
+      box.appendChild(el("h2", "", "Validace (" + issues.length + ")"));
+      var ul = el("ul", "");
+      issues.forEach(function (i) {
+        ul.appendChild(el("li", "", i));
+      });
+      box.appendChild(ul);
+    }
+    main.appendChild(box);
+
+    if (state.tab === "locations") {
+      main.appendChild(buildLocationForm());
+    } else {
+      main.appendChild(buildEventForm());
+    }
+    return main;
+  }
+
+  function field(labelText, inputEl) {
+    var wrap = el("div", "field");
+    var label = el("label", "", labelText);
+    wrap.appendChild(label);
+    wrap.appendChild(inputEl);
+    return wrap;
+  }
+
+  function textInput(value) {
+    var i = el("input", "");
+    i.type = "text";
+    i.value = value || "";
+    return i;
+  }
+
+  function buildLocationForm() {
+    var wrap = el("div", "");
+    var id = state.selectedLocId;
+    if (!id) {
+      wrap.appendChild(el("div", "empty-hint", "Vyberte lokaci vlevo, nebo přidejte novou."));
+      return wrap;
+    }
+    var isNew = id === "__new__";
+    var loc = isNew
+      ? { id: "", name: "", code: "", wheel: "", built: "", operator: "", lat: "", lon: "", rarity: "common", status: "seasonal", desc: "", source: "", verifyNote: "" }
+      : state.locations.filter(function (l) {
+          return l.id === id;
+        })[0];
+    if (!loc) {
+      wrap.appendChild(el("div", "empty-hint", "Záznam nenalezen."));
+      return wrap;
+    }
+
+    var f = {};
+    f.name = textInput(loc.name);
+    f.name.addEventListener("input", function () {
+      if (isNew) f.id.value = slugify(f.name.value);
+    });
+    f.id = textInput(loc.id);
+    f.code = textInput(loc.code);
+    f.wheel = textInput(loc.wheel);
+    f.built = textInput(loc.built);
+    f.operator = textInput(loc.operator);
+    f.lat = textInput(loc.lat);
+    f.lon = textInput(loc.lon);
+    f.rarity = el("select", "");
+    RARITY_OPTIONS.forEach(function (r) {
+      var o = el("option", "", r);
+      o.value = r;
+      if (loc.rarity === r) o.selected = true;
+      f.rarity.appendChild(o);
+    });
+    f.status = el("select", "");
+    STATUS_OPTIONS.forEach(function (s) {
+      var o = el("option", "", s);
+      o.value = s;
+      if (loc.status === s) o.selected = true;
+      f.status.appendChild(o);
+    });
+    f.desc = el("textarea", "");
+    f.desc.value = loc.desc || "";
+    f.source = textInput(loc.source);
+    f.verifyNote = el("textarea", "");
+    f.verifyNote.value = loc.verifyNote || "";
+
+    wrap.appendChild(field("Název", f.name));
+    var grid2a = el("div", "grid2");
+    grid2a.appendChild(field("ID (kebab-case)", f.id));
+    grid2a.appendChild(field("Kód / model", f.code));
+    wrap.appendChild(grid2a);
+    var grid2b = el("div", "grid2");
+    grid2b.appendChild(field("Náprava / typ", f.wheel));
+    grid2b.appendChild(field("Rok výroby", f.built));
+    wrap.appendChild(grid2b);
+    wrap.appendChild(field("Provozovatel", f.operator));
+    var grid3 = el("div", "grid3");
+    grid3.appendChild(field("Lat", f.lat));
+    grid3.appendChild(field("Lon", f.lon));
+    grid3.appendChild(field("Vzácnost", f.rarity));
+    wrap.appendChild(grid3);
+    wrap.appendChild(field("Stav", f.status));
+    wrap.appendChild(field("Popis", f.desc));
+    wrap.appendChild(field("Zdroj (URL nebo citace)", f.source));
+    wrap.appendChild(field("Poznámka k ověření (nepovinné)", f.verifyNote));
+
+    var actions = el("div", "form-actions");
+    var saveBtn = el("button", "primary", "Uložit záznam");
+    saveBtn.addEventListener("click", function () {
+      var newId = f.id.value.trim();
+      if (!newId) {
+        alert("ID nesmí být prázdné.");
+        return;
+      }
+      var updated = {
+        id: newId,
+        name: f.name.value.trim(),
+        code: f.code.value.trim(),
+        wheel: f.wheel.value.trim(),
+        built: f.built.value.trim(),
+        operator: f.operator.value.trim(),
+        lat: parseFloat(f.lat.value),
+        lon: parseFloat(f.lon.value),
+        rarity: f.rarity.value,
+        status: f.status.value,
+        desc: f.desc.value.trim(),
+      };
+      if (f.source.value.trim()) updated.source = f.source.value.trim();
+      if (f.verifyNote.value.trim()) updated.verifyNote = f.verifyNote.value.trim();
+
+      if (isNew) {
+        state.locations.push(updated);
+      } else {
+        var idx = state.locations.findIndex(function (l) {
+          return l.id === id;
+        });
+        state.locations[idx] = updated;
+      }
+      state.selectedLocId = newId;
+      render();
+      flash("Záznam upraven v paměti — nezapomeňte kliknout na „Uložit locations.json“ nahoře.");
+    });
+    actions.appendChild(saveBtn);
+
+    if (!isNew) {
+      var delBtn = el("button", "danger", "Smazat");
+      delBtn.addEventListener("click", function () {
+        if (!confirm('Opravdu smazat "' + loc.name + '"?')) return;
+        state.locations = state.locations.filter(function (l) {
+          return l.id !== id;
+        });
+        state.selectedLocId = null;
+        render();
+      });
+      actions.appendChild(delBtn);
+    }
+    var saveFileBtn = el("button", "", "Uložit locations.json →");
+    saveFileBtn.addEventListener("click", function () {
+      saveFile("locations");
+    });
+    actions.appendChild(saveFileBtn);
+    wrap.appendChild(actions);
+    return wrap;
+  }
+
+  function buildEventForm() {
+    var wrap = el("div", "");
+    var id = state.selectedEventId;
+    if (!id) {
+      wrap.appendChild(el("div", "empty-hint", "Vyberte event vlevo, nebo přidejte nový."));
+      return wrap;
+    }
+    var isNew = id === "__new__";
+    var ev = isNew
+      ? { id: "", locationId: "", date: "", title: "", desc: "", source: "", lat: "", lon: "", verifyNote: "" }
+      : state.events.filter(function (e) {
+          return e.id === id;
+        })[0];
+    if (!ev) {
+      wrap.appendChild(el("div", "empty-hint", "Záznam nenalezen."));
+      return wrap;
+    }
+
+    var f = {};
+    f.id = textInput(ev.id);
+    f.locationId = el("select", "");
+    var blankOpt = el("option", "", "— vyberte lokaci —");
+    blankOpt.value = "";
+    f.locationId.appendChild(blankOpt);
+    state.locations
+      .slice()
+      .sort(function (a, b) {
+        return a.name < b.name ? -1 : 1;
+      })
+      .forEach(function (l) {
+        var o = el("option", "", l.name + " (" + l.id + ")");
+        o.value = l.id;
+        if (ev.locationId === l.id) o.selected = true;
+        f.locationId.appendChild(o);
+      });
+    f.date = el("input", "");
+    f.date.type = "date";
+    f.date.value = ev.date || "";
+    f.title = textInput(ev.title);
+    f.desc = el("textarea", "");
+    f.desc.value = ev.desc || "";
+    f.source = textInput(ev.source);
+    f.lat = textInput(ev.lat);
+    f.lon = textInput(ev.lon);
+    f.verifyNote = el("textarea", "");
+    f.verifyNote.value = ev.verifyNote || "";
+
+    var grid2a = el("div", "grid2");
+    grid2a.appendChild(field("ID", f.id));
+    grid2a.appendChild(field("Datum", f.date));
+    wrap.appendChild(grid2a);
+    wrap.appendChild(field("Lokace", f.locationId));
+    wrap.appendChild(field("Titulek", f.title));
+    wrap.appendChild(field("Popis", f.desc));
+    wrap.appendChild(field("Zdroj (URL)", f.source));
+    var grid2b = el("div", "grid2");
+    grid2b.appendChild(field("Lat (nepovinné — jen když je jinde než lokace)", f.lat));
+    grid2b.appendChild(field("Lon (nepovinné)", f.lon));
+    wrap.appendChild(grid2b);
+    wrap.appendChild(field("Poznámka k ověření (nepovinné)", f.verifyNote));
+
+    var actions = el("div", "form-actions");
+    var saveBtn = el("button", "primary", "Uložit záznam");
+    saveBtn.addEventListener("click", function () {
+      var newId = f.id.value.trim();
+      if (!newId) {
+        alert("ID nesmí být prázdné.");
+        return;
+      }
+      if (!f.locationId.value) {
+        alert("Vyberte lokaci.");
+        return;
+      }
+      var updated = {
+        id: newId,
+        locationId: f.locationId.value,
+        date: f.date.value,
+        title: f.title.value.trim(),
+        desc: f.desc.value.trim(),
+      };
+      if (f.source.value.trim()) updated.source = f.source.value.trim();
+      if (f.lat.value.trim()) updated.lat = parseFloat(f.lat.value);
+      if (f.lon.value.trim()) updated.lon = parseFloat(f.lon.value);
+      if (f.lat.value.trim() && f.lon.value.trim()) updated.coordsApprox = true;
+      if (f.verifyNote.value.trim()) updated.verifyNote = f.verifyNote.value.trim();
+
+      if (isNew) {
+        state.events.push(updated);
+      } else {
+        var idx = state.events.findIndex(function (e) {
+          return e.id === id;
+        });
+        state.events[idx] = updated;
+      }
+      state.selectedEventId = newId;
+      render();
+      flash("Záznam upraven v paměti — nezapomeňte kliknout na „Uložit events.json“ nahoře.");
+    });
+    actions.appendChild(saveBtn);
+
+    if (!isNew) {
+      var delBtn = el("button", "danger", "Smazat");
+      delBtn.addEventListener("click", function () {
+        if (!confirm('Opravdu smazat "' + (ev.title || ev.id) + '"?')) return;
+        state.events = state.events.filter(function (e) {
+          return e.id !== id;
+        });
+        state.selectedEventId = null;
+        render();
+      });
+      actions.appendChild(delBtn);
+    }
+    var saveFileBtn = el("button", "", "Uložit events.json →");
+    saveFileBtn.addEventListener("click", function () {
+      saveFile("events");
+    });
+    actions.appendChild(saveFileBtn);
+    wrap.appendChild(actions);
+    return wrap;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
