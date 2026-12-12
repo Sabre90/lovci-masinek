@@ -1,4 +1,4 @@
-const CACHE = "vindobona-v21";
+const CACHE = "vindobona-v22";
 const ASSETS = [
   ".",
   "index.html",
@@ -11,6 +11,8 @@ const ASSETS = [
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/apple-touch-icon.png",
+  "icons/icon.svg",
+  "icons/favicon-32.png",
   "fonts/ZillaSlab-Bold.woff2",
 ];
 
