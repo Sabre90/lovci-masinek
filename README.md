@@ -17,9 +17,9 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, takže kalen
 1. Projdou se zdroje: [ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/) a weby spolků z `locations.json`.
 2. Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
 3. `tools/check-data.py` musí projít a hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
-4. Změna jde jako pull request, po sloučení se appka sama nasadí.
+4. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje.
 
-Tohle dělá automatická čtvrtletní úloha v Claude, výsledek je pull request ke schválení.
+Tohle dělá automatická čtvrtletní úloha v Claude: projde zdroje, upraví data, spustí kontrolu a sama změnu sloučí do `main`.
 
 ## Instalace do telefonu
 
