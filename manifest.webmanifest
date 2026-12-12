@@ -1,7 +1,7 @@
 {
-  "name": "Vindobona",
-  "short_name": "Vindobona",
-  "description": "Sbírejte historické vlaky v Česku",
+  "name": "Lovci mašinek",
+  "short_name": "Mašinky",
+  "description": "Sbírej historické vlaky v Česku",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

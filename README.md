@@ -1,4 +1,6 @@
-# Vindobona
+# Lovci mašinek
+
+(Pracovní název projektu byl „Vindobona“. Ten nese i skutečný spoj Railjet Berlín–Praha–Vídeň, proto se appka jmenuje Lovci mašinek. Interní klíče jako `vindobona_v1` v localStorage zůstávají, aby se neztratily uložené sbírky.)
 
 "Pokémon GO for historic trains" — a real-world explore-and-collect app for heritage locomotives in the Czech Republic, aimed at families.
 
