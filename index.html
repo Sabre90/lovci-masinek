@@ -48,6 +48,7 @@
       <section class="panel" id="panel-collection">
         <h2 class="page-title">Moje album</h2>
         <p class="page-sub">Každá chycená mašinka je jedna známka. Kolik prázdných míst ještě zaplníš?</p>
+        <div id="albumCloudNote"></div>
         <div id="collectionArea"></div>
       </section>
 
@@ -66,9 +67,11 @@
           <li><strong>Plň album.</strong> Běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>?</li>
         </ol>
         <div class="note">
-          <p><strong>Pro rodiče.</strong> Aplikace neukládá žádné osobní údaje. Album zůstává jen v tomto telefonu a poloha slouží jen k výpočtu vzdálenosti.</p>
+          <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá.</p>
           <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
         </div>
+        <h3 class="small-title">Záloha alba</h3>
+        <div id="accountArea"></div>
         <h3 class="small-title">Vzhled</h3>
         <div class="seg" id="themeSwitch" role="group" aria-label="Vzhled">
           <button type="button" data-theme-choice="auto">Podle telefonu</button>
@@ -110,6 +113,8 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
+  <script src="js/cloud-config.js"></script>
   <script src="js/app.js"></script>
+  <script type="module" src="js/cloud.js"></script>
 </body>
 </html>

@@ -1,9 +1,11 @@
-const CACHE = "vindobona-v21";
+const CACHE = "vindobona-v22";
 const ASSETS = [
   ".",
   "index.html",
   "css/style.css",
   "js/app.js",
+  "js/cloud.js",
+  "js/cloud-config.js",
   "data/locations.json",
   "data/events.json",
   "manifest.webmanifest",
@@ -34,6 +36,10 @@ self.addEventListener("activate", (event) => {
 // (real offline support), not a way to speed up normal loads.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  // Only the app's own files and the Firebase SDK from gstatic are cached.
+  // Sign-in and Firestore traffic must go straight to the network.
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin && url.hostname !== "www.gstatic.com") return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {

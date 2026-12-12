@@ -706,10 +706,26 @@
     if (navigator.vibrate) navigator.vibrate([30, 40, 90]);
   }
 
+  // Lets js/cloud.js (optional account sync) follow and replace the album
+  // without app.js knowing anything about Firebase.
+  function emitAlbum(type, detail) {
+    try {
+      document.dispatchEvent(new CustomEvent("lovci:" + type, { detail: detail }));
+    } catch (e) {}
+  }
+
+  function rerenderAll() {
+    renderProgress();
+    renderExplore();
+    renderCollection();
+    if (activeId) renderSheet();
+  }
+
   function doCatch(loc) {
     if (!canCatch(loc)) return;
     caught[loc.id] = new Date().toISOString();
     saveState();
+    emitAlbum("catch", { id: loc.id, at: caught[loc.id] });
     playCatchFx(loc);
     renderProgress();
     closeSheet();
@@ -723,6 +739,7 @@
   function doUncatch(loc) {
     delete caught[loc.id];
     saveState();
+    emitAlbum("uncatch", { id: loc.id });
     renderProgress();
     closeSheet();
     window.setTimeout(function () {
@@ -857,6 +874,20 @@
 
     requestLocation();
     registerServiceWorker();
+
+    window.LovciAlbum = {
+      get: function () {
+        return JSON.parse(JSON.stringify(caught));
+      },
+      replace: function (next) {
+        var same = JSON.stringify(next || {}) === JSON.stringify(caught);
+        caught = JSON.parse(JSON.stringify(next || {}));
+        saveState();
+        if (!same) rerenderAll();
+      },
+      toast: showToast,
+    };
+    emitAlbum("ready", {});
   }
 
   Promise.all([

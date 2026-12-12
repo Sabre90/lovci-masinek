@@ -27,7 +27,7 @@ Appka běží z GitHub Pages (HTTPS je pro instalaci PWA nutné). V telefonu ote
 
 ## Status
 
-Local-only prototype. No backend, no build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage` (per-device, not synced).
+No build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage`. Optional: a parent can sign in (Google, e-mail, Apple, Seznam) and the album is mirrored to Firebase Firestore and synced across devices — see [docs/prihlaseni.md](docs/prihlaseni.md). Without `js/cloud-config.js` filled in, the app behaves exactly as before.
 
 ## Run it locally
 
@@ -66,6 +66,9 @@ In Chrome or Edge, "Otevřít locations.json"/"Otevřít events.json" opens the 
 - `index.html` — app shell
 - `css/style.css` — styles
 - `js/app.js` — app logic (tabs, catch flow, localStorage persistence, geolocation distance)
+- `js/cloud.js`, `js/cloud-config.js` — optional parent sign-in + album sync via Firebase (loaded only when configured)
+- `firestore.rules` — Firestore security rules (each account reads/writes only `albums/{its uid}`)
+- `tools/seznam-worker/` — Cloudflare Worker that turns a Seznam OAuth code into a Firebase custom token
 - `admin.html` — standalone local editor for locations.json/events.json (see above) — not part of the shipped family-facing app, not precached by the service worker
 - `data/locations.json` — the location roster (75 real Czech locations: museums, preservation-society depots, narrow-gauge/heritage lines, regular seasonal heritage-train services, and static monument locomotives, geographically spread across all 14 regions, verified against current sources)
 - `data/events.json` — real, dated upcoming events (Sept–Dec 2026), linked to whichever location actually matches; drives the Kalendář tab and each location's "Nejbližší termíny"

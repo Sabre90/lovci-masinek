@@ -340,3 +340,43 @@ details.nerd dd { margin: 0; }
   opacity: 0; transition: all 0.25s ease;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Account: "parent's pass" ---------- */
+.pass { background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+.pass-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2.5px solid var(--ink); background: var(--paper); }
+.pass-state { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); border: 2px solid currentColor; border-radius: 4px; padding: 1px 6px; }
+.pass-state.on { color: var(--green); transform: rotate(-4deg); }
+.pass-body { padding: 12px 14px 14px; }
+.pass-lead { margin: 0 0 12px; font-size: 0.92rem; }
+.pass-fine { margin: 12px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+.pass-name { margin: 0; font-family: var(--display); font-size: 1.4rem; line-height: 1.1; overflow-wrap: anywhere; }
+.pass-via { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; }
+.pass-perf { margin: 12px -14px; border-top: 2.5px dashed var(--ink); }
+.pass-sync { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.pass-sync .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: var(--mustard); flex: none; }
+.pass-sync .dot.synced { background: var(--green); }
+.pass-sync .dot.offline { background: transparent; border-style: dashed; }
+.acc-list { display: flex; flex-direction: column; gap: 10px; }
+.acc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  padding: 11px 14px; font-weight: 800; font-size: 0.98rem;
+  background: var(--card); color: var(--ink);
+  border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer; transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.acc-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.acc-btn:disabled { opacity: 0.55; cursor: default; }
+.acc-btn.acc-primary { background: var(--mustard); color: #22232e; }
+.acc-ico { width: 20px; height: 20px; flex: none; }
+.acc-form { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 2px dashed var(--ink-soft); border-radius: 10px; }
+.acc-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.acc-form input {
+  font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink);
+  background: var(--paper); border: 2.5px solid var(--ink); border-radius: 8px; padding: 10px 12px;
+}
+.acc-form-row { display: flex; gap: 10px; }
+.acc-form .btn-link { margin: 0 auto; padding: 4px 10px; }
+.acc-msg { margin: 12px 0 0; padding: 8px 10px; border-left: 4px solid var(--blue); background: var(--paper); font-size: 0.9rem; font-weight: 700; }
+.acc-msg.err { border-left-color: var(--red); }
+.album-cloud { display: block; width: 100%; margin: 0 0 16px; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink-soft); background: none; cursor: pointer; }
+.album-cloud strong { color: var(--ink); text-decoration: underline; }
