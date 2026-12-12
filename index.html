@@ -6,12 +6,13 @@
   <title>Lovci mašinek</title>
   <meta name="apple-mobile-web-app-title" content="Mašinky" />
   <meta name="description" content="Sbírej historické vlaky v Česku — navštiv muzea, výtopny a parní jízdy a doplň si album." />
-  <meta name="theme-color" content="#fff6e6" />
+  <meta name="theme-color" content="#f3e7cf" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preload" href="fonts/ZillaSlab-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -25,16 +26,13 @@
   </script>
   <div class="app">
     <header class="top">
-      <div class="hello">
-        <p class="hello-small" id="levelName">Začínající lovec</p>
+      <div class="brand">
         <h1 class="app-name">Lovci mašinek</h1>
+        <p class="level" id="levelName">Začínající lovec</p>
       </div>
-      <button type="button" class="ring" id="progressRing" aria-label="Moje sbírka">
-        <svg viewBox="0 0 44 44" aria-hidden="true">
-          <circle class="ring-bg" cx="22" cy="22" r="19" />
-          <circle class="ring-fg" id="ringFg" cx="22" cy="22" r="19" />
-        </svg>
-        <span class="ring-num" id="progressCount">0</span>
+      <button type="button" class="album-badge" id="progressRing" aria-label="Moje album">
+        <span class="ab-label">Album</span>
+        <span class="ab-num"><span id="progressCount">0</span><small>/<span id="progressTotal">0</span></small></span>
       </button>
     </header>
 
@@ -48,53 +46,54 @@
       </section>
 
       <section class="panel" id="panel-collection">
-        <h2 class="page-title">Moje sbírka</h2>
+        <h2 class="page-title">Moje album</h2>
+        <p class="page-sub">Každá chycená mašinka je jedna známka. Kolik prázdných míst ještě zaplníš?</p>
         <div id="collectionArea"></div>
       </section>
 
       <section class="panel" id="panel-calendar">
-        <h2 class="page-title">Kdy vyrazit</h2>
-        <p class="page-sub">Dny, kdy mašinky vyjíždějí ven. Ideální příležitost chytit vzácný kus!</p>
+        <h2 class="page-title">Jízdní řád</h2>
+        <p class="page-sub">Dny, kdy mašinky vyjíždějí ven. Nejlepší chvíle chytit vzácný kus.</p>
         <div id="calendarArea"></div>
       </section>
 
       <section class="panel" id="panel-about">
         <h2 class="page-title">Jak hrát</h2>
-        <ol class="howto">
-          <li><span class="howto-ico">🗺️</span><div><strong>Najdi mašinku</strong><br>V záložce Lovit vidíš historické vlaky seřazené podle vzdálenosti.</div></li>
-          <li><span class="howto-ico">🚗</span><div><strong>Vyraz na místo</strong><br>Muzeum, výtopna nebo parní jízda. Kdy co jezdí, najdeš v Kalendáři.</div></li>
-          <li><span class="howto-ico">📍</span><div><strong>Chyť ji!</strong><br>Až budeš do 300 m, tlačítko Chytit se rozsvítí.</div></li>
-          <li><span class="howto-ico">⭐</span><div><strong>Plň sbírku</strong><br>Běžné, vzácné i legendární. Dokážeš chytit všech <span id="locationCountAbout">—</span>?</div></li>
+        <ol class="steps">
+          <li><strong>Najdi mašinku.</strong> V záložce Lovit jsou historické vlaky seřazené podle toho, jak daleko jsou.</li>
+          <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí, najdeš v jízdním řádu.</li>
+          <li><strong>Chyť ji!</strong> Až budeš do 300 metrů, objeví se tlačítko Chytit.</li>
+          <li><strong>Plň album.</strong> Běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>?</li>
         </ol>
-        <div class="info-card">
-          <p><strong>Pro rodiče:</strong> aplikace neukládá žádné osobní údaje, sbírka zůstává jen v tomto telefonu. Poloha se používá jen pro výpočet vzdálenosti a nikam se neposílá.</p>
-          <p>Bezpečnost: chytáme v muzeích, depech a na akcích, ne u trati. Ke kolejím nikdy nechoďte.</p>
+        <div class="note">
+          <p><strong>Pro rodiče.</strong> Aplikace neukládá žádné osobní údaje. Album zůstává jen v tomto telefonu a poloha slouží jen k výpočtu vzdálenosti.</p>
+          <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
         </div>
         <h3 class="small-title">Vzhled</h3>
         <div class="seg" id="themeSwitch" role="group" aria-label="Vzhled">
-          <button type="button" data-theme-choice="auto">Auto</button>
+          <button type="button" data-theme-choice="auto">Podle telefonu</button>
           <button type="button" data-theme-choice="light">Světlý</button>
           <button type="button" data-theme-choice="dark">Tmavý</button>
         </div>
-        <p class="fine">Údaje o místech jsou ověřené z veřejných zdrojů, ale termíny a otevírací doby se mění. Před výletem si je prosím ověřte u provozovatele.</p>
+        <p class="fine">Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.</p>
       </section>
     </main>
 
     <nav class="tabbar" role="tablist" aria-label="Sekce">
       <button role="tab" aria-selected="true" data-tab="explore">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         <span>Lovit</span>
       </button>
       <button role="tab" aria-selected="false" data-tab="collection">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>
-        <span>Sbírka</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>
+        <span>Album</span>
       </button>
       <button role="tab" aria-selected="false" data-tab="calendar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
-        <span>Kalendář</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>
+        <span>Jízdní řád</span>
       </button>
       <button role="tab" aria-selected="false" data-tab="about">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.01"/></svg>
         <span>Jak hrát</span>
       </button>
     </nav>
@@ -106,8 +105,7 @@
     </div>
 
     <div class="catch-fx" id="stampFx" aria-hidden="true">
-      <div class="burst" id="burst"></div>
-      <div class="catch-badge" id="stampMark">Chyceno!</div>
+      <div class="rubber"><span class="rubber-big">Uloveno!</span><span class="rubber-small" id="stampDate"></span></div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>

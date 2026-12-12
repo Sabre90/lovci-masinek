@@ -4,6 +4,27 @@
 
 "Pokémon GO for historic trains" — a real-world explore-and-collect app for heritage locomotives in the Czech Republic, aimed at families.
 
+## Pravidla dat (od 12. 12. 2026)
+
+- **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.
+- **Tratě mají zastávky.** Výletní vlaky (rychlíky, motoráčky, úzkokolejky) mají pole `stops` se seznamem stanic. Chytit je jde do 300 m od kterékoli z nich, nejen na konečné. Souřadnice stanic jsou z veřejných jízdních řádů CIS JŘ (GTFS export v repozitáři tangero/jizdni-rady-czech-republic).
+- **Kontrola před vydáním:** `python3 tools/check-data.py`. Běží i automaticky na GitHubu při každém pushi a pull requestu.
+
+## Kalendář akcí: čtvrtletní aktualizace
+
+Pořadatelé nevydávají termíny jednou za rok, ale průběžně, takže kalendář se doplňuje každé čtvrtletí (1. ledna, dubna, července a října):
+
+1. Projdou se zdroje: [ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/) a weby spolků z `locations.json`.
+2. Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
+3. `tools/check-data.py` musí projít a hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
+4. Změna jde jako pull request, po sloučení se appka sama nasadí.
+
+Tohle dělá automatická čtvrtletní úloha v Claude, výsledek je pull request ke schválení.
+
+## Instalace do telefonu
+
+Appka běží z GitHub Pages (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
+
 ## Status
 
 Local-only prototype. No backend, no build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage` (per-device, not synced).
