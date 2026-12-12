@@ -10,7 +10,6 @@
     seasonal: "Jezdí sezónně",
     eventOnly: "Pouze při akcích — sledujte kalendář",
   };
-  var RARITY_LABEL = { common: "Běžný", rare: "Vzácný", legendary: "Legendární" };
 
   var LOCATIONS = [];
   var EVENTS = [];
@@ -75,87 +74,69 @@
     });
   }
 
-  function nextEventDateLabel(loc) {
-    var events = upcomingEventsFor(loc.id);
-    if (!events.length) return null;
-    var d = new Date(events[0].date + "T00:00:00");
-    return "Nejbližší termín: " + d.getDate() + ". " + (d.getMonth() + 1) + ".";
-  }
+  // ---------- Presentation helpers ----------
 
-  var exploreFilter = "all";
-  var FILTER_OPTIONS = [
-    { key: "all", label: "Vše" },
-    { key: "reach", label: "V dosahu" },
-    { key: "permanent", label: "Trvale" },
-    { key: "seasonal", label: "Sezónně" },
-    { key: "byArrangement", label: "Po domluvě" },
-    { key: "eventOnly", label: "Jen akce" },
+  var RARITY_STARS = { common: 1, rare: 2, legendary: 3 };
+  var RARITY_NAME = { common: "Běžná", rare: "Vzácná", legendary: "Legendární" };
+  var SHORT_STATUS = {
+    permanent: "Každý den",
+    byArrangement: "Po domluvě",
+    seasonal: "Sezónně",
+    eventOnly: "Jen při akcích",
+  };
+  var WEEKDAYS_CZ = ["ne", "po", "út", "st", "čt", "pá", "so"];
+  var MONTHS_FULL = ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"];
+
+  var LEVELS = [
+    [0, "Začínající lovec"],
+    [3, "Mladý výpravčí"],
+    [10, "Pomocník strojvůdce"],
+    [20, "Strojvůdce"],
+    [40, "Mistr mašinek"],
+    [70, "Legenda kolejí"],
   ];
 
-  function matchesFilter(loc) {
-    if (exploreFilter === "all") return true;
-    if (exploreFilter === "reach") return canCatch(loc);
-    return loc.status === exploreFilter;
+  // Derive a picture "kind" from the free-text traction field, so every place
+  // gets a colour + illustration without adding a new field to the data.
+  function kindOf(loc) {
+    var w = ((loc.wheel || "") + " " + (loc.code || "")).toLowerCase();
+    if (/parn/.test(w)) return "steam";
+    if (/elektr/.test(w)) return "electric";
+    if (/motor|diesel|t\d{3}|m \d{3}/.test(w)) return "diesel";
+    return "museum";
   }
 
-  function activeFilterOption() {
-    return FILTER_OPTIONS.filter(function (o) {
-      return o.key === exploreFilter;
-    })[0];
+  var ART = {
+    steam:
+      '<svg viewBox="0 0 64 64" fill="currentColor"><rect x="14" y="10" width="7" height="12" rx="1.5"/><circle cx="14" cy="7" r="3.5" opacity=".6"/><circle cx="20" cy="4" r="2.5" opacity=".4"/><rect x="8" y="22" width="34" height="16" rx="5"/><rect x="38" y="14" width="18" height="24" rx="3"/><rect x="42" y="18" width="10" height="8" rx="1.5" fill="#fff" opacity=".85"/><rect x="4" y="38" width="56" height="5" rx="2"/><circle cx="16" cy="48" r="7"/><circle cx="32" cy="48" r="7"/><circle cx="48" cy="49" r="5.5"/><circle cx="16" cy="48" r="2.5" fill="#fff" opacity=".7"/><circle cx="32" cy="48" r="2.5" fill="#fff" opacity=".7"/></svg>',
+    diesel:
+      '<svg viewBox="0 0 64 64" fill="currentColor"><path d="M6 20a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v20H6z"/><rect x="11" y="19" width="10" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="25" y="19" width="10" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="39" y="19" width="14" height="9" rx="2" fill="#fff" opacity=".85"/><rect x="4" y="40" width="56" height="5" rx="2"/><circle cx="16" cy="50" r="6"/><circle cx="48" cy="50" r="6"/></svg>',
+    electric:
+      '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16l10-8 10 8M14 6h36" stroke-linecap="round"/><g fill="currentColor" stroke="none"><path d="M8 22a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v18H8z"/><rect x="13" y="22" width="9" height="8" rx="1.5" fill="#fff" opacity=".85"/><rect x="27" y="22" width="10" height="8" rx="1.5" fill="#fff" opacity=".85"/><rect x="42" y="22" width="9" height="8" rx="1.5" fill="#fff" opacity=".85"/><rect x="5" y="40" width="54" height="5" rx="2"/><circle cx="15" cy="50" r="5"/><circle cx="27" cy="50" r="5"/><circle cx="37" cy="50" r="5"/><circle cx="49" cy="50" r="5"/></g></svg>',
+    museum:
+      '<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 6 20h52z"/><rect x="8" y="22" width="48" height="4" rx="1"/><rect x="12" y="28" width="6" height="20"/><rect x="24" y="28" width="6" height="20"/><rect x="34" y="28" width="6" height="20"/><rect x="46" y="28" width="6" height="20"/><rect x="6" y="50" width="52" height="6" rx="1.5"/></svg>',
+  };
+
+  function artHTML(loc, cls) {
+    var k = kindOf(loc);
+    return '<div class="art kind-' + k + (cls ? " " + cls : "") + '" aria-hidden="true">' + ART[k] + "</div>";
   }
 
-  function closeFilterMenu() {
-    var menu = document.getElementById("exploreFilters");
-    var btn = document.getElementById("filterMenuBtn");
-    menu.hidden = true;
-    btn.setAttribute("aria-expanded", "false");
+  function starsHTML(rarity) {
+    var n = RARITY_STARS[rarity] || 1;
+    var s = "";
+    for (var i = 0; i < 3; i++) s += i < n ? "★" : '<span class="off">★</span>';
+    return '<span class="stars" title="' + (RARITY_NAME[rarity] || "") + '">' + s + "</span>";
   }
 
-  function openFilterMenu() {
-    var menu = document.getElementById("exploreFilters");
-    var btn = document.getElementById("filterMenuBtn");
-    menu.hidden = false;
-    btn.setAttribute("aria-expanded", "true");
+  function kmText(km) {
+    if (km < 1) return Math.round(km * 1000) + " m";
+    return (km < 10 ? km.toFixed(1).replace(".", ",") : Math.round(km)) + " km";
   }
 
-  function renderExploreFilters() {
-    var menu = document.getElementById("exploreFilters");
-    menu.innerHTML = "";
-    FILTER_OPTIONS.forEach(function (opt) {
-      var item = el(
-        "button",
-        exploreFilter === opt.key ? "active" : "",
-        '<span>' + opt.label + '</span><span class="check">✓</span>'
-      );
-      item.setAttribute("type", "button");
-      item.addEventListener("click", function () {
-        exploreFilter = opt.key;
-        renderExploreFilters();
-        renderExplore();
-        closeFilterMenu();
-      });
-      menu.appendChild(item);
-    });
-    var label = document.getElementById("filterActiveLabel");
-    var active = activeFilterOption();
-    label.textContent = active && active.key !== "all" ? active.label : "";
-  }
-
-  function initFilterMenu() {
-    var btn = document.getElementById("filterMenuBtn");
-    btn.addEventListener("click", function (ev) {
-      ev.stopPropagation();
-      var menu = document.getElementById("exploreFilters");
-      if (menu.hidden) openFilterMenu();
-      else closeFilterMenu();
-    });
-    document.addEventListener("click", function (ev) {
-      var menu = document.getElementById("exploreFilters");
-      if (!menu.hidden && !menu.contains(ev.target) && ev.target !== btn) closeFilterMenu();
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") closeFilterMenu();
-    });
+  function shortDate(iso) {
+    var d = new Date(iso + "T00:00:00");
+    return WEEKDAYS_CZ[d.getDay()] + " " + d.getDate() + ". " + (d.getMonth() + 1) + ".";
   }
 
   function el(tag, cls, html) {
@@ -165,11 +146,10 @@
     return e;
   }
 
-  // Custom role="button" elements (divs, since they contain nested links a
-  // <button> can't legally hold) don't get free keyboard activation the way
-  // a native <button> does — browsers only do that for real button/link
-  // elements. This wires Enter/Space to behave like a click, same as native.
+  // Custom role="button" elements need Enter/Space activation by hand.
   function bindActivate(node, handler) {
+    node.setAttribute("role", "button");
+    node.setAttribute("tabindex", "0");
     node.addEventListener("click", handler);
     node.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
@@ -179,21 +159,10 @@
     });
   }
 
-  function renderProgress() {
-    var caughtCount = Object.keys(caught).length;
-    var pct = LOCATIONS.length ? Math.round((caughtCount / LOCATIONS.length) * 100) : 0;
-    var fill = document.getElementById("progressBarFill");
-    if (fill) fill.style.width = pct + "%";
-    document.getElementById("progressCount").textContent = "Chyceno " + caughtCount + " z " + LOCATIONS.length;
-    var aboutCount = document.getElementById("locationCountAbout");
-    if (aboutCount) aboutCount.textContent = LOCATIONS.length;
-  }
+  // ---------- Geo ----------
 
-  // A location is catchable either at its own home coordinates, or wherever an
-  // upcoming dated event places it (e.g. a depot's locomotive making a guest
-  // appearance at a festival in another city) — whichever is nearer. This
-  // covers both "no fixed site at all" placeholders (parni-sobota, nostalgic)
-  // and normal locations whose locomotive occasionally travels for an event.
+  // A location is catchable at its home coordinates or wherever an upcoming
+  // dated event places it, whichever is nearer.
   function catchTarget(loc) {
     var candidates = [loc].concat(
       upcomingEventsFor(loc.id).filter(function (e) {
@@ -210,19 +179,8 @@
 
   function distanceKm(loc) {
     if (!userPos) return null;
-    var target = catchTarget(loc);
-    return haversineKm(userPos.lat, userPos.lon, target.lat, target.lon);
-  }
-
-  function distanceLabel(loc) {
-    var km = distanceKm(loc);
-    if (km == null) {
-      if (locationState === "denied") return "Poloha nepovolena";
-      if (locationState === "unavailable") return "Poloha nedostupná";
-      if (locationState === "requesting" || locationState === "idle") return "Zjišťuji polohu…";
-      return "Pro vzdálenost povolte polohu";
-    }
-    return "~" + (km < 10 ? km.toFixed(km < 1 ? 2 : 1) : Math.round(km)) + " km daleko";
+    var t = catchTarget(loc);
+    return haversineKm(userPos.lat, userPos.lon, t.lat, t.lon);
   }
 
   function canCatch(loc) {
@@ -230,121 +188,263 @@
     return km != null && km <= CATCH_RADIUS_KM;
   }
 
-  function renderExplore() {
-    var list = document.getElementById("exploreList");
-    list.innerHTML = "";
-    // Only not-yet-caught locations — once caught, a location lives in Sbírka
-    // instead, so this list doesn't grow forever with things already found.
-    var uncaught = LOCATIONS.filter(function (loc) {
-      return !caught[loc.id];
+  // ---------- Header progress ----------
+
+  function renderProgress() {
+    var n = Object.keys(caught).length;
+    var total = LOCATIONS.length || 1;
+    var C = 2 * Math.PI * 19;
+    var fg = document.getElementById("ringFg");
+    fg.style.strokeDasharray = C;
+    fg.style.strokeDashoffset = C * (1 - n / total);
+    document.getElementById("progressCount").textContent = n;
+    document.getElementById("progressRing").setAttribute("aria-label", "Moje sbírka: " + n + " z " + LOCATIONS.length);
+    var level = LEVELS[0][1];
+    LEVELS.forEach(function (l) {
+      if (n >= l[0]) level = l[1];
     });
-    var items = uncaught.filter(matchesFilter);
-    // Nearest first. Locations we can't measure yet (no fix or no userPos)
-    // sort to the end, keeping their original relative order.
+    document.getElementById("levelName").textContent = level;
+    var about = document.getElementById("locationCountAbout");
+    if (about) about.textContent = LOCATIONS.length;
+  }
+
+  // ---------- Explore ----------
+
+  var exploreFilter = "all";
+  var FILTER_OPTIONS = [
+    { key: "all", label: "Vše" },
+    { key: "reach", label: "📍 V dosahu" },
+    { key: "permanent", label: "Každý den" },
+    { key: "seasonal", label: "Sezónně" },
+    { key: "eventOnly", label: "Při akcích" },
+    { key: "byArrangement", label: "Po domluvě" },
+    { key: "legendary", label: "★★★ Legendární" },
+  ];
+
+  function matchesFilter(loc) {
+    if (exploreFilter === "all") return true;
+    if (exploreFilter === "reach") return canCatch(loc);
+    if (exploreFilter === "legendary") return loc.rarity === "legendary";
+    return loc.status === exploreFilter;
+  }
+
+  function renderExploreFilters() {
+    var wrap = document.getElementById("exploreFilters");
+    wrap.innerHTML = "";
+    FILTER_OPTIONS.forEach(function (opt) {
+      var b = el("button", "chip", opt.label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", exploreFilter === opt.key ? "true" : "false");
+      b.addEventListener("click", function () {
+        exploreFilter = opt.key;
+        renderExploreFilters();
+        renderExplore();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderLocationBanner() {
+    var box = document.getElementById("locationBanner");
+    var msg = null,
+      warn = false;
+    if (locationState === "idle" || locationState === "requesting") msg = "Hledám, kde jsi…";
+    else if (locationState === "denied") {
+      msg = "Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.";
+      warn = true;
+    } else if (locationState === "unavailable") {
+      msg = "Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.";
+      warn = true;
+    }
+    box.innerHTML = msg ? '<div class="loc-banner' + (warn ? " warn" : "") + '"><span class="dot"></span>' + msg + "</div>" : "";
+  }
+
+  function sortedUncaught() {
+    var items = LOCATIONS.filter(function (l) {
+      return !caught[l.id];
+    });
     items.sort(function (a, b) {
-      var da = distanceKm(a);
-      var db = distanceKm(b);
+      var da = distanceKm(a),
+        db = distanceKm(b);
       if (da == null && db == null) return 0;
       if (da == null) return 1;
       if (db == null) return -1;
       return da - db;
     });
+    return items;
+  }
+
+  function renderHero(loc) {
+    var area = document.getElementById("heroArea");
+    if (!loc) {
+      area.innerHTML = "";
+      return;
+    }
+    var km = distanceKm(loc);
+    var ready = canCatch(loc);
+    var next = upcomingEventsFor(loc.id)[0];
+    var meta = next ? "🗓️ Jede " + shortDate(next.date) : SHORT_STATUS[loc.status];
+    var card = el(
+      "div",
+      "hero kind-" + kindOf(loc),
+      '<div class="hero-art" aria-hidden="true">' +
+        ART[kindOf(loc)] +
+        "</div>" +
+        '<div class="hero-label">' +
+        (ready ? "Je tady! 🎉" : "Nejblíž k tobě") +
+        "</div>" +
+        "<h3>" +
+        loc.name +
+        "</h3>" +
+        (km != null ? '<div class="hero-dist">' + kmText(km) + " <small>odsud</small></div>" : "") +
+        '<div class="hero-meta">' +
+        starsHTML(loc.rarity).replace('class="stars"', 'class="stars on-dark"') +
+        " · " +
+        meta +
+        "</div>" +
+        (ready ? '<button type="button" class="btn-big ready" id="heroCatch">Chytit!</button>' : "")
+    );
+    bindActivate(card, function (ev) {
+      if (ev.target && ev.target.id === "heroCatch") return;
+      openSheet(loc.id);
+    });
+    area.innerHTML = "";
+    area.appendChild(card);
+    var hc = document.getElementById("heroCatch");
+    if (hc)
+      hc.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        doCatch(loc);
+      });
+  }
+
+  function rowHTML(loc) {
+    var km = distanceKm(loc);
+    var ready = canCatch(loc);
+    var next = upcomingEventsFor(loc.id)[0];
+    var sub = ready
+      ? '<span class="inreach">V dosahu, chyť ji!</span>'
+      : next
+      ? "🗓️ " + shortDate(next.date)
+      : SHORT_STATUS[loc.status];
+    return (
+      artHTML(loc) +
+      '<div class="row-main"><div class="row-name">' +
+      loc.name +
+      '</div><div class="row-sub">' +
+      sub +
+      "</div></div>" +
+      '<div class="row-side"><div class="dist">' +
+      (km != null ? kmText(km) : "") +
+      "</div>" +
+      starsHTML(loc.rarity) +
+      "</div>"
+    );
+  }
+
+  function renderExplore() {
+    renderLocationBanner();
+    var all = sortedUncaught();
+    var list = document.getElementById("exploreList");
+    var title = document.getElementById("exploreTitle");
+    list.innerHTML = "";
+    if (all.length === 0) {
+      renderHero(null);
+      title.textContent = "";
+      list.innerHTML = '<div class="empty"><span class="big">🏆</span>Máš je všechny! Jsi opravdová legenda kolejí.</div>';
+      return;
+    }
+    var hero = exploreFilter === "all" ? all[0] : null;
+    renderHero(hero);
+    var items = all.filter(matchesFilter).filter(function (l) {
+      return l !== hero;
+    });
+    title.textContent = hero ? "Další mašinky" : items.length + " mašinek";
     if (items.length === 0) {
       list.innerHTML =
-        uncaught.length === 0
-          ? '<div class="empty-state">Chytili jste je všechny! Podívejte se do <strong>Sbírky</strong>.</div>'
-          : '<div class="empty-state">Žádné místo neodpovídá filtru.<br>Zkuste jiný.</div>';
+        exploreFilter === "reach"
+          ? '<div class="empty"><span class="big">🧭</span>Teď tu žádná mašinka není. Vyber si výlet níž v seznamu.</div>'
+          : '<div class="empty"><span class="big">🔍</span>Nic takového jsme nenašli.</div>';
       return;
     }
     items.forEach(function (loc) {
-      var card = el("div", "loco-card");
-      card.setAttribute("role", "button");
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("data-id", loc.id);
-      var reachable = canCatch(loc);
-      var eventLabel = nextEventDateLabel(loc);
-      var statusText = reachable ? "V dosahu" : eventLabel || STATUS_LABEL[loc.status];
-      card.innerHTML =
-        '<div class="sign"><h3>' +
-        loc.name +
-        '</h3><span class="rarity-chip rarity-' +
-        loc.rarity +
-        '">' +
-        RARITY_LABEL[loc.rarity] +
-        "</span></div>" +
-        '<div class="card-body">' +
-        '<div class="code-row"><span class="code">' +
-        loc.code +
-        "</span><span>&middot;</span><span>" +
-        loc.wheel +
-        "</span></div>" +
-        '<p class="desc">' +
-        loc.desc +
-        "</p>" +
-        '<div class="meta-row">' +
-        '<span class="status-chip ' +
-        (reachable ? "status-caught" : "status-" + loc.status) +
-        '">' +
-        statusText +
-        "</span>" +
-        '<span class="dist">' +
-        distanceLabel(loc) +
-        "</span></div>" +
-        (loc.source ? '<div class="card-source">' + sourceLinkHTML(loc) + "</div>" : "") +
-        "</div>";
-      bindActivate(card, function () {
+      var row = el("div", "row", rowHTML(loc));
+      bindActivate(row, function () {
         openSheet(loc.id);
       });
-      list.appendChild(card);
+      list.appendChild(row);
     });
   }
+
+  // ---------- Collection ----------
 
   function renderCollection() {
     var area = document.getElementById("collectionArea");
-    var caughtCount = Object.keys(caught).length;
-    if (caughtCount === 0) {
-      area.innerHTML =
-        '<div class="empty-state">Zatím žádný ulovaný vlak.<br>Přejděte na <strong>Prozkoumat</strong> a chyťte svůj první vlak.</div>';
-      return;
+    area.innerHTML = "";
+    var counts = { common: [0, 0], rare: [0, 0], legendary: [0, 0] };
+    LOCATIONS.forEach(function (l) {
+      var c = counts[l.rarity] || counts.common;
+      c[1]++;
+      if (caught[l.id]) c[0]++;
+    });
+    area.appendChild(
+      el(
+        "div",
+        "rarity-stats",
+        ["common", "rare", "legendary"]
+          .map(function (r) {
+            return (
+              '<div class="rstat"><div class="n">' +
+              counts[r][0] +
+              "/" +
+              counts[r][1] +
+              '</div><div class="l">' +
+              "★★★".slice(0, RARITY_STARS[r]) +
+              " " +
+              RARITY_NAME[r] +
+              "</div></div>"
+            );
+          })
+          .join("")
+      )
+    );
+    if (!Object.keys(caught).length) {
+      area.appendChild(
+        el("div", "empty", '<span class="big">📒</span>Album je zatím prázdné. Vyraz na první lov!')
+      );
     }
-    var grid = el("div", "collection-grid");
-    LOCATIONS.forEach(function (loc) {
+    // Caught first (newest first), then locked slots.
+    var ordered = LOCATIONS.slice().sort(function (a, b) {
+      var ca = caught[a.id],
+        cb = caught[b.id];
+      if (ca && cb) return ca < cb ? 1 : -1;
+      if (ca) return -1;
+      if (cb) return 1;
+      return 0;
+    });
+    var grid = el("div", "grid");
+    ordered.forEach(function (loc) {
       var isCaught = !!caught[loc.id];
-      var card = el("div", "stamp-card" + (isCaught ? " caught rarity-" + loc.rarity : " locked"));
-      var initials = loc.name
-        .replace(/[^A-Za-z0-9À-ž]+/g, " ")
-        .trim()
-        .split(" ")
-        .slice(0, 2)
-        .map(function (w) {
-          return w[0];
-        })
-        .join("")
-        .toUpperCase();
-      card.innerHTML =
-        '<div class="rosette">' +
-        (isCaught ? initials : "?") +
-        '</div><div class="name">' +
-        (isCaught ? loc.name : "Zatím nechyceno") +
-        "</div>" +
-        (isCaught ? '<div class="when">' + new Date(caught[loc.id]).toLocaleDateString("cs-CZ") + "</div>" : "");
-      if (isCaught) {
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
+      var card = el(
+        "div",
+        "tcard " + (isCaught ? "caught r-" + loc.rarity : "locked"),
+        artHTML(loc) +
+          '<div class="tname">' +
+          (isCaught ? loc.name : "???") +
+          "</div>" +
+          (isCaught ? starsHTML(loc.rarity) : "")
+      );
+      if (isCaught)
         bindActivate(card, function () {
           openSheet(loc.id);
         });
-      }
       grid.appendChild(card);
     });
-    area.innerHTML = "";
     area.appendChild(grid);
   }
 
-  // Many `source` strings were written as citations ("ntm.cz — note about X"
-  // or "a.cz; b.cz — note"), not clean URLs — take the first token before a
-  // list separator/annotation dash and make sure it has a scheme, so the
-  // link actually points somewhere instead of a broken relative path.
+  // ---------- Sources ----------
+
   function sourceHref(str) {
     if (!str) return null;
     var token = str.split(/\s+—\s+|;/)[0].trim();
@@ -356,186 +456,194 @@
   function sourceLinkHTML(e) {
     var href = sourceHref(e.source);
     if (!href) return "";
+    return '<a class="src" href="' + href + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">zdroj ↗</a>';
+  }
+
+  // ---------- Calendar ----------
+
+  function eventHTML(e, title, place) {
+    var d = new Date(e.date + "T00:00:00");
     return (
-      '<a class="source-link" href="' +
-      href +
-      '" target="_blank" rel="noopener" onclick="event.stopPropagation()">zdroj ↗</a>'
+      '<div class="date-bubble"><span class="d">' +
+      d.getDate() +
+      '</span><span class="w">' +
+      WEEKDAYS_CZ[d.getDay()] +
+      "</span></div>" +
+      '<div><div class="event-title">' +
+      title +
+      '</div><div class="event-place">' +
+      place +
+      "</div></div>"
     );
   }
 
   function renderCalendar() {
     var area = document.getElementById("calendarArea");
     var events = upcomingEvents();
-    if (events.length === 0) {
+    area.innerHTML = "";
+    if (!events.length) {
       area.innerHTML =
-        '<div class="empty-state">Momentálně nemáme žádné potvrzené nadcházející termíny.<br>Zkuste to prosím později.</div>';
+        '<div class="empty"><span class="big">❄️</span>Teď v zimě nemáme potvrzené žádné jízdy. Mezitím můžeš vyrazit do muzeí, ta jsou otevřená celý rok.</div>';
       return;
     }
-    var list = el("div", "event-list");
+    var lastMonth = null,
+      list = null;
     events.forEach(function (e) {
-      var loc = locationById(e.locationId);
       var d = new Date(e.date + "T00:00:00");
-      var card = el("div", "event-card");
-      card.setAttribute("role", "button");
-      card.setAttribute("tabindex", "0");
-      card.innerHTML =
-        '<div class="event-date"><span class="day">' +
-        d.getDate() +
-        '</span><span class="mon">' +
-        MONTHS_CZ[d.getMonth()] +
-        "</span></div>" +
-        '<div class="event-body"><p class="title">' +
-        (e.title || (loc ? loc.name : "")) +
-        '</p><p class="place">' +
-        (loc ? loc.name : "") +
-        (sourceLinkHTML(e) ? " &middot; " + sourceLinkHTML(e) : "") +
-        "</p></div>";
-      bindActivate(card, function () {
-        if (loc) openSheet(loc.id);
-      });
+      var mk = d.getFullYear() * 12 + d.getMonth();
+      if (mk !== lastMonth) {
+        area.appendChild(el("div", "month", MONTHS_FULL[d.getMonth()] + " " + d.getFullYear()));
+        list = el("div", "event-list");
+        area.appendChild(list);
+        lastMonth = mk;
+      }
+      var loc = locationById(e.locationId);
+      var place = (loc ? loc.name : "") + (sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
+      var card = el("div", "event", eventHTML(e, e.title || (loc ? loc.name : ""), place));
+      if (loc)
+        bindActivate(card, function () {
+          openSheet(loc.id);
+        });
       list.appendChild(card);
     });
-    area.innerHTML = "";
-    area.appendChild(list);
   }
 
-  function catchRowHTML(loc) {
-    var isCaught = !!caught[loc.id];
-    if (isCaught) {
+  // ---------- Detail sheet ----------
+
+  function catchBlockHTML(loc) {
+    if (caught[loc.id]) {
       return (
-        '<div class="catch-row"><button class="btn-catch" disabled>✓ Chyceno ' +
+        '<button class="btn-big done" disabled>✓ Chyceno ' +
         new Date(caught[loc.id]).toLocaleDateString("cs-CZ") +
-        '</button></div><button type="button" class="btn-uncatch" id="uncatchBtn">Vrátit zpět do Prozkoumat (chyba)</button>'
+        "</button>" +
+        '<button type="button" class="btn-link" id="uncatchBtn">Omyl? Vrátit zpět</button>'
       );
     }
-    var ready = canCatch(loc);
-    var label = "Chytit";
-    var helper = "Musíte být do " + Math.round(CATCH_RADIUS_KM * 1000) + " m od místa, abyste ho mohli chytit.";
-    if (!ready) {
-      var km = distanceKm(loc);
-      if (km != null) {
-        label = "Příliš daleko (" + (km < 10 ? km.toFixed(1) : Math.round(km)) + " km)";
-      } else if (locationState === "denied") {
-        label = "Povolte polohu";
-        helper = "Pro chytání povolte přístup k poloze ve svém prohlížeči.";
-      } else if (locationState === "unavailable") {
-        label = "Poloha nedostupná";
-        helper = "Vaše zařízení nepodporuje zjištění polohy — chytání na místě zatím nelze ověřit.";
-      } else {
-        label = "Zjišťuji polohu…";
-        helper = "Chvilku strpení, hledáme vaši polohu.";
-      }
+    if (canCatch(loc)) {
+      return '<button class="btn-big ready" id="catchBtn">Chytit!</button>';
     }
-    return (
-      '<div class="catch-row"><button class="btn-catch" id="catchBtn"' +
-      (ready ? "" : " disabled") +
-      ">" +
-      label +
-      "</button></div>" +
-      '<p class="demo-note">' +
-      helper +
-      "</p>"
-    );
+    var km = distanceKm(loc);
+    var label, help;
+    if (km != null) {
+      label = "Ještě " + kmText(km);
+      help = "Až budeš do " + Math.round(CATCH_RADIUS_KM * 1000) + " m, tlačítko se rozsvítí.";
+    } else if (locationState === "denied") {
+      label = "Povol polohu";
+      help = "Bez polohy nepoznáme, že jsi na místě.";
+    } else if (locationState === "unavailable") {
+      label = "Poloha nedostupná";
+      help = "Zkus to za chvíli znovu.";
+    } else {
+      label = "Hledám polohu…";
+      help = "Chvilku strpení.";
+    }
+    return '<button class="btn-big" disabled>' + label + '</button><p class="catch-help">' + help + "</p>";
   }
 
-  function upcomingEventsHTML(loc) {
+  function sheetEventsHTML(loc) {
     var events = upcomingEventsFor(loc.id);
-    if (events.length === 0) return "";
-    var items = events
-      .map(function (e) {
-        var d = new Date(e.date + "T00:00:00");
-        var hasCoords = typeof e.lat === "number" && typeof e.lon === "number";
-        var place = "";
-        if (hasCoords && userPos) {
-          var eKm = haversineKm(userPos.lat, userPos.lon, e.lat, e.lon);
-          place = "~" + eKm.toFixed(eKm < 1 ? 2 : 1) + " km daleko";
-        }
-        return (
-          '<div class="event-card event-card-static"><div class="event-date"><span class="day">' +
-          d.getDate() +
-          '</span><span class="mon">' +
-          MONTHS_CZ[d.getMonth()] +
-          "</span></div>" +
-          '<div class="event-body"><p class="title">' +
-          (e.title || loc.name) +
-          (place ? '</p><p class="place">' + place + "</p>" : "</p>") +
-          '<p class="place">' +
-          sourceLinkHTML(e) +
-          "</p></div></div>"
-        );
-      })
-      .join("");
+    if (!events.length) return "";
     return (
-      '<div class="event-upcoming"><p class="fact-label">Nejbližší termíny</p><div class="event-list">' +
-      items +
-      "</div></div>"
+      '<h3 class="section-h">Kdy jede</h3><div class="event-list">' +
+      events
+        .map(function (e) {
+          var place = sourceLinkHTML(e);
+          if (typeof e.lat === "number" && userPos) {
+            place = kmText(haversineKm(userPos.lat, userPos.lon, e.lat, e.lon)) + " odsud" + (place ? " · " + place : "");
+          }
+          return '<div class="event static">' + eventHTML(e, e.title || loc.name, place) + "</div>";
+        })
+        .join("") +
+      "</div>"
     );
   }
 
   function sheetInnerHTML(loc) {
+    var k = kindOf(loc);
+    var rows = [
+      ["Lokomotiva", loc.code],
+      ["Typ", loc.wheel],
+      ["Postavena", loc.built],
+      ["Provozovatel", loc.operator],
+      ["Dostupnost", STATUS_LABEL[loc.status]],
+    ];
     return (
-      '<h2 id="sheetTitle">' +
+      '<div class="sheet-hero kind-' +
+      k +
+      '"><div class="hero-art" aria-hidden="true">' +
+      ART[k] +
+      '</div><span class="badge">' +
+      "★★★".slice(0, RARITY_STARS[loc.rarity] || 1) +
+      " " +
+      RARITY_NAME[loc.rarity] +
+      '</span><h2 id="sheetTitle">' +
       loc.name +
-      '</h2><div class="code-row"><span class="code">' +
-      loc.code +
-      "</span><span>&middot;</span><span>" +
-      loc.wheel +
-      '</span></div><p class="desc">' +
+      "</h2></div>" +
+      '<div class="sheet-body">' +
+      '<p class="desc">' +
       loc.desc +
-      '</p><div class="facts">' +
-      '<div class="fact"><div class="k">Rok výroby</div><div class="v">' +
-      loc.built +
-      '</div></div><div class="fact"><div class="k">Provozovatel</div><div class="v">' +
-      loc.operator +
-      '</div></div><div class="fact"><div class="k">Stav</div><div class="v">' +
-      STATUS_LABEL[loc.status] +
-      '</div></div><div class="fact"><div class="k">Vzdálenost</div><div class="v">' +
-      distanceLabel(loc) +
-      "</div></div></div>" +
-      (loc.source ? '<p class="card-source">' + sourceLinkHTML(loc) + "</p>" : "") +
-      upcomingEventsHTML(loc) +
-      catchRowHTML(loc)
+      "</p>" +
+      '<div class="quick"><span class="qchip">🗓️ ' +
+      SHORT_STATUS[loc.status] +
+      "</span>" +
+      (loc.built && /\d/.test(loc.built) ? '<span class="qchip">🕰️ ' + loc.built + "</span>" : "") +
+      (distanceKm(loc) != null ? '<span class="qchip">📍 ' + kmText(distanceKm(loc)) + "</span>" : "") +
+      "</div>" +
+      catchBlockHTML(loc) +
+      sheetEventsHTML(loc) +
+      '<details class="nerd"><summary>Pro fajnšmekry</summary><dl>' +
+      rows
+        .filter(function (r) {
+          return r[1] && r[1] !== "—";
+        })
+        .map(function (r) {
+          return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
+        })
+        .join("") +
+      (loc.source ? "<dt>Zdroj</dt><dd>" + sourceLinkHTML(loc) + "</dd>" : "") +
+      "</dl></details></div>"
     );
   }
 
   function activeLocation() {
-    return LOCATIONS.filter(function (l) {
-      return l.id === activeId;
-    })[0];
+    return locationById(activeId);
   }
 
   function renderSheet() {
     var loc = activeLocation();
     if (!loc) return;
     var content = document.getElementById("sheetContent");
+    var openNerd = content.querySelector("details.nerd[open]");
     content.innerHTML = sheetInnerHTML(loc);
-    if (!caught[loc.id]) {
-      var btn = document.getElementById("catchBtn");
-      if (btn) {
-        btn.addEventListener("click", function () {
-          doCatch(loc);
-        });
-      }
-    } else {
-      var unbtn = document.getElementById("uncatchBtn");
-      if (unbtn) {
-        unbtn.addEventListener("click", function () {
-          doUncatch(loc);
-        });
-      }
-    }
+    if (openNerd) content.querySelector("details.nerd").open = true;
+    var btn = document.getElementById("catchBtn");
+    if (btn)
+      btn.addEventListener("click", function () {
+        doCatch(loc);
+      });
+    var unbtn = document.getElementById("uncatchBtn");
+    if (unbtn)
+      unbtn.addEventListener("click", function () {
+        doUncatch(loc);
+      });
   }
 
+  var lastFocus = null;
   function openSheet(id) {
+    lastFocus = document.activeElement;
     activeId = id;
+    document.getElementById("sheetContent").innerHTML = "";
     renderSheet();
+    document.getElementById("sheet").scrollTop = 0;
     document.getElementById("scrim").classList.add("show");
     document.getElementById("sheet").classList.add("show");
+    document.getElementById("sheetClose").focus();
   }
   function closeSheet() {
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
     activeId = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   function showToast(msg) {
@@ -545,25 +653,41 @@
     window.clearTimeout(showToast._h);
     showToast._h = window.setTimeout(function () {
       t.classList.remove("show");
-    }, 2200);
+    }, 2400);
   }
 
-  function doCatch(loc) {
-    if (!canCatch(loc)) return; // safety net — button should already be disabled
-    caught[loc.id] = new Date().toISOString();
-    saveState();
+  function playCatchFx() {
     var fx = document.getElementById("stampFx");
-    document.getElementById("stampMark").textContent = "Chyceno!";
+    var burst = document.getElementById("burst");
+    var colors = ["#e4473a", "#ffc542", "#2fa565", "#3a86d6", "#8a5cf6"];
+    burst.innerHTML = "";
+    for (var i = 0; i < 28; i++) {
+      var p = document.createElement("i");
+      var ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.3;
+      var dist = 120 + Math.random() * 120;
+      p.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      p.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+      p.style.background = colors[i % colors.length];
+      burst.appendChild(p);
+    }
     fx.classList.remove("play");
     void fx.offsetWidth;
     fx.classList.add("play");
+    if (navigator.vibrate) navigator.vibrate([40, 60, 80]);
+  }
+
+  function doCatch(loc) {
+    if (!canCatch(loc)) return;
+    caught[loc.id] = new Date().toISOString();
+    saveState();
+    playCatchFx();
     renderProgress();
     closeSheet();
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
-      showToast("Přidáno do sbírky: " + loc.name);
-    }, 260);
+      showToast("Nová mašinka ve sbírce: " + loc.name);
+    }, 300);
   }
 
   function doUncatch(loc) {
@@ -574,7 +698,7 @@
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
-      showToast("Vráceno zpět do Prozkoumat: " + loc.name);
+      showToast("Vráceno zpět: " + loc.name);
     }, 200);
   }
 
@@ -588,6 +712,7 @@
     });
     if (tab === "collection") renderCollection();
     if (tab === "calendar") renderCalendar();
+    window.scrollTo(0, 0);
   }
 
   function onPositionUpdate() {
@@ -681,7 +806,6 @@
   function start() {
     loadState();
     renderProgress();
-    initFilterMenu();
     initThemeSwitch();
     renderExploreFilters();
     renderExplore();
@@ -693,6 +817,13 @@
       });
     });
     document.getElementById("scrim").addEventListener("click", closeSheet);
+    document.getElementById("sheetClose").addEventListener("click", closeSheet);
+    document.getElementById("progressRing").addEventListener("click", function () {
+      selectTab("collection");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && activeId) closeSheet();
+    });
 
     requestLocation();
     registerServiceWorker();
