@@ -1,5 +1,13 @@
 [
   {
+    "id": "kromeriz-2026-12-12-tovacov",
+    "locationId": "zeleznicni-muzeum-kromeriz",
+    "date": "2026-12-12",
+    "title": "Vánoční jízdy Kroměříž–Tovačov, 12.–13. 12.",
+    "desc": "Historické motoráčky Kroměřížské dráhy vozí cestující mezi Kroměříží a Tovačovem.",
+    "source": "https://kmdraha.cz/akce/115-vanocni-jizdy"
+  },
+  {
     "id": "nostalgic-2026-12-12-roznov",
     "locationId": "nostalgic",
     "date": "2026-12-12",
@@ -17,6 +25,36 @@
     "title": "Svařák na Zubačce",
     "desc": "Adventní jízdy historickým motorovým vozem mezi Kořenovem a Harrachovem. Tentokrát místo parní lokomotivy jede motorák.",
     "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "kromeriz-2026-12-19-olomouc",
+    "locationId": "zeleznicni-muzeum-kromeriz",
+    "date": "2026-12-19",
+    "title": "Vánoční okružní jízdy Olomoucí",
+    "desc": "Historické motoráčky objíždějí centrum Olomouce, nastoupit jde na hlavním nádraží, Nové Ulici, Olomouci městě i v Řepčíně.",
+    "source": "https://kmdraha.cz/akce/115-vanocni-jizdy",
+    "lat": 49.5925,
+    "lon": 17.2785,
+    "coordsApprox": true
+  },
+  {
+    "id": "kromeriz-2026-12-27-vizovice",
+    "locationId": "zeleznicni-muzeum-kromeriz",
+    "date": "2026-12-27",
+    "title": "Vánoční motoráčky Otrokovice–Zlín–Vizovice",
+    "desc": "Historické motorové vozy Kroměřížské dráhy jezdí mezi svátky z Otrokovic přes Zlín do Vizovic.",
+    "source": "https://kmdraha.cz/akce/115-vanocni-jizdy",
+    "lat": 49.2265,
+    "lon": 17.6625,
+    "coordsApprox": true
+  },
+  {
+    "id": "posazavsky-pacifik-2026-12-27-vanocni",
+    "locationId": "posazavsky-pacifik",
+    "date": "2026-12-27",
+    "title": "Vánoční jízda Posázavím",
+    "desc": "Zvláštní vlak s motorovou lokomotivou Bardotkou projede celé Posázaví až do Ledče nad Sázavou. Jízdenky jsou vyprodané, ale vlak se dá zahlédnout z trati.",
+    "source": "https://valenta-rail.cz/vyletni-vlaky/vanocni-jizda/"
   },
   {
     "id": "zubacka-2026-12-29",
@@ -41,5 +79,13 @@
     "title": "Silvestrovské jízdy na řepařské drážce",
     "desc": "Rozlučka s rokem na úzkokolejce u Kolína, vláčky táhne motorová lokomotiva.",
     "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+  },
+  {
+    "id": "mladejov-2027-01-01-novorocni",
+    "locationId": "muzeum-prumyslovych-zeleznic-mladejov",
+    "date": "2027-01-01",
+    "title": "Novoroční jízda v Mladějově",
+    "desc": "První vláček roku na mladějovské úzkokolejce, odjezd ve 12:00.",
+    "source": "https://www.mladejov.cz/uvodni-stranka"
   }
 ]
