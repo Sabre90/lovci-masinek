@@ -493,6 +493,8 @@
       };
       if (f.source.value.trim()) updated.source = f.source.value.trim();
       if (f.verifyNote.value.trim()) updated.verifyNote = f.verifyNote.value.trim();
+      // Keep fields this form doesn't edit (e.g. route "stops").
+      if (!isNew && loc.stops) updated.stops = loc.stops;
 
       if (isNew) {
         state.locations.push(updated);

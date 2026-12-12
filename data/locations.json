@@ -53,7 +53,24 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejstrmější železniční trať v Česku vede přes hory pomocí ozubnice systému Abt – dnešní pravidelné spoje ji ale už nepotřebují. Ozubnice ožívá jen o vybraných historických a parních jízdách (cca 60 dní v roce), kdy tudy vyjede skutečná ozubnicová lokomotiva.",
-    "source": "zubacka.cz — \"Pravidelný provoz na trati Tanvald - Kořenov - Harrachov je dnes čistě adhezní, tedy bez použití ozubnice\"; ozubnici používají jen historické jízdy s lokomotivou T 426.0 \"Rakušanka\""
+    "source": "zubacka.cz — \"Pravidelný provoz na trati Tanvald - Kořenov - Harrachov je dnes čistě adhezní, tedy bez použití ozubnice\"; ozubnici používají jen historické jízdy s lokomotivou T 426.0 \"Rakušanka\"",
+    "stops": [
+      {
+        "name": "Tanvald",
+        "lat": 50.74271,
+        "lon": 15.31063
+      },
+      {
+        "name": "Desná",
+        "lat": 50.75341,
+        "lon": 15.30894
+      },
+      {
+        "name": "Kořenov",
+        "lat": 50.76971,
+        "lon": 15.36542
+      }
+    ]
   },
   {
     "id": "parni-sobota",
@@ -93,7 +110,29 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Přes sto let staré úzké koleje z Jindřichova Hradce mířily kdysi do Nové Bystřice i Obrataně a od jara 2026 na nich pod novým provozovatelem opět pravidelně hrkotá parní i motorová nostalgie jihočeskou krajinou.",
-    "source": "jindrichohradecky.denik.cz — trať prošla insolvencí (2022), v roce 2025 nejezdila vůbec, od jara 2026 obnoven provoz na obou větvích pod novou značkou a provozovatelem Gepard Express"
+    "source": "jindrichohradecky.denik.cz — trať prošla insolvencí (2022), v roce 2025 nejezdila vůbec, od jara 2026 obnoven provoz na obou větvích pod novou značkou a provozovatelem Gepard Express",
+    "stops": [
+      {
+        "name": "Jindřichův Hradec",
+        "lat": 49.15516,
+        "lon": 15.00445
+      },
+      {
+        "name": "Kamenice nad Lipou",
+        "lat": 49.29521,
+        "lon": 15.07556
+      },
+      {
+        "name": "Obrataň",
+        "lat": 49.42871,
+        "lon": 14.95452
+      },
+      {
+        "name": "Nová Bystřice",
+        "lat": 49.019033,
+        "lon": 15.11082
+      }
+    ]
   },
   {
     "id": "osoblazska-uzkokolejka",
@@ -107,7 +146,29 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejdelší úzkokolejka v Česku se plouží slezskou krajinou k moravsko-slezskému výběžku už přes 125 let a od června do září ji o vybraných dnech ovládne funící parní lokomotiva.",
-    "source": "ceskenoviny.cz — provoz převzala OUD od Českých drah v prosinci 2025"
+    "source": "ceskenoviny.cz — provoz převzala OUD od Českých drah v prosinci 2025",
+    "stops": [
+      {
+        "name": "Třemešná ve Slezsku",
+        "lat": 50.19945,
+        "lon": 17.57406
+      },
+      {
+        "name": "Liptaň",
+        "lat": 50.2224,
+        "lon": 17.60486
+      },
+      {
+        "name": "Slezské Rudoltice",
+        "lat": 50.2124,
+        "lon": 17.68412
+      },
+      {
+        "name": "Osoblaha",
+        "lat": 50.26783,
+        "lon": 17.72251
+      }
+    ]
   },
   {
     "id": "muzeum-frydlantske-drahy",
@@ -193,7 +254,24 @@
     "status": "eventOnly",
     "desc": "Elinka, nejstarší provozuschopný elektrický vůz v Česku z roku 1903, jezdí po vůbec první čistě elektrifikované trati v celém Rakousku-Uhersku mezi Táborem a Bechyní. Na její nostalgické jízdy se čeká celý rok.",
     "source": "kudyznudy.cz — souřadnice opraveny na nádraží Tábor, odkud jízdy vyjíždějí (jezdí jen o sobotách, 4.7.–29.8.2026)",
-    "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé."
+    "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé.",
+    "stops": [
+      {
+        "name": "Tábor",
+        "lat": 49.4146,
+        "lon": 14.67646
+      },
+      {
+        "name": "Malšice",
+        "lat": 49.35955,
+        "lon": 14.58486
+      },
+      {
+        "name": "Bechyně",
+        "lat": 49.30007,
+        "lon": 14.47713
+      }
+    ]
   },
   {
     "id": "posazavsky-pacifik",
@@ -207,7 +285,29 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Z pražského nádraží Braník vyráží o vybraných letních víkendech parní Posázavský pacifik, legendární trať, kterou kdysi provoněl kouř z lokomotivy i český tramping.",
-    "source": "kudyznudy.cz"
+    "source": "kudyznudy.cz",
+    "stops": [
+      {
+        "name": "Praha-Braník",
+        "lat": 50.02767,
+        "lon": 14.40666
+      },
+      {
+        "name": "Vrané nad Vltavou",
+        "lat": 49.93887,
+        "lon": 14.3814
+      },
+      {
+        "name": "Davle",
+        "lat": 49.88779,
+        "lon": 14.39923
+      },
+      {
+        "name": "Týnec nad Sázavou",
+        "lat": 49.83427,
+        "lon": 14.59203
+      }
+    ]
   },
   {
     "id": "imc-plzen-nezvestice",
@@ -595,7 +695,34 @@
     "status": "eventOnly",
     "desc": "Jednou za čas se z Pardubic přes Chrudim, Hlinsko a Chotěboř k Havlíčkovu Brodu prořítí dvouseté tuny válečná Němka — ozvěna Kriegslok, která přežila i angažmá v jugoslávských dolech.",
     "source": "havlickuvbroddnes.cz",
-    "verifyNote": "Vlak, ne pevné místo — ukotveno na Havlíčkově Brodu jako konečné stanici trasy. Souřadnice přibližné (na úrovni stanice)."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Vlak, ne pevné místo — ukotveno na Havlíčkově Brodu jako konečné stanici trasy.",
+    "stops": [
+      {
+        "name": "Pardubice hlavní nádraží",
+        "lat": 50.03168,
+        "lon": 15.75651
+      },
+      {
+        "name": "Chrudim",
+        "lat": 49.94775,
+        "lon": 15.78724
+      },
+      {
+        "name": "Hlinsko v Čechách",
+        "lat": 49.76672,
+        "lon": 15.90165
+      },
+      {
+        "name": "Chotěboř",
+        "lat": 49.71224,
+        "lon": 15.68316
+      },
+      {
+        "name": "Havlíčkův Brod",
+        "lat": 49.59792,
+        "lon": 15.5889
+      }
+    ]
   },
   {
     "id": "vytopna-zlichov",
@@ -681,7 +808,19 @@
     "status": "seasonal",
     "desc": "Po zrušení pravidelné dopravy zachránila soukromá společnost aspoň víkendové a prázdninové vlaky na úseku Vlašim–Trhový Štěpánov, takzvané Vlašimce. Je to vzácný příklad malé regionální tratě, kterou nadšenci a provozovatel drží naživu i bez podpory kraje.",
     "source": "railwaycapital.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce)."
+    "verifyNote": "Souřadnice přibližné (na úrovni obce).",
+    "stops": [
+      {
+        "name": "Vlašim",
+        "lat": 49.7005,
+        "lon": 14.8979
+      },
+      {
+        "name": "Trhový Štěpánov",
+        "lat": 49.70778,
+        "lon": 15.00988
+      }
+    ]
   },
   {
     "id": "muzeum-konesprezky-ceske-budejovice",
@@ -724,7 +863,29 @@
     "status": "eventOnly",
     "desc": "O letních víkendech ožívá lokálka mezi Kostelcem, Telčí, Dačicemi a Slavonicemi funěním legendárního Kafemlejnku — spolek nadšenců k tomu na stanicích chystá programy pro celé rodiny.",
     "source": "cysnews.cz",
-    "verifyNote": "Souřadnice přibližné (Telč jako orientační bod trati)."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Kostelec u Jihlavy",
+        "lat": 49.35677,
+        "lon": 15.48082
+      },
+      {
+        "name": "Telč",
+        "lat": 49.1826,
+        "lon": 15.4645
+      },
+      {
+        "name": "Dačice",
+        "lat": 49.08638,
+        "lon": 15.43917
+      },
+      {
+        "name": "Slavonice",
+        "lat": 48.99607,
+        "lon": 15.34839
+      }
+    ]
   },
   {
     "id": "dobrovicka-muzea-cukrovarnicka-lokomotiva",
@@ -841,7 +1002,24 @@
     "status": "seasonal",
     "desc": "Trať s kozím jménem — podle koz, které dřív pobíhaly po kolejích a zdržovaly vlaky — ožila po letech odstávky jako turistická linka T11. O víkendech a svátcích od dubna do října vás podkrušnohorskou krajinou z Děčína přes Telnici až do Krupky sveze historický retro motoráček.",
     "source": "kudyznudy.cz",
-    "verifyNote": "Souřadnice ukotveny na Děčín hl.n. jako výchozí bod trati, ne na jedno konkrétní místo."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Děčín hlavní nádraží",
+        "lat": 50.77346,
+        "lon": 14.2011
+      },
+      {
+        "name": "Telnice",
+        "lat": 50.72791,
+        "lon": 13.96386
+      },
+      {
+        "name": "Krupka",
+        "lat": 50.67237,
+        "lon": 13.87561
+      }
+    ]
   },
   {
     "id": "muzeum-mhd-a-zeleznice-rosice-nad-labem",
@@ -941,7 +1119,19 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Na nejstrmější adhezní trati na Moravě a ve Slezsku (sklon až 45 promile) vozí o letních víkendech výletníky nostalgická souprava s motorovou lokomotivou T 334.0966 a historickým vozem z roku 1948. Trať do Malé Morávky vzkřísil v roce 2018 mladý Slezský železniční spolek.",
-    "source": "slezskyzeleznicnispolek.cz"
+    "source": "slezskyzeleznicnispolek.cz",
+    "stops": [
+      {
+        "name": "Bruntál",
+        "lat": 49.99482,
+        "lon": 17.47423
+      },
+      {
+        "name": "Malá Morávka",
+        "lat": 50.00995,
+        "lon": 17.31729
+      }
+    ]
   },
   {
     "id": "lokomotiva-ld2-litovel-predmesti",
@@ -971,7 +1161,24 @@
     "status": "seasonal",
     "desc": "Historický motorový vůz M 262.1183 projíždí Prahou po trase Čakovice–hlavní nádraží–Zličín, o sobotách, nedělích a svátcích po celý rok kromě vánočních svátků.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF), jízdní řád platí od 14. 12. 2025 do 12. 12. 2026",
-    "verifyNote": "Souřadnice ukotveny na Praha hl.n. jako orientační bod trasy, ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Praha-Čakovice",
+        "lat": 50.14885,
+        "lon": 14.51956
+      },
+      {
+        "name": "Praha hlavní nádraží",
+        "lat": 50.08309,
+        "lon": 14.43598
+      },
+      {
+        "name": "Praha-Zličín",
+        "lat": 50.06438,
+        "lon": 14.29738
+      }
+    ]
   },
   {
     "id": "rakovnicky-rychlik",
@@ -986,7 +1193,29 @@
     "status": "seasonal",
     "desc": "Rychlík vyjíždí z Prahy proti proudu Berounky, pod hradem Karlštejn dojede do Berouna a přes Křivoklát dorazí do Rakovníka — cestou projede pěti mosty a pěti tunely. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Souřadnice ukotveny na nádraží Rakovník (konečná stanice), ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Beroun",
+        "lat": 49.95755,
+        "lon": 14.07793
+      },
+      {
+        "name": "Karlštejn",
+        "lat": 49.93191,
+        "lon": 14.17427
+      },
+      {
+        "name": "Křivoklát",
+        "lat": 50.03817,
+        "lon": 13.86882
+      },
+      {
+        "name": "Rakovník",
+        "lat": 50.09898,
+        "lon": 13.73651
+      }
+    ]
   },
   {
     "id": "kokorinsky-rychlik",
@@ -1001,7 +1230,19 @@
     "status": "seasonal",
     "desc": "Trasa Praha–Mělník–Mšeno vede krajinou Kokořínska. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026 — podle vlastního kalendáře provozovatele naposledy v roce 2026.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Provozovatel v kalendáři 2026 uvádí tuto trať jako 'naposledy' — ověřit před rokem 2027, zda ještě jezdí. Souřadnice ukotveny na stanici Mšeno."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Provozovatel v kalendáři 2026 uvádí tuto trať jako 'naposledy' — ověřit před rokem 2027, zda ještě jezdí.",
+    "stops": [
+      {
+        "name": "Mělník",
+        "lat": 50.35315,
+        "lon": 14.49215
+      },
+      {
+        "name": "Mšeno",
+        "lat": 50.43598,
+        "lon": 14.64041
+      }
+    ]
   },
   {
     "id": "kralovicky-rychlik",
@@ -1016,7 +1257,24 @@
     "status": "eventOnly",
     "desc": "Rychlík vyjíždí brzy odpoledne z Prahy přes Kladno a Rakovník na severní Plzeňsko do Kralovic, zpět se vrací až večer. Jezdí jen pětkrát do roka.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF); termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12.",
-    "verifyNote": "Souřadnice ukotveny na stanici Kralovice u Rakovníka, ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Kladno",
+        "lat": 50.145966,
+        "lon": 14.105954
+      },
+      {
+        "name": "Rakovník",
+        "lat": 50.09898,
+        "lon": 13.73651
+      },
+      {
+        "name": "Kralovice u Rakovníka",
+        "lat": 49.98893,
+        "lon": 13.49008
+      }
+    ]
   },
   {
     "id": "luzickohorsky-rychlik",
@@ -1031,7 +1289,29 @@
     "status": "seasonal",
     "desc": "Nejdelší z motoráčků KŽC vede z Prahy přes Mladou Boleslav, Bezděz a Českou Lípu srdcem Lužických hor až do Mikulášovic. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Souřadnice ukotveny na konečné stanici Mikulášovice dolní nádraží, ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Mladá Boleslav hlavní nádraží",
+        "lat": 50.40743,
+        "lon": 14.886
+      },
+      {
+        "name": "Bezděz",
+        "lat": 50.51603,
+        "lon": 14.72956
+      },
+      {
+        "name": "Česká Lípa hlavní nádraží",
+        "lat": 50.67682,
+        "lon": 14.53258
+      },
+      {
+        "name": "Mikulášovice dolní nádraží",
+        "lat": 50.98475,
+        "lon": 14.3362
+      }
+    ]
   },
   {
     "id": "posazavsky-motoracek",
@@ -1046,7 +1326,24 @@
     "status": "seasonal",
     "desc": "Pravidelná víkendová motorová jízda z Prahy do Týnce nad Sázavou podél řeky, jezdí o sobotách, nedělích a svátcích od 21. 3. do 28. 9. 2026.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "POZOR na záměnu: toto je jiná věc než \"posazavsky-pacifik\" (jednorázová parní jízda z Prahy-Braníku, provozovatel Valenta Rail) a jiná než \"depo-benesov-festival-parnich-lokomotiv\" (spolek v Benešově) — tři různé věci se jménem Posázaví. Souřadnice ukotveny na Týnci nad Sázavou."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). POZOR na záměnu: toto je jiná věc než \"posazavsky-pacifik\" (jednorázová parní jízda z Prahy-Braníku, provozovatel Valenta Rail) a jiná než \"depo-benesov-festival-parnich-lokomotiv\" (spolek v Benešově) — tři různé věci se jménem Posázaví.",
+    "stops": [
+      {
+        "name": "Vrané nad Vltavou",
+        "lat": 49.93887,
+        "lon": 14.3814
+      },
+      {
+        "name": "Davle",
+        "lat": 49.88779,
+        "lon": 14.39923
+      },
+      {
+        "name": "Týnec nad Sázavou",
+        "lat": 49.83427,
+        "lon": 14.59203
+      }
+    ]
   },
   {
     "id": "podripsky-motoracek",
@@ -1061,7 +1358,29 @@
     "status": "seasonal",
     "desc": "Jediný vlak, který od roku 2006 jezdí po trati mezi zastávkou Bříza obec a stanicí Libochovice — vede z Roudnice nad Labem přes Mšené Lázně a Budyni nad Ohří. Jezdí o sobotách, nedělích a svátcích od 28. 3. do 1. 11. 2026.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Souřadnice ukotveny na konečné stanici Libochovice, ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Roudnice nad Labem",
+        "lat": 50.42634,
+        "lon": 14.26227
+      },
+      {
+        "name": "Mšené-lázně",
+        "lat": 50.36156,
+        "lon": 14.13297
+      },
+      {
+        "name": "Budyně nad Ohří",
+        "lat": 50.40594,
+        "lon": 14.13285
+      },
+      {
+        "name": "Libochovice",
+        "lat": 50.41097,
+        "lon": 14.05506
+      }
+    ]
   },
   {
     "id": "mochovsky-motoracek",
@@ -1076,6 +1395,23 @@
     "status": "eventOnly",
     "desc": "Vyjíždí ze stanice Praha-Vysočany do Čelákovic a pak na opuštěnou místní trať do Mochova, kde kromě něj žádný jiný osobní vlak nejezdí. V roce 2026 jede jen jednou.",
     "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF); termín 2026: sobota 5. 12.",
-    "verifyNote": "Souřadnice ukotveny na konečné stanici Mochov, ne přesná poloha."
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "stops": [
+      {
+        "name": "Praha-Vysočany",
+        "lat": 50.11229,
+        "lon": 14.49727
+      },
+      {
+        "name": "Čelákovice",
+        "lat": 50.15796,
+        "lon": 14.75353
+      },
+      {
+        "name": "Mochov",
+        "lat": 50.13646,
+        "lon": 14.7947
+      }
+    ]
   }
 ]

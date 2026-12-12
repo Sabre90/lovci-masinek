@@ -164,7 +164,10 @@
   // A location is catchable at its home coordinates or wherever an upcoming
   // dated event places it, whichever is nearer.
   function catchTarget(loc) {
+    // Routes (heritage train services) list their stations in `stops`, so
+    // a family can catch the train at any station along the way.
     var candidates = [loc].concat(
+      loc.stops || [],
       upcomingEventsFor(loc.id).filter(function (e) {
         return typeof e.lat === "number" && typeof e.lon === "number";
       })
