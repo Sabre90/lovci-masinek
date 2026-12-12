@@ -1,8 +1,10 @@
 # Lovci mašinek
 
-(Pracovní název projektu byl „Vindobona“. Ten nese i skutečný spoj Railjet Berlín–Praha–Vídeň, proto se appka jmenuje Lovci mašinek. Interní klíče jako `vindobona_v1` v localStorage zůstávají, aby se neztratily uložené sbírky.)
+Pozor: klíče v `localStorage` mají kvůli starším instalacím předponu `vindobona_`. Neměnit, jinak by se dětem ztratila uložená alba.
 
-"Pokémon GO for historic trains" — a real-world explore-and-collect app for heritage locomotives in the Czech Republic, aimed at families.
+Hra pro rodiny s dětmi: jeďte za skutečnými historickými vlaky v Česku, „chyťte“ je na místě a doplňte si album známek.
+
+Živá verze: https://sabre90.github.io/lovci-masinek/
 
 ## Pravidla dat (od 12. 12. 2026)
 
@@ -17,77 +19,46 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, takže kalen
 1. Projdou se zdroje: [ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/) a weby spolků z `locations.json`.
 2. Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
 3. `tools/check-data.py` musí projít a hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
-4. Změna jde jako pull request, po sloučení se appka sama nasadí.
+4. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje.
 
-Tohle dělá automatická čtvrtletní úloha v Claude, výsledek je pull request ke schválení.
+Tohle dělá automatická čtvrtletní úloha v Claude: projde zdroje, upraví data, spustí kontrolu a sama změnu sloučí do `main`.
 
 ## Instalace do telefonu
 
-Appka běží z GitHub Pages (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
+Appka běží z GitHub Pages na https://sabre90.github.io/lovci-masinek/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
 
-## Status
+## Jak to funguje
 
-No build step — plain HTML/CSS/JS served as a static PWA. Collection data lives in the browser's `localStorage`. Optional: a parent can sign in (Google, e-mail, Apple, Seznam) and the album is mirrored to Firebase Firestore and synced across devices — see [docs/prihlaseni.md](docs/prihlaseni.md). Without `js/cloud-config.js` filled in, the app behaves exactly as before.
+- Čisté HTML/CSS/JS bez backendu a bez build kroku, nasazené jako statická PWA. Funguje i offline.
+- Album se ukládá v telefonu (`localStorage`). Volitelně se rodič může přihlásit (Google, e-mail, Apple, Seznam) a album se zálohuje do Firebase a synchronizuje mezi zařízeními, viz [docs/prihlaseni.md](docs/prihlaseni.md). Bez vyplněného `js/cloud-config.js` se nic nikam neposílá.
+- Chytit jde mašinku jen do 300 m od místa (`CATCH_RADIUS_KM` v `js/app.js`). U tratí platí kterákoli zastávka ze `stops`, u akcí i místo konání.
+- Vzhled: tištěná jízdenka a album známek. Ploché barvy, černé obrysy, písmo Zilla Slab (OFL) přibalené v `fonts/`, světlý i tmavý režim.
 
-## Run it locally
-
-Needs a local static server (not `file://`, so `fetch()` and the service worker work):
+## Spuštění na počítači
 
 ```
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, např. NTM Praha: `http://localhost:8000/?lat=50.0976&lon=14.4248`.
 
-**If you already have a tab open from a previous session and it shows stale data (old location count, etc.)**: a normal reload won't pick up code/data changes in an already-running tab — a static PWA's JS only fetches data once at startup. Close and reopen the tab (or hard-refresh) once; the service worker is now network-first (see `sw.js`), so after that one reload, every subsequent normal reload will always show current data.
+## Úpravy dat
 
-### Testing geolocation gating without traveling
+`admin.html` (např. http://localhost:8000/admin.html) je lokální editor míst a akcí. V Chrome/Edge ukládá rovnou do souborů v `data/`. V appce pro rodiny není odkazovaný.
 
-Catching now requires being within 300m of a location's real coordinates (`CATCH_RADIUS_KM` in `js/app.js`). To test this locally without visiting all the sites, override the device position via query params, e.g. to simulate standing at the NTM Praha entrance:
+## Struktura
 
-```
-http://localhost:8000/?lat=50.0976&lon=14.4248
-```
+- `index.html`, `css/style.css`, `js/app.js` – appka
+- `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
+- `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
+- `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
+- `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
+- `data/events.json` – termíny akcí pro jízdní řád
+- `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
+- `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim
+- `admin.html` – lokální editor dat
 
-### PWA install / offline — what's actually verified vs. not
+## Co dál
 
-Verified programmatically: `manifest.webmanifest` has every required field and all three icon sizes (192, 512, maskable) load; every file `sw.js` precaches (HTML, CSS, JS, both data files, all 4 icons) returns 200; `sw.js` has no syntax errors.
-
-**Not yet verified: a real install on a phone.** One real constraint to know about — `navigator.serviceWorker.register()` only works in a "secure context" (HTTPS, or `localhost`/`127.0.0.1`). Opening the app on your phone via the LAN address (`http://192.168.1.x:8000`) is plain HTTP, so most mobile browsers will silently refuse to register the service worker there — "Add to Home Screen" will still create an icon, but without the offline caching or a proper installed-app experience. Full PWA behavior needs either `http://localhost:8000` on the same machine (works, but not useful for a phone) or a real HTTPS deployment. Keep this in mind before concluding "it doesn't work" during LAN testing — it's this constraint, not a bug.
-
-### Editing data/locations.json and data/events.json without hand-editing JSON
-
-Open `admin.html` (e.g. http://localhost:8000/admin.html) — a standalone local tool, not linked from the main app (families never see it). It's a searchable list + edit form for both files, with the same validation the app itself needs (duplicate ids, missing required fields, invalid `status`/`rarity` values, out-of-Czech-Republic coordinates, events pointing at a location id that doesn't exist).
-
-In Chrome or Edge, "Otevřít locations.json"/"Otevřít events.json" opens the real file via the File System Access API, and "Uložit … →" writes straight back to it — no copy-paste, no manual file replacement. In other browsers (no File System Access API support) it still works for viewing/editing, but saving downloads a new file you'd need to move into `data/` yourself.
-
-## Structure
-
-- `index.html` — app shell
-- `css/style.css` — styles
-- `js/app.js` — app logic (tabs, catch flow, localStorage persistence, geolocation distance)
-- `js/cloud.js`, `js/cloud-config.js` — optional parent sign-in + album sync via Firebase (loaded only when configured)
-- `firestore.rules` — Firestore security rules (each account reads/writes only `albums/{its uid}`)
-- `tools/seznam-worker/` — Cloudflare Worker that turns a Seznam OAuth code into a Firebase custom token
-- `admin.html` — standalone local editor for locations.json/events.json (see above) — not part of the shipped family-facing app, not precached by the service worker
-- `data/locations.json` — the location roster (75 real Czech locations: museums, preservation-society depots, narrow-gauge/heritage lines, regular seasonal heritage-train services, and static monument locomotives, geographically spread across all 14 regions, verified against current sources)
-- `data/events.json` — real, dated upcoming events (Sept–Dec 2026), linked to whichever location actually matches; drives the Kalendář tab and each location's "Nejbližší termíny"
-- `manifest.webmanifest`, `sw.js`, `icons/` — PWA install + offline support
-
-## Current state
-
-- **Real-world validation**: the local build was tried with Tomas's kid and the core "explore → catch → collect" loop held attention — the actual checkpoint the whole project plan was building toward.
-- **Locations**: 75 total, grown across five research passes (19 → 42 → 66 → 67 → 75). The last batch came from a genuinely authoritative source instead of web search: KŽC Doprava's own official 2026 timetable PDF (kzc.cz/download/kalendar_2026.pdf), text-extracted with `pypdf` in an isolated venv (no PDF tooling existed on the system before this). That single document yielded 8 new real, regularly-running heritage services (Pražský/Rakovnický/Kokořínský/Kralovický/Lužickohorský rychlík, Posázavský/Podřipský/Mochovský motoráček) and confirmed two already-added entries (Kamenický motoráček ≡ `senovska-lokalka-kamenicky-senov`, Podkrušnohorský motoráček ≡ `kozi-draha-decin-telnice-krupka` — good independent cross-validation). 29 entries carry an open `verifyNote` — mostly route-type services anchored on a station, or access/season caveats, rather than doubt about existence. Still approximate: Depo Turnov, Depo Praha-Vršovice, Nymburk monument loco. Naming gotcha: `posazavsky-motoracek`, `posazavsky-pacifik`, and `depo-benesov-festival-parnich-lokomotiv` are three genuinely different things that all have "Posázav-" in the name — flagged explicitly in the first one's `verifyNote`. `kokorinsky-rychlik`'s operator PDF says 2026 is its last season — recheck before 2027.
-- Realistic total for Czech heritage-rail sites is likely 80-100 now that regular seasonal services (not just museums/monuments) are in scope — 75 is a strong sample, not a claim of completeness.
-- **Catching**: geolocation-gated to 300m, live via `watchPosition`, with full keyboard support (Enter/Space activate every custom card, not just click/tap — see `bindActivate()` in `js/app.js`). `catchTarget()` treats a location's home coordinates as just one candidate among any upcoming dated events with their own coordinates, and gates against whichever is nearest — this covers both generic no-fixed-site placeholders (`parni-sobota`, `nostalgic`) and a normal location's locomotive making a real guest appearance elsewhere.
-- **Calendar**: 13 real events populated manually from cd.cz / hravestroje.cz / kzc.cz / organizer sites — no scraping/automation, re-check and re-populate by hand each season. Each event card shows a "zdroj ↗" link to its source when available.
-- **Content-accuracy policy**: when an event's exact locomotive isn't confirmed by an authoritative source, describe it generically rather than naming a specific serial number that might not show up.
-- **PWA**: manifest/icons/service-worker validated programmatically (see "PWA install / offline" above); a real phone install is still unverified, and LAN-over-HTTP won't register the service worker at all (secure-context requirement) — documented so that doesn't get mistaken for a bug.
-
-## Next steps
-
-- Keep `data/events.json` topped up manually as dates pass or new ones are announced (nothing auto-expires or auto-fetches — by design, per the local-first/manual-first approach).
-- ~~Lightweight local admin UI~~ — done, see `admin.html` above.
-- A handful of leads were left unchased when a research pass ran out of search budget (see individual `verifyNote`s and the git history of the location-expansion commits for specifics) — worth another pass if pushing toward full completeness matters.
-- A real phone install/offline test is still owed — needs either `localhost` on that phone somehow or an actual HTTPS deployment to be conclusive.
-- Later, once there's real usage to justify it: sync across devices (would need a backend — currently deliberately out of scope), LOCOMOTIF affiliate link, photo-based catching (built once already, reverted — see git history — waiting on a backend so per-user API keys aren't needed).
+- U míst s poznámkou `verifyNote` je něco k ověření (např. Depo Turnov, Depo Praha-Vršovice, pomník v Nymburce mají jen přibližnou polohu, muzeum v Nové Bystřici možná nefunguje).
+- Rozpoznávání vlaku z fotky a synchronizace alba mezi zařízeními by potřebovaly backend. Zatím odloženo.
