@@ -164,7 +164,7 @@
     "status": "byArrangement",
     "desc": "V turnovském depu ze 30. let minulého století opravují a sbírají nadšenci z Kolej-klubu lokomotivy a vagony, které by jinak skončily ve šrotu. Do dep se dostanete hlavně při výjimečných dnech otevřených dveří.",
     "source": "zdopravy.cz; kpzcr.cz/kontakt; kolejklub.cz — adresa Za Viaduktem, Turnov 511 01; depo si od ČD pronajímá Klub přátel železnic Českého ráje, Kolej-klub je spolupracující spolek se sídlem v Šumburku nad Desnou",
-    "verifyNote": "Adresa (Za Viaduktem, Turnov) potvrzena více zdroji, ale přesné GPS souřadnice z ní nebyly nezávisle geokódovány — doporučeno ověřit v terénu nebo mapovým nástrojem."
+    "verifyNote": "Adresa potvrzena: depo je přístupné pěšky ulicí Za Viaduktem, Turnov (vlastní zdroj pořadatele, prosinec 2026); přesné GPS souřadnice budovy depa se nepodařilo dohledat — doporučeno ověřit v terénu nebo mapovým nástrojem. Na akce jezdí kyvadlový vlak z nádraží Turnov."
   },
   {
     "id": "zeleznicni-muzeum-moravskoslezske",
@@ -476,7 +476,7 @@
     "status": "eventOnly",
     "desc": "Ve vršovickém depu má od října 2020 domovskou stáj stoletý Čtyřkolák — jednou za rok se probouzí k pražskému Dni železnice a s historickou soupravou vyjíždí na okružní jízdu přes Smíchov a Radotín.",
     "source": "zdopravy.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni depa)."
+    "verifyNote": "Potvrzeno jako \"domovské depo v Praze Vršovicích\" (zdopravy.cz, článek z 2020) — bez konkrétní ulice/adresy. Souřadnice zůstávají přibližné (na úrovni čtvrti/depa); doporučeno upřesnit, pokud se najde přesnější zdroj."
   },
   {
     "id": "muzeum-zeleznice-bezdruzice",
@@ -485,13 +485,13 @@
     "wheel": "—",
     "built": "—",
     "operator": "Plzeňská dráha, z.s.",
-    "lat": 49.8917,
-    "lon": 12.9928,
+    "lat": 49.902781,
+    "lon": 12.970169,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "V historickém skladišti přímo na nádraží v Bezdružicích ožívají dobové jízdenky, funkční návěstidla a model kolejiště — muzeum se otevírá jen výjimečně, obvykle po předchozí domluvě nebo na pár akčních dní v roce.",
     "source": "bezdruzickalokalka.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce)."
+    "verifyNote": "Souřadnice upřesněny podle adresy \"Nádraží, 349 53 Bezdružice\" a mapového odkazu na firmy.cz (prosinec 2026). Přesnost na úrovni budovy nádraží/muzea."
   },
   {
     "id": "nyranska-historicka-zeleznice",
@@ -544,13 +544,13 @@
     "wheel": "úzkorozchodná dráha 760 mm",
     "built": "muzeum otevřeno 2014 (budova výtopny z roku 1897)",
     "operator": "Jindřichohradecké místní dráhy, o.p.s. (JHMD)",
-    "lat": 49.0167,
-    "lon": 15.0667,
+    "lat": 49.019033,
+    "lon": 15.11082,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V nádražní budově i sousední výtopně z roku 1897 v Nové Bystřici ožívá historie gmündských úzkokolejek — mezi vitrínami s jízdenkami z 20. let stojí na kusé koleji motorová lokomotiva T 47.020.",
     "source": "infocentrum.jh.cz",
-    "verifyNote": "Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná budova/muzeum na opačném konci trati — ponecháno jako samostatný záznam. Souřadnice přibližné."
+    "verifyNote": "Souřadnice upřesněny podle adresy \"U nádraží 381, Nová Bystřice\" (firmy.cz, prosinec 2026). Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná budova na opačném konci trati. POZOR: firemní záznam byl označen jako již neaktivní — doporučeno ověřit, zda muzeum stále provozuje před publikací sezóny."
   },
   {
     "id": "stifteruv-posumavsky-zeleznicni-spolek-vimperk",
@@ -559,13 +559,13 @@
     "wheel": "—",
     "built": "spolek založen 1991",
     "operator": "Stifterův pošumavský železniční spolek",
-    "lat": 49.0483,
-    "lon": 13.7761,
+    "lat": 49.053614,
+    "lon": 13.784964,
     "rarity": "legendary",
     "status": "byArrangement",
     "desc": "Ve Vimperku, na trati, kterou od roku 1991 opatruje hrstka nadšenců, ožívají lokomotivy jen o slavnostních jízdách na Kubovu Huť — v depu mezitím čeká i promítací Kinematovlak s pohádkami pro nejmenší.",
     "source": "zakrasnejsivimperk.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce); přesný seznam lokomotiv nebyl plně potvrzen."
+    "verifyNote": "Souřadnice upřesněny podle adresy \"Boubínská 17, Vimperk II\" (firmy.cz, prosinec 2026). Přesný seznam lokomotiv nebyl plně potvrzen; firemní záznam je dlouho neaktualizovaný — ověřit aktuální stav spolku."
   },
   {
     "id": "vytopna-kamenice-nad-lipou",
@@ -666,7 +666,7 @@
     "status": "permanent",
     "desc": "Řidiče přijíždějící do Nymburka od Všechlap vítá na kruhovém objezdu odlehčená motorová lokomotiva vyzdvižená na násep — město si tak připomíná svou dlouhou železniční tradici.",
     "source": "mesto-nymburk.cz",
-    "verifyNote": "Souřadnice přibližné — přesnou polohu na křižovatce I/38 a II/503 doporučeno ověřit na mapě."
+    "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena."
   },
   {
     "id": "vlasimka-vlasim-trhovy-stepanov",
@@ -733,13 +733,13 @@
     "wheel": "průmyslová parní lokomotiva (rozchod neověřen)",
     "built": "1950",
     "operator": "Dobrovická muzea, o.p.s.",
-    "lat": 50.3694,
-    "lon": 14.9622,
+    "lat": 50.366165,
+    "lon": 14.964088,
     "rarity": "common",
     "status": "seasonal",
     "desc": "Největším exponátem dobrovického muzea cukrovarnictví je statná parní lokomotiva z 50. let, která kdysi tahala řepu a cukr po továrním areálu. Doplňuje ji i cisterna na melasu z konce 19. století.",
     "source": "dobrovickamuzea.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce)."
+    "verifyNote": "Souřadnice podle firmy.cz/Mapy.cz pro Muzeum cukru a lihu, Palackého nám. 2, Dobrovice (prosinec 2026). Nejde o nezávisle ověřenou polohu samotné lokomotivy v areálu — upřesnit při návštěvě."
   },
   {
     "id": "muzejni-expozice-moldavske-drahy-osek",
@@ -762,13 +762,13 @@
     "wheel": "motorový vůz, rozchod 1435 mm",
     "built": "cca 1930 (řada M131.1), trať z roku 1886",
     "operator": "KŽC Doprava / místní spolek přátel lokálky",
-    "lat": 50.7737,
-    "lon": 14.473,
+    "lat": 50.782687,
+    "lon": 14.464357,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Posledních pět kilometrů zrušené sklářské lokálky z České Kamenice do Kamenického Šenova ožívá o víkendech od dubna do října, kdy tu jezdí legendární červený motoráček Hurvínek. Na nádraží nadšenci v letech 2022–2023 obnovili malé železniční muzeum.",
     "source": "region-ceskesvycarsko.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce)."
+    "verifyNote": "Souřadnice upřesněny podle adresy \"Nádražní 575, Kamenický Šenov\" (firmy.cz, prosinec 2026)."
   },
   {
     "id": "lokomotivni-pomnik-e469-usti-nad-labem",
@@ -820,13 +820,13 @@
     "wheel": "—, přesný typ/uspořádání neověřen",
     "built": "1918",
     "operator": "Jizerskohorské technické muzeum, z.s.",
-    "lat": 50.8738,
-    "lon": 15.2222,
+    "lat": 50.874143,
+    "lon": 15.218303,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Technické muzeum v bývalé textilce v Bílém Potoce mapuje průmyslovou historii Jizerských hor a mezi exponáty má i lokomotivu Reko 422.0108 z roku 1918.",
     "source": "liberec.rozhlas.cz",
-    "verifyNote": "Muzeum poškodily povodně v roce 2024, po rekonstrukci znovu otevřeno v červnu 2026 — ověřit aktuální otevírací dobu. Souřadnice přibližné (na úrovni obce)."
+    "verifyNote": "Souřadnice potvrzeny podle adresy \"Bílý Potok 295\" (firmy.cz, prosinec 2026) — téměř shodné s předchozím odhadem. Muzeum poškodily povodně v roce 2024, po rekonstrukci znovu otevřeno v červnu 2026 — ověřit aktuální otevírací dobu."
   },
   {
     "id": "kozi-draha-decin-telnice-krupka",
@@ -913,7 +913,7 @@
     "status": "byArrangement",
     "desc": "Poslední parní lokomotiva, která ještě v roce 1970 jezdila po kolejích ostravské huti, stojí od roku 1971 jako ctěná památka před ředitelstvím dopravy v areálu dnešní Liberty Ostrava.",
     "source": "moravskoslezsky.denik.cz",
-    "verifyNote": "Souřadnice přibližné (adresa areálu huti); stroj stojí v areálu soukromého podniku — přístup je omezený, ověřit možnost návštěvy předem."
+    "verifyNote": "Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou."
   },
   {
     "id": "hornicke-muzeum-landek-park",
