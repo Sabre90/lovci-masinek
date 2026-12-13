@@ -442,3 +442,27 @@ details.nerd dd { margin: 0; }
   font-size: 1.05rem; background: var(--ink); color: var(--paper);
 }
 .set-block .steps { margin-top: 4px; }
+
+/* ---------- Kreslené obrázky mašinek (js/pictures.js) ----------
+   Obrázek je „vytištěný“ na papíře, proto má i v tmavém režimu světlé pozadí
+   a skutečné barvy nátěru mašinky. */
+.vpic-svg { width: 100%; height: 100%; display: block; }
+.art.vpic, .stamp .art.vpic, .row .art.vpic, .vrow .art.vpic { background: #f6ead2; }
+.sheet-art.vpic { background: #f6ead2; padding: 18px 28px 10px; }
+.slot-art { width: 82%; opacity: 1; filter: none; }
+.slot-art .vpic-svg { filter: grayscale(1); opacity: 0.22; }
+:root[data-theme="dark"] .slot-art .vpic-svg { filter: grayscale(1) invert(0.9); opacity: 0.3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .slot-art .vpic-svg { filter: grayscale(1) invert(0.9); opacity: 0.3; }
+}
+.vrow .art.vpic { width: 72px; height: 46px; padding: 2px 4px; }
+
+/* Výběr na místě: mřížka velkých obrázků místo seznamu čísel */
+.vgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.vrow.vtile { flex-direction: column; align-items: stretch; gap: 4px; padding: 7px 7px 9px; text-align: center; }
+.vrow.vtile .art.vpic { width: 100%; height: auto; aspect-ratio: 5 / 3; padding: 4px 6px; }
+.vtile-name { font-family: var(--display); font-size: 1.05rem; line-height: 1.1; margin-top: 2px; }
+.vtile-num { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); }
+.vtile-side { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 34px; margin-top: 2px; }
+.vtile-side .btn-mini { width: 100%; }
+#vSearchResults:not(:empty) { margin-top: 2px; }

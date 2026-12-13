@@ -213,9 +213,10 @@
     return v.kind === "railcar" ? "diesel" : v.kind;
   }
 
+  // Kreslený obrázek konkrétní mašinky ve skutečných barvách (js/pictures.js),
+  // aby ji poznaly i děti, které ještě neumí číst.
   function vArtHTML(v, cls) {
-    var k = vehicleKind(v);
-    return '<div class="art kind-' + k + (cls ? " " + cls : "") + '" aria-hidden="true">' + ART[k] + "</div>";
+    return '<div class="art vpic kind-' + vehicleKind(v) + (cls ? " " + cls : "") + '" aria-hidden="true">' + Pictures.svg(v) + "</div>";
   }
 
   function vNameHTML(v) {
@@ -619,7 +620,7 @@
         card = el(
           "div",
           "slot",
-          '<span class="slot-no">' + (i + 1) + "</span>" + '<div class="slot-art">' + ART[vehicleKind(v)] + "</div>" + '<div class="slot-name">' + v.number + "</div>"
+          '<span class="slot-no">' + (i + 1) + "</span>" + '<div class="slot-art">' + Pictures.svg(v) + "</div>" + '<div class="slot-name">' + v.number + "</div>"
         );
         card.setAttribute("aria-label", "Prázdné místo číslo " + (i + 1) + ", " + V.label(v));
       }
@@ -843,6 +844,38 @@
     );
   }
 
+  // Dlaždice s velkým obrázkem: výběr mašinky na místě pro děti, které
+  // ještě nečtou. Stejné data-vid / data-catch jako řádek, takže chování je stejné.
+  function vTileHTML(v, canCatchNow) {
+    var isCaught = !!caught[V.key(v)];
+    var side = isCaught
+      ? '<span class="got">Mám</span>'
+      : canCatchNow
+      ? '<button type="button" class="btn-mini" data-catch="' + v.id + '">Chytit</button>'
+      : starsHTML(vehicleRarity(v));
+    return (
+      '<div class="vrow vtile' +
+      (isCaught ? " is-caught" : "") +
+      '" data-vid="' +
+      v.id +
+      '" aria-label="' +
+      V.label(v) +
+      '">' +
+      vArtHTML(v) +
+      '<div class="vtile-name">' +
+      (v.nickname || v.number) +
+      "</div>" +
+      (v.nickname ? '<div class="vtile-num">' + v.number + "</div>" : "") +
+      '<div class="vtile-side">' +
+      side +
+      "</div></div>"
+    );
+  }
+
+  function vGridHTML(list, ready) {
+    return '<div class="vgrid">' + list.map(function (v) { return vTileHTML(v, ready); }).join("") + "</div>";
+  }
+
   function placeVehiclesHTML(loc, ready) {
     var todays = todaysEventVehicles(loc);
     var home = V.at(VEHICLES, loc.id).filter(function (v) {
@@ -850,15 +883,14 @@
     });
     var html = "";
     if (todays.length) {
-      html += '<h3 class="sheet-h">Dnes tu jsou ohlášené</h3><div class="vlist">' + todays.map(function (v) { return vRowHTML(v, ready); }).join("") + "</div>";
+      html += '<h3 class="sheet-h">Dnes tu jsou ohlášené</h3>' + vGridHTML(todays, ready);
     }
     if (home.length) {
       html +=
         '<h3 class="sheet-h">' +
         (loc.stops && loc.stops.length ? "Na trati jezdí" : "Mašinky, které tu bydlí") +
-        '</h3><div class="vlist">' +
-        home.map(function (v) { return vRowHTML(v, ready); }).join("") +
-        "</div>";
+        "</h3>" +
+        vGridHTML(home, ready);
     }
     if (!todays.length && !home.length) {
       html += '<h3 class="sheet-h">Mašinky</h3><p class="catch-help left">Seznam mašinek pro tohle místo zatím nemáme. Až tu nějakou uvidíš, najdeš ji v hledání.</p>';
@@ -867,7 +899,7 @@
       html +=
         '<div class="vsearch"><label for="vSearch">Vidíš jinou mašinku? Napiš její číslo nebo přezdívku:</label>' +
         '<input id="vSearch" type="search" inputmode="search" autocomplete="off" placeholder="např. 477 nebo Albatros">' +
-        '<div class="vlist" id="vSearchResults"></div></div>';
+        '<div id="vSearchResults"></div></div>';
     }
     return html;
   }
@@ -1030,10 +1062,10 @@
     var evs = upcomingEventsWithVehicle(v);
     var km = vehicleDistanceKm(v);
     return (
-      '<div class="sheet-art kind-' +
+      '<div class="sheet-art vpic kind-' +
       k +
       '" id="sheetArt">' +
-      ART[k] +
+      Pictures.svg(v) +
       "</div>" +
       '<div class="sheet-body">' +
       (sheetBack ? '<button type="button" class="btn-back" id="sheetBackBtn">← ' + sheetBack.label + "</button>" : "") +
@@ -1098,7 +1130,7 @@
     var hits = V.search(VEHICLES, input.value).slice(0, 8);
     box.innerHTML = input.value.trim()
       ? hits.length
-        ? hits.map(function (v) { return vRowHTML(v, true); }).join("")
+        ? vGridHTML(hits, true)
         : '<p class="catch-help left">Takovou mašinku zatím v seznamu nemáme. Razítko místa ale můžeš dostat.</p>'
       : "";
     bindVehicleRows(box);
