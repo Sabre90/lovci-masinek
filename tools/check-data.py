@@ -229,6 +229,17 @@ if upcoming_quarter < 3:
 if generic_sources:
     warnings.append(f"{len(generic_sources)} zdrojů vede jen na úvodní stránku webu: " + ", ".join(generic_sources))
 
+# Anglické texty k datům (data/en.json): co chybí, appka ukáže česky.
+en_path = ROOT / "data" / "en.json"
+if en_path.exists():
+    en = json.loads(en_path.read_text(encoding="utf-8"))
+    no_en = [l["id"] for l in locs if l.get("desc") and not en.get("locations", {}).get(l["id"], {}).get("desc")]
+    no_en += [v["id"] for v in vehicles if v.get("desc") and not en.get("vehicles", {}).get(v["id"], {}).get("desc")]
+    no_en += [v["id"] for v in vehicles if v.get("whereabouts") and not en.get("vehicles", {}).get(v["id"], {}).get("whereabouts")]
+    no_en += [e["id"] for e in events if e.get("title") and not en.get("events", {}).get(e["id"], {}).get("title")]
+    if no_en:
+        warnings.append(f"{len(no_en)} míst, lokomotiv nebo akcí nemá anglický text v data/en.json: " + ", ".join(no_en))
+
 with_hours = sum(1 for l in locs if l.get("hours"))
 print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), lokomotivy: {len(vehicles)}, akce: {len(events)} (s ohlášenými lokomotivami: {sum(1 for e in events if e.get('vehicles'))}), akce v příštích 3 měsících: {upcoming_quarter}")
 for w in warnings:

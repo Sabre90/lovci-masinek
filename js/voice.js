@@ -8,27 +8,47 @@
 // Věta se skládá z několika nahrávek („Papoušek. Parní lokomotiva.“ +
 // „Můžeš ji chytit!“). Když některá nahrávka chybí, reproduktor se neukáže.
 //
+// Jiné jazyky (js/i18n.js) mají vlastní nahrávky v audio/<jazyk>/ a vlastní
+// hlas (tools/make-audio.mjs). Česká jména (přezdívky, místa) jsou ve větě
+// v «…», generátor je pak nechá hlas vyslovit česky.
+//
 // Věty jsou čistá logika bez DOM: node tools/test-voice.js
 (function (root) {
   "use strict";
 
   var STORAGE_KEY = "vindobona_voice"; // "off" = vypnuto, jinak zapnuto
-  var MANIFEST = "audio/index.json";
+  var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
 
-  var KIND_SPOKEN = {
-    steam: "parní lokomotiva",
-    diesel: "motorová lokomotiva",
-    electric: "elektrická lokomotiva",
-    railcar: "motorový vůz",
-  };
+  // Složka s nahrávkami: čeština audio/, ostatní audio/<jazyk>/.
+  function dir(lang) {
+    return !lang || lang === "cs" ? "audio/" : "audio/" + lang + "/";
+  }
 
-  var T = {
-    canCatch: "Můžeš ji chytit!",
-    inAlbum: "Už ji máš v albu.",
-    atPlace: "Jsi na místě, můžeš chytat!",
-    badges: "Odznaky. Za každou celou sadu dostaneš odznak.",
-    badgeDone: "Hotovo, odznak je tvůj!",
-  };
+  function kindSpoken(k) {
+    return (
+      {
+        steam: I.t("parní lokomotiva"),
+        diesel: I.t("motorová lokomotiva"),
+        electric: I.t("elektrická lokomotiva"),
+        railcar: I.t("motorový vůz"),
+      }[k] || ""
+    );
+  }
+
+  function texts() {
+    return {
+      canCatch: I.t("Můžeš ji chytit!"),
+      inAlbum: I.t("Už ji máš v albu."),
+      atPlace: I.t("Jsi na místě, můžeš chytat!"),
+      badges: I.t("Odznaky. Za každou celou sadu dostaneš odznak."),
+      badgeDone: I.t("Hotovo, odznak je tvůj!"),
+    };
+  }
+
+  // České jméno v cizojazyčné větě: «Papoušek».
+  function cz(name) {
+    return I.lang() === "cs" ? name : "«" + name + "»";
+  }
 
   // Číslo jako „477.043“ by hlas přečetl „tečka“. Tečku nahradíme čárkou
   // (krátká pauza), mezeru za písmenem necháme: „T 478, 3101“.
@@ -54,35 +74,40 @@
   }
 
   function vehicleIntro(v) {
-    if (v.nickname) return v.nickname + "." + (KIND_SPOKEN[v.kind] ? " " + capital(KIND_SPOKEN[v.kind]) + "." : "");
-    return capital((KIND_SPOKEN[v.kind] || "mašinka") + " " + spokenNumber(v.number)) + ".";
+    var kind = kindSpoken(v.kind);
+    if (v.nickname) return cz(v.nickname) + "." + (kind ? " " + capital(kind) + "." : "");
+    var num = spokenNumber(v.number);
+    if (/[^\x00-\x7f]/.test(num)) num = cz(num); // „ČKD 2984“ česky
+    return capital((kind || I.t("mašinka")) + " " + num) + ".";
   }
 
   // Každá funkce vrací seznam vět; každá věta je jedna nahrávka.
   // status: "caught" | "ready" | jinak nic.
   function vehiclePhrases(v, status) {
     var out = [vehicleIntro(v)];
+    var T = texts();
     if (status === "caught") out.push(T.inAlbum);
     else if (status === "ready") out.push(T.canCatch);
     return out;
   }
 
   function placePhrases(loc, ready) {
-    var out = [spokenName(loc.name) + "."];
-    if (ready) out.push(T.atPlace);
+    var out = [cz(spokenName(loc.name)) + "."];
+    if (ready) out.push(texts().atPlace);
     return out;
   }
 
   function badgesPhrases() {
-    return [T.badges];
+    return [texts().badges];
   }
 
   function countPhrase(got, goal) {
-    return "Máš " + got + " z " + goal + ".";
+    return I.t("Máš {n} z {total}.", { n: got, total: goal });
   }
 
   function setPhrases(set, p) {
-    return ["Odznak " + spokenName(set.title) + ".", p.done ? T.badgeDone : countPhrase(p.got, p.goal)];
+    var name = spokenName(set.title);
+    return [I.t("Odznak {name}.", { name: set.proper ? cz(name) : name }), p.done ? texts().badgeDone : countPhrase(p.got, p.goal)];
   }
 
   // Všechny věty, které appka může říct: podle nich se vyrábějí nahrávky.
@@ -95,6 +120,7 @@
         out.push(t);
       }
     }
+    var T = texts();
     Object.keys(T).forEach(function (k) {
       add(T[k]);
     });
@@ -124,7 +150,8 @@
 
   var api = {
     STORAGE_KEY: STORAGE_KEY,
-    TEXTS: T,
+    dir: dir,
+    texts: texts,
     spokenNumber: spokenNumber,
     spokenName: spokenName,
     vehicleIntro: vehicleIntro,
@@ -154,9 +181,10 @@
     });
   }
 
+  var DIR = dir(I.lang());
   if (root.fetch && root.Audio) {
     root
-      .fetch(MANIFEST)
+      .fetch(DIR + "index.json")
       .then(function (r) {
         return r.ok ? r.json() : {};
       })
@@ -212,7 +240,7 @@
   function playNext() {
     var t = queue.shift();
     if (!t) return;
-    player.src = "audio/" + have[t];
+    player.src = DIR + have[t];
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
   }

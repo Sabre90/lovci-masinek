@@ -1,8 +1,10 @@
-const CACHE = "lovci-masinek-v36";
+const CACHE = "lovci-masinek-v37";
 const ASSETS = [
   ".",
   "index.html",
   "css/style.css",
+  "js/i18n.js",
+  "js/lang/en.js",
   "js/schedule.js",
   "js/photos.js",
   "js/vehicles.js",
@@ -10,6 +12,7 @@ const ASSETS = [
   "js/pictures.js",
   "js/voice.js",
   "audio/index.json",
+  "audio/en/index.json",
   "js/nearby.js",
   "js/app.js",
   "js/notify.js",
@@ -22,6 +25,7 @@ const ASSETS = [
   "data/locations.json",
   "data/events.json",
   "data/vehicles.json",
+  "data/en.json",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -83,7 +87,7 @@ self.addEventListener("push", (event) => {
       tag: data.tag || "akce",
       icon: "icons/icon-192.png",
       badge: "icons/icon-192.png",
-      lang: "cs",
+      lang: data.lang || "cs",
       data: { url: data.url || "./" },
     })
   );

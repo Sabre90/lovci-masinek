@@ -191,36 +191,41 @@
     return places;
   }
 
-  // --- Texty pro děti ---
+  // --- Texty pro děti (česky, jiný jazyk přes js/i18n.js) ---
 
-  var WEEKDAY_AT = ["v neděli", "v pondělí", "v úterý", "ve středu", "ve čtvrtek", "v pátek", "v sobotu"];
+  var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
 
   function hhmm(d) {
     return d.getHours() + ":" + pad(d.getMinutes());
   }
 
+  function dayMonth(d, now) {
+    var s = I.dm(d.getDate(), d.getMonth());
+    return d.getFullYear() !== now.getFullYear() ? s + " " + d.getFullYear() : s;
+  }
+
   // "dnes v 10:00", "zítra v 9:30", "v sobotu v 10:00", "v sobotu 14. 6. v 10:00"
+  // (anglicky "today at 10:00", "on Saturday 14 Jun at 10:00")
   function whenText(d, now) {
     var days = Math.round((startOfDay(d) - startOfDay(now)) / 86400000);
-    var time = " v " + hhmm(d);
-    if (days === 0) return "dnes" + time;
-    if (days === 1) return "zítra" + time;
-    if (days < 7) return WEEKDAY_AT[d.getDay()] + time;
-    var date = d.getDate() + ". " + (d.getMonth() + 1) + ".";
-    if (d.getFullYear() !== now.getFullYear()) date += " " + d.getFullYear();
-    return WEEKDAY_AT[d.getDay()] + " " + date + time;
+    var v = { time: hhmm(d) };
+    if (days === 0) return I.t("dnes v {time}", v);
+    if (days === 1) return I.t("zítra v {time}", v);
+    v.day = I.weekdayAt(d.getDay());
+    if (days < 7) return I.t("{day} v {time}", v);
+    v.date = dayMonth(d, now);
+    return I.t("{day} {date} v {time}", v);
   }
 
   // Krátce do řádku seznamu: "dnes 10:00", "zítra 9:30", "so 10:00", "so 14. 6."
-  var WD_SHORT = ["ne", "po", "út", "st", "čt", "pá", "so"];
   // noTime: u orientačních časů ukážeme jen den.
   function whenShort(d, now, noTime) {
     var days = Math.round((startOfDay(d) - startOfDay(now)) / 86400000);
     var t = noTime ? "" : " " + hhmm(d);
-    if (days === 0) return "dnes" + t;
-    if (days === 1) return "zítra" + t;
-    if (days < 7) return WD_SHORT[d.getDay()] + t;
-    return WD_SHORT[d.getDay()] + " " + d.getDate() + ". " + (d.getMonth() + 1) + ".";
+    if (days === 0) return I.t("dnes") + t;
+    if (days === 1) return I.t("zítra") + t;
+    if (days < 7) return I.weekdayShort(d.getDay()) + t;
+    return I.weekdayShort(d.getDay()) + " " + I.dm(d.getDate(), d.getMonth());
   }
 
   var api = {

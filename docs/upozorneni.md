@@ -17,6 +17,7 @@ Logika vzdáleností a textů je v `js/nearby.js` (testy `node tools/test-nearby
 | `r` | vzdálenost 25 / 50 / 100 km |
 | `since` | kdy zapnuto |
 | `sent` | už oznámené akce (zapisuje jen server) |
+| `lang` | jazyk upozornění, jen když není čeština (`en`); od 13. 12. 2026, pravidla je potřeba znovu publikovat |
 
 Nic o dítěti ani o albu, žádný účet. Id záznamu je otisk adresy pro doručení, takže ho zná jen ten telefon. Z appky se nedá nic číst, jen zapsat a smazat (`firestore.rules`). Vypnutím upozornění se záznam smaže.
 

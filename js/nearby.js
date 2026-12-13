@@ -8,8 +8,8 @@
   // Poloměry, ze kterých si rodič vybírá (km). Pravidla Firestore je hlídají taky.
   var RADII = [25, 50, 100];
   var DEFAULT_RADIUS = 50;
-  var WEEKDAY_IN = ["V neděli", "V pondělí", "V úterý", "Ve středu", "Ve čtvrtek", "V pátek", "V sobotu"];
-  var WEEKDAY_SHORT = ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"];
+  // Texty česky, jiný jazyk přes js/i18n.js (server: I.withLang podle odběru).
+  var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
 
   function haversineKm(lat1, lon1, lat2, lon2) {
     var R = 6371;
@@ -82,33 +82,39 @@
   // „Dnes“, „Zítra“, „V sobotu“ (do týdne), „V sobotu 27. 12.“ (dál).
   function dayPhrase(iso, today) {
     var n = daysBetween(today, iso);
-    if (n <= 0) return "Dnes";
-    if (n === 1) return "Zítra";
-    var w = WEEKDAY_IN[weekday(iso)];
+    if (n <= 0) return I.t("Dnes");
+    if (n === 1) return I.t("Zítra");
+    var w = I.weekdayAt(weekday(iso), true);
     if (n <= 6) return w;
     var d = parse(iso);
-    return w + " " + d.getUTCDate() + ". " + (d.getUTCMonth() + 1) + ".";
+    return w + " " + I.dm(d.getUTCDate(), d.getUTCMonth());
   }
   // Dvě řádky do políčka s datem: { top: "Dnes" | "Zítra" | "so", bottom: "20. 12." }
   function dayLabel(iso, today) {
     var n = daysBetween(today, iso);
     var d = parse(iso);
     return {
-      top: n <= 0 ? "Dnes" : n === 1 ? "Zítra" : WEEKDAY_SHORT[d.getUTCDay()].toLowerCase(),
-      bottom: d.getUTCDate() + ". " + (d.getUTCMonth() + 1) + ".",
+      top: n <= 0 ? I.t("Dnes") : n === 1 ? I.t("Zítra") : I.weekdayShort(d.getUTCDay()),
+      bottom: I.dm(d.getUTCDate(), d.getUTCMonth()),
     };
   }
   function dayShort(iso) {
     var d = parse(iso);
-    return WEEKDAY_SHORT[d.getUTCDay()] + " " + d.getUTCDate() + ". " + (d.getUTCMonth() + 1) + ".";
+    return I.cap(I.weekdayShort(d.getUTCDay())) + " " + I.dm(d.getUTCDate(), d.getUTCMonth());
   }
 
   // Vzdálenost zaokrouhlená tak, aby nepředstírala přesnost (poloha
   // domova je uložená jen přibližně).
+  function kmRound(km) {
+    return km < 10 ? Math.round(km) : Math.round(km / 5) * 5;
+  }
   function kmPhrase(km) {
-    if (km < 3) return "kousek od vás";
-    var r = km < 10 ? Math.round(km) : Math.round(km / 5) * 5;
-    return r + " km od vás";
+    if (km < 3) return I.t("kousek od vás");
+    return I.t("{km} km od vás", { km: kmRound(km) });
+  }
+  // Bez „od vás“, do políčka v seznamu: „20 km“, „kousek“.
+  function kmShort(km) {
+    return km < 3 ? I.t("kousek") : kmRound(km) + " km";
   }
 
   function vehicleNames(e, vehById) {
@@ -123,7 +129,7 @@
   }
 
   function titleOf(item) {
-    return item.event.title || (item.loc ? item.loc.name : "Akce s mašinkami");
+    return I.d("events", item.event, "title") || (item.loc ? item.loc.name : I.t("Akce s mašinkami"));
   }
 
   // Jedna věta pro seznam v appce: „V sobotu: Rožnovský vánoční expres, 20 km od vás.“
@@ -139,21 +145,26 @@
       var it = items[0];
       var names = vehicleNames(it.event, vehById);
       var body = titleOf(it) + (it.loc && it.event.title ? " (" + it.loc.name + ")" : "") + ".";
-      if (names.length) body += " Pojede " + names.slice(0, 3).join(", ") + (names.length > 3 ? " a další" : "") + ".";
+      if (names.length)
+        body +=
+          " " +
+          (names.length > 3
+            ? I.t("Pojede {list} a další.", { list: names.slice(0, 3).join(", ") })
+            : I.t("Pojede {list}.", { list: names.join(", ") }));
       return {
-        title: dayPhrase(it.day, today) + " jedou mašinky " + kmPhrase(it.km),
+        title: I.t("{day} jedou mašinky {km}", { day: dayPhrase(it.day, today), km: kmPhrase(it.km) }),
         body: body,
         tag: "akce-" + it.event.id,
       };
     }
     return {
-      title: items.length + (items.length < 5 ? " akce" : " akcí") + " s mašinkami ve vašem okolí",
+      title: I.tn(items.length, "{n} akce s mašinkami ve vašem okolí", "{n} akce s mašinkami ve vašem okolí", "{n} akcí s mašinkami ve vašem okolí"),
       body: items
         .slice(0, 4)
         .map(function (it) {
-          return dayShort(it.day) + ": " + titleOf(it) + " (" + kmPhrase(it.km).replace(" od vás", "") + ")";
+          return dayShort(it.day) + ": " + titleOf(it) + " (" + kmShort(it.km) + ")";
         })
-        .join("\n") + (items.length > 4 ? "\n…a další v jízdním řádu" : ""),
+        .join("\n") + (items.length > 4 ? "\n" + I.t("…a další v jízdním řádu") : ""),
       tag: "akce-souhrn",
     };
   }
@@ -177,6 +188,7 @@
     dayPhrase: dayPhrase,
     dayLabel: dayLabel,
     kmPhrase: kmPhrase,
+    kmShort: kmShort,
     sentence: sentence,
     pushText: pushText,
     coarse: coarse,
