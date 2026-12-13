@@ -503,7 +503,7 @@
     "name": "Depo Spolku železniční nostalgie Česká Lípa",
     "code": "475.179 \"Děčínská Líza\"",
     "wheel": "různé, normální rozchod",
-    "built": "1949",
+    "built": "—",
     "operator": "Spolek železniční nostalgie Česká Lípa (ve spolupráci s Centrem historických vozidel ČD Lužná u Rakovníka)",
     "lat": 50.6875,
     "lon": 14.5389,
@@ -511,7 +511,7 @@
     "status": "byArrangement",
     "desc": "V depu u českolipského nádraží pečuje parta nadšenců o parní Děčínskou Lízu 475.179 a další stroje. Líza je teď v opravě, ale na akcích spolku se tu ukazují i hostující parní mašiny.",
     "source": "https://zdopravy.cz/do-ceske-lipy-se-vrati-slechticna-misto-odstavene-lizy-prijede-nahrada-z-vrutek-178043/",
-    "verifyNote": "Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Lokomotiva je v opravě (zdopravy.cz); rok výroby 1949 ověřit."
+    "verifyNote": "Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Lokomotiva je v opravě (zdopravy.cz)."
   },
   {
     "id": "muzeum-lokalky-rokytnice-v-orlickych-horach",
