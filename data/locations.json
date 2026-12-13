@@ -631,28 +631,6 @@
     "verifyNote": "Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice"
   },
   {
-    "id": "lokomotiva-kafemlejnek-prerov",
-    "name": "Parní lokomotiva Kafemlejnek (310.0102)",
-    "code": "řada 310.0, přezdívka \"Kafemlejnek\"/\"Nazdárek\"",
-    "wheel": "parní tendrová lokomotiva",
-    "built": "1902",
-    "operator": "statutární město Přerov (veřejný pomník)",
-    "lat": 49.4553,
-    "lon": 17.4526,
-    "rarity": "common",
-    "status": "permanent",
-    "desc": "Malá tendrovka přezdívaná Kafemlejnek dosloužila v cukrovaru, než ji přerovští v roce 2006 postavili jako pomník s historickým služebním vozem přímo do parku před nádražím.",
-    "source": "https://turistika.cz",
-    "verifyNote": "NEOVĚŘENO: dohledaný pomníkový Kafemlejnek stál v Českých Budějovicích a byl převezen do Lužné (e15.cz); přerovský pomník nepotvrzen.",
-    "hours": [
-      {
-        "time": "06:00-22:00"
-      }
-    ],
-    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
-    "hoursChecked": "2026-12-12"
-  },
-  {
     "id": "lokomotiva-bufan-krnov",
     "name": "Lokomotiva Bufan",
     "code": "řada 200.0, průmyslová parní lokomotiva ČKD",
@@ -1059,21 +1037,6 @@
         "lon": 15.34839
       }
     ]
-  },
-  {
-    "id": "dobrovicka-muzea-cukrovarnicka-lokomotiva",
-    "name": "Dobrovická muzea – cukrovarnická parní lokomotiva",
-    "code": "cukrovarnická parní lokomotiva",
-    "wheel": "průmyslová parní lokomotiva (rozchod neověřen)",
-    "built": "1950",
-    "operator": "Dobrovická muzea, o.p.s.",
-    "lat": 50.366165,
-    "lon": 14.964088,
-    "rarity": "rare",
-    "status": "seasonal",
-    "desc": "Největším exponátem dobrovického muzea cukrovarnictví je statná parní lokomotiva z 50. let, která kdysi tahala řepu a cukr po továrním areálu. Doplňuje ji i cisterna na melasu z konce 19. století.",
-    "source": "https://dobrovickamuzea.cz",
-    "verifyNote": "Souřadnice podle firmy.cz/Mapy.cz pro Muzeum cukru a lihu, Palackého nám. 2, Dobrovice (prosinec 2026). Nejde o nezávisle ověřenou polohu samotné lokomotivy v areálu — upřesnit při návštěvě. NEOVĚŘENO: web muzea ani kudyznudy.cz parní lokomotivu ani cisternu nezmiňují."
   },
   {
     "id": "muzejni-expozice-moldavske-drahy-osek",
