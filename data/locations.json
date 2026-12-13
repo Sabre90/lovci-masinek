@@ -1672,5 +1672,32 @@
         "lon": 14.7947
       }
     ]
+  },
+  {
+    "id": "valenta-rail-vyletni-rychliky",
+    "name": "Výletní rychlíky Valenta Rail (z Prahy)",
+    "code": "motorový vůz 854 „Hydra“, lokomotiva T 478.1 „Bardotka“",
+    "wheel": "normální rozchod, motorová trakce",
+    "built": "konec 60. let (Hydra jako řada 852)",
+    "operator": "Valenta Rail",
+    "lat": 50.08309,
+    "lon": 14.43598,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "desc": "Pražský dopravce Valenta Rail vypravuje několikrát do roka výletní rychlíky s historickými stroji: motorákem „Hydra“ nebo lokomotivou „Bardotka“ s červenými vagony. Chytit je jde jen v den jízdy na nádraží, odkud vyjíždějí.",
+    "source": "https://valenta-rail.cz/nostalgicke-vlaky/",
+    "stops": [
+      {
+        "name": "Praha hlavní nádraží",
+        "lat": 50.08309,
+        "lon": 14.43598
+      },
+      {
+        "name": "Beroun",
+        "lat": 49.95755,
+        "lon": 14.07793
+      }
+    ],
+    "verifyNote": "Trasy se liší podle jízdy, proto jsou zastávkami jen společná nádraží; konkrétní cíl má každá akce v events.json. Jízdy s moderní lokomotivou (např. Pražské tunely, EffiShunter 1000) se nepřidávají. Rok výroby Hydry (původně řada 852) ověřit."
   }
 ]

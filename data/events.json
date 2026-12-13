@@ -91,5 +91,16 @@
     "desc": "První vláček roku na mladějovské úzkokolejce, odjezd ve 12:00.",
     "source": "https://www.mladejov.cz/novorocni-jizda",
     "time": "12:00"
+  },
+  {
+    "id": "valenta-2027-03-06-marianske-lazne",
+    "locationId": "valenta-rail-vyletni-rychliky",
+    "date": "2027-03-06",
+    "title": "Motorákem Hydra do Mariánských Lázní",
+    "desc": "Historický motorový vůz „Hydra“ jede z Prahy přes Beroun do Mariánských Lázní a večer zpátky. Odjezd z Prahy hl. n. v 8:00.",
+    "source": "https://valenta-rail.cz/vyletni-vlaky/marianske-lazne/",
+    "time": "08:00",
+    "lat": 50.08309,
+    "lon": 14.43598
   }
 ]

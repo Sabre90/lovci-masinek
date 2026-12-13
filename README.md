@@ -27,16 +27,14 @@ Mašinku jde chytit, jen když tam opravdu je. Hlídá to `js/schedule.js` (test
 
 Chytit jde dvěma způsoby, oba platí jen na místě a ve správný čas: „Vyfotit a chytit“ nebo „Chytit bez fotky“ (pro ty, kdo nechtějí fotit, známka pak zůstane kreslená). Tlačítko s fotkou otevře foťák telefonu, fotka se zmenší (max 1024 px, JPEG) a uloží jen v telefonu do IndexedDB (`js/photos.js`). V albu pak nahradí kreslenou mašinku. Fotka se nijak nevyhodnocuje, důkaz je poloha a čas. `LM_PHOTOS.setBackend()` umožní později přidat cloud.
 
-## Kalendář akcí: čtvrtletní aktualizace
+## Kalendář akcí a nová místa: týdenní aktualizace
 
-Pořadatelé nevydávají termíny jednou za rok, ale průběžně, takže kalendář se doplňuje každé čtvrtletí (1. ledna, dubna, července a října):
+Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas přibude i nové muzeum, depo nebo výletní vlak. Proto data každý čtvrtek v 10:23 projde automatická úloha v Claude („Lovci mašinek – týdenní kalendář akcí a nová místa“):
 
-1. Projdou se zdroje: [ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/) a weby spolků z `locations.json`.
-2. Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
-3. `tools/check-data.py` musí projít a hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
-4. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje.
-
-Tohle dělá automatická čtvrtletní úloha v Claude: projde zdroje, upraví data, spustí kontrolu a sama změnu sloučí do `main`.
+1. **Akce:** projdou se zdroje ([ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/), [Valenta Rail](https://valenta-rail.cz/nostalgicke-vlaky/) a weby spolků z `locations.json`). Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
+2. **Nová místa:** úloha hledá nová železniční muzea, depa, úzkokolejky, výletní vlaky a pomníkové lokomotivy v Česku. Místo přidá jen po ověření: konkrétní stránka zdroje, která místo popisuje, souřadnice (u tratí zastávky z CIS JŘ GTFS), stav a vzácnost podle pravidel výše, otevírací doba s `hoursSource`, pokud ji zdroj uvádí. Co nejde ověřit, se nepřidá, jen se zmíní ve shrnutí. Stejně tak se smaže místo, které prokazatelně skončilo.
+3. `tools/check-data.py` a `node tools/test-schedule.js` musí projít. Kontrola hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
+4. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Když se týden nic nezměnilo, nic se necommituje.
 
 ## Instalace do telefonu
 
@@ -69,7 +67,7 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 - `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
-- `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
+- `data/locations.json` – 74 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim
