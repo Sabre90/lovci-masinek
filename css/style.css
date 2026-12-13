@@ -467,6 +467,70 @@ details.nerd dd { margin: 0; }
 .vtile-side .btn-mini { width: 100%; }
 #vSearchResults:not(:empty) { margin-top: 2px; }
 
+/* ---------- Sady a odznaky ---------- */
+/* Medaile: tečky kolem dokola (jedna za mašinku), uprostřed kreslená
+   mašinka. Hotová medaile dostane barvu sady a stužky. */
+.tone-steam { --t: var(--steam); }
+.tone-diesel { --t: var(--diesel); }
+.tone-electric { --t: var(--electric); }
+.tone-museum { --t: var(--museum); }
+.tone-gold { --t: var(--mustard); }
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.badge { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; padding: 2px; border-radius: 10px; }
+.medal { position: relative; width: 100%; max-width: 112px; aspect-ratio: 1; }
+.medal.big { max-width: 168px; margin: 0 auto; }
+.medal-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.medal-ring .band { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.medal-ring .disc { fill: #f6ead2; stroke: var(--ink); stroke-width: 2.5; }
+.medal-ring .pip { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.medal-ring .pip.on { fill: var(--t); }
+.medal-ring .arc-bg { fill: none; stroke: var(--rule); stroke-width: 7; }
+.medal-ring .arc-on { fill: none; stroke: var(--t); stroke-width: 7; }
+.medal-ring .ribbon { fill: var(--t); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.medal.done .band { fill: var(--t); }
+.medal.done .pip { fill: #fffaf0; stroke: #22232e; }
+.medal.done .pip.on { fill: #fffaf0; }
+.medal.done .arc-on { stroke: #fffaf0; }
+.medal-face { position: absolute; left: 22%; right: 22%; top: 30%; bottom: 30%; display: grid; place-items: center; }
+.medal-face svg { width: 100%; height: auto; display: block; }
+.medal-face { --k: var(--museum); }
+.medal:not(.done) .medal-face svg { filter: grayscale(1); opacity: 0.35; }
+.medal-face .badge-star { width: 70%; margin: 0 auto; fill: var(--mustard); stroke: #22232e; stroke-width: 1.6; stroke-linejoin: round; }
+.medal-goal {
+  position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%);
+  min-width: 26px; padding: 0 5px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--card); color: var(--ink);
+  font-family: var(--display); font-size: 0.85rem; line-height: 1.25;
+}
+.medal.big .medal-goal { font-size: 1.15rem; min-width: 36px; }
+.medal.done .medal-goal { background: #fffaf0; color: #22232e; border-color: #22232e; }
+.badge-count { font-family: var(--display); font-size: 1.1rem; line-height: 1.1; margin-top: 4px; }
+.badge-count small { font-size: 0.8rem; color: var(--ink-soft); }
+.badge-count.big { font-size: 1.8rem; margin-top: 2px; }
+.badge-count.big small { font-size: 1.1rem; }
+.badge-name { font-size: 0.72rem; font-weight: 800; line-height: 1.15; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.badge.done .badge-name { color: var(--ink); }
+.set-head-big { text-align: center; margin-bottom: 14px; }
+.set-head-big .sheet-title { margin-top: 10px; }
+.set-sub { margin: 2px 0 0; color: var(--ink-soft); font-weight: 700; }
+.set-done { margin: 6px 0 0; font-family: var(--display); font-size: 1.15rem; color: var(--red); }
+
+.badge-fx { position: fixed; inset: 0; z-index: 61; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+.badge-fx.play { animation: badgefade 2.6s ease forwards; }
+@keyframes badgefade { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+.badge-fx-card {
+  width: 230px; padding: 20px 16px 16px; text-align: center;
+  background: var(--card); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink);
+  transform: scale(0.4) rotate(-8deg);
+}
+.badge-fx.play .badge-fx-card { animation: medalpop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
+@keyframes medalpop { to { transform: scale(1) rotate(0); } }
+.badge-fx-title { margin-top: 10px; font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--red); text-transform: uppercase; }
+.badge-fx-name { margin-top: 4px; font-weight: 800; }
+.set-sheet { padding-top: 18px; }
+.set-sheet > .sheet-title:first-child { margin-right: 52px; }
+.set-sheet .btn-back { margin-right: 52px; }
 /* ---------- Hlas (js/voice.js) ---------- */
 .set-help { margin: 10px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
 .btn-say {
