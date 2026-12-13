@@ -86,4 +86,51 @@ const real = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/vehicles.j
 const realLocs = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, "../data/locations.json"), "utf8")).map((l) => [l.id, l]));
 t("skutečná data: vzácnost pro všechny", () => real.forEach((v) => assert.ok(V.RANK[V.rarity(v, realLocs)], v.id)));
 
+
+t("řada z čísla", () => {
+  assert.equal(V.series({ number: "477.043" }), "477");
+  assert.equal(V.series({ number: "T 435.0058" }), "T 435");
+  assert.equal(V.series({ number: "M 131.1302" }), "M 131");
+  assert.equal(V.series({ number: "T 211.0 (VTM Lešany)" }), "T 211");
+  assert.equal(V.series({ number: "354.7152" }), "354");
+  assert.equal(V.series({ number: "Adolf" }), null);
+  assert.equal(V.series({ number: "Krauss 1518" }), null);
+  assert.equal(V.series({ number: "BN 60 H" }), null);
+  assert.equal(V.series({ number: "I.103" }), null);
+});
+t("první z řady", () => {
+  const vs = [
+    { id: "a", number: "498.022" },
+    { id: "b", number: "498.112" },
+    { id: "c", number: "Adolf" },
+  ];
+  assert.equal(V.newSeries(vs[0], {}, vs), "498");
+  assert.equal(V.newSeries(vs[1], { "v:a": "2026-01-01" }, vs), null);
+  assert.equal(V.newSeries(vs[2], {}, vs), null);
+  assert.deepEqual(V.seriesCount({ "v:a": "x" }, vs), { got: 1, total: 1 });
+});
+t("deník výletů po dnech", () => {
+  const vs = [
+    { id: "a", number: "1.1", places: ["muzeum"] },
+    { id: "b", number: "2.1", places: ["depo", "muzeum"] },
+    { id: "c", number: "3.1", places: [] },
+  ];
+  const album = {
+    "v:a": new Date(2026, 4, 1, 11).toISOString(),
+    "v:b": new Date(2026, 4, 1, 10).toISOString(),
+    muzeum: new Date(2026, 4, 1, 12).toISOString(),
+    "v:c": new Date(2026, 5, 2, 9).toISOString(),
+  };
+  const d = V.diary(album, vs, ["muzeum", "depo"]);
+  assert.equal(d.length, 2);
+  assert.equal(d[0].day, "2026-06-02");
+  assert.deepEqual(d[0].vehicles, ["c"]);
+  assert.deepEqual(d[0].places, []);
+  assert.equal(d[1].day, "2026-05-01");
+  assert.deepEqual(d[1].vehicles, ["b", "a"]);
+  assert.deepEqual(d[1].places, ["muzeum"]);
+  const d2 = V.diary({ "v:b": album["v:b"] }, vs, ["muzeum", "depo"]);
+  assert.deepEqual(d2[0].places, ["depo"]);
+});
+
 console.log("Lokomotivy: " + n + " testů prošlo");

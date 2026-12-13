@@ -21,6 +21,14 @@ Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Pap
 - **Hlas pro děti, které neumí číst** (`js/voice.js`): appka mluví jen po klepnutí na reproduktor u nadpisu detailu mašinky, místa nebo odznaku (nikdy sama): řekne jméno a co se děje („Papoušek. Parní lokomotiva.“ + „Můžeš ji chytit!“). Pouští nahrávky neuronového hlasu Azure `cs-CZ-Grant:MAI-Voice-2.1` (vybral Tomas z ukázek, `tools/voice-samples.mjs` + ručně spouštěný workflow „Ukázky hlasů“) z `audio/` (`audio/index.json` = text → soubor). Vyrábí je `tools/make-audio.mjs` ve workflow „Nahrávky hlasu“ po každé změně dat a ukládá rovnou do main; potřebuje GitHub Secrets `AZURE_SPEECH_KEY` a `AZURE_SPEECH_REGION` (bezplatná úroveň F0 stačí, ~7 000 znaků). Chybí-li nahrávka některé věty, reproduktor se neukáže. Vypnutí: Nastavení > Hlas > Mlčet (klíč `vindobona_voice`).
 - Testy: `node tools/test-vehicles.js`, `node tools/test-pictures.js`, `node tools/test-voice.js`, `node tools/test-sets.js`, `node tools/test-i18n.js`.
 
+## Nápady převzaté od podobných appek (od 13. 12. 2026)
+
+Průzkum trhu nenašel appku, která dělá totéž, ale tři nápady od příbuzných appek appka zvládne sama, bez spolupráce s muzei:
+
+- **První mašinka nové řady** (podle „first of class“ v LocoSnap a „prvního pozorování druhu“ v Seek): když dítě chytí první mašinku řady (477, T 435, M 131…), razítko „Uloveno!“ dostane pásku „Nová řada 477“. V albu je počítadlo „Řady mašinek v albu: X z Y“. Řada se bere z čísla (`series` v `js/vehicles.js`), mašinky bez řadového čísla (Adolf, Krauss 1518) se nepočítají.
+- **Deník výletů** (podle deníku návštěv v Ekimemo a sbírky zážitků v Placerionu): v albu jsou úlovky seskupené po dnech, s místem a kreslenými mašinkami. Nic se neukládá navíc, plyne z dat úlovků (`diary` v `js/vehicles.js`).
+- **Tisk alba** (podle exportu alba do PDF v TrainKeeperu a papírových pasů s razítky): tlačítko „Vytisknout album“ připraví tiskovou stránku se známkami (s fotkou, když je) a deníkem výletů. Rodič ji vytiskne, nebo uloží jako PDF.
+
 ## Jazyky: čeština a angličtina (od 13. 12. 2026)
 
 Appka umí česky a anglicky. Jazyk se volí v Nastavení > Jazyk (Čeština / English, klíč `vindobona_lang`). Dokud si ho nikdo nevybere, platí jazyk podle telefonu: čeština pro každého, kdo má mezi jazyky telefonu češtinu nebo slovenštinu, ostatním angličtina. Po změně se appka načte znovu.

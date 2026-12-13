@@ -333,6 +333,11 @@ details.nerd dd { margin: 0; }
 @keyframes thump { to { transform: rotate(-12deg) scale(1); opacity: 1; } }
 .rubber-big { font-family: var(--display); font-size: 3rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; }
 .rubber-small { font-weight: 800; letter-spacing: 0.1em; margin-top: 4px; }
+.rubber-series {
+  margin-top: 8px; padding: 3px 10px; background: var(--red); color: #fffaf0;
+  font-family: var(--display); font-size: 1.15rem; letter-spacing: 0.04em; border-radius: 4px;
+}
+.rubber-series[hidden] { display: none; }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 70;
@@ -664,3 +669,43 @@ details.nerd dd { margin: 0; }
 .lg-route svg { display: block; width: 100%; height: 100%; }
 .lg-route .a { stroke: var(--ink); }
 .lg-route .b { stroke: var(--paper); }
+
+/* ---------- Řady a deník výletů ---------- */
+.series-line { margin: -8px 0 14px; color: var(--ink-soft); font-weight: 700; font-size: 0.9rem; text-align: center; }
+.trips { display: grid; gap: 12px; }
+.trip {
+  background: var(--card); border: 2.5px solid var(--ink); border-radius: 10px;
+  padding: 10px 12px; box-shadow: 3px 3px 0 var(--ink);
+  border-left: 8px solid var(--mustard);
+}
+.trip-date { font-family: var(--display); font-size: 1.05rem; }
+.trip-places { margin-top: 2px; font-weight: 700; color: var(--ink-soft); font-size: 0.9rem; }
+.trip-place { cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.trip-vs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.trip-v { width: 72px; cursor: pointer; text-align: center; }
+.trip-pic { border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); aspect-ratio: 4 / 3; padding: 2px; }
+.trip-pic svg { width: 100%; height: 100%; display: block; }
+.trip-num { font-size: 0.72rem; font-weight: 800; margin-top: 2px; line-height: 1.15; word-break: break-word; }
+.trip-sum { margin-top: 6px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.print-btn { margin-top: 18px; }
+
+/* ---------- Tisk alba ---------- */
+#printArea { display: none; }
+@media print {
+  body > *:not(#printArea) { display: none !important; }
+  body { background: #fff !important; }
+  #printArea { display: block; color: #22232e; font-family: var(--text); }
+  .pa-head { text-align: center; border: 3px double #22232e; padding: 10px; margin-bottom: 14px; }
+  .pa-title { font-family: var(--display); font-size: 28pt; }
+  .pa-title.small { font-size: 18pt; margin: 18px 0 8px; }
+  .pa-sub, .pa-count { font-weight: 700; font-size: 11pt; }
+  .pa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pa-stamp {
+    border: 2px dashed #22232e; padding: 6px; text-align: center; break-inside: avoid;
+  }
+  .pa-pic { aspect-ratio: 4 / 3; border: 1.5px solid #22232e; overflow: hidden; }
+  .pa-pic svg, .pa-photo { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .pa-name { font-family: var(--display); font-size: 12pt; margin-top: 4px; }
+  .pa-num, .pa-date { font-size: 9pt; }
+  .pa-trip { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid #999; font-size: 10pt; }
+}
