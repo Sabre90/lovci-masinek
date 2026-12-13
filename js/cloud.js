@@ -138,9 +138,9 @@ function render() {
 }
 
 function goToAccount() {
-  const tab = document.querySelector('nav.tabbar button[data-tab="about"]');
+  const tab = document.querySelector('nav.tabbar button[data-tab="settings"]');
   if (tab) tab.click();
-  window.setTimeout(() => area.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  window.setTimeout(() => (document.getElementById("setAccount") || area).scrollIntoView({ behavior: "smooth", block: "start" }), 50);
 }
 
 function bind() {
