@@ -1,0 +1,47 @@
+name: Nahrávky hlasu
+# Po každé změně dat namluví chybějící věty hlasem Azure (tools/make-audio.mjs)
+# a nahrávky rovnou uloží do main. Klíč: Settings > Secrets and variables >
+# Actions > AZURE_SPEECH_KEY a AZURE_SPEECH_REGION (např. westeurope).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "js/voice.js"
+      - "js/sets.js"
+      - "tools/make-audio.mjs"
+      - ".github/workflows/nahravky.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nahravky
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout neumí repozitáře se SHA-256 objekty, proto ruční checkout.
+      - name: Checkout main (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=20 origin main
+          git checkout -q -B main FETCH_HEAD
+      - name: Namluvit chybějící věty
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: node tools/make-audio.mjs
+      - name: Uložit do main
+        run: |
+          git add -A audio
+          if git diff --cached --quiet; then echo "Beze změny."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Nahrávky hlasu: $(git diff --cached --name-only -- 'audio/*.mp3' | wc -l) souborů"
+          for i in 1 2 3; do
+            git push -q origin main && exit 0
+            git fetch -q --depth=20 origin main && git rebase -q FETCH_HEAD || exit 1
+          done
+          exit 1

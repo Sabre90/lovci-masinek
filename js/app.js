@@ -1418,7 +1418,7 @@
 
   // Tlačítko s reproduktorem u nadpisu: řekne to znovu. Jen když telefon česky mluví.
   function sayBtnHTML() {
-    if (!Voice || !Voice.canSpeak()) return "";
+    if (!Voice || !Voice.canSay(activePhrases())) return "";
     return (
       ' <button type="button" class="btn-say" id="sayBtn" aria-label="Přečíst nahlas">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' +
@@ -1426,26 +1426,25 @@
     );
   }
 
-  function activePhrase() {
-    if (!active || !Voice) return "";
+  // Věty pro otevřený detail, každá je jedna nahrávka (js/voice.js).
+  function activePhrases() {
+    if (!active || !Voice) return [];
     if (active.type === "vehicle") {
       var v = VEH_BY_ID[active.id];
-      if (!v) return "";
-      return Voice.vehiclePhrase(v, caught[V.key(v)] ? "caught" : canCatchVehicle() ? "ready" : "");
+      if (!v) return [];
+      return Voice.vehiclePhrases(v, caught[V.key(v)] ? "caught" : canCatchVehicle() ? "ready" : "");
     }
-    if (active.type === "badges") return "Odznaky. Za každou celou sadu dostaneš odznak.";
+    if (active.type === "badges") return Voice.badgesPhrases();
     if (active.type === "set") {
       var set = setById(active.id);
-      if (!set) return "";
-      var sp = setProgress(set);
-      return "Odznak " + set.title + ". " + (sp.done ? "Hotovo, odznak je tvůj!" : "Máš " + sp.got + " z " + sp.goal + ".");
+      return set ? Voice.setPhrases(set, setProgress(set)) : [];
     }
     var loc = LOC_BY_ID[active.id];
-    return loc ? Voice.placePhrase(loc, canCatch(loc)) : "";
+    return loc ? Voice.placePhrases(loc, canCatch(loc)) : [];
   }
 
   function speakActive() {
-    if (Voice) Voice.say(activePhrase());
+    if (Voice) Voice.say(activePhrases());
   }
 
   function renderSheet() {
@@ -1547,7 +1546,7 @@
   function closeSheet() {
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
-    if (active && Voice && Voice.supported) window.speechSynthesis.cancel();
+    if (Voice) Voice.stop();
     active = null;
     sheetBack = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1779,11 +1778,9 @@
       });
       var st = Voice.status();
       help.textContent =
-        st === "unsupported"
-          ? "Tenhle prohlížeč neumí mluvit. Zkuste appku otevřít v Safari nebo Chromu."
-          : st === "none"
-          ? "Telefon zatím nemá český hlas, appka proto mlčí. Na iPhonu ho přidáte v Nastavení > Zpřístupnění > Mluvený obsah > Hlasy > Čeština, na Androidu v nastavení Převod textu na řeč (stáhnout češtinu). Pak appku zavřete a znovu otevřete."
-          : "Po klepnutí na reproduktor u nadpisu appka řekne, jak se mašinka jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Hlas je přímo v telefonu, nic se nikam neposílá.";
+        st === "none"
+          ? "Nahrávky se ještě připravují. Až budou hotové, objeví se u nadpisů reproduktor."
+          : "Klepněte na reproduktor u nadpisu mašinky, místa nebo odznaku a appka řekne, jak se jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Sama od sebe nemluví.";
       help.hidden = false;
     }
     wrap.querySelectorAll("button").forEach(function (b) {
