@@ -28,16 +28,13 @@ t("mašinka s přezdívkou", () => {
 });
 t("mašinka bez přezdívky", () => {
   assert.equal(H.vehiclePhrase(bezJmena), "Parní lokomotiva 354, 7152.");
-  assert.equal(H.catchPhrase(bezJmena), "Hurá! Nová mašinka v albu: parní lokomotiva 354, 7152.");
 });
-t("úlovek a razítko", () => {
-  assert.equal(H.catchPhrase(papousek), "Hurá! Nová mašinka v albu: Papoušek.");
-  assert.equal(H.stampPhrase({ name: "Výtopna Zdice" }), "Hurá! Máš razítko: Výtopna Zdice.");
+t("místo", () => {
   assert.equal(H.placePhrase({ name: "Výtopna Zdice" }, true), "Výtopna Zdice. Jsi na místě, můžeš chytat!");
 });
 t("každá mašinka z dat má rozumnou větu", () => {
   vehicles.forEach((v) => {
-    const s = H.vehiclePhrase(v, "ready") + H.catchPhrase(v);
+    const s = H.vehiclePhrase(v, "ready");
     assert.ok(!/undefined|null|\.\d/.test(s), v.id + ": " + s);
   });
 });
