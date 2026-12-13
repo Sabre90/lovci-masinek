@@ -1,0 +1,131 @@
+name: Android balíček (Google Play)
+# Sestaví appku pro Google Play (Trusted Web Activity z android/) a vyzkouší
+# ji v emulátoru Androidu. Výsledek je v Actions → tento běh → Artifacts:
+#   lovci-masinek-aab  soubor .aab k nahrání do Google Play Console
+#   lovci-masinek-apk  .apk k vyzkoušení v telefonu
+#   emulator           snímek obrazovky a výpis z emulátoru
+# Podepisuje klíčem z tajemství ANDROID_UPLOAD_KEYSTORE (base64 souboru .jks)
+# a ANDROID_UPLOAD_KEYSTORE_PASSWORD. Bez nich podepíše dočasným klíčem jen
+# na zkoušku a takový .aab do Google Play nepatří. Postup: docs/google-play.md.
+on:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode (každé nahrání do Google Play musí mít vyšší číslo)"
+        required: false
+        default: ""
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
+    steps:
+      # actions/checkout neumí repozitáře se SHA-256 objekty, proto ruční checkout.
+      - name: Checkout (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Klíč pro podpis
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/upload.jks"
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$KS"
+            echo "LM_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "signed=upload" >> "$GITHUB_OUTPUT"
+            echo "Podepisuji klíčem pro nahrávání z tajemství."
+          else
+            PW="$(openssl rand -hex 16)"
+            echo "::add-mask::$PW"
+            keytool -genkeypair -keystore "$KS" -storepass "$PW" -keypass "$PW" -alias upload \
+              -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Lovci masinek test" >/dev/null
+            echo "LM_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "signed=test" >> "$GITHUB_OUTPUT"
+            echo "::warning::Tajemství ANDROID_UPLOAD_KEYSTORE chybí, podepsáno dočasným klíčem jen na zkoušku (do Google Play nenahrávat)."
+          fi
+          echo "LM_KEYSTORE=$KS" >> "$GITHUB_ENV"
+          echo "LM_VERSION_CODE=${{ inputs.version_code || github.run_number }}" >> "$GITHUB_ENV"
+      - name: Sestavit .aab a .apk
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -q bundleRelease assembleRelease
+          ls -l app/build/outputs/bundle/release app/build/outputs/apk/release
+      - name: Kontrola balíčku
+        working-directory: android
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK=app/build/outputs/apk/release/app-release.apk
+          "$BT/apksigner" verify --print-certs "$APK" | tee certs.txt
+          "$BT/aapt2" dump badging "$APK" | tee badging.txt | head -5
+          grep -q "package: name='io.github.sabre90.lovcimasinek'" badging.txt
+          grep -q "targetSdkVersion:'3[5-9]'" badging.txt
+          # Žádná oprávnění k poloze ani reklamnímu id (zásady pro dětské appky).
+          if grep -E "ACCESS_(FINE|COARSE)_LOCATION|AD_ID" badging.txt; then echo "Nečekané oprávnění"; exit 1; fi
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tail -1
+          SHA="$(keytool -printcert -jarfile "$APK" | awk '/SHA256:/{print $2; exit}')"
+          echo "### Otisk klíče (SHA-256) pro assetlinks.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$SHA\` (${{ steps.key.outputs.signed == 'upload' && 'klíč pro nahrávání' || 'dočasný zkušební klíč' }})" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lovci-masinek-aab${{ steps.key.outputs.signed == 'test' && '-jen-na-zkousku' || '' }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lovci-masinek-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lovci-masinek-apk
+      - name: KVM pro emulátor
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Spustit v emulátoru
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: playstore
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r app-release.apk
+            adb shell am set-debug-app --persistent com.android.chrome
+            adb shell 'echo "_ --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+            adb shell am start -W -n io.github.sabre90.lovcimasinek/.LauncherActivity
+            sleep 40
+            adb shell dumpsys activity activities | grep -m3 -E "ResumedActivity|topResumedActivity" | tee resumed.txt
+            adb shell uiautomator dump /sdcard/ui.xml && adb pull /sdcard/ui.xml ui.xml
+            adb exec-out screencap -p > screen.png
+            grep -o 'text="[^"]*"' ui.xml | head -40
+            grep -q -E 'Lovci mašinek|Engine Hunters|Lovit|Hunt' ui.xml && echo "Appka se načetla."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator
+          path: |
+            screen.png
+            ui.xml
+            resumed.txt
