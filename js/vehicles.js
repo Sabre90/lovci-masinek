@@ -93,6 +93,100 @@
     return { album: out, added: added };
   }
 
+  // Řada mašinky z čísla: "477.043" → "477", "T 435.0058" → "T 435",
+  // "M 131.1302" → "M 131". Mašinky bez řadového čísla ("Adolf",
+  // "Krauss 1518", "BN 60 H") řadu nemají (null).
+  function series(v) {
+    var m = /^((?:[A-Z]{1,2} )?\d{2,3})\.\d/.exec((v && v.number) || "");
+    return m ? m[1] : null;
+  }
+
+  // Je mašinka první chycená ze své řady? (`caught` je album bez ní.)
+  // Vrací řadu, nebo null. Inspirace: „first of class“ v LocoSnap a
+  // „první pozorování druhu“ v Seek.
+  function newSeries(v, caught, vehicles) {
+    var s = series(v);
+    if (!s) return null;
+    var had = vehicles.some(function (o) {
+      return o.id !== v.id && caught[key(o)] && series(o) === s;
+    });
+    return had ? null : s;
+  }
+
+  // Kolik řad má dítě v albu a kolik jich v datech je.
+  function seriesCount(caught, vehicles) {
+    var all = {};
+    var got = {};
+    vehicles.forEach(function (v) {
+      var s = series(v);
+      if (!s) return;
+      all[s] = true;
+      if (caught[key(v)]) got[s] = true;
+    });
+    return { got: Object.keys(got).length, total: Object.keys(all).length };
+  }
+
+  // Den úlovku v místním čase (YYYY-MM-DD).
+  function localDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return null;
+    var p = function (n) {
+      return (n < 10 ? "0" : "") + n;
+    };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  // Deník výletů: úlovky seskupené po dnech, nejnovější nahoře. Nic se
+  // neukládá, plyne z dat úlovků v albu. Každý den má `day`, `vehicles`
+  // (id mašinek v pořadí chycení) a `places` (id míst: orazítkovaná ten
+  // den, jinak domov chycené mašinky). Inspirace: deník návštěv v Ekimemo
+  // a sbírka zážitků v Placerionu.
+  function diary(caught, vehicles, locIds) {
+    var byId = {};
+    vehicles.forEach(function (v) {
+      byId[v.id] = v;
+    });
+    var days = {};
+    function day(d) {
+      if (!days[d]) days[d] = { day: d, vehicles: [], places: [], _t: [] };
+      return days[d];
+    }
+    Object.keys(caught).forEach(function (k) {
+      var d = localDay(caught[k]);
+      if (!d) return;
+      if (isVehicleKey(k)) {
+        var v = byId[idFromKey(k)];
+        if (v) day(d)._t.push({ id: v.id, at: caught[k] });
+      } else if (locIds.indexOf(k) >= 0) {
+        day(d).places.push(k);
+      }
+    });
+    return Object.keys(days)
+      .sort()
+      .reverse()
+      .map(function (d) {
+        var e = days[d];
+        e._t.sort(function (a, b) {
+          return a.at < b.at ? -1 : a.at > b.at ? 1 : 0;
+        });
+        e.vehicles = e._t.map(function (x) {
+          return x.id;
+        });
+        e.vehicles.forEach(function (id) {
+          var ps = (byId[id].places || []).filter(function (p) {
+            return locIds.indexOf(p) >= 0;
+          });
+          if (!ps.length) return;
+          var stamped = ps.filter(function (p) {
+            return e.places.indexOf(p) >= 0;
+          });
+          if (!stamped.length && e.places.indexOf(ps[0]) < 0) e.places.push(ps[0]);
+        });
+        delete e._t;
+        return e;
+      });
+  }
+
   var api = {
     PREFIX: PREFIX,
     KINDS: KINDS,
@@ -107,6 +201,11 @@
     forEvent: forEvent,
     search: search,
     migrate: migrate,
+    series: series,
+    newSeries: newSeries,
+    seriesCount: seriesCount,
+    localDay: localDay,
+    diary: diary,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LM_VEHICLES = api;

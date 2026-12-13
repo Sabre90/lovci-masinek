@@ -591,6 +591,10 @@
           .join("")
       )
     );
+    var sc = V.seriesCount(caught, VEHICLES);
+    area.appendChild(
+      el("p", "series-line", t("Řady mašinek v albu: {n} z {total}", { n: sc.got, total: sc.total }))
+    );
     if (!vehicleCount()) {
       area.appendChild(el("p", "empty", t("Album je zatím prázdné. První mašinka čeká na tvůj výlet!")));
     }
@@ -642,6 +646,14 @@
     var visited = LOCATIONS.filter(function (l) {
       return caught[l.id];
     });
+    renderDiary(area);
+    if (vehicleCount() || visited.length) {
+      var pb = el("button", "btn-plain print-btn", t("Vytisknout album"));
+      pb.type = "button";
+      pb.addEventListener("click", printAlbum);
+      area.appendChild(pb);
+      area.appendChild(el("p", "catch-help left", t("Vytiskne známky a deník výletů na papír, nebo je uloží jako PDF.")));
+    }
     area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: LOCATIONS.length }) + "</small>"));
     if (!visited.length) {
       area.appendChild(el("p", "catch-help left", t("Na každém místě si můžeš orazítkovat návštěvu.")));
@@ -670,6 +682,207 @@
     area.appendChild(pgrid);
     pgrid.querySelectorAll("[data-place-photo]").forEach(function (box) {
       showPhotoIn(box, [box.getAttribute("data-place-photo")]);
+    });
+  }
+
+  // ---------- Deník výletů ----------
+  // Úlovky po dnech: datum, místa a kreslené mašinky chycené ten den.
+  // Nic se neukládá navíc, plyne z dat úlovků (V.diary).
+
+  var DIARY_SHOW = 5; // kolik výletů je vidět hned, zbytek po rozbalení
+
+  function diaryEntries() {
+    return V.diary(
+      caught,
+      VEHICLES,
+      LOCATIONS.map(function (l) {
+        return l.id;
+      })
+    );
+  }
+
+  function dayText(day) {
+    var p = day.split("-");
+    var s = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(I.locale(), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function diaryEntryHTML(e) {
+    var places = e.places
+      .map(function (id) {
+        var l = LOC_BY_ID[id];
+        return l ? '<span class="trip-place" data-loc="' + l.id + '">' + l.name + "</span>" : "";
+      })
+      .join(", ");
+    var vs = e.vehicles
+      .map(function (id) {
+        var v = VEH_BY_ID[id];
+        return (
+          '<div class="trip-v" data-vehicle="' +
+          v.id +
+          '"><div class="trip-pic" aria-hidden="true">' +
+          Pictures.svg(v) +
+          '</div><div class="trip-num">' +
+          (v.nickname || v.number) +
+          "</div></div>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="trip-date">' +
+      dayText(e.day) +
+      "</div>" +
+      (places ? '<div class="trip-places">' + places + "</div>" : "") +
+      (vs ? '<div class="trip-vs">' + vs + "</div>" : "") +
+      '<div class="trip-sum">' +
+      (e.vehicles.length ? tn(e.vehicles.length, "{n} nová mašinka", "{n} nové mašinky", "{n} nových mašinek") : t("Razítko místa")) +
+      "</div>"
+    );
+  }
+
+  function renderDiary(area) {
+    var entries = diaryEntries();
+    if (!entries.length) return;
+    area.appendChild(el("h3", "small-title", t("Deník výletů") + ' <small class="muted">' + tn(entries.length, "{n} výlet", "{n} výlety", "{n} výletů") + "</small>"));
+    var list = el("div", "trips");
+    function fill(n) {
+      list.innerHTML = "";
+      entries.slice(0, n).forEach(function (e) {
+        list.appendChild(el("div", "trip", diaryEntryHTML(e)));
+      });
+      list.querySelectorAll("[data-vehicle]").forEach(function (b) {
+        bindActivate(b, function () {
+          openVehicle(b.getAttribute("data-vehicle"));
+        });
+      });
+      list.querySelectorAll("[data-loc]").forEach(function (b) {
+        bindActivate(b, function () {
+          openSheet(b.getAttribute("data-loc"));
+        });
+      });
+    }
+    fill(DIARY_SHOW);
+    area.appendChild(list);
+    if (entries.length > DIARY_SHOW) {
+      var more = el("button", "btn-plain", t("Ukázat všechny výlety"));
+      more.type = "button";
+      more.addEventListener("click", function () {
+        fill(entries.length);
+        more.remove();
+      });
+      area.appendChild(more);
+    }
+  }
+
+  // ---------- Tisk alba ----------
+  // Papírové album: známky (s fotkou, když je) a deník výletů. Rodič ho
+  // vytiskne nebo uloží jako PDF přes tiskový dialog prohlížeče.
+
+  function printAlbum() {
+    var box = document.getElementById("printArea");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "printArea";
+      document.body.appendChild(box);
+    }
+    var got = VEHICLES.filter(function (v) {
+      return caught[V.key(v)];
+    });
+    got.sort(function (a, b) {
+      return caught[V.key(a)] < caught[V.key(b)] ? -1 : 1;
+    });
+    var sc = V.seriesCount(caught, VEHICLES);
+    var html =
+      '<div class="pa-head"><div class="pa-title">' +
+      t("Moje album") +
+      '</div><div class="pa-sub">' +
+      t("Lovci mašinek") +
+      " · " +
+      new Date().toLocaleDateString(I.locale()) +
+      '</div><div class="pa-count">' +
+      t("{n} z {total}", { n: got.length, total: VEHICLES.length }) +
+      " · " +
+      t("Řady mašinek v albu: {n} z {total}", { n: sc.got, total: sc.total }) +
+      "</div></div>" +
+      '<div class="pa-grid">' +
+      got
+        .map(function (v) {
+          return (
+            '<div class="pa-stamp"><div class="pa-pic" data-print-photo="' +
+            v.id +
+            '">' +
+            Pictures.svg(v) +
+            '</div><div class="pa-name">' +
+            (v.nickname || v.number) +
+            "</div>" +
+            (v.nickname ? '<div class="pa-num">' + v.number + "</div>" : "") +
+            '<div class="pa-date">' +
+            dateText(caught[V.key(v)]) +
+            "</div></div>"
+          );
+        })
+        .join("") +
+      "</div>";
+    var entries = diaryEntries();
+    if (entries.length) {
+      html +=
+        '<div class="pa-diary"><div class="pa-title small">' +
+        t("Deník výletů") +
+        "</div>" +
+        entries
+          .map(function (e) {
+            return (
+              '<div class="pa-trip"><strong>' +
+              dayText(e.day) +
+              "</strong>" +
+              (e.places.length
+                ? " · " +
+                  e.places
+                    .map(function (id) {
+                      return LOC_BY_ID[id] ? LOC_BY_ID[id].name : "";
+                    })
+                    .join(", ")
+                : "") +
+              (e.vehicles.length
+                ? "<br>" +
+                  e.vehicles
+                    .map(function (id) {
+                      return V.label(VEH_BY_ID[id]);
+                    })
+                    .join(", ")
+                : "") +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+    box.innerHTML = html;
+    // Fotky úlovků nahradí kresby; tisk počká, až se načtou.
+    var waits = [];
+    box.querySelectorAll("[data-print-photo]").forEach(function (pic) {
+      var keys = photoKeysFor(VEH_BY_ID[pic.getAttribute("data-print-photo")]);
+      if (!window.LM_PHOTOS || !keys.length) return;
+      waits.push(
+        (function tryKey(i) {
+          if (i >= keys.length) return Promise.resolve();
+          return window.LM_PHOTOS.url(keys[i]).then(function (u) {
+            if (!u) return tryKey(i + 1);
+            return new Promise(function (res) {
+              var img = new Image();
+              img.onload = img.onerror = res;
+              img.className = "pa-photo";
+              img.alt = "";
+              img.src = u;
+              pic.innerHTML = "";
+              pic.appendChild(img);
+            });
+          });
+        })(0).catch(function () {})
+      );
+    });
+    Promise.all(waits).then(function () {
+      window.print();
     });
   }
 
@@ -1561,9 +1774,16 @@
     }, 2400);
   }
 
-  function playCatchFx() {
+  // `series` = řada, ze které je to první chycená mašinka (pak razítko
+  // dostane navíc pásku „Nová řada 477“), jinak null.
+  function playCatchFx(series) {
     var fx = document.getElementById("stampFx");
     document.getElementById("stampDate").textContent = new Date().toLocaleDateString(I.locale());
+    var ser = document.getElementById("stampSeries");
+    if (ser) {
+      ser.textContent = series ? t("Nová řada {series}", { series: series }) : "";
+      ser.hidden = !series;
+    }
     fx.classList.remove("play");
     void fx.offsetWidth;
     fx.classList.add("play");
@@ -1612,12 +1832,14 @@
 
   function finishCatch(key, label) {
     var before = Object.assign({}, caught);
+    var catchV = V.isVehicleKey(key) ? VEH_BY_ID[V.idFromKey(key)] : null;
+    var newSer = catchV ? V.newSeries(catchV, before, VEHICLES) : null;
     caught[key] = new Date().toISOString();
     var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
     rememberUndone(key, false);
     saveState();
     emitAlbum("catch", { id: key, at: caught[key] });
-    playCatchFx();
+    playCatchFx(newSer);
     renderProgress();
     var back = active && active.type === "vehicle" ? sheetBack : null;
     if (back) {
@@ -1627,7 +1849,8 @@
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
-      showToast(V.isVehicleKey(key) ? t("Nová známka v albu: {name}", { name: label }) : t("Máš {name}", { name: label }));
+      if (newSer) showToast(t("První mašinka řady {series}! Nová známka v albu: {name}", { series: newSer, name: label }));
+      else showToast(V.isVehicleKey(key) ? t("Nová známka v albu: {name}", { name: label }) : t("Máš {name}", { name: label }));
     }, 400);
     if (won.length)
       window.setTimeout(function () {
