@@ -466,3 +466,19 @@ details.nerd dd { margin: 0; }
 .vtile-side { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 34px; margin-top: 2px; }
 .vtile-side .btn-mini { width: 100%; }
 #vSearchResults:not(:empty) { margin-top: 2px; }
+
+/* ---------- Akce v okolí (js/notify.js) ---------- */
+.nearby-title .muted { font-family: var(--text); font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; }
+.timetable.nearby { margin-bottom: 4px; box-shadow: 4px 4px 0 var(--ink); }
+.nearby-row { align-items: center; }
+.nearby-row .tt-date { width: 58px; display: flex; flex-direction: column; justify-content: center; gap: 1px; white-space: nowrap; }
+.nearby-row .tt-w { color: var(--red); font-size: 0.8rem; }
+.nb-date { font-family: var(--display); font-size: 1.05rem; line-height: 1.05; }
+.nearby-row .tt-main { flex: 1; min-width: 0; }
+.nb-km { flex: none; font-family: var(--display); font-size: 1.1rem; white-space: nowrap; }
+.nearby-more { margin-top: 2px; }
+.nearby-none { margin: 0; padding: 10px 12px; border: 2px dashed var(--ink-soft); border-radius: 8px; font-size: 0.92rem; color: var(--ink-soft); }
+.btn-inline { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--blue); text-decoration: underline; cursor: pointer; }
+.set-lead { margin: 0 0 10px; font-size: 0.92rem; color: var(--ink-soft); }
+.nb-pass { margin-top: 14px; }
+.nb-pass .btn-catch { margin-top: 4px; }
