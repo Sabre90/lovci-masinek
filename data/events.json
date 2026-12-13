@@ -10,14 +10,17 @@
   },
   {
     "id": "nostalgic-2026-12-12-roznov",
-    "locationId": "nostalgic",
+    "locationId": "vshkv-depo-valasske-mezirici",
     "date": "2026-12-12",
     "title": "Rožnovský vánoční expres",
-    "desc": "Parním vlakem z Valašského Meziříčí na vánoční jarmark do Rožnova pod Radhoštěm a zpět.",
-    "source": "https://www.cd.cz/vlakem-na-vylet/vylet/valasske-mezirici-roznov-pod-radhostem/roznovsky-vanocni-expres-2026/19648",
+    "desc": "Parní Velký bejček z roku 1924 veze cestující z Valašského Meziříčí na vánoční jarmark do Rožnova pod Radhoštěm a zpět.",
+    "source": "https://www.kudyznudy.cz/akce/roznovsky-vanocni-expres",
     "lat": 49.4592,
     "lon": 18.1478,
-    "coordsApprox": true
+    "coordsApprox": true,
+    "vehicles": [
+      "423-041"
+    ]
   },
   {
     "id": "zubacka-2026-12-12-svarak",
@@ -62,9 +65,12 @@
     "locationId": "zubacka",
     "date": "2026-12-29",
     "title": "Vánoční parní jízdy na Zubačce, 29.–30. 12.",
-    "desc": "Sváteční parní provoz na ozubnicové dráze Kořenov–Harrachov mezi svátky.",
-    "source": "https://zubacka.cz/kalendar-jizd",
-    "endDate": "2026-12-30"
+    "desc": "Sváteční parní vlak mezi Kořenovem a Harrachovem, táhne ho Kafemlejnek 310.0134.",
+    "source": "https://www.kudyznudy.cz/aktuality/muzeum-ozubnicove-drahy-na-nadrazi-v-korenove-je-o",
+    "endDate": "2026-12-30",
+    "vehicles": [
+      "310-0134"
+    ]
   },
   {
     "id": "jhmd-2026-12-31-silvestr",
