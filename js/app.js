@@ -958,11 +958,6 @@
     void fx.offsetWidth;
     fx.classList.add("play");
     if (navigator.vibrate) navigator.vibrate([60, 60, 60, 60, 160]);
-    // Až dořekne „Hurá! Nová mašinka…“, jinak by ji nová věta utnula.
-    if (Voice)
-      window.setTimeout(function () {
-        Voice.say("A máš nový odznak: " + set.title + "!");
-      }, 1800);
     showToast(
       "Nový odznak: " +
         won
@@ -1544,12 +1539,10 @@
   function openSheet(id) {
     sheetBack = null;
     showSheet({ type: "place", id: id });
-    speakActive();
   }
   function openVehicle(id, back) {
     sheetBack = back || null;
     showSheet({ type: "vehicle", id: id });
-    speakActive();
   }
   function closeSheet() {
     document.getElementById("scrim").classList.remove("show");
@@ -1633,13 +1626,6 @@
       sheetBack = null;
       showSheet(back);
     } else closeSheet();
-    // Až po zavření detailu, to totiž rozečtenou větu utne.
-    if (Voice) {
-      if (V.isVehicleKey(key)) {
-        var cv = VEH_BY_ID[V.idFromKey(key)];
-        if (cv) Voice.say(Voice.catchPhrase(cv));
-      } else if (LOC_BY_ID[key]) Voice.say(Voice.stampPhrase(LOC_BY_ID[key]));
-    }
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
@@ -1797,7 +1783,7 @@
           ? "Tenhle prohlížeč neumí mluvit. Zkuste appku otevřít v Safari nebo Chromu."
           : st === "none"
           ? "Telefon zatím nemá český hlas, appka proto mlčí. Na iPhonu ho přidáte v Nastavení > Zpřístupnění > Mluvený obsah > Hlasy > Čeština, na Androidu v nastavení Převod textu na řeč (stáhnout češtinu). Pak appku zavřete a znovu otevřete."
-          : "Po klepnutí na mašinku appka řekne, jak se jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Hlas je přímo v telefonu, nic se nikam neposílá.";
+          : "Po klepnutí na reproduktor u nadpisu appka řekne, jak se mašinka jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Hlas je přímo v telefonu, nic se nikam neposílá.";
       help.hidden = false;
     }
     wrap.querySelectorAll("button").forEach(function (b) {
@@ -1805,7 +1791,6 @@
         var on = b.getAttribute("data-voice") === "on";
         Voice.setEnabled(on);
         render();
-        if (on) Voice.say("Hlas je zapnutý. Jdeme lovit mašinky!");
         if (active) renderSheet();
       });
     });

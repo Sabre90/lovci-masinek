@@ -1,5 +1,5 @@
-// Hlas pro děti, které ještě neumí číst: appka řekne jméno mašinky a co se
-// stalo („Hurá! Nová mašinka v albu: Papoušek.“). Používá hlas zabudovaný
+// Hlas pro děti, které ještě neumí číst: po klepnutí na reproduktor appka
+// řekne jméno mašinky a co se děje. Sama od sebe nemluví. Používá hlas zabudovaný
 // v telefonu (Web Speech API), nic se nikam neposílá a nic se nestahuje.
 // Když telefon český hlas nemá, appka mlčí (cizí hlas by češtinu zkomolil)
 // a v Nastavení poradí, jak ho přidat.
@@ -53,14 +53,6 @@
     return loc.name + "." + (ready ? " Jsi na místě, můžeš chytat!" : "");
   }
 
-  // Bez rodu, aby to sedělo klukům i holkám.
-  function catchPhrase(v) {
-    return "Hurá! Nová mašinka v albu: " + vehicleName(v) + ".";
-  }
-  function stampPhrase(loc) {
-    return "Hurá! Máš razítko: " + loc.name + ".";
-  }
-
   function isCzech(voice) {
     return /^cs([-_]|$)/i.test(voice && voice.lang ? voice.lang : "");
   }
@@ -89,8 +81,6 @@
     vehicleName: vehicleName,
     vehiclePhrase: vehiclePhrase,
     placePhrase: placePhrase,
-    catchPhrase: catchPhrase,
-    stampPhrase: stampPhrase,
     isCzech: isCzech,
     pickVoice: pickVoice,
   };
