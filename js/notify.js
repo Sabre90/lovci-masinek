@@ -12,6 +12,8 @@
 (function () {
   "use strict";
   var N = window.LM_NEARBY;
+  var I = window.LM_I18N;
+  var t = I.t;
   var CFG = window.LOVCI_CLOUD || {};
   var FB = CFG.firebase || {};
   var KEY = "vindobona_nearby"; // { r: 50, push: { id, la, lo } | null }
@@ -66,11 +68,13 @@
     var today = a.today();
     var items = N.soon(a.events(), a.locById, o.pos, today, { days: LIST_DAYS, radiusKm: state.r });
     var html =
-      '<h2 class="list-title nearby-title">Brzy v okolí <span class="muted">do ' + state.r + " km" + (o.home ? " od domova" : "") + "</span></h2>";
+      '<h2 class="list-title nearby-title">' + t("Brzy v okolí") + ' <span class="muted">' +
+      (o.home ? t("do {r} km od domova", { r: state.r }) : t("do {r} km", { r: state.r })) +
+      "</span></h2>";
     if (!items.length) {
       html +=
-        '<p class="nearby-none">Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž. ' +
-        '<button type="button" class="btn-inline" data-nearby-more>Celý jízdní řád</button></p>';
+        '<p class="nearby-none">' + t("Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.") + " " +
+        '<button type="button" class="btn-inline" data-nearby-more>' + t("Celý jízdní řád") + "</button></p>";
       box.innerHTML = html;
     } else {
       html += '<div class="timetable nearby">';
@@ -82,18 +86,18 @@
           .filter(Boolean);
         var lab = N.dayLabel(it.day, today);
         var sub = it.loc ? esc(it.loc.name) : "";
-        if (vs.length) sub += (sub ? " · " : "") + "jede " + esc(vs.map(window.LM_VEHICLES.label).join(", "));
+        if (vs.length) sub += (sub ? " · " : "") + esc(t("jede {list}", { list: vs.map(window.LM_VEHICLES.label).join(", ") }));
         html +=
           '<div class="tt-row nearby-row" role="button" tabindex="0" data-nearby="' + i + '">' +
           '<div class="tt-date"><span class="tt-w">' + esc(lab.top) + '</span><span class="nb-date">' + esc(lab.bottom) + "</span></div>" +
-          '<div class="tt-main"><div class="tt-title">' + esc(it.event.title || (it.loc ? it.loc.name : "")) + "</div>" +
+          '<div class="tt-main"><div class="tt-title">' + esc(I.d("events", it.event, "title") || (it.loc ? it.loc.name : "")) + "</div>" +
           '<div class="tt-place">' + sub + "</div></div>" +
-          '<div class="nb-km">' + esc(N.kmPhrase(it.km).replace(" od vás", "")) + "</div>" +
+          '<div class="nb-km">' + esc(N.kmShort(it.km)) + "</div>" +
           "</div>";
       });
       html += "</div>";
       if (items.length > LIST_MAX)
-        html += '<button type="button" class="btn-link nearby-more" data-nearby-more>Další akce (' + (items.length - LIST_MAX) + ") v jízdním řádu</button>";
+        html += '<button type="button" class="btn-link nearby-more" data-nearby-more>' + t("Další akce ({n}) v jízdním řádu", { n: items.length - LIST_MAX }) + "</button>";
       box.innerHTML = html;
       box.querySelectorAll("[data-nearby]").forEach(function (row) {
         var it = items[+row.getAttribute("data-nearby")];
@@ -177,7 +181,21 @@
     return a ? a.today() : new Date().toISOString().slice(0, 10);
   }
 
+  // Jazyk upozornění: posílá se jen u jiného jazyka než češtiny, ať starší
+  // pravidla Firestore (bez pole `lang`) dál fungují pro české odběry.
+  // Když pravidla `lang` ještě neznají, uloží se odběr bez něj (česky).
+  var savedLang = "cs"; // v jakém jazyce se odběr naposledy opravdu uložil
   function writeSub(sub, home) {
+    var lang = I.lang();
+    savedLang = lang;
+    if (lang === "cs") return writeSubFields(sub, home, null);
+    return writeSubFields(sub, home, lang).catch(function () {
+      savedLang = "cs";
+      return writeSubFields(sub, home, null);
+    });
+  }
+
+  function writeSubFields(sub, home, lang) {
     var j = sub.toJSON();
     return idFor(j.endpoint).then(function (id) {
       var fields = {
@@ -189,7 +207,10 @@
         r: { integerValue: String(state.r) },
         since: { stringValue: today() },
       };
-      return fetch(docUrl(id, Object.keys(fields)), {
+      if (lang) fields.lang = { stringValue: lang };
+      // Bez jazyka se `lang` v masce smaže (odběr přepnutý zpátky na češtinu).
+      var mask = Object.keys(fields).concat(lang ? [] : ["lang"]);
+      return fetch(docUrl(id, mask), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields: fields }),
@@ -226,9 +247,9 @@
   }
 
   function failText(e) {
-    if (e && e.message === "no-geo") return "Bez polohy nevíme, kde je domov. Povolte appce polohu a zkuste to znovu.";
-    if (e && e.message === "denied") return "Telefon upozornění nepovolil. Můžete je povolit v nastavení telefonu.";
-    return "Nepovedlo se to. Zkuste to prosím za chvíli znovu.";
+    if (e && e.message === "no-geo") return t("Bez polohy nevíme, kde je domov. Povolte appce polohu a zkuste to znovu.");
+    if (e && e.message === "denied") return t("Telefon upozornění nepovolil. Můžete je povolit v nastavení telefonu.");
+    return t("Nepovedlo se to. Zkuste to prosím za chvíli znovu.");
   }
 
   function run(p, okText) {
@@ -273,10 +294,10 @@
           return writeSub(sub, home);
         })
         .then(function (id) {
-          state.push = { id: id, la: home.la, lo: home.lo };
+          state.push = { id: id, la: home.la, lo: home.lo, lang: savedLang };
           save();
         }),
-      "Hotovo. Ozveme se pár dní před akcí."
+      t("Hotovo. Ozveme se pár dní před akcí.")
     );
   }
 
@@ -298,7 +319,7 @@
           state.push = null;
           save();
         }),
-      "Upozornění jsou vypnutá a záznam je smazaný."
+      t("Upozornění jsou vypnutá a záznam je smazaný.")
     );
   }
 
@@ -316,7 +337,7 @@
           })
           .then(function (id) {
             var old = state.push.id;
-            state.push = { id: id, la: home.la, lo: home.lo };
+            state.push = { id: id, la: home.la, lo: home.lo, lang: savedLang };
             save();
             if (old !== id) return deleteDoc(old).catch(function () {});
           });
@@ -342,12 +363,14 @@
           return deleteDoc(old).catch(function () {});
         }
         return idFor(sub.endpoint).then(function (id) {
-          if (id === state.push.id) return;
+          // Po změně jazyka v Nastavení se odběr přepíše, ať chodí ve správném jazyce.
+          if (id === state.push.id && (state.push.lang || "cs") === I.lang()) return;
           return writeSub(sub, state.push).then(function (newId) {
             var old = state.push.id;
             state.push.id = newId;
+            state.push.lang = savedLang;
             save();
-            return deleteDoc(old).catch(function () {});
+            if (old !== newId) return deleteDoc(old).catch(function () {});
           });
         });
       })
@@ -358,8 +381,8 @@
     var box = document.getElementById("notifyArea");
     if (!box) return;
     var html =
-      '<p class="set-lead">Jak daleko jste ochotni za mašinkami jet? Podle toho appka ukazuje „Brzy v okolí“ a posílá upozornění.</p>' +
-      '<div class="seg" id="radiusSwitch" role="group" aria-label="Vzdálenost">' +
+      '<p class="set-lead">' + t("Jak daleko jste ochotni za mašinkami jet? Podle toho appka ukazuje „Brzy v okolí“ a posílá upozornění.") + "</p>" +
+      '<div class="seg" id="radiusSwitch" role="group" aria-label="' + t("Vzdálenost") + '">' +
       N.RADII.map(function (r) {
         var on = r === state.r;
         return '<button type="button" data-radius="' + r + '" aria-pressed="' + on + '"' + (on ? ' class="active"' : "") + ">" + r + " km</button>";
@@ -369,28 +392,28 @@
     var on = !!state.push;
     var push = "";
     if (!pushConfigured()) {
-      push = '<p class="pass-lead">Upozornění do telefonu brzy přibudou.</p>';
+      push = '<p class="pass-lead">' + t("Upozornění do telefonu brzy přibudou.") + "</p>";
     } else if (on) {
       push =
-        '<p class="pass-lead">Zapnuto. Pár dní před akcí do ' + state.r + " km od domova vám přijde upozornění, nejvýš jedno denně.</p>" +
-        '<button type="button" class="btn-plain" data-push="home"' + (busy ? " disabled" : "") + ">Domov je tady, kde právě jsem</button>" +
-        '<button type="button" class="btn-plain" data-push="off"' + (busy ? " disabled" : "") + ">Vypnout upozornění</button>";
+        '<p class="pass-lead">' + t("Zapnuto. Pár dní před akcí do {r} km od domova vám přijde upozornění, nejvýš jedno denně.", { r: state.r }) + "</p>" +
+        '<button type="button" class="btn-plain" data-push="home"' + (busy ? " disabled" : "") + ">" + t("Domov je tady, kde právě jsem") + "</button>" +
+        '<button type="button" class="btn-plain" data-push="off"' + (busy ? " disabled" : "") + ">" + t("Vypnout upozornění") + "</button>";
     } else if (!pushSupported()) {
       push =
         isIOS() && !standalone()
-          ? '<p class="pass-lead">Na iPhonu a iPadu chodí upozornění jen do appky na ploše. V Safari klepněte na Sdílet → Přidat na plochu, otevřete Mašinky z plochy a zapněte upozornění tady.</p>'
-          : '<p class="pass-lead">Tento prohlížeč upozornění neumí. Zkuste Chrome, Edge, Firefox nebo Safari.</p>';
+          ? '<p class="pass-lead">' + t("Na iPhonu a iPadu chodí upozornění jen do appky na ploše. V Safari klepněte na Sdílet → Přidat na plochu, otevřete Mašinky z plochy a zapněte upozornění tady.") + "</p>"
+          : '<p class="pass-lead">' + t("Tento prohlížeč upozornění neumí. Zkuste Chrome, Edge, Firefox nebo Safari.") + "</p>";
     } else if (Notification.permission === "denied") {
-      push = '<p class="pass-lead">Upozornění má appka v telefonu zakázaná. Povolte je v nastavení telefonu (nebo prohlížeče) a vraťte se sem.</p>';
+      push = '<p class="pass-lead">' + t("Upozornění má appka v telefonu zakázaná. Povolte je v nastavení telefonu (nebo prohlížeče) a vraťte se sem.") + "</p>";
     } else {
       push =
-        '<p class="pass-lead">Když bude do ' + state.r + " km od domova jezdit historický vlak, pošleme vám pár dní předem upozornění, třeba „V sobotu jedou mašinky 20&nbsp;km od vás“.</p>" +
-        '<button type="button" class="btn-catch" data-push="on"' + (busy ? " disabled" : "") + ">Zapnout upozornění</button>" +
-        '<p class="pass-fine">Domov = místo, kde upozornění zapnete. Uložíme ho jen přibližně (na 10 km) spolu se zvolenou vzdáleností, nic o dítěti. Vypnutím se záznam smaže.</p>';
+        '<p class="pass-lead">' + t("Když bude do {r} km od domova jezdit historický vlak, pošleme vám pár dní předem upozornění, třeba „V sobotu jedou mašinky 20 km od vás“.", { r: state.r }) + "</p>" +
+        '<button type="button" class="btn-catch" data-push="on"' + (busy ? " disabled" : "") + ">" + t("Zapnout upozornění") + "</button>" +
+        '<p class="pass-fine">' + t("Domov = místo, kde upozornění zapnete. Uložíme ho jen přibližně (na 10 km) spolu se zvolenou vzdáleností, nic o dítěti. Vypnutím se záznam smaže.") + "</p>";
     }
     html +=
-      '<div class="pass nb-pass"><div class="pass-top"><strong>Upozornění na akce</strong><span class="pass-state">' +
-      (on ? "Zapnuto" : "Vypnuto") +
+      '<div class="pass nb-pass"><div class="pass-top"><strong>' + t("Upozornění na akce") + '</strong><span class="pass-state">' +
+      (on ? t("Zapnuto") : t("Vypnuto")) +
       '</span></div><div class="pass-body">' +
       push +
       (msg ? '<p class="acc-msg" role="status">' + esc(msg) + "</p>" : "") +
@@ -405,7 +428,7 @@
         save();
         msg = "";
         renderList();
-        if (state.push) resave("Uloženo: upozornění do " + r + " km.", false);
+        if (state.push) resave(t("Uloženo: upozornění do {r} km.", { r: r }), false);
         else renderSettings();
       });
     });
@@ -415,7 +438,7 @@
         var what = b.getAttribute("data-push");
         if (what === "on") enablePush();
         else if (what === "off") disablePush();
-        else if (what === "home") resave("Domov je uložený tady.", true);
+        else if (what === "home") resave(t("Domov je uložený tady."), true);
       });
     });
   }

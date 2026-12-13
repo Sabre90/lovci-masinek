@@ -3,9 +3,10 @@
 // podklad jsou dlaždice OpenStreetMap (s povinným uvedením autorů).
 (function () {
   "use strict";
+  var t = window.LM_I18N.t;
 
   var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-  var ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a>';
+  var ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">' + t("přispěvatelé OpenStreetMap") + "</a>";
   var DETAIL_ZOOM = 9; // od tohoto přiblížení ukazujeme obrázky mašinek, jinak jen tečky
   var CZ_BOUNDS = [
     [48.55, 12.09],
@@ -83,9 +84,12 @@
   }
 
   function todayLabel(loc, info) {
-    if (info.now) return info.ride ? "Teď jede" : "Teď otevřeno";
-    if (info.later) return (info.ride ? "Jede " : "Otevře ") + S.whenShort(info.later.start, A.now(), info.later.approx);
-    if (info.event) return "Dnes byla akce";
+    if (info.now) return info.ride ? t("Teď jede") : t("Teď otevřeno");
+    if (info.later) {
+      var when = S.whenShort(info.later.start, A.now(), info.later.approx);
+      return info.ride ? t("Jede {when}", { when: when }) : t("Otevře {when}", { when: when });
+    }
+    if (info.event) return t("Dnes byla akce");
     return "";
   }
 
@@ -119,14 +123,14 @@
       });
     }
     var pic = pictureFor(loc);
-    var tag = info.now ? (info.ride ? "Jede" : "Otevřeno") : info.today ? "Dnes" : "";
+    var tag = info.now ? (info.ride ? t("Jede") : t("Otevřeno")) : info.today ? t("Dnes") : "";
     return L.divIcon({
       className: "lm-pin-wrap",
       html:
         '<span class="lm-pin kind-' + pic.kind + state + (done ? " is-done" : "") + '">' +
         (tag ? '<span class="lm-tag">' + tag + "</span>" : "") +
         '<span class="lm-pic ' + pic.cls + '">' + pic.svg + "</span>" +
-        (done ? '<span class="lm-done" title="Chyceno">' + CHECK + "</span>" : "") +
+        (done ? '<span class="lm-done" title="' + t("Chyceno") + '">' + CHECK + "</span>" : "") +
         "</span>",
       iconSize: [64, 50],
       iconAnchor: [32, 50],
@@ -223,9 +227,9 @@
       return dist(p, a.loc) - dist(p, b.loc);
     });
     list.innerHTML = "";
-    title.textContent = items.length ? "Dnes se dá lovit" : "Dnes je všude zavřeno";
+    title.textContent = items.length ? t("Dnes se dá lovit") : t("Dnes je všude zavřeno");
     if (!items.length) {
-      list.innerHTML = '<p class="empty">Dnes nic nejede ani není otevřeno. Kdy to bude, najdeš v jízdním řádu.</p>';
+      list.innerHTML = '<p class="empty">' + t("Dnes nic nejede ani není otevřeno. Kdy to bude, najdeš v jízdním řádu.") + "</p>";
       return;
     }
     items.forEach(function (x) {
@@ -264,7 +268,7 @@
     me.addEventListener("click", function () {
       var p = A.userPos();
       if (p && map) map.setView([p.lat, p.lon], Math.max(map.getZoom(), 11));
-      else if (window.LovciAlbum) window.LovciAlbum.toast("Polohu zatím neznám. Povol ji v nastavení prohlížeče.");
+      else if (window.LovciAlbum) window.LovciAlbum.toast(t("Polohu zatím neznám. Povol ji v nastavení prohlížeče."));
     });
   }
 
@@ -355,7 +359,7 @@
       .catch(function () {
         var box = document.getElementById("mapBox");
         box.classList.add("is-error");
-        box.innerHTML = '<p class="empty">Mapu se teď nepodařilo načíst. Zkus to, až budeš na internetu.</p>';
+        box.innerHTML = '<p class="empty">' + t("Mapu se teď nepodařilo načíst. Zkus to, až budeš na internetu.") + "</p>";
         renderTodayList();
       });
   }

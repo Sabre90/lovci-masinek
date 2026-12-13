@@ -2,6 +2,7 @@ name: Nahrávky hlasu
 # Po každé změně dat namluví chybějící věty hlasem Azure (tools/make-audio.mjs)
 # a nahrávky rovnou uloží do main. Klíč: Settings > Secrets and variables >
 # Actions > AZURE_SPEECH_KEY a AZURE_SPEECH_REGION (např. westeurope).
+# Každý jazyk appky má své nahrávky (čeština audio/, angličtina audio/en/).
 on:
   push:
     branches: [main]
@@ -9,6 +10,8 @@ on:
       - "data/**"
       - "js/voice.js"
       - "js/sets.js"
+      - "js/i18n.js"
+      - "js/lang/**"
       - "tools/make-audio.mjs"
       - ".github/workflows/nahravky.yml"
   workflow_dispatch:

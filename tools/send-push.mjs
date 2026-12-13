@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const N = require(path.join(ROOT, "js/nearby.js"));
+const I = require(path.join(ROOT, "js/i18n.js"));
 
 const FROM_DAY = 1; // zítra
 const TO_DAY = 3; // nejpozději za 3 dny
@@ -151,6 +152,10 @@ async function main() {
   const locById = Object.fromEntries(readJSON("data/locations.json").map((l) => [l.id, l]));
   const vehById = Object.fromEntries(readJSON("data/vehicles.json").map((v) => [v.id, v]));
   const known = new Set(events.map((e) => e.id));
+  // Překlady názvů akcí pro odběry v jiném jazyce (pole `lang`, chybí = česky).
+  for (const l of I.LANGS) {
+    if (l !== "cs" && fs.existsSync(path.join(ROOT, `data/${l}.json`))) I.addData(l, readJSON(`data/${l}.json`));
+  }
 
   const db = firestore(projectId, await accessToken());
   const docs = await db.list("push");
@@ -161,8 +166,10 @@ async function main() {
     const sub = docData(d);
     const items = pickFor(sub, events, locById, today);
     if (!items.length) continue;
-    const msg = N.pushText(items, today, vehById);
+    const lang = I.LANGS.includes(sub.lang) ? sub.lang : "cs";
+    const msg = I.withLang(lang, () => N.pushText(items, today, vehById));
     msg.url = "./";
+    msg.lang = lang;
     const ids = items.map((it) => it.event.id);
     if (DRY) {
       console.log(`[nanečisto] ${d.name.split("/").pop()}: ${msg.title} | ${msg.body.replace(/\n/g, " / ")}`);

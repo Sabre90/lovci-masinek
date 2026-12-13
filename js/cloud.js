@@ -9,6 +9,8 @@ const SEZNAM_STATE_KEY = "vindobona_seznam_state";
 const SEZNAM_AUTH = "https://login.seznam.cz/api/v1/oauth/auth";
 
 const cfg = window.LOVCI_CLOUD || {};
+const I = window.LM_I18N;
+const t = I.t;
 const area = document.getElementById("accountArea");
 const albumNote = document.getElementById("albumCloudNote");
 
@@ -16,7 +18,7 @@ const PROVIDER_LABEL = {
   google: "Google",
   apple: "Apple",
   seznam: "Seznam",
-  email: "E-mail a heslo",
+  email: t("E-mail a heslo"),
 };
 
 let fb = null; // loaded SDK modules + instances
@@ -70,47 +72,47 @@ function signedOutHTML() {
   const list = providers();
   const buttons = list
     .filter((p) => p !== "email")
-    .map((p) => `<button type="button" class="acc-btn" data-provider="${p}" ${busy ? "disabled" : ""}>${providerIcon(p)}<span>Přihlásit přes ${PROVIDER_LABEL[p]}</span></button>`)
+    .map((p) => `<button type="button" class="acc-btn" data-provider="${p}" ${busy ? "disabled" : ""}>${providerIcon(p)}<span>${t("Přihlásit přes {name}", { name: PROVIDER_LABEL[p] })}</span></button>`)
     .join("");
   const email = list.includes("email")
     ? emailOpen
       ? `<form class="acc-form" id="accEmailForm" novalidate>
-          <label>E-mail<input type="email" name="email" autocomplete="username" required inputmode="email" /></label>
-          <label>Heslo<input type="password" name="password" autocomplete="current-password" minlength="6" required /></label>
+          <label>${t("E-mail")}<input type="email" name="email" autocomplete="username" required inputmode="email" /></label>
+          <label>${t("Heslo")}<input type="password" name="password" autocomplete="current-password" minlength="6" required /></label>
           <div class="acc-form-row">
-            <button type="submit" class="acc-btn acc-primary" data-email-action="signin" ${busy ? "disabled" : ""}>Přihlásit</button>
-            <button type="submit" class="acc-btn" data-email-action="signup" ${busy ? "disabled" : ""}>Založit účet</button>
+            <button type="submit" class="acc-btn acc-primary" data-email-action="signin" ${busy ? "disabled" : ""}>${t("Přihlásit")}</button>
+            <button type="submit" class="acc-btn" data-email-action="signup" ${busy ? "disabled" : ""}>${t("Založit účet")}</button>
           </div>
-          <button type="button" class="btn-link" id="accReset">Zapomenuté heslo</button>
+          <button type="button" class="btn-link" id="accReset">${t("Zapomenuté heslo")}</button>
         </form>`
-      : `<button type="button" class="acc-btn" id="accEmailOpen" ${busy ? "disabled" : ""}>${providerIcon("email")}<span>Přihlásit e-mailem</span></button>`
+      : `<button type="button" class="acc-btn" id="accEmailOpen" ${busy ? "disabled" : ""}>${providerIcon("email")}<span>${t("Přihlásit e-mailem")}</span></button>`
     : "";
   return `<div class="pass">
-      <div class="pass-top"><span class="ticket-label">Rodičovská průkazka</span><span class="pass-state">Nepřihlášeno</span></div>
+      <div class="pass-top"><span class="ticket-label">${t("Rodičovská průkazka")}</span><span class="pass-state">${t("Nepřihlášeno")}</span></div>
       <div class="pass-body">
-        <p class="pass-lead">Album je teď jen v tomto telefonu. Po přihlášení se uloží do účtu, přežije výměnu telefonu a jde mít na více zařízeních.</p>
+        <p class="pass-lead">${t("Album je teď jen v tomto telefonu. Po přihlášení se uloží do účtu, přežije výměnu telefonu a jde mít na více zařízeních.")}</p>
         <div class="acc-list">${buttons}${email}</div>
         ${messageHTML()}
-        <p class="pass-fine">Přihlašuje se rodič. Dítě účet nepotřebuje a appka jde dál používat i bez přihlášení.</p>
+        <p class="pass-fine">${t("Přihlašuje se rodič. Dítě účet nepotřebuje a appka jde dál používat i bez přihlášení.")}</p>
       </div>
     </div>`;
 }
 
 function signedInHTML() {
-  const name = user.displayName || user.email || "Rodič";
+  const name = user.displayName || user.email || t("Rodič");
   const via = (user.providerData[0] && user.providerData[0].providerId) || "";
-  const viaLabel = via === "google.com" ? "Google" : via === "apple.com" ? "Apple" : via === "password" ? "e-mail" : "Seznam";
+  const viaLabel = via === "google.com" ? "Google" : via === "apple.com" ? "Apple" : via === "password" ? t("e-mail") : "Seznam";
   const state =
-    syncState === "synced" ? "Uloženo v účtu" : syncState === "offline" ? "Bez připojení, uloží se později" : "Ukládám…";
+    syncState === "synced" ? t("Uloženo v účtu") : syncState === "offline" ? t("Bez připojení, uloží se později") : t("Ukládám…");
   return `<div class="pass is-on">
-      <div class="pass-top"><span class="ticket-label">Rodičovská průkazka</span><span class="pass-state on">Platná</span></div>
+      <div class="pass-top"><span class="ticket-label">${t("Rodičovská průkazka")}</span><span class="pass-state on">${t("Platná")}</span></div>
       <div class="pass-body">
         <p class="pass-name">${esc(name)}</p>
-        <p class="pass-via">Přihlášeno přes ${esc(viaLabel)}</p>
+        <p class="pass-via">${esc(t("Přihlášeno přes {name}", { name: viaLabel }))}</p>
         <div class="pass-perf"></div>
         <p class="pass-sync"><span class="dot ${syncState}"></span>${esc(state)}</p>
         ${messageHTML()}
-        <button type="button" class="btn-link" id="accSignOut">Odhlásit</button>
+        <button type="button" class="btn-link" id="accSignOut">${t("Odhlásit")}</button>
       </div>
     </div>`;
 }
@@ -118,19 +120,19 @@ function signedInHTML() {
 function render() {
   if (!area) return;
   if (!cfg.firebase || !cfg.firebase.apiKey) {
-    area.innerHTML = `<div class="note"><p>Album je uložené jen v tomto telefonu. Ukládání do účtu se připravuje.</p></div>`;
+    area.innerHTML = `<div class="note"><p>${t("Album je uložené jen v tomto telefonu. Ukládání do účtu se připravuje.")}</p></div>`;
     if (albumNote) albumNote.innerHTML = "";
     return;
   }
   if (!fb) {
-    area.innerHTML = `<div class="note"><p>${message ? esc(message.text) : "Načítám…"}</p></div>`;
+    area.innerHTML = `<div class="note"><p>${message ? esc(message.text) : t("Načítám…")}</p></div>`;
     return;
   }
   area.innerHTML = user ? signedInHTML() : signedOutHTML();
   if (albumNote) {
     albumNote.innerHTML = user
       ? ""
-      : `<button type="button" class="notice album-cloud" id="albumCloudBtn">Album je jen v tomto telefonu. <strong>Uložit do účtu rodiče</strong></button>`;
+      : `<button type="button" class="notice album-cloud" id="albumCloudBtn">${t("Album je jen v tomto telefonu.")} <strong>${t("Uložit do účtu rodiče")}</strong></button>`;
     const b = document.getElementById("albumCloudBtn");
     if (b) b.addEventListener("click", goToAccount);
   }
@@ -177,23 +179,23 @@ function bind() {
 function errorText(err) {
   const code = (err && err.code) || "";
   const map = {
-    "auth/invalid-email": "Tohle nevypadá jako e-mailová adresa.",
-    "auth/missing-password": "Vyplňte heslo.",
-    "auth/weak-password": "Heslo musí mít aspoň 6 znaků.",
-    "auth/email-already-in-use": "Účet s tímto e-mailem už existuje. Zkuste se přihlásit.",
-    "auth/invalid-credential": "E-mail nebo heslo nesedí.",
-    "auth/wrong-password": "E-mail nebo heslo nesedí.",
-    "auth/user-not-found": "Účet s tímto e-mailem neexistuje. Můžete ho založit.",
-    "auth/too-many-requests": "Příliš mnoho pokusů. Zkuste to za chvíli.",
-    "auth/network-request-failed": "Chybí připojení k internetu.",
-    "auth/popup-closed-by-user": "Přihlášení bylo zavřeno.",
-    "auth/cancelled-popup-request": "Přihlášení bylo zavřeno.",
+    "auth/invalid-email": t("Tohle nevypadá jako e-mailová adresa."),
+    "auth/missing-password": t("Vyplňte heslo."),
+    "auth/weak-password": t("Heslo musí mít aspoň 6 znaků."),
+    "auth/email-already-in-use": t("Účet s tímto e-mailem už existuje. Zkuste se přihlásit."),
+    "auth/invalid-credential": t("E-mail nebo heslo nesedí."),
+    "auth/wrong-password": t("E-mail nebo heslo nesedí."),
+    "auth/user-not-found": t("Účet s tímto e-mailem neexistuje. Můžete ho založit."),
+    "auth/too-many-requests": t("Příliš mnoho pokusů. Zkuste to za chvíli."),
+    "auth/network-request-failed": t("Chybí připojení k internetu."),
+    "auth/popup-closed-by-user": t("Přihlášení bylo zavřeno."),
+    "auth/cancelled-popup-request": t("Přihlášení bylo zavřeno."),
     "auth/account-exists-with-different-credential":
-      "Tenhle e-mail už má účet s jiným způsobem přihlášení. Přihlaste se prosím tím původním.",
-    "auth/unauthorized-domain": "Tahle adresa není ve Firebase povolená (Authentication → Settings → Authorized domains).",
-    "auth/operation-not-allowed": "Tenhle způsob přihlášení není ve Firebase zapnutý.",
+      t("Tenhle e-mail už má účet s jiným způsobem přihlášení. Přihlaste se prosím tím původním."),
+    "auth/unauthorized-domain": t("Tahle adresa není ve Firebase povolená (Authentication → Settings → Authorized domains)."),
+    "auth/operation-not-allowed": t("Tenhle způsob přihlášení není ve Firebase zapnutý."),
   };
-  return map[code] || "Přihlášení se nepovedlo. Zkuste to prosím znovu.";
+  return map[code] || t("Přihlášení se nepovedlo. Zkuste to prosím znovu.");
 }
 
 function fail(err) {
@@ -216,7 +218,7 @@ async function signIn(p) {
     provider = new a.OAuthProvider("apple.com");
     provider.addScope("email");
     provider.addScope("name");
-    provider.setCustomParameters({ locale: "cs_CZ" });
+    provider.setCustomParameters({ locale: I.lang() === "cs" ? "cs_CZ" : "en_GB" });
   } else return;
   busy = true;
   message = null;
@@ -258,12 +260,12 @@ async function emailSignIn(action, email, password) {
 
 async function resetPassword(email) {
   if (!email) {
-    message = { kind: "error", text: "Nejdřív napište e-mail, pošleme na něj odkaz pro nové heslo." };
+    message = { kind: "error", text: t("Nejdřív napište e-mail, pošleme na něj odkaz pro nové heslo.") };
     return render();
   }
   try {
     await fb.auth.sendPasswordResetEmail(fb.authInstance, email);
-    message = { kind: "info", text: "Pokud účet existuje, poslali jsme odkaz pro nové heslo na " + email + "." };
+    message = { kind: "info", text: t("Pokud účet existuje, poslali jsme odkaz pro nové heslo na {email}.", { email: email }) };
     render();
     const input = area.querySelector('input[name="email"]');
     if (input) input.value = email;
@@ -279,7 +281,7 @@ async function signOut() {
     window.localStorage.removeItem(UID_KEY);
   } catch (e) {}
   await fb.auth.signOut(fb.authInstance);
-  message = { kind: "info", text: "Odhlášeno. Album zůstává v tomto telefonu." };
+  message = { kind: "info", text: t("Odhlášeno. Album zůstává v tomto telefonu.") };
   render();
 }
 
@@ -321,7 +323,7 @@ async function seznamFinish() {
   const rest = params.toString();
   window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
   if (state !== expected || !code) {
-    message = { kind: "error", text: "Přihlášení přes Seznam bylo zrušeno." };
+    message = { kind: "error", text: t("Přihlášení přes Seznam bylo zrušeno.") };
     return;
   }
   busy = true;
@@ -341,7 +343,7 @@ async function seznamFinish() {
   } catch (err) {
     console.warn("[účet] Seznam", err);
     busy = false;
-    message = { kind: "error", text: "Přihlášení přes Seznam se nepovedlo. Zkuste to prosím znovu." };
+    message = { kind: "error", text: t("Přihlášení přes Seznam se nepovedlo. Zkuste to prosím znovu.") };
   }
 }
 
@@ -378,7 +380,7 @@ async function startSync(u) {
       await f.setDoc(ref, { caught: merged, updatedAt: f.serverTimestamp() }, { merge: true });
       album.replace(merged);
       window.localStorage.setItem(UID_KEY, u.uid);
-      if (added > 0) album.toast("Do účtu přibylo " + added + " " + (added === 1 ? "známka" : added < 5 ? "známky" : "známek") + " z tohoto telefonu");
+      if (added > 0) album.toast(I.tn(added, "Do účtu přibyla {n} známka z tohoto telefonu", "Do účtu přibyly {n} známky z tohoto telefonu", "Do účtu přibylo {n} známek z tohoto telefonu"));
     } catch (err) {
       console.warn("[účet] sloučení", err);
       syncState = "offline";
@@ -441,7 +443,7 @@ async function boot() {
     ]);
     const fbApp = app.initializeApp(cfg.firebase);
     const authInstance = auth.getAuth(fbApp);
-    authInstance.languageCode = "cs";
+    authInstance.languageCode = I.lang();
     let db;
     try {
       db = fs.initializeFirestore(fbApp, {
@@ -458,7 +460,7 @@ async function boot() {
     fb = { auth, fs, authInstance, db };
   } catch (err) {
     console.warn("[účet] Firebase se nenačetl", err);
-    message = { kind: "info", text: "Účet teď není dostupný (bez připojení?). Album se ukládá v telefonu." };
+    message = { kind: "info", text: t("Účet teď není dostupný (bez připojení?). Album se ukládá v telefonu.") };
     render();
     window.addEventListener("online", () => window.location.reload(), { once: true });
     return;

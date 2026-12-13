@@ -1,14 +1,19 @@
 (function () {
   "use strict";
 
+  // Texty jsou česky a t() je přeloží do zvoleného jazyka (js/i18n.js).
+  var I = window.LM_I18N;
+  var t = I.t,
+    tn = I.tn;
+
   var STORAGE_KEY = "vindobona_v1";
   var CATCH_RADIUS_KM = 0.3; // must be within ~300m of a location to catch it
 
   var STATUS_LABEL = {
-    permanent: "K vidění denně",
-    byArrangement: "Návštěva po domluvě",
-    seasonal: "Jezdí sezónně",
-    eventOnly: "Pouze při akcích — sledujte kalendář",
+    permanent: t("K vidění denně"),
+    byArrangement: t("Návštěva po domluvě"),
+    seasonal: t("Jezdí sezónně"),
+    eventOnly: t("Pouze při akcích — sledujte kalendář"),
   };
 
   var LOCATIONS = [];
@@ -108,8 +113,6 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  var MONTHS_CZ = ["led", "úno", "bře", "dub", "kvě", "čvn", "čvc", "srp", "zář", "říj", "lis", "pro"];
-
   function locationById(id) {
     return LOC_BY_ID[id];
   }
@@ -141,23 +144,15 @@
   // ---------- Presentation helpers ----------
 
   var RARITY_STARS = { common: 1, rare: 2, legendary: 3 };
-  var RARITY_NAME = { common: "Běžná", rare: "Vzácná", legendary: "Legendární" };
-  var SHORT_STATUS = {
-    permanent: "Každý den",
-    byArrangement: "Po domluvě",
-    seasonal: "V sezóně",
-    eventOnly: "Jen při akcích",
-  };
-  var WEEKDAYS_CZ = ["ne", "po", "út", "st", "čt", "pá", "so"];
-  var MONTHS_FULL = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+  var RARITY_NAME = { common: t("Běžná"), rare: t("Vzácná"), legendary: t("Legendární") };
 
   var LEVELS = [
-    [0, "Začínající lovec"],
-    [3, "Mladý výpravčí"],
-    [10, "Pomocník strojvůdce"],
-    [20, "Strojvůdce"],
-    [40, "Mistr mašinek"],
-    [70, "Legenda kolejí"],
+    [0, t("Začínající lovec")],
+    [3, t("Mladý výpravčí")],
+    [10, t("Pomocník strojvůdce")],
+    [20, t("Strojvůdce")],
+    [40, t("Mistr mašinek")],
+    [70, t("Legenda kolejí")],
   ];
 
   // Picture "kind" derived from the free-text traction field.
@@ -226,7 +221,7 @@
     return v.nickname ? v.nickname + ' <span class="vnum">' + v.number + "</span>" : v.number;
   }
 
-  var STATE_LABEL = { operational: "Jezdí", repair: "V opravě", static: "Vystavená" };
+  var STATE_LABEL = { operational: t("Jezdí"), repair: t("V opravě"), static: t("Vystavená") };
 
   function artHTML(loc, cls) {
     var k = kindOf(loc);
@@ -247,12 +242,11 @@
 
   function kmText(km) {
     if (km < 1) return Math.round(km * 1000) + " m";
-    return (km < 10 ? km.toFixed(1).replace(".", ",") : Math.round(km)) + " km";
+    return (km < 10 ? I.dec(km) : Math.round(km)) + " km";
   }
 
-  function shortDate(iso) {
-    var d = new Date(iso + "T00:00:00");
-    return WEEKDAYS_CZ[d.getDay()] + " " + d.getDate() + ". " + (d.getMonth() + 1) + ".";
+  function dateText(iso) {
+    return new Date(iso).toLocaleDateString(I.locale());
   }
 
   function el(tag, cls, html) {
@@ -344,15 +338,20 @@
 
   // Krátký text do seznamu a na lístek.
   function whenLabel(loc, st) {
-    if (st.open) return st.open.kind === "event" || isRide(loc) ? "Teď jede" : "Teď otevřeno";
-    if (st.next) return (isRide(loc, st.next) ? "Jede " : "Otevřeno ") + S.whenShort(st.next.start, now(), st.next.approx);
-    return "Termín zatím neznáme";
+    if (st.open) return st.open.kind === "event" || isRide(loc) ? t("Teď jede") : t("Teď otevřeno");
+    if (st.next) {
+      var when = S.whenShort(st.next.start, now(), st.next.approx);
+      return isRide(loc, st.next) ? t("Jede {when}", { when: when }) : t("Otevřeno {when}", { when: when });
+    }
+    return t("Termín zatím neznáme");
   }
 
   function closedText(loc, st) {
-    var head = isRide(loc, st.next) ? "Teď tu nic nejede" : "Teď je tu zavřeno";
-    if (!st.next) return head + ". Další jízdu zatím neznáme, sleduj jízdní řád.";
-    return head + ", přijď " + S.whenText(st.next.start, now()) + ".";
+    var ride = isRide(loc, st.next);
+    if (!st.next)
+      return ride ? t("Teď tu nic nejede. Další jízdu zatím neznáme, sleduj jízdní řád.") : t("Teď je tu zavřeno. Další jízdu zatím neznáme, sleduj jízdní řád.");
+    var when = S.whenText(st.next.start, now());
+    return ride ? t("Teď tu nic nejede, přijď {when}.", { when: when }) : t("Teď je tu zavřeno, přijď {when}.", { when: when });
   }
 
   // ---------- Header ----------
@@ -361,7 +360,7 @@
     var n = vehicleCount();
     document.getElementById("progressCount").textContent = n;
     document.getElementById("progressTotal").textContent = VEHICLES.length;
-    document.getElementById("progressRing").setAttribute("aria-label", "Moje album: " + n + " mašinek z " + VEHICLES.length);
+    document.getElementById("progressRing").setAttribute("aria-label", t("Moje album: {n} mašinek z {total}", { n: n, total: VEHICLES.length }));
     // Úroveň počítá mašinky i razítka míst, ať nikdo po přechodu nespadne níž.
     var score = n + placeCount();
     var level = LEVELS[0][1];
@@ -377,13 +376,13 @@
 
   var exploreFilter = "all";
   var FILTER_OPTIONS = [
-    { key: "all", label: "Vše" },
-    { key: "reach", label: "Tady a teď" },
-    { key: "permanent", label: "Každý den" },
-    { key: "seasonal", label: "V sezóně" },
-    { key: "eventOnly", label: "Při akcích" },
-    { key: "byArrangement", label: "Po domluvě" },
-    { key: "legendary", label: "Legendární" },
+    { key: "all", label: t("Vše") },
+    { key: "reach", label: t("Tady a teď") },
+    { key: "permanent", label: t("Každý den") },
+    { key: "seasonal", label: t("V sezóně") },
+    { key: "eventOnly", label: t("Při akcích") },
+    { key: "byArrangement", label: t("Po domluvě") },
+    { key: "legendary", label: t("Legendární") },
   ];
 
   function matchesFilter(loc) {
@@ -412,9 +411,9 @@
   function renderLocationBanner() {
     var box = document.getElementById("locationBanner");
     var msg = null;
-    if (locationState === "idle" || locationState === "requesting") msg = "Hledám, kde právě jsi…";
-    else if (locationState === "denied") msg = "Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.";
-    else if (locationState === "unavailable") msg = "Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.";
+    if (locationState === "idle" || locationState === "requesting") msg = t("Hledám, kde právě jsi…");
+    else if (locationState === "denied") msg = t("Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.");
+    else if (locationState === "unavailable") msg = t("Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.");
     box.innerHTML = msg ? '<p class="notice">' + msg + "</p>" : "";
   }
 
@@ -434,8 +433,8 @@
     var got = vs.filter(function (v) {
       return caught[V.key(v)];
     }).length;
-    var word = vs.length === 1 ? "mašinka" : vs.length < 5 ? "mašinky" : "mašinek";
-    return vs.length + " " + word + (got ? ", chyceno " + got : "");
+    var word = tn(vs.length, "{n} mašinka", "{n} mašinky", "{n} mašinek");
+    return word + (got ? t(", chyceno {n}", { n: got }) : "");
   }
 
   function sortedUncaught() {
@@ -462,14 +461,14 @@
     var km = distanceKm(loc);
     var st = catchState(loc);
     var ready = st.ready;
-    var when = st.near && !ready ? (isRide(loc, st.next) ? "Teď nejede" : "Teď zavřeno") : whenLabel(loc, st);
+    var when = st.near && !ready ? (isRide(loc, st.next) ? t("Teď nejede") : t("Teď zavřeno")) : whenLabel(loc, st);
     var note = st.near && !ready ? '<p class="ticket-note">' + closedText(loc, st) + "</p>" : "";
     var card = el(
       "div",
       "ticket kind-" + kindOf(loc),
       '<div class="ticket-top">' +
         '<span class="ticket-label">' +
-        (ready ? "Jsi na místě!" : st.near ? "Jsi tady" : "Nejbližší výlet") +
+        (ready ? t("Jsi na místě!") : st.near ? t("Jsi tady") : t("Nejbližší výlet")) +
         "</span>" +
         starsHTML(loc.rarity) +
         "</div>" +
@@ -488,7 +487,7 @@
         when +
         "</span></div>" +
         note +
-        (ready ? '<button type="button" class="btn-catch" id="heroCatch">Jdu lovit!</button>' : "") +
+        (ready ? '<button type="button" class="btn-catch" id="heroCatch">' + t("Jdu lovit!") + "</button>" : "") +
         "</div>"
     );
     bindActivate(card, function (ev) {
@@ -508,7 +507,7 @@
   function rowHTML(loc) {
     var km = distanceKm(loc);
     var st = catchState(loc);
-    var sub = st.ready ? '<b class="here">Jsi tady, lov začíná!</b>' : st.near ? closedText(loc, st) : whenLabel(loc, st);
+    var sub = st.ready ? '<b class="here">' + t("Jsi tady, lov začíná!") + "</b>" : st.near ? closedText(loc, st) : whenLabel(loc, st);
     var note = placeVehicleNote(loc);
     if (note) sub += '<br><span class="row-veh">' + note + "</span>";
     return (
@@ -535,7 +534,7 @@
     if (all.length === 0) {
       renderHero(null);
       title.textContent = "";
-      list.innerHTML = '<p class="empty">Všude jsi byl a všechno jsi chytil. Jsi opravdová legenda kolejí!</p>';
+      list.innerHTML = '<p class="empty">' + t("Všude jsi byl a všechno jsi chytil. Jsi opravdová legenda kolejí!") + "</p>";
       return;
     }
     var hero = exploreFilter === "all" ? all[0] : null;
@@ -543,12 +542,12 @@
     var items = all.filter(matchesFilter).filter(function (l) {
       return l !== hero;
     });
-    title.textContent = hero ? "Kam dál za mašinkami" : "Nalezeno: " + items.length;
+    title.textContent = hero ? t("Kam dál za mašinkami") : t("Nalezeno: {n}", { n: items.length });
     if (items.length === 0) {
       list.innerHTML =
         exploreFilter === "reach"
-          ? '<p class="empty">Tady teď žádná mašinka není. Vyber si výlet ze seznamu.</p>'
-          : '<p class="empty">Nic takového tu zatím nemáme.</p>';
+          ? '<p class="empty">' + t("Tady teď žádná mašinka není. Vyber si výlet ze seznamu.") + "</p>"
+          : '<p class="empty">' + t("Nic takového tu zatím nemáme.") + "</p>";
       return;
     }
     items.forEach(function (loc) {
@@ -593,10 +592,10 @@
       )
     );
     if (!vehicleCount()) {
-      area.appendChild(el("p", "empty", "Album je zatím prázdné. První mašinka čeká na tvůj výlet!"));
+      area.appendChild(el("p", "empty", t("Album je zatím prázdné. První mašinka čeká na tvůj výlet!")));
     }
     renderBadgeStrip(area);
-    area.appendChild(el("h3", "small-title", "Známky"));
+    area.appendChild(el("h3", "small-title", t("Známky")));
     var grid = el("div", "album");
     // Pevné pořadí jako ve skutečném albu: chycená známka zaplní své
     // políčko, takže dítě vidí, co mu ještě chybí.
@@ -627,7 +626,7 @@
           "slot",
           '<span class="slot-no">' + (i + 1) + "</span>" + '<div class="slot-art">' + Pictures.svg(v) + "</div>" + '<div class="slot-name">' + v.number + "</div>"
         );
-        card.setAttribute("aria-label", "Prázdné místo číslo " + (i + 1) + ", " + V.label(v));
+        card.setAttribute("aria-label", t("Prázdné místo číslo {n}, {name}", { n: i + 1, name: V.label(v) }));
       }
       bindActivate(card, function () {
         openVehicle(v.id);
@@ -643,9 +642,9 @@
     var visited = LOCATIONS.filter(function (l) {
       return caught[l.id];
     });
-    area.appendChild(el("h3", "small-title", "Navštívená místa " + '<small class="muted">' + visited.length + " z " + LOCATIONS.length + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: LOCATIONS.length }) + "</small>"));
     if (!visited.length) {
-      area.appendChild(el("p", "catch-help left", "Na každém místě si můžeš orazítkovat návštěvu."));
+      area.appendChild(el("p", "catch-help left", t("Na každém místě si můžeš orazítkovat návštěvu.")));
       return;
     }
     var pgrid = el("div", "album places");
@@ -660,7 +659,7 @@
           '</div><div class="stamp-name">' +
           loc.name +
           '</div><div class="stamp-num">' +
-          new Date(caught[loc.id]).toLocaleDateString("cs-CZ") +
+          dateText(caught[loc.id]) +
           "</div></div>"
       );
       bindActivate(card, function () {
@@ -692,7 +691,7 @@
     window.LM_PHOTOS.url(keys[0]).then(function (u) {
       if (!u) return showPhotoIn(box, keys.slice(1));
       if (!box.isConnected) return;
-      box.innerHTML = '<img class="catch-photo" alt="Moje fotka" src="' + u + '">';
+      box.innerHTML = '<img class="catch-photo" alt="' + t("Moje fotka") + '" src="' + u + '">';
       box.classList.add("has-photo");
     });
   }
@@ -776,15 +775,9 @@
       (p.done ? " done" : "") +
       '" data-set="' +
       set.id +
-      '" role="button" tabindex="0" aria-label="Odznak ' +
-      set.title +
-      ", " +
-      set.sub +
-      ": " +
-      p.got +
-      " z " +
-      p.goal +
-      (p.done ? ", hotovo" : "") +
+      '" role="button" tabindex="0" aria-label="' +
+      t("Odznak {title}, {sub}: {n} z {total}", { title: set.title, sub: set.sub, n: p.got, total: p.goal }) +
+      (p.done ? t(", hotovo") : "") +
       '">' +
       medalHTML(set, p) +
       '<div class="badge-count">' +
@@ -814,7 +807,7 @@
     var nDone = SETS.filter(function (s) {
       return setProgress(s).done;
     }).length;
-    area.appendChild(el("h3", "small-title", "Odznaky " + '<small class="muted">' + nDone + " z " + SETS.length + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Odznaky") + ' <small class="muted">' + t("{n} z {total}", { n: nDone, total: SETS.length }) + "</small>"));
     var wrap = el(
       "div",
       "badges",
@@ -827,7 +820,7 @@
     );
     area.appendChild(wrap);
     bindBadges(wrap);
-    var more = el("button", "btn-plain", "Všechny odznaky (" + SETS.length + ")");
+    var more = el("button", "btn-plain", t("Všechny odznaky ({n})", { n: SETS.length }));
     more.type = "button";
     more.addEventListener("click", function () {
       sheetBack = null;
@@ -837,16 +830,16 @@
   }
 
   var GROUP_TITLE = {
-    family: "Rodiny mašinek",
-    kind: "Druhy mašinek",
-    place: "Celé místo",
-    trips: "Výlety",
-    legend: "Legendy",
+    family: t("Rodiny mašinek"),
+    kind: t("Druhy mašinek"),
+    place: t("Celé místo"),
+    trips: t("Výlety"),
+    legend: t("Legendy"),
   };
 
   function allBadgesInnerHTML() {
-    var html = '<h2 class="sheet-title" id="sheetTitle">Odznaky</h2>' +
-      '<p class="catch-help left">Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.</p>';
+    var html = '<h2 class="sheet-title" id="sheetTitle">' + t("Odznaky") + "</h2>" +
+      '<p class="catch-help left">' + t("Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.") + "</p>";
     ["family", "kind", "place", "trips", "legend"].forEach(function (g) {
       var list = SETS.filter(function (s) {
         return s.group === g;
@@ -869,7 +862,7 @@
   function setInnerHTML(set) {
     var p = setProgress(set);
     var html =
-      (active.fromAll ? '<button type="button" class="btn-back" id="sheetBackBtn">← Všechny odznaky</button>' : "") +
+      (active.fromAll ? '<button type="button" class="btn-back" id="sheetBackBtn">← ' + t("Všechny odznaky") + "</button>" : "") +
       '<div class="set-head-big">' +
       medalHTML(set, p, true) +
       '<h2 class="sheet-title" id="sheetTitle">' +
@@ -884,7 +877,7 @@
       "<small>/" +
       p.goal +
       "</small></div>" +
-      (p.done ? '<p class="set-done">Hotovo! Odznak je tvůj.</p>' : "") +
+      (p.done ? '<p class="set-done">' + t("Hotovo! Odznak je tvůj.") + "</p>" : "") +
       "</div>";
     if (set.members) {
       // Chycené napřed, ať je vidět, co už dítě má.
@@ -896,13 +889,13 @@
       list.sort(function (a, b) {
         return (caught[V.key(b)] ? 1 : 0) - (caught[V.key(a)] ? 1 : 0);
       });
-      if (set.tier) html += '<p class="catch-help left">Počítá se kterákoli z těchto mašinek.</p>';
+      if (set.tier) html += '<p class="catch-help left">' + t("Počítá se kterákoli z těchto mašinek.") + "</p>";
       html += vGridHTML(list, false);
     } else {
       var visited = Sets.placesVisited(caught, VEHICLES, LOC_BY_ID).map(function (id) {
         return LOC_BY_ID[id];
       });
-      html += '<p class="catch-help left">Počítá se každé místo, kde máš razítko nebo kde bydlí chycená mašinka.</p>';
+      html += '<p class="catch-help left">' + t("Počítá se každé místo, kde máš razítko nebo kde bydlí chycená mašinka.") + "</p>";
       html += visited
         .map(function (l) {
           return '<div class="row" data-loc="' + l.id + '" role="button" tabindex="0">' + artHTML(l) + '<div class="row-main"><div class="row-name">' + l.name + "</div></div></div>";
@@ -950,7 +943,7 @@
     fx.innerHTML =
       '<div class="badge-fx-card">' +
       medalHTML(set, setProgress(set), true) +
-      '<div class="badge-fx-title">Nový odznak!</div>' +
+      '<div class="badge-fx-title">' + t("Nový odznak!") + "</div>" +
       '<div class="badge-fx-name">' +
       set.title +
       "</div></div>";
@@ -959,12 +952,13 @@
     fx.classList.add("play");
     if (navigator.vibrate) navigator.vibrate([60, 60, 60, 60, 160]);
     showToast(
-      "Nový odznak: " +
-        won
+      t("Nový odznak: {list}", {
+        list: won
           .map(function (s) {
             return s.title + " (" + s.sub + ")";
           })
-          .join(", ")
+          .join(", "),
+      })
     );
   }
 
@@ -981,7 +975,7 @@
   function sourceLinkHTML(e) {
     var href = sourceHref(e.source);
     if (!href) return "";
-    return '<a class="src" href="' + href + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">zdroj</a>';
+    return '<a class="src" href="' + href + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + t("zdroj") + "</a>";
   }
 
   // ---------- Calendar (timetable style) ----------
@@ -992,7 +986,7 @@
       '<div class="tt-date"><span class="tt-d">' +
       d.getDate() +
       ".</span><span class=\"tt-w\">" +
-      WEEKDAYS_CZ[d.getDay()] +
+      I.weekdayShort(d.getDay()) +
       "</span></div>" +
       '<div class="tt-main"><div class="tt-title">' +
       title +
@@ -1008,7 +1002,7 @@
     area.innerHTML = "";
     if (!events.length) {
       area.innerHTML =
-        '<p class="empty">Teď nemáme potvrzené žádné jízdy. Muzea ale fungují celý rok, podívej se do záložky Lovit.</p>';
+        '<p class="empty">' + t("Teď nemáme potvrzené žádné jízdy. Muzea ale fungují celý rok, podívej se do záložky Lovit.") + "</p>";
       return;
     }
     var lastMonth = null,
@@ -1018,14 +1012,14 @@
       var mk = d.getFullYear() * 12 + d.getMonth();
       if (mk !== lastMonth) {
         board = el("div", "timetable");
-        board.appendChild(el("div", "tt-head", MONTHS_FULL[d.getMonth()] + " " + d.getFullYear()));
+        board.appendChild(el("div", "tt-head", I.month(d.getMonth()) + " " + d.getFullYear()));
         area.appendChild(board);
         lastMonth = mk;
       }
       var loc = locationById(e.locationId);
       var vs = V.forEvent(e, VEH_BY_ID);
-      var place = (loc ? loc.name : "") + (vs.length ? " · jede " + vs.map(V.label).join(", ") : "") + (sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
-      var row = el("div", "tt-row", timetableRowHTML(e, e.title || (loc ? loc.name : ""), place));
+      var place = (loc ? loc.name : "") + (vs.length ? " · " + t("jede {list}", { list: vs.map(V.label).join(", ") }) : "") + (sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
+      var row = el("div", "tt-row", timetableRowHTML(e, I.d("events", e, "title") || (loc ? loc.name : ""), place));
       if (loc)
         bindActivate(row, function () {
           openSheet(loc.id);
@@ -1097,9 +1091,9 @@
     var r = vehicleRarity(v);
     var isCaught = !!caught[V.key(v)];
     var side = isCaught
-      ? '<span class="got">Mám</span>'
+      ? '<span class="got">' + t("Mám") + "</span>"
       : canCatchNow
-      ? '<button type="button" class="btn-mini" data-catch="' + v.id + '">Chytit</button>'
+      ? '<button type="button" class="btn-mini" data-catch="' + v.id + '">' + t("Chytit") + "</button>"
       : starsHTML(r);
     return (
       '<div class="vrow' +
@@ -1125,9 +1119,9 @@
   function vTileHTML(v, canCatchNow) {
     var isCaught = !!caught[V.key(v)];
     var side = isCaught
-      ? '<span class="got">Mám</span>'
+      ? '<span class="got">' + t("Mám") + "</span>"
       : canCatchNow
-      ? '<button type="button" class="btn-mini" data-catch="' + v.id + '">Chytit</button>'
+      ? '<button type="button" class="btn-mini" data-catch="' + v.id + '">' + t("Chytit") + "</button>"
       : starsHTML(vehicleRarity(v));
     return (
       '<div class="vrow vtile' +
@@ -1159,22 +1153,22 @@
     });
     var html = "";
     if (todays.length) {
-      html += '<h3 class="sheet-h">Dnes tu jsou ohlášené</h3>' + vGridHTML(todays, ready);
+      html += '<h3 class="sheet-h">' + t("Dnes tu jsou ohlášené") + "</h3>" + vGridHTML(todays, ready);
     }
     if (home.length) {
       html +=
         '<h3 class="sheet-h">' +
-        (loc.stops && loc.stops.length ? "Na trati jezdí" : "Mašinky, které tu bydlí") +
+        (loc.stops && loc.stops.length ? t("Na trati jezdí") : t("Mašinky, které tu bydlí")) +
         "</h3>" +
         vGridHTML(home, ready);
     }
     if (!todays.length && !home.length) {
-      html += '<h3 class="sheet-h">Mašinky</h3><p class="catch-help left">Seznam mašinek pro tohle místo zatím nemáme. Až tu nějakou uvidíš, najdeš ji v hledání.</p>';
+      html += '<h3 class="sheet-h">' + t("Mašinky") + '</h3><p class="catch-help left">' + t("Seznam mašinek pro tohle místo zatím nemáme. Až tu nějakou uvidíš, najdeš ji v hledání.") + "</p>";
     }
     if (ready) {
       html +=
-        '<div class="vsearch"><label for="vSearch">Vidíš jinou mašinku? Napiš její číslo nebo přezdívku:</label>' +
-        '<input id="vSearch" type="search" inputmode="search" autocomplete="off" placeholder="např. 477 nebo Albatros">' +
+        '<div class="vsearch"><label for="vSearch">' + t("Vidíš jinou mašinku? Napiš její číslo nebo přezdívku:") + "</label>" +
+        '<input id="vSearch" type="search" inputmode="search" autocomplete="off" placeholder="' + t("např. 477 nebo Albatros") + '">' +
         '<div id="vSearchResults"></div></div>';
     }
     return html;
@@ -1183,37 +1177,42 @@
   function placeCatchBlockHTML(loc) {
     var st = catchState(loc);
     var stamp = caught[loc.id]
-      ? '<p class="place-stamp">Razítko místa máš z ' +
-        new Date(caught[loc.id]).toLocaleDateString("cs-CZ") +
-        '. <button type="button" class="btn-link inline" id="uncatchPlaceBtn">Omyl? Vrátit</button></p>'
+      ? '<p class="place-stamp">' +
+        t("Razítko místa máš z {date}.", { date: dateText(caught[loc.id]) }) +
+        ' <button type="button" class="btn-link inline" id="uncatchPlaceBtn">' + t("Omyl? Vrátit") + "</button></p>"
       : "";
     if (st.ready) {
       return (
-        '<p class="hunt-now">Jsi tady! Vyber mašinku, kterou opravdu vidíš, a chyť ji.</p>' +
-        (st.open && st.open.approx ? '<p class="catch-help">Čas je jen orientační, ověř ho u provozovatele.</p>' : "") +
-        (caught[loc.id] ? stamp : '<button type="button" class="btn-plain" id="placeStampBtn">Orazítkovat návštěvu místa</button>')
+        '<p class="hunt-now">' + t("Jsi tady! Vyber mašinku, kterou opravdu vidíš, a chyť ji.") + "</p>" +
+        (st.open && st.open.approx ? '<p class="catch-help">' + t("Čas je jen orientační, ověř ho u provozovatele.") + "</p>" : "") +
+        (caught[loc.id] ? stamp : '<button type="button" class="btn-plain" id="placeStampBtn">' + t("Orazítkovat návštěvu místa") + "</button>")
       );
     }
     var km = distanceKm(loc);
     var label, help;
     if (st.near) {
-      label = isRide(loc, st.next) ? "Teď tu nic nejede" : "Teď je zavřeno";
-      help = st.next ? "Přijď " + S.whenText(st.next.start, now()) + "." : "Další termín zatím neznáme, sleduj jízdní řád.";
-      if (st.next && st.next.approx) help += " Čas je jen orientační, ověř ho u provozovatele.";
+      label = isRide(loc, st.next) ? t("Teď tu nic nejede") : t("Teď je zavřeno");
+      help = st.next ? t("Přijď {when}.", { when: S.whenText(st.next.start, now()) }) : t("Další termín zatím neznáme, sleduj jízdní řád.");
+      if (st.next && st.next.approx) help += " " + t("Čas je jen orientační, ověř ho u provozovatele.");
     } else if (km != null) {
-      label = "Ještě " + kmText(km);
-      help = "Až budeš do " + Math.round(CATCH_RADIUS_KM * 1000) + " m, půjdou mašinky chytit";
-      help += st.open ? " (" + (isRide(loc, st.open) ? "jede" : "otevřeno") + " do " + S.hhmm(st.open.end) + ")." : st.next ? ", nejbližší termín " + S.whenText(st.next.start, now()) + "." : ". Termín zatím neznáme.";
-      if ((st.open && st.open.approx) || (st.next && st.next.approx)) help += " Časy jsou orientační.";
+      label = t("Ještě {km}", { km: kmText(km) });
+      var m = Math.round(CATCH_RADIUS_KM * 1000);
+      if (st.open)
+        help = isRide(loc, st.open)
+          ? t("Až budeš do {m} m, půjdou mašinky chytit (jede do {time}).", { m: m, time: S.hhmm(st.open.end) })
+          : t("Až budeš do {m} m, půjdou mašinky chytit (otevřeno do {time}).", { m: m, time: S.hhmm(st.open.end) });
+      else if (st.next) help = t("Až budeš do {m} m, půjdou mašinky chytit, nejbližší termín {when}.", { m: m, when: S.whenText(st.next.start, now()) });
+      else help = t("Až budeš do {m} m, půjdou mašinky chytit. Termín zatím neznáme.", { m: m });
+      if ((st.open && st.open.approx) || (st.next && st.next.approx)) help += " " + t("Časy jsou orientační.");
     } else if (locationState === "denied") {
-      label = "Povol polohu";
-      help = "Bez polohy nepoznáme, že jsi na místě.";
+      label = t("Povol polohu");
+      help = t("Bez polohy nepoznáme, že jsi na místě.");
     } else if (locationState === "unavailable") {
-      label = "Poloha nedostupná";
-      help = "Zkus to za chvíli znovu.";
+      label = t("Poloha nedostupná");
+      help = t("Zkus to za chvíli znovu.");
     } else {
-      label = "Hledám polohu…";
-      help = "Chvilku strpení.";
+      label = t("Hledám polohu…");
+      help = t("Chvilku strpení.");
     }
     return '<button class="btn-catch big" disabled>' + label + '</button><p class="catch-help">' + help + "</p>" + stamp;
   }
@@ -1221,7 +1220,7 @@
   function sheetEventsHTML(loc) {
     var events = upcomingEventsFor(loc.id);
     if (!events.length) return "";
-    return '<h3 class="sheet-h">Kdy jede</h3><div class="timetable">' + events.map(eventRowStaticHTML).join("") + "</div>";
+    return '<h3 class="sheet-h">' + t("Kdy jede") + '</h3><div class="timetable">' + events.map(eventRowStaticHTML).join("") + "</div>";
   }
 
   function eventRowStaticHTML(e) {
@@ -1229,25 +1228,25 @@
     var place = sourceLinkHTML(e);
     if (e.time) place = e.time.replace("-", "–") + (place ? " · " + place : "");
     if (typeof e.lat === "number" && userPos) {
-      place = kmText(haversineKm(userPos.lat, userPos.lon, e.lat, e.lon)) + " odsud" + (place ? " · " + place : "");
+      place = t("{km} odsud", { km: kmText(haversineKm(userPos.lat, userPos.lon, e.lat, e.lon)) }) + (place ? " · " + place : "");
     }
     var vs = V.forEvent(e, VEH_BY_ID);
-    if (vs.length) place = "Jede: " + vs.map(V.label).join(", ") + (place ? " · " + place : "");
-    return '<div class="tt-row static">' + timetableRowHTML(e, e.title || (loc ? loc.name : ""), place) + "</div>";
+    if (vs.length) place = t("Jede: {list}", { list: vs.map(V.label).join(", ") }) + (place ? " · " + place : "");
+    return '<div class="tt-row static">' + timetableRowHTML(e, I.d("events", e, "title") || (loc ? loc.name : ""), place) + "</div>";
   }
 
   function placeInnerHTML(loc) {
     var k = kindOf(loc);
     var rows = [
-      ["Co tu je", loc.code],
-      ["Typ", loc.wheel],
-      ["Postaveno", loc.built],
-      ["Provozovatel", loc.operator],
-      ["Dostupnost", STATUS_LABEL[loc.status]],
+      [t("Co tu je"), loc.code],
+      [t("Typ"), loc.wheel],
+      [t("Postaveno"), loc.built],
+      [t("Provozovatel"), loc.operator],
+      [t("Dostupnost"), STATUS_LABEL[loc.status]],
     ];
     if (loc.stops && loc.stops.length) {
       rows.push([
-        "Zastávky",
+        t("Zastávky"),
         loc.stops
           .map(function (s) {
             return s.name;
@@ -1269,26 +1268,26 @@
       "</div>" +
       '<div class="sheet-body">' +
       '<div class="sheet-meta"><span>' +
-      (isRide(loc) ? "Trať a vlak" : "Místo") +
+      (isRide(loc) ? t("Trať a vlak") : t("Místo")) +
       "</span></div>" +
       '<h2 id="sheetTitle">' +
       loc.name +
       sayBtnHTML() +
       "</h2>" +
       '<p class="desc">' +
-      loc.desc +
+      I.d("locations", loc, "desc") +
       "</p>" +
-      '<dl class="facts"><div><dt>Kdy</dt><dd>' +
+      '<dl class="facts"><div><dt>' + t("Kdy") + "</dt><dd>" +
       whenLabel(loc, catchState(loc)) +
       "</dd></div>" +
-      (km != null ? "<div><dt>Daleko</dt><dd>" + kmText(km) + "</dd></div>" : "") +
-      (nVeh ? "<div><dt>Mašinky</dt><dd>" + nGot + " z " + nVeh + "</dd></div>" : "") +
+      (km != null ? "<div><dt>" + t("Daleko") + "</dt><dd>" + kmText(km) + "</dd></div>" : "") +
+      (nVeh ? "<div><dt>" + t("Mašinky") + "</dt><dd>" + t("{n} z {total}", { n: nGot, total: nVeh }) + "</dd></div>" : "") +
       "</dl>" +
-      (loc.stops && loc.stops.length ? '<p class="stops-note">Chytat můžeš na kterékoli zastávce trasy.</p>' : "") +
+      (loc.stops && loc.stops.length ? '<p class="stops-note">' + t("Chytat můžeš na kterékoli zastávce trasy.") + "</p>" : "") +
       placeCatchBlockHTML(loc) +
       placeVehiclesHTML(loc, ready) +
       sheetEventsHTML(loc) +
-      '<details class="nerd"><summary>Pro fajnšmekry</summary><dl>' +
+      '<details class="nerd"><summary>' + t("Pro fajnšmekry") + "</summary><dl>" +
       rows
         .filter(function (r) {
           return r[1] && r[1] !== "—";
@@ -1297,7 +1296,7 @@
           return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
         })
         .join("") +
-      (loc.source ? "<dt>Zdroj</dt><dd>" + sourceLinkHTML(loc) + "</dd>" : "") +
+      (loc.source ? "<dt>" + t("Zdroj") + "</dt><dd>" + sourceLinkHTML(loc) + "</dd>" : "") +
       "</dl></details></div>"
     );
   }
@@ -1306,26 +1305,26 @@
     var k = V.key(v);
     if (caught[k]) {
       return (
-        '<div class="caught-stamp">Uloveno ' +
-        new Date(caught[k]).toLocaleDateString("cs-CZ") +
+        '<div class="caught-stamp">' +
+        t("Uloveno {date}", { date: dateText(caught[k]) }) +
         "</div>" +
-        '<button type="button" class="btn-link" id="uncatchBtn">Omyl? Vrátit zpět</button>'
+        '<button type="button" class="btn-link" id="uncatchBtn">' + t("Omyl? Vrátit zpět") + "</button>"
       );
     }
     var ctx = readyContexts();
     if (ctx.length) {
       return (
-        '<button class="btn-catch big" id="catchBtn">Vyfotit a chytit!</button>' +
-        '<button type="button" class="btn-plain" id="catchNoPhotoBtn">Chytit bez fotky</button>' +
-        '<p class="catch-help">Chytej jen mašinku, kterou máš opravdu před sebou. S fotkou bude známka v albu tvoje vlastní, bez fotky dostaneš kreslenou.</p>'
+        '<button class="btn-catch big" id="catchBtn">' + t("Vyfotit a chytit!") + "</button>" +
+        '<button type="button" class="btn-plain" id="catchNoPhotoBtn">' + t("Chytit bez fotky") + "</button>" +
+        '<p class="catch-help">' + t("Chytej jen mašinku, kterou máš opravdu před sebou. S fotkou bude známka v albu tvoje vlastní, bez fotky dostaneš kreslenou.") + "</p>"
       );
     }
     var help;
-    if (locationState === "denied") help = "Povol polohu, jinak nepoznáme, že jsi na místě.";
-    else if ((v.places || []).length) help = "Chytit ji půjde, až budeš u ní a bude tam otevřeno nebo pojede. Kde bydlí, najdeš níž.";
-    else if (upcomingEventsWithVehicle(v).length) help = "Chytit ji půjde na akci, kde je ohlášená. Termíny najdeš níž.";
-    else help = "Kde teď je, nevíme. Až ji uvidíš na nějaké akci nebo v muzeu, najdeš ji v hledání.";
-    return '<button class="btn-catch big" disabled>Až budeš u ní</button><p class="catch-help">' + help + "</p>";
+    if (locationState === "denied") help = t("Povol polohu, jinak nepoznáme, že jsi na místě.");
+    else if ((v.places || []).length) help = t("Chytit ji půjde, až budeš u ní a bude tam otevřeno nebo pojede. Kde bydlí, najdeš níž.");
+    else if (upcomingEventsWithVehicle(v).length) help = t("Chytit ji půjde na akci, kde je ohlášená. Termíny najdeš níž.");
+    else help = t("Kde teď je, nevíme. Až ji uvidíš na nějaké akci nebo v muzeu, najdeš ji v hledání.");
+    return '<button class="btn-catch big" disabled>' + t("Až budeš u ní") + '</button><p class="catch-help">' + help + "</p>";
   }
 
   function vehicleInnerHTML(v) {
@@ -1357,17 +1356,17 @@
       "</h2>" +
       (v.nickname ? '<p class="vnum-big">' + v.number + "</p>" : "") +
       '<p class="desc">' +
-      v.desc +
+      I.d("vehicles", v, "desc") +
       "</p>" +
-      '<dl class="facts"><div><dt>Stav</dt><dd>' +
+      '<dl class="facts"><div><dt>' + t("Stav") + "</dt><dd>" +
       (STATE_LABEL[v.state] || "—") +
       "</dd></div>" +
-      (v.built ? "<div><dt>Rok</dt><dd>" + v.built + "</dd></div>" : "") +
-      (km != null ? "<div><dt>Daleko</dt><dd>" + kmText(km) + "</dd></div>" : "") +
+      (v.built ? "<div><dt>" + t("Rok") + "</dt><dd>" + v.built + "</dd></div>" : "") +
+      (km != null ? "<div><dt>" + t("Daleko") + "</dt><dd>" + kmText(km) + "</dd></div>" : "") +
       "</dl>" +
       vehicleCatchBlockHTML(v) +
       (places.length
-        ? '<h3 class="sheet-h">Kde ji potkáš</h3><div class="row-list">' +
+        ? '<h3 class="sheet-h">' + t("Kde ji potkáš") + '</h3><div class="row-list">' +
           places
             .map(function (l) {
               return '<div class="row small" data-loc="' + l.id + '">' + rowHTML(l) + "</div>";
@@ -1375,22 +1374,22 @@
             .join("") +
           "</div>"
         : "") +
-      (v.whereabouts ? '<p class="catch-help left">' + v.whereabouts + ".</p>" : "") +
-      (evs.length ? '<h3 class="sheet-h">Ohlášené jízdy</h3><div class="timetable">' + evs.map(eventRowStaticHTML).join("") + "</div>" : "") +
-      '<details class="nerd"><summary>Pro fajnšmekry</summary><dl>' +
-      "<dt>Číslo</dt><dd>" +
+      (v.whereabouts ? '<p class="catch-help left">' + I.d("vehicles", v, "whereabouts") + ".</p>" : "") +
+      (evs.length ? '<h3 class="sheet-h">' + t("Ohlášené jízdy") + '</h3><div class="timetable">' + evs.map(eventRowStaticHTML).join("") + "</div>" : "") +
+      '<details class="nerd"><summary>' + t("Pro fajnšmekry") + "</summary><dl>" +
+      "<dt>" + t("Číslo") + "</dt><dd>" +
       v.number +
       "</dd>" +
-      "<dt>Druh</dt><dd>" +
+      "<dt>" + t("Druh") + "</dt><dd>" +
       KIND_LABEL[v.kind] +
       "</dd>" +
-      (v.verifyNote ? "<dt>Poznámka</dt><dd>" + v.verifyNote + "</dd>" : "") +
-      (v.source ? "<dt>Zdroj</dt><dd>" + sourceLinkHTML(v) + "</dd>" : "") +
+      (v.verifyNote ? "<dt>" + t("Poznámka") + "</dt><dd>" + v.verifyNote + "</dd>" : "") +
+      (v.source ? "<dt>" + t("Zdroj") + "</dt><dd>" + sourceLinkHTML(v) + "</dd>" : "") +
       "</dl></details></div>"
     );
   }
 
-  var KIND_LABEL = { steam: "parní lokomotiva", diesel: "motorová lokomotiva", electric: "elektrická", railcar: "motorový vůz" };
+  var KIND_LABEL = { steam: t("parní lokomotiva"), diesel: t("motorová lokomotiva"), electric: t("elektrická"), railcar: t("motorový vůz") };
 
   function bindVehicleRows(container) {
     container.querySelectorAll(".vrow").forEach(function (row) {
@@ -1409,7 +1408,7 @@
     box.innerHTML = input.value.trim()
       ? hits.length
         ? vGridHTML(hits, true)
-        : '<p class="catch-help left">Takovou mašinku zatím v seznamu nemáme. Razítko místa ale můžeš dostat.</p>'
+        : '<p class="catch-help left">' + t("Takovou mašinku zatím v seznamu nemáme. Razítko místa ale můžeš dostat.") + "</p>"
       : "";
     bindVehicleRows(box);
   }
@@ -1420,7 +1419,7 @@
   function sayBtnHTML() {
     if (!Voice || !Voice.canSay(activePhrases())) return "";
     return (
-      ' <button type="button" class="btn-say" id="sayBtn" aria-label="Přečíst nahlas">' +
+      ' <button type="button" class="btn-say" id="sayBtn" aria-label="' + t("Přečíst nahlas") + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' +
       "</button>"
     );
@@ -1494,12 +1493,12 @@
       var ps = document.getElementById("placeStampBtn");
       if (ps)
         ps.addEventListener("click", function () {
-          if (canCatch(loc)) finishCatch(loc.id, "razítko: " + loc.name);
+          if (canCatch(loc)) finishCatch(loc.id, t("razítko: {name}", { name: loc.name }));
         });
       var up = document.getElementById("uncatchPlaceBtn");
       if (up)
         up.addEventListener("click", function () {
-          doUncatch(loc.id, "razítko: " + loc.name);
+          doUncatch(loc.id, t("razítko: {name}", { name: loc.name }));
         });
       bindVehicleRows(content);
       var input = document.getElementById("vSearch");
@@ -1564,7 +1563,7 @@
 
   function playCatchFx() {
     var fx = document.getElementById("stampFx");
-    document.getElementById("stampDate").textContent = new Date().toLocaleDateString("cs-CZ");
+    document.getElementById("stampDate").textContent = new Date().toLocaleDateString(I.locale());
     fx.classList.remove("play");
     void fx.offsetWidth;
     fx.classList.add("play");
@@ -1602,7 +1601,7 @@
         : Promise.reject();
       save
         .catch(function () {
-          showToast("Fotku se nepodařilo uložit, známka je ale tvoje.");
+          showToast(t("Fotku se nepodařilo uložit, známka je ale tvoje."));
         })
         .then(function () {
           finishCatch(key, label);
@@ -1628,7 +1627,7 @@
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
-      showToast((V.isVehicleKey(key) ? "Nová známka v albu: " : "Máš ") + label);
+      showToast(V.isVehicleKey(key) ? t("Nová známka v albu: {name}", { name: label }) : t("Máš {name}", { name: label }));
     }, 400);
     if (won.length)
       window.setTimeout(function () {
@@ -1647,7 +1646,7 @@
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
-      showToast("Vráceno zpět: " + label);
+      showToast(t("Vráceno zpět: {name}", { name: label }));
     }, 200);
   }
 
@@ -1779,8 +1778,8 @@
       var st = Voice.status();
       help.textContent =
         st === "none"
-          ? "Nahrávky se ještě připravují. Až budou hotové, objeví se u nadpisů reproduktor."
-          : "Klepněte na reproduktor u nadpisu mašinky, místa nebo odznaku a appka řekne, jak se jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Sama od sebe nemluví.";
+          ? t("Nahrávky se ještě připravují. Až budou hotové, objeví se u nadpisů reproduktor.")
+          : t("Klepněte na reproduktor u nadpisu mašinky, místa nebo odznaku a appka řekne, jak se jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Sama od sebe nemluví.");
       help.hidden = false;
     }
     wrap.querySelectorAll("button").forEach(function (b) {
@@ -1798,11 +1797,35 @@
     render();
   }
 
+  // Nastavení > Jazyk: podle telefonu, čeština, angličtina. Po změně se appka
+  // načte znovu (texty se čtou jen jednou při startu).
+  function initLangSwitch() {
+    var wrap = document.getElementById("langSwitch");
+    if (!wrap) return;
+    var choice = I.choice() || "auto";
+    wrap.querySelectorAll("button").forEach(function (b) {
+      var c = b.getAttribute("data-lang");
+      b.classList.toggle("active", c === choice);
+      b.setAttribute("aria-pressed", c === choice ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (c === choice) return;
+        var before = I.lang();
+        I.setChoice(c === "auto" ? null : c);
+        choice = c;
+        if (I.lang() !== before) window.location.reload();
+        else initLangSwitch();
+      });
+    });
+  }
+
   function start() {
+    I.translateDOM(document.body);
+    document.title = t("Lovci mašinek");
     loadState();
     renderProgress();
     initThemeSwitch();
     initVoiceSwitch();
+    initLangSwitch();
     renderExploreFilters();
     renderExplore();
     renderCollection();
@@ -1915,11 +1938,22 @@
     fetch("data/vehicles.json").then(function (r) {
       return r.json();
     }),
+    // Překlady popisů z dat (data/en.json); bez nich zůstanou česky.
+    I.lang() === "cs"
+      ? null
+      : fetch("data/" + I.lang() + ".json")
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .catch(function () {
+            return null;
+          }),
   ])
     .then(function (results) {
       LOCATIONS = results[0];
       EVENTS = results[1];
       VEHICLES = results[2];
+      if (results[3]) I.addData(I.lang(), results[3]);
       LOCATIONS.forEach(function (l) {
         LOC_BY_ID[l.id] = l;
       });

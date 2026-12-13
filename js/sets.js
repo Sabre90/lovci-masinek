@@ -8,6 +8,9 @@
   "use strict";
 
   var V = root.LM_VEHICLES || (typeof require === "function" ? require("./vehicles.js") : null);
+  // Texty česky, jiný jazyk přes js/i18n.js (sady se staví v jazyce, který
+  // je zrovna zvolený; generátor nahrávek je staví pro každý jazyk zvlášť).
+  var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
 
   // Stupně „kolik mašinek jednoho druhu“. Stupeň se nabídne, jen když
   // je v datech dost mašinek, aby šel splnit.
@@ -19,21 +22,23 @@
 
   // Druhy: motorák (railcar) má vlastní odznak, motorová lokomotiva vlastní.
   var KIND_TEXT = {
-    steam: { title: "Parní lovec", one: "parní mašinka", few: "parní mašinky", many: "parních mašinek" },
-    diesel: { title: "Motorový lovec", one: "motorová lokomotiva", few: "motorové lokomotivy", many: "motorových lokomotiv" },
-    railcar: { title: "Lovec motoráků", one: "motorák", few: "motoráky", many: "motoráků" },
-    electric: { title: "Elektrický lovec", one: "elektrická lokomotiva", few: "elektrické lokomotivy", many: "elektrických lokomotiv" },
+    steam: { title: "Parní lovec", one: "{n} parní mašinka", few: "{n} parní mašinky", many: "{n} parních mašinek" },
+    diesel: { title: "Motorový lovec", one: "{n} motorová lokomotiva", few: "{n} motorové lokomotivy", many: "{n} motorových lokomotiv" },
+    railcar: { title: "Lovec motoráků", one: "{n} motorák", few: "{n} motoráky", many: "{n} motoráků" },
+    electric: { title: "Elektrický lovec", one: "{n} elektrická lokomotiva", few: "{n} elektrické lokomotivy", many: "{n} elektrických lokomotiv" },
   };
+  // Aby test překladů (tools/test-i18n.js) viděl i texty z tabulky výše:
+  // I.t("Parní lovec") I.t("Motorový lovec") I.t("Lovec motoráků") I.t("Elektrický lovec")
+  // I.tn(n, "{n} parní mašinka") I.tn(n, "{n} motorová lokomotiva") I.tn(n, "{n} motorák") I.tn(n, "{n} elektrická lokomotiva")
   // Pro obrázek na odznaku: známá mašinka daného druhu, když v datech je.
   var KIND_FACE = { steam: "477-043", diesel: "t-435-0058", railcar: "m-131-1302", electric: "e-499-101" };
 
   function plural(n, t) {
-    return n === 1 ? t.one : n >= 2 && n <= 4 ? t.few : t.many;
+    return I.tn(n, t.one, t.few, t.many);
   }
 
-  var LOCO = { one: "mašinka", few: "mašinky", many: "mašinek" };
   function count(n) {
-    return n + " " + plural(n, LOCO);
+    return I.tn(n, "{n} mašinka", "{n} mašinky", "{n} mašinek");
   }
 
   function toneOfKind(k) {
@@ -86,7 +91,8 @@
           id: "rodina:" + n,
           group: "family",
           title: n,
-          sub: "Celá rodina: " + count(list.length),
+          proper: true, // jméno (přezdívka) se nepřekládá, hlas ho čte česky
+          sub: I.t("Celá rodina: {count}", { count: count(list.length) }),
           goal: list.length,
           tone: toneOfKind(list[0].kind),
           icon: { vehicle: list[0].id },
@@ -105,8 +111,8 @@
         sets.push({
           id: "druh:" + k + ":" + n,
           group: "kind",
-          title: t.title,
-          sub: n + " " + plural(n, t),
+          title: I.t(t.title),
+          sub: plural(n, t),
           goal: n,
           tier: i + 1,
           tone: toneOfKind(k),
@@ -148,7 +154,8 @@
           id: "misto:" + p,
           group: "place",
           title: locById[p].name,
-          sub: "Všechny odsud: " + count(list.length),
+          proper: true,
+          sub: I.t("Všechny odsud: {count}", { count: count(list.length) }),
           goal: list.length,
           tone: "museum",
           place: p,
@@ -164,8 +171,8 @@
       sets.push({
         id: "vylet:" + n,
         group: "trips",
-        title: "Výletník",
-        sub: n + (n >= 5 ? " různých míst" : " různá místa"),
+        title: I.t("Výletník"),
+        sub: I.tn(n, "{n} různé místo", "{n} různá místa", "{n} různých míst"),
         goal: n,
         tier: i + 1,
         tone: "museum",
@@ -184,8 +191,8 @@
         sets.push({
           id: "legenda:" + n,
           group: "legend",
-          title: "Legendární lovec",
-          sub: n === 1 ? "1 legendární mašinka" : n + " legendární mašinky",
+          title: I.t("Legendární lovec"),
+          sub: I.tn(n, "{n} legendární mašinka", "{n} legendární mašinky", "{n} legendárních mašinek"),
           goal: n,
           tier: i + 1,
           tone: "gold",
