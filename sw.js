@@ -1,15 +1,17 @@
-const CACHE = "lovci-masinek-v25";
+const CACHE = "lovci-masinek-v26";
 const ASSETS = [
   ".",
   "index.html",
   "css/style.css",
   "js/schedule.js",
   "js/photos.js",
+  "js/vehicles.js",
   "js/app.js",
   "js/cloud.js",
   "js/cloud-config.js",
   "data/locations.json",
   "data/events.json",
+  "data/vehicles.json",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",

@@ -6,6 +6,18 @@ Hra pro rodiny s dětmi: jeďte za skutečnými historickými vlaky v Česku, �
 
 Živá verze: https://sabre90.github.io/lovci-masinek/
 
+## Chytají se jednotlivé lokomotivy (od 13. 12. 2026)
+
+Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Papoušek), ne místo. Muzeum s dvaceti mašinkami tak dává dvacet známek.
+
+- **`data/vehicles.json`**: `id` (malá písmena, číslice, pomlčky), `number` (např. `477.043`), volitelně `nickname`, `kind` (`steam`, `diesel`, `electric`, `railcar`), volitelně `built`, `state` (`operational` jezdí, `repair` v opravě, `static` vystavená), `places` (id míst z `locations.json`, kde bydlí; první je domov, může být prázdné), volitelně `whereabouts` (kde asi je, když nemá veřejné místo), `desc` (pro děti), `source` (konkrétní stránka) a volitelně `verifyNote`.
+- **Přidávat jen ověřené.** Každá lokomotiva musí mít zdroj, který ji u daného místa uvádí. Když není jasné, kde stojí, `places` zůstane prázdné a `whereabouts` to řekne.
+- **Akce** mají volitelné pole `vehicles` se seznamem id ohlášených lokomotiv. Ukážou se v jízdním řádu a v detailu místa jako „Dnes tu jsou ohlášené“.
+- **Vzácnost lokomotivy se počítá** (`js/vehicles.js`): vystavená v místě otevřeném denně = běžná, v sezóně nebo po domluvě = vzácná, jen na akcích nebo bez veřejného místa = legendární. Provozní lokomotiva je vždy aspoň vzácná.
+- **Chytání:** dítě musí být u otevřeného místa nebo na běžící akci (stejná pravidla jako dřív). V detailu místa vybere mašinku, kterou vidí, a chytí ji s fotkou nebo bez. Když ji v seznamu nevidí, najde ji podle čísla nebo přezdívky. Navíc si může orazítkovat návštěvu místa.
+- **Album a staré úlovky:** klíč lokomotivy je `v:<id>`, razítko místa má klíč id místa. Úlovky ze starší verze (místa) tak zůstaly beze změny jako razítka míst, v telefonu i v účtu. Kdo dřív chytil místo, kde bydlí jediná známá lokomotiva, dostane navíc i její známku (`migrate` v `js/vehicles.js`). Úroveň hráče počítá známky i razítka.
+- Testy: `node tools/test-vehicles.js`.
+
 ## Pravidla dat (od 12. 12. 2026)
 
 - **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.
@@ -33,8 +45,9 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas př
 
 1. **Akce:** projdou se zdroje ([ČD nostalgické vlaky](https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm), [KŽC kalendář](https://kzc.cz/), [Hravé stroje – kalendář parních vlaků](https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/), [Valenta Rail](https://valenta-rail.cz/nostalgicke-vlaky/) a weby spolků z `locations.json`). Do `data/events.json` se přidají akce na příštích zhruba 6 měsíců (každá se zdrojem), prošlé akce se smažou.
 2. **Nová místa:** úloha hledá nová železniční muzea, depa, úzkokolejky, výletní vlaky a pomníkové lokomotivy v Česku. Místo přidá jen po ověření: konkrétní stránka zdroje, která místo popisuje, souřadnice (u tratí zastávky z CIS JŘ GTFS), stav a vzácnost podle pravidel výše, otevírací doba s `hoursSource`, pokud ji zdroj uvádí. Co nejde ověřit, se nepřidá, jen se zmíní ve shrnutí. Stejně tak se smaže místo, které prokazatelně skončilo.
-3. `tools/check-data.py` a `node tools/test-schedule.js` musí projít. Kontrola hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
-4. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Když se týden nic nezměnilo, nic se necommituje.
+3. **Lokomotivy:** doplní ověřené lokomotivy do `data/vehicles.json` (hlavně u míst, kde zatím žádná není), opraví stav a místo, když se lokomotiva přestěhovala nebo šla do opravy, a k akcím zapíše do `vehicles`, které lokomotivy pořadatel ohlásil.
+4. `tools/check-data.py`, `node tools/test-schedule.js` a `node tools/test-vehicles.js` musí projít. Kontrola hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
+5. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Když se týden nic nezměnilo, nic se necommituje.
 
 ## Instalace do telefonu
 
@@ -68,7 +81,8 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
 - `data/locations.json` – 74 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
-- `data/events.json` – termíny akcí pro jízdní řád
+- `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
+- `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim
 - `admin.html` – lokální editor dat

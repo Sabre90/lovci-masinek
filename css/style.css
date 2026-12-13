@@ -388,3 +388,42 @@ details.nerd dd { margin: 0; }
 .acc-msg.err { border-left-color: var(--red); }
 .album-cloud { display: block; width: 100%; margin: 0 0 16px; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink-soft); background: none; cursor: pointer; }
 .album-cloud strong { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Jednotlivé lokomotivy ---------- */
+.vnum { font-family: var(--text); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); white-space: nowrap; }
+.vnum-big { margin: -6px 0 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-soft); }
+.vlist { display: flex; flex-direction: column; gap: 8px; }
+.vrow {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: 10px;
+  padding: 7px 10px 7px 7px; cursor: pointer;
+}
+.vrow .art { width: 58px; height: 42px; padding: 3px 5px; background: var(--k); border-width: 2px; }
+.vrow .row-name { font-size: 1rem; }
+.vrow.is-caught { border-style: dashed; }
+.got {
+  font-family: var(--display); font-size: 0.95rem; color: var(--red);
+  border: 2px solid var(--red); border-radius: 5px; padding: 1px 7px; transform: rotate(-6deg);
+}
+.btn-mini {
+  font: inherit; font-weight: 800; font-size: 0.9rem; padding: 7px 12px;
+  background: var(--mustard); color: #22232e; border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--ink); cursor: pointer;
+}
+.btn-mini:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn-back { display: inline-block; margin: 0 0 8px; padding: 4px 0; background: none; border: 0; font: inherit; font-weight: 800; color: var(--blue); cursor: pointer; text-align: left; }
+.hunt-now { margin: 14px 0 0; padding: 10px 12px; border: 2.5px solid var(--green); border-radius: 10px; font-weight: 800; color: var(--green); background: var(--card); }
+.place-stamp { margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.btn-link.inline { display: inline; margin: 0; padding: 0 2px; }
+.catch-help.left { text-align: left; }
+.vsearch { margin: 18px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.vsearch label { font-weight: 700; font-size: 0.92rem; }
+.vsearch input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--card); border: 2.5px solid var(--ink); border-radius: 8px; padding: 10px 12px; }
+.ticket-veh { margin: -2px 0 8px; font-weight: 700; color: var(--ink-soft); }
+.row-veh { font-weight: 700; }
+.stamp-num { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em; color: #5d5a62; margin-top: -3px; }
+.slot { cursor: pointer; }
+.slot-name { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 0.7rem; font-weight: 800; color: var(--ink-soft); opacity: 0.8; }
+.small-title .muted { font-family: var(--text); font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; }
+.album.places .stamp { aspect-ratio: 4 / 5; }
+.row.small { padding-top: 8px; padding-bottom: 8px; }

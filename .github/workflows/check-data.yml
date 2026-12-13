@@ -17,3 +17,4 @@ jobs:
           git checkout -q FETCH_HEAD
       - run: python3 tools/check-data.py
       - run: node tools/test-schedule.js
+      - run: node tools/test-vehicles.js

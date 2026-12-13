@@ -9,6 +9,11 @@ příští čtvrtletí, dvě místa skoro na stejném bodě, otevírací doby ov
 před víc než rokem, zdroj chybí nebo vede jen na úvodní stránku webu (odkaz
 má mířit na konkrétní mašinku, muzeum nebo akci; vysvětlující text patří do
 verifyNote).
+
+Lokomotivy (data/vehicles.json): chyby při chybějícím poli, neznámém druhu
+nebo stavu, odkazu na neexistující místo, duplicitním id nebo čísle; akce
+smí v `vehicles` uvádět jen existující lokomotivy. Varování: místa, kde
+nebydlí žádná známá lokomotiva, lokomotivy bez místa i bez popisu, kde jsou.
 """
 import datetime as dt
 import json
@@ -112,6 +117,11 @@ def km(a, b):
 
 locs = json.loads((ROOT / "data/locations.json").read_text(encoding="utf-8"))
 events = json.loads((ROOT / "data/events.json").read_text(encoding="utf-8"))
+vehicles = json.loads((ROOT / "data/vehicles.json").read_text(encoding="utf-8"))
+V_REQUIRED = ["id", "number", "kind", "state", "places", "desc", "source"]
+V_KINDS = {"steam", "diesel", "electric", "railcar"}
+V_STATES = {"operational", "repair", "static"}
+V_KEYS = set(V_REQUIRED) | {"nickname", "built", "whereabouts", "verifyNote"}
 
 ids = set()
 for l in locs:
@@ -138,6 +148,49 @@ for i, a in enumerate(locs):
     for b in locs[i + 1:]:
         if in_cz(a["lat"], a["lon"]) and in_cz(b["lat"], b["lon"]) and km((a["lat"], a["lon"]), (b["lat"], b["lon"])) < 0.05:
             warnings.append(f"{a['id']} a {b['id']} jsou od sebe méně než 50 m")
+
+vids, vnums = set(), set()
+homes = set()
+for v in vehicles:
+    vid = v.get("id", "?")
+    for k in V_REQUIRED:
+        if v.get(k) in (None, "") and k != "places":
+            errors.append(f"lokomotiva {vid}: chybí pole '{k}'")
+    for k in set(v) - V_KEYS:
+        errors.append(f"lokomotiva {vid}: neznámé pole '{k}'")
+    if not re.match(r"^[a-z0-9-]+$", vid):
+        errors.append(f"lokomotiva {vid}: id smí mít jen malá písmena bez diakritiky, číslice a pomlčky")
+    if vid in vids:
+        errors.append(f"lokomotiva {vid}: duplicitní id")
+    vids.add(vid)
+    num = (v.get("number") or "").replace(" ", "").lower()
+    if num in vnums:
+        errors.append(f"lokomotiva {vid}: číslo '{v.get('number')}' už v seznamu je")
+    vnums.add(num)
+    if v.get("kind") not in V_KINDS:
+        errors.append(f"lokomotiva {vid}: neplatný druh '{v.get('kind')}' (steam, diesel, electric, railcar)")
+    if v.get("state") not in V_STATES:
+        errors.append(f"lokomotiva {vid}: neplatný stav '{v.get('state')}' (operational, repair, static)")
+    places = v.get("places")
+    if not isinstance(places, list):
+        errors.append(f"lokomotiva {vid}: 'places' musí být seznam id míst (může být prázdný)")
+        places = []
+    for p in places:
+        if p not in ids:
+            errors.append(f"lokomotiva {vid}: místo '{p}' neexistuje")
+        homes.add(p)
+    if not places and not v.get("whereabouts"):
+        warnings.append(f"lokomotiva {vid}: nemá místo ani 'whereabouts' (kde asi je)")
+    check_source(f"lokomotiva {vid}", v.get("source"))
+
+for e in events:
+    for x in e.get("vehicles", []):
+        if x not in vids:
+            errors.append(f"akce {e.get('id')}: lokomotiva '{x}' neexistuje v vehicles.json")
+
+no_vehicles = [l["id"] for l in locs if l["id"] not in homes]
+if no_vehicles:
+    warnings.append(f"{len(no_vehicles)} míst zatím nemá žádnou známou lokomotivu: " + ", ".join(no_vehicles))
 
 today = dt.date.today()
 upcoming_quarter = 0
@@ -177,7 +230,7 @@ if generic_sources:
     warnings.append(f"{len(generic_sources)} zdrojů vede jen na úvodní stránku webu: " + ", ".join(generic_sources))
 
 with_hours = sum(1 for l in locs if l.get("hours"))
-print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), akce: {len(events)}, akce v příštích 3 měsících: {upcoming_quarter}")
+print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), lokomotivy: {len(vehicles)}, akce: {len(events)} (s ohlášenými lokomotivami: {sum(1 for e in events if e.get('vehicles'))}), akce v příštích 3 měsících: {upcoming_quarter}")
 for w in warnings:
     print("VAROVÁNÍ:", w)
 for e in errors:

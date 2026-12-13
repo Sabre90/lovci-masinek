@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "477-043",
+    "number": "477.043",
+    "nickname": "Papoušek",
+    "kind": "steam",
+    "built": "1955",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Barevná rychlíková parní lokomotiva. Přezdívku dostala podle pestrého nátěru, který připomíná papouška.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "498-022",
+    "number": "498.022",
+    "nickname": "Albatros",
+    "kind": "steam",
+    "built": "1947",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Velká rychlíková mašina s dlouhým kotlem. Albatrosi tahali nejrychlejší vlaky mezi Prahou a Bratislavou.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě. Provozní stav neuveden."
+  },
+  {
+    "id": "498-112",
+    "number": "498.112",
+    "nickname": "Albatros",
+    "kind": "steam",
+    "built": "1955",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Mladší sestra Albatrosa 498.022 z druhé série. Postavila ji Škodovka v Plzni.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "354-195",
+    "number": "354.195",
+    "nickname": "Všudybylka",
+    "kind": "steam",
+    "built": "1925",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Osobní lokomotiva, která se dostala skoro všude, odtud přezdívka.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "354-7152",
+    "number": "354.7152",
+    "kind": "steam",
+    "built": "1917",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Stará rakouská lokomotiva, která pořád jezdí na zvláštních vlacích.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "310-076",
+    "number": "310.076",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "built": "1899",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Malá lokálková mašinka. Kafemlejnek se jí říká podle toho, jak klape a vrčí, jako když se mele káva.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "313-432",
+    "number": "313.432",
+    "nickname": "Matylda",
+    "kind": "steam",
+    "built": "1904",
+    "state": "repair",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Malá posunovací tendrovka s ženským jménem.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě. Podle de.wikipedia v opravě."
+  },
+  {
+    "id": "387-043",
+    "number": "387.043",
+    "nickname": "Mikádo",
+    "kind": "steam",
+    "built": "1937",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Slavná rychlíková lokomotiva, jedna z nejkrásnějších parních mašin, jaké kdy u nás jezdily.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "414-096",
+    "number": "414.096",
+    "nickname": "Heligón",
+    "kind": "steam",
+    "built": "1906",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Nákladní lokomotiva z doby Rakouska-Uherska, přes sto let stará.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "434-1100",
+    "number": "434.1100",
+    "kind": "steam",
+    "built": "1920",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Nákladní lokomotiva z roku 1920, kterou opravilo Národní technické muzeum.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "423-094",
+    "number": "423.094",
+    "nickname": "Velký Bejček",
+    "kind": "steam",
+    "built": "1928",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Lokálková mašina řady 423, kterým se říká Velký Bejček.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "534-0323",
+    "number": "534.0323",
+    "nickname": "Kremák",
+    "kind": "steam",
+    "built": "1946",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Silná nákladní lokomotiva, která vozila uhlí a dřevo po celé republice.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "556-0271",
+    "number": "556.0271",
+    "nickname": "Štokr",
+    "kind": "steam",
+    "built": "1955",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Štokr patří k posledním parním lokomotivám, které se u nás vyrobily.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "555-0153",
+    "number": "555.0153",
+    "nickname": "Němka",
+    "kind": "steam",
+    "built": "1944",
+    "state": "operational",
+    "places": [
+      "luzna",
+      "parni-vlak-nemka-havlickuv-brod-pardubice"
+    ],
+    "desc": "Válečná lokomotiva z Německa, která pak sloužila i v jugoslávských dolech. Dnes jezdí na zvláštních vlacích.",
+    "source": "https://ct24.ceskatelevize.cz/clanek/regiony/vrchol-sezony-parnich-lokomotiv-ozvlastni-nemky-277498",
+    "verifyNote": "Podle ČT24 deponována v Lužné."
+  },
+  {
+    "id": "m-124-001",
+    "number": "M 124.001",
+    "nickname": "Komárek",
+    "kind": "railcar",
+    "built": "1903",
+    "state": "operational",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Parní motorový vůz: kotel a vagon v jednom. Postavili ho v roce 1903.",
+    "source": "https://www.ntm.cz/en/about-our-museum/ntm-museums/railway-museum/locomotives",
+    "verifyNote": "NTM uvádí opravu do provozu 2015–2016; umístění v Lužné podle Wikipedie."
+  },
+  {
+    "id": "t-211-0101",
+    "number": "T 211.0101",
+    "nickname": "Prasátko",
+    "kind": "diesel",
+    "built": "1960",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Malá posunovací motorová lokomotiva.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-435-0058",
+    "number": "T 435.0058",
+    "nickname": "Hektor",
+    "kind": "diesel",
+    "built": "1960",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Motorová lokomotiva, která posunovala vagony na nádražích.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-444-0030",
+    "number": "T 444.0030",
+    "nickname": "Karkulka",
+    "kind": "diesel",
+    "built": "1963",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Červená motorová lokomotiva s přezdívkou z pohádky.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-466-0286",
+    "number": "T 466.0286",
+    "nickname": "Pilštyk",
+    "kind": "diesel",
+    "built": "1979",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Motorová lokomotiva pro osobní i nákladní vlaky.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-478-3101",
+    "number": "T 478.3101",
+    "nickname": "Brejlovec",
+    "kind": "diesel",
+    "built": "1973",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Brejlovec má okna kabiny jako brýle.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-669-0001",
+    "number": "T 669.0001",
+    "nickname": "Čmelák",
+    "kind": "diesel",
+    "built": "1963",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Těžká motorová lokomotiva, která bzučí jako čmelák.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "t-679-1600",
+    "number": "T 679.1600",
+    "nickname": "Sergej",
+    "kind": "diesel",
+    "built": "1979",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Mohutná motorová lokomotiva vyrobená v Sovětském svazu.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "e-499-101",
+    "number": "E 499.101",
+    "nickname": "Bobina",
+    "kind": "electric",
+    "built": "1957",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Elektrická lokomotiva, jedna z prvních svého druhu u nás.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "e-669-001",
+    "number": "E 669.001",
+    "nickname": "Šestikolák",
+    "kind": "electric",
+    "built": "1959",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Elektrická lokomotiva se šesti nápravami.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "e-212-001",
+    "number": "E 212.001",
+    "nickname": "Koloběžka",
+    "kind": "electric",
+    "built": "1958",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Malá akumulátorová lokomotiva, jezdí na baterie.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "m-152-0002",
+    "number": "M 152.0002",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "built": "1974",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Motoráček, který při jízdě hraje a cinká jako celý orchestr.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "m-240-0100",
+    "number": "M 240.0100",
+    "nickname": "Singrovka",
+    "kind": "railcar",
+    "built": "1964",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Motorový vůz, kterému se říká Singrovka podle šicích strojů Singer.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "m-262-0076",
+    "number": "M 262.0076",
+    "nickname": "Kredenc",
+    "kind": "railcar",
+    "built": "1953",
+    "state": "static",
+    "places": [
+      "luzna"
+    ],
+    "desc": "Velký motorový vůz, hranatý jako kredenc.",
+    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
+    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+  },
+  {
+    "id": "314-303",
+    "number": "314.303",
+    "nickname": "Kocour",
+    "kind": "steam",
+    "built": "1898",
+    "state": "operational",
+    "places": [
+      "cd-muzeum-depozitar-olomouc"
+    ],
+    "desc": "Nejstarší provozuschopná parní lokomotiva v Česku. Jezdí od roku 1898.",
+    "source": "https://www.cdnostalgie.cz/expozice/depozitar-olomouc/o-depozitari/-37106/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "464-202",
+    "number": "464.202",
+    "nickname": "Rosnička",
+    "kind": "steam",
+    "built": "1956",
+    "state": "operational",
+    "places": [
+      "cd-muzeum-depozitar-olomouc"
+    ],
+    "desc": "Zelená rychlíková mašina. Jezdí hlavně na Hané a na Mikuláše.",
+    "source": "https://www.kudyznudy.cz/akce/olomoucky-mikulas-s-parni-lokomotivou-kocur",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "310-001",
+    "number": "310.001",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "zeleznicni-muzeum-moravskoslezske"
+    ],
+    "desc": "Padesát let stála u olomouckého depa, v roce 2019 ji převezli do muzea v Ostravě.",
+    "source": "https://ct24.ceskatelevize.cz/clanek/regiony/padesat-let-stala-u-olomouckeho-depa-historickou-parni-lokomotivu-prevezli-do-muzea-v-ostrave-60877",
+    "verifyNote": "ČT24 uvádí Kafemlejnek řady 310.0; číslo 310.001 podle de.wikipedia."
+  },
+  {
+    "id": "375-007",
+    "number": "375.007",
+    "nickname": "Hrboun",
+    "kind": "steam",
+    "built": "1911",
+    "state": "static",
+    "places": [
+      "ntm"
+    ],
+    "desc": "Rychlíková lokomotiva v dopravní hale Technického muzea v Praze.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "252-008",
+    "number": "252.008",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "ntm"
+    ],
+    "desc": "Stará rakouská lokomotiva vystavená v pražském Technickém muzeu.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "i-103-kladno",
+    "number": "I.103",
+    "nickname": "Kladno",
+    "kind": "steam",
+    "built": "1855",
+    "state": "static",
+    "places": [],
+    "whereabouts": "Sbírka Národního technického muzea, místo vystavení neznáme",
+    "desc": "Nejstarší zachovaná parní lokomotiva v Česku, z roku 1855.",
+    "source": "https://www.ntm.cz/en/about-our-museum/ntm-museums/railway-museum/locomotives",
+    "verifyNote": "NTM neuvádí, kde je právě vystavena."
+  },
+  {
+    "id": "322-302",
+    "number": "322.302",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "zeleznicni-depozitar-ntm-chomutov"
+    ],
+    "desc": "Malá lokomotiva v depozitáři Technického muzea v Chomutově.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "354-1217",
+    "number": "354.1217",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "zeleznicni-depozitar-ntm-chomutov"
+    ],
+    "desc": "Osobní lokomotiva řady 354.1 v chomutovském depozitáři.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "534-027",
+    "number": "534.027",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "zeleznicni-depozitar-ntm-chomutov"
+    ],
+    "desc": "Nákladní lokomotiva, kterou muzeum opravilo do původní podoby.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "m-400-001",
+    "number": "M 400.001",
+    "nickname": "Elinka",
+    "kind": "electric",
+    "built": "1903",
+    "state": "operational",
+    "places": [
+      "elinka-tabor-bechyne"
+    ],
+    "desc": "Nejstarší provozuschopný elektrický vůz v Česku. Jezdí mezi Táborem a Bechyní.",
+    "source": "https://www.kudyznudy.cz/akce/elinka-nostalgicke-jizdy-historickym-vlackem",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "423-0145",
+    "number": "423.0145",
+    "nickname": "Velký Bejček",
+    "kind": "steam",
+    "built": "1937",
+    "state": "operational",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Provozní mašina jaroměřské výtopny, vozí výletní vlaky.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "310-0134",
+    "number": "310.0134",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "built": "1913",
+    "state": "operational",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Malý Kafemlejnek, který táhne parní vlaky z Jaroměře.",
+    "source": "https://www.vytopnajaromer.cz/en",
+    "verifyNote": "Web výtopny ji ukazuje v čele parního vlaku; de.wikipedia ji vede v Turnově."
+  },
+  {
+    "id": "310-006",
+    "number": "310.006",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Další Kafemlejnek ve sbírce jaroměřské výtopny.",
+    "source": "https://www.vytopnajaromer.cz/en",
+    "verifyNote": "Uvedena na webu výtopny."
+  },
+  {
+    "id": "404-003",
+    "number": "404.003",
+    "nickname": "Polaun",
+    "kind": "steam",
+    "built": "1901",
+    "state": "static",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Jediná ozubnicová parní lokomotiva v Česku. Jezdila po Zubačce do Kořenova.",
+    "source": "https://www.ntm.cz/en/about-our-museum/ntm-museums/railway-museum/locomotives",
+    "verifyNote": "NTM uvádí lokomotivu bez místa, Jaroměř podle de.wikipedia."
+  },
+  {
+    "id": "403-303",
+    "number": "403.303",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Vystavená lokomotiva ve sbírce jaroměřské výtopny.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "414-404",
+    "number": "414.404",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Nákladní lokomotiva z rakouských dob.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "434-0170",
+    "number": "434.0170",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "vytopna-jaromer"
+    ],
+    "desc": "Nákladní lokomotiva ve sbírce jaroměřské výtopny.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "414-407",
+    "number": "414.407",
+    "kind": "steam",
+    "built": "1896",
+    "state": "static",
+    "places": [
+      "krimov"
+    ],
+    "desc": "Rakousko-uherský veterán z roku 1896, čeká na opravu.",
+    "source": "https://www.loko-motiv.cz/loko-414-407/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "475-111",
+    "number": "475.111",
+    "nickname": "Šlechtična",
+    "kind": "steam",
+    "built": "1947",
+    "state": "operational",
+    "places": [
+      "imc-plzen-nezvestice"
+    ],
+    "desc": "Šlechtična Iron Monument Clubu, jezdí po Plzeňsku.",
+    "source": "https://www.imcplzen.cz/cz/vozidla.php",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "475-179",
+    "number": "475.179",
+    "nickname": "Děčínská Líza",
+    "kind": "steam",
+    "state": "repair",
+    "places": [
+      "spolek-zeleznicni-nostalgie-ceska-lipa"
+    ],
+    "desc": "Děčínská Líza je teď v opravě v českolipském depu.",
+    "source": "https://zdopravy.cz/do-ceske-lipy-se-vrati-slechticna-misto-odstavene-lizy-prijede-nahrada-z-vrutek-178043/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "213-901",
+    "number": "213.901",
+    "kind": "steam",
+    "built": "1954",
+    "state": "operational",
+    "places": [
+      "kpkv-brno-depo"
+    ],
+    "desc": "Malá parní lokomotiva BS 200, s kterou jezdí brněnský klub.",
+    "source": "https://www.kudyznudy.cz/akce/mikulasska-jizda-kpkv",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "328-011",
+    "number": "328.011",
+    "nickname": "Vendulka",
+    "kind": "steam",
+    "built": "1956",
+    "state": "operational",
+    "places": [
+      "muzeum-lokalky-rokytnice-v-orlickych-horach",
+      "depo-letohrad-lzk"
+    ],
+    "desc": "Vendulka, srdce muzea lokálky v Rokytnici.",
+    "source": "https://www.rokytnicevoh.cz/informace/muzeum-zeleznice/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "423-009",
+    "number": "423.009",
+    "nickname": "Velký Bejček",
+    "kind": "steam",
+    "built": "1922",
+    "state": "operational",
+    "places": [
+      "depo-letohrad-lzk"
+    ],
+    "desc": "Velký Bejček letohradského klubu, vyjíždí na Podorlickou parní sobotu.",
+    "source": "https://lzkclub.estranky.cz/clanky/o-nas/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "423-041",
+    "number": "423.041",
+    "nickname": "Tulák",
+    "kind": "steam",
+    "built": "1924",
+    "state": "operational",
+    "places": [
+      "vshkv-depo-valasske-mezirici"
+    ],
+    "desc": "Velký Bejček z Valašského Meziříčí, jezdí hlavně do Rožnova.",
+    "source": "http://lokomotiva.inext.cz/423041tp.html",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "434-2186",
+    "number": "434.2186",
+    "nickname": "Čtyřkolák",
+    "kind": "steam",
+    "built": "1917",
+    "state": "operational",
+    "places": [
+      "depo-praha-vrsovice-ctyrkolak"
+    ],
+    "desc": "Stoletý Čtyřkolák, vyjíždí na pražský Den železnice.",
+    "source": "https://desitka.cz/2020/10/16/legendarni-parni-lokomotiva-ctyrkolak-se-vraci-do-vrsovic/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "310-093",
+    "number": "310.093",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "built": "1901",
+    "state": "operational",
+    "places": [
+      "parni-leto-telc-kafemlejnek"
+    ],
+    "desc": "Kafemlejnek Telčského parního léta.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "213-902",
+    "number": "213.902",
+    "kind": "steam",
+    "built": "1947",
+    "state": "operational",
+    "places": [
+      "vytopna-zlichov"
+    ],
+    "desc": "Malá parní lokomotiva výtopny Zlíchov.",
+    "source": "https://www.vytopnazlichov.cz/inpage/vytopna-zlichov-historie-a-soucastnost/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "313-901",
+    "number": "313.901",
+    "kind": "steam",
+    "built": "1957",
+    "state": "operational",
+    "places": [
+      "vytopna-zlichov"
+    ],
+    "desc": "Posunovací parní lokomotiva výtopny Zlíchov.",
+    "source": "https://www.vytopnazlichov.cz/inpage/vytopna-zlichov-historie-a-soucastnost/",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "431-032",
+    "number": "431.032",
+    "kind": "steam",
+    "built": "1927",
+    "state": "operational",
+    "places": [
+      "depo-benesov-festival-parnich-lokomotiv"
+    ],
+    "desc": "Parní lokomotiva z Benešova, soukromá.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "adolf-liberec",
+    "number": "Adolf",
+    "nickname": "Adolf",
+    "kind": "steam",
+    "built": "1882",
+    "state": "static",
+    "places": [
+      "lokomotiva-adolf-liberec"
+    ],
+    "desc": "Malá tendrovka z roku 1882 před Technickým muzeem Liberec.",
+    "source": "https://www.drobnepamatky.cz/node/65977",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "bufan-krnov",
+    "number": "Bufan",
+    "nickname": "Bufan",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "lokomotiva-bufan-krnov"
+    ],
+    "desc": "Průmyslová lokomotiva řady 200.0 před krnovským nádražím.",
+    "source": "https://ct24.ceskatelevize.cz/clanek/regiony/do-krnova-se-vratila-historicka-parni-lokomotiva-symbol-mistniho-nadrazi-ceka-oprava-33319",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "317-015",
+    "number": "317.015",
+    "kind": "steam",
+    "built": "1950",
+    "state": "static",
+    "places": [
+      "lokomotiva-317-015-liberty-ostrava"
+    ],
+    "desc": "Poslední parní lokomotiva ostravské huti, památník od roku 1971.",
+    "source": "https://libertysteelgroup.com/cz/news/the-steam-locomotive-operation-in-the-ostrava-steelworks-ended-50-years-ago/?lang=en",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "317-123",
+    "number": "317.123",
+    "kind": "steam",
+    "built": "1950",
+    "state": "static",
+    "places": [
+      "hornicke-muzeum-landek-park"
+    ],
+    "desc": "Průmyslová parní lokomotiva v Landek Parku.",
+    "source": "https://www.dolnivitkovice.cz/hornicke_muzeum/",
+    "verifyNote": "Zdroj ji jmenovitě neuvádí, ověřit na místě."
+  },
+  {
+    "id": "422-0108",
+    "number": "422.0108",
+    "kind": "steam",
+    "built": "1918",
+    "state": "static",
+    "places": [
+      "jizerskohorske-technicke-muzeum-bily-potok"
+    ],
+    "desc": "Lokomotiva Reko v technickém muzeu v Bílém Potoce.",
+    "source": "https://www.kudyznudy.cz/aktivity/jizerskohorske-technicke-muzeum",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "t-426-003",
+    "number": "T 426.003",
+    "nickname": "Rakušanka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Ozubnicová motorová lokomotiva, umí vyjet na nejstrmější trať v Česku.",
+    "source": "https://zubacka.cz/vozidla/ozubnicova-lokomotiva-rady-715",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "m-262-1183",
+    "number": "M 262.1183",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "prazsky-motoracek"
+    ],
+    "desc": "Pražský motoráček, jezdí přes celou Prahu.",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=prazsky_motoracek",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "m-131-1302",
+    "number": "M 131.1302",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "senovska-lokalka-kamenicky-senov",
+      "kozi-draha-decin-telnice-krupka"
+    ],
+    "desc": "Červený motoráček Hurvínek, malý a hlučný.",
+    "source": "https://www.kzc.cz?sekce=sklarska_lokalka_senovka",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "t-334-0966",
+    "number": "T 334.0966",
+    "kind": "diesel",
+    "built": "1972",
+    "state": "operational",
+    "places": [
+      "vyletni-vlak-bruntal-mala-moravka"
+    ],
+    "desc": "Motorová lokomotiva výletního vlaku do Malé Morávky.",
+    "source": "https://slezskyzeleznicnispolek.cz/tiskove-zpravy/mimoradne-vlaky-do-male-moravky-2018/",
+    "verifyNote": "Zdroj je z roku 2018, provoz v roce 2027 ověřit."
+  },
+  {
+    "id": "t-47-020",
+    "number": "T 47.020",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "uzkokolejne-muzeum-nova-bystrice"
+    ],
+    "desc": "Úzkorozchodná motorová lokomotiva na kusé koleji v Nové Bystřici.",
+    "source": "https://www.kudyznudy.cz/aktuality/v-nove-bystrici-vznika-zeleznicni-muzeum",
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+  },
+  {
+    "id": "u-46-101",
+    "number": "U 46.101",
+    "kind": "steam",
+    "built": "1955",
+    "state": "operational",
+    "places": [
+      "jhmd-uzkokolejka"
+    ],
+    "desc": "Parní mašina jindřichohradecké úzkokolejky.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "u-46-002",
+    "number": "U 46.002",
+    "kind": "steam",
+    "built": "1958",
+    "state": "operational",
+    "places": [
+      "osoblazska-uzkokolejka"
+    ],
+    "desc": "Parní mašina osoblažské úzkokolejky.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "u-57-001",
+    "number": "U 57.001",
+    "kind": "steam",
+    "built": "1945",
+    "state": "operational",
+    "places": [
+      "osoblazska-uzkokolejka"
+    ],
+    "desc": "Silnější parní mašina osoblažské úzkokolejky.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "wolf-zamberk",
+    "number": "Wolf",
+    "nickname": "Wolf",
+    "kind": "steam",
+    "built": "1902",
+    "state": "operational",
+    "places": [
+      "muzeum-starych-stroju-a-technologii-zamberk"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva, od jara 2025 znovu jezdí.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "ckd-2984",
+    "number": "ČKD 2984",
+    "kind": "steam",
+    "built": "1951",
+    "state": "operational",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Parní mašinka řepařské drážky u Kolína.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "ckd-2958",
+    "number": "ČKD 2958",
+    "kind": "steam",
+    "built": "1951",
+    "state": "operational",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-zbysov"
+    ],
+    "desc": "Úzkorozchodná parní mašinka muzea ve Zbýšově.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "henschel-12311",
+    "number": "Henschel 12311",
+    "kind": "steam",
+    "built": "1913",
+    "state": "operational",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-zbysov"
+    ],
+    "desc": "Německá úzkorozchodná mašinka z roku 1913.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "475-101",
+    "number": "475.101",
+    "nickname": "Šlechtična",
+    "kind": "steam",
+    "built": "1947",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Depo ČD Brno-Maloměřice, veřejnosti nepřístupné",
+    "desc": "Šlechtična Českých drah z Brna.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "433-001",
+    "number": "433.001",
+    "kind": "steam",
+    "built": "1948",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Brno dolní nádraží, veřejnosti nepřístupné",
+    "desc": "Parní lokomotiva Českých drah z Brna.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "556-0506",
+    "number": "556.0506",
+    "nickname": "Štokr",
+    "kind": "steam",
+    "built": "1958",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "České Budějovice, veřejnosti nepřístupné",
+    "desc": "Provozní Štokr, jedna z posledních parních lokomotiv vyrobených u nás.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "310-072",
+    "number": "310.072",
+    "nickname": "Kafemlejnek",
+    "kind": "steam",
+    "built": "1899",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Plzeň, veřejnosti nepřístupné",
+    "desc": "Kafemlejnek Českých drah z Plzně.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "464-102",
+    "number": "464.102",
+    "kind": "steam",
+    "built": "1940",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Praha-Libeň, veřejnosti nepřístupné",
+    "desc": "Rychlíková lokomotiva Národního technického muzea.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "433-002",
+    "number": "433.002",
+    "kind": "steam",
+    "built": "1948",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Valašské Meziříčí",
+    "desc": "Parní lokomotiva Národního technického muzea.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  }
+]
