@@ -792,6 +792,21 @@
     if (navigator.vibrate) navigator.vibrate([30, 40, 90]);
   }
 
+  // Lets js/cloud.js (optional account sync) follow and replace the album
+  // without app.js knowing anything about Firebase.
+  function emitAlbum(type, detail) {
+    try {
+      document.dispatchEvent(new CustomEvent("lovci:" + type, { detail: detail }));
+    } catch (e) {}
+  }
+
+  function rerenderAll() {
+    renderProgress();
+    renderExplore();
+    renderCollection();
+    if (activeId) renderSheet();
+  }
+
   // Chytit = vyfotit. Foťák otevřeme hned v kliknutí (jinak ho prohlížeč
   // zablokuje), chycení se zapíše až s fotkou. Fotka se nevyhodnocuje.
   function doCatch(loc) {
@@ -820,6 +835,7 @@
   function finishCatch(loc) {
     caught[loc.id] = new Date().toISOString();
     saveState();
+    emitAlbum("catch", { id: loc.id, at: caught[loc.id] });
     playCatchFx(loc);
     renderProgress();
     closeSheet();
@@ -834,6 +850,7 @@
     delete caught[loc.id];
     if (window.LM_PHOTOS) window.LM_PHOTOS.remove(loc.id).catch(function () {});
     saveState();
+    emitAlbum("uncatch", { id: loc.id });
     renderProgress();
     closeSheet();
     window.setTimeout(function () {
@@ -973,6 +990,20 @@
       renderExplore();
       if (activeId) renderSheet();
     }, 60000);
+
+    window.LovciAlbum = {
+      get: function () {
+        return JSON.parse(JSON.stringify(caught));
+      },
+      replace: function (next) {
+        var same = JSON.stringify(next || {}) === JSON.stringify(caught);
+        caught = JSON.parse(JSON.stringify(next || {}));
+        saveState();
+        if (!same) rerenderAll();
+      },
+      toast: showToast,
+    };
+    emitAlbum("ready", {});
   }
 
   Promise.all([

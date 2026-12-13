@@ -6,7 +6,9 @@ neplatný status/rarity, akce odkazující na neexistující místo, špatné da
 Chyby i ve formátu otevíracích dob (`hours`) a časů akcí (`time`, `endDate`).
 Varování: vzácnost neodpovídá dostupnosti, prošlé akce, málo akcí na
 příští čtvrtletí, dvě místa skoro na stejném bodě, otevírací doby ověřené
-před víc než rokem.
+před víc než rokem, zdroj chybí nebo vede jen na úvodní stránku webu (odkaz
+má mířit na konkrétní mašinku, muzeum nebo akci; vysvětlující text patří do
+verifyNote).
 """
 import datetime as dt
 import json
@@ -14,6 +16,7 @@ import math
 import pathlib
 import re
 import sys
+from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = ["id", "name", "code", "wheel", "built", "operator", "lat", "lon", "rarity", "status", "desc"]
@@ -79,6 +82,20 @@ def check_hours(lid, l):
         for c in r.get("closed", []):
             if not mmdd_ok(c):
                 errors.append(f"{where}: zavírací den '{c}' musí být 'MM-DD'")
+generic_sources = []
+
+
+def check_source(label, src):
+    """Zdroj musí být jedna URL konkrétní stránky, ne jen doména."""
+    if not src:
+        warnings.append(f"{label}: chybí zdroj")
+        return
+    if not src.startswith(("https://", "http://")) or " " in src:
+        errors.append(f"{label}: zdroj musí být samotná URL (poznámky patří do verifyNote): '{src[:60]}'")
+        return
+    u = urlparse(src)
+    if u.path.strip("/") in ("", "index.php", "index.html", "uvod", "uvodni-stranka") and not u.query and not u.fragment:
+        generic_sources.append(label)
 
 
 def in_cz(lat, lon):
@@ -112,6 +129,7 @@ for l in locs:
     elif l.get("rarity") != RARITY_RULE[l["status"]]:
         warnings.append(f"{lid}: vzácnost '{l.get('rarity')}' neodpovídá dostupnosti '{l['status']}' (čekáno '{RARITY_RULE[l['status']]}')")
     check_hours(lid, l)
+    check_source(lid, l.get("source"))
     for s in l.get("stops", []):
         if not in_cz(s.get("lat"), s.get("lon")):
             errors.append(f"{lid}: zastávka '{s.get('name')}' mimo Česko")
@@ -126,6 +144,7 @@ upcoming_quarter = 0
 past = 0
 for e in events:
     eid = e.get("id", "?")
+    check_source(f"akce {eid}", e.get("source"))
     if e.get("locationId") not in ids:
         errors.append(f"akce {eid}: místo '{e.get('locationId')}' neexistuje")
     try:
@@ -153,6 +172,9 @@ if past:
     warnings.append(f"{past} akcí už proběhlo (můžou zůstat, appka je skryje, ale zvaž úklid)")
 if upcoming_quarter < 3:
     warnings.append(f"na příští 3 měsíce jsou jen {upcoming_quarter} akce — čas doplnit kalendář")
+
+if generic_sources:
+    warnings.append(f"{len(generic_sources)} zdrojů vede jen na úvodní stránku webu: " + ", ".join(generic_sources))
 
 with_hours = sum(1 for l in locs if l.get("hours"))
 print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), akce: {len(events)}, akce v příštích 3 měsících: {upcoming_quarter}")

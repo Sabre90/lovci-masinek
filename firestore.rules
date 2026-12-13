@@ -1,0 +1,16 @@
+rules_version = '2';
+// Každý účet vidí a mění jen své vlastní album: albums/{uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /albums/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['caught', 'updatedAt'])
+        && request.resource.data.caught is map
+        && request.resource.data.caught.size() < 1000;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -467,7 +467,7 @@
     wrap.appendChild(grid3);
     wrap.appendChild(field("Stav", f.status));
     wrap.appendChild(field("Popis", f.desc));
-    wrap.appendChild(field("Zdroj (URL nebo citace)", f.source));
+    wrap.appendChild(field("Zdroj (URL konkrétní stránky, ne úvodní stránka webu)", f.source));
     wrap.appendChild(field("Poznámka k ověření (nepovinné)", f.verifyNote));
 
     var actions = el("div", "form-actions");
@@ -589,7 +589,7 @@
     wrap.appendChild(field("Lokace", f.locationId));
     wrap.appendChild(field("Titulek", f.title));
     wrap.appendChild(field("Popis", f.desc));
-    wrap.appendChild(field("Zdroj (URL)", f.source));
+    wrap.appendChild(field("Zdroj (URL konkrétní stránky akce)", f.source));
     var grid2b = el("div", "grid2");
     grid2b.appendChild(field("Lat (nepovinné — jen když je jinde než lokace)", f.lat));
     grid2b.appendChild(field("Lon (nepovinné)", f.lon));

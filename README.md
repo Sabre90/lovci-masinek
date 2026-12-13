@@ -45,7 +45,7 @@ Appka běží z GitHub Pages na https://sabre90.github.io/lovci-masinek/ (HTTPS 
 ## Jak to funguje
 
 - Čisté HTML/CSS/JS bez backendu a bez build kroku, nasazené jako statická PWA. Funguje i offline.
-- Album se ukládá jen v telefonu (`localStorage`), nic se nikam neposílá.
+- Album se ukládá v telefonu (`localStorage`). Volitelně se rodič může přihlásit (Google, e-mail, Apple, Seznam) a album se zálohuje do Firebase a synchronizuje mezi zařízeními, viz [docs/prihlaseni.md](docs/prihlaseni.md). Bez vyplněného `js/cloud-config.js` se nic nikam neposílá.
 - Chytit jde mašinku jen do 300 m od místa (`CATCH_RADIUS_KM` v `js/app.js`) a jen v čase, kdy tam opravdu je (viz výše). U tratí platí kterákoli zastávka ze `stops`, u akcí i místo konání.
 - Vzhled: tištěná jízdenka a album známek. Ploché barvy, černé obrysy, písmo Zilla Slab (OFL) přibalené v `fonts/`, světlý i tmavý režim.
 
@@ -66,6 +66,9 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 - `index.html`, `css/style.css`, `js/app.js` – appka
 - `js/schedule.js` – kdy se dá chytat (otevírací doby, sezóny, akce), `tools/test-schedule.js` – jeho testy
 - `js/photos.js` – fotky úlovků v telefonu
+- `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
+- `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
+- `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
 - `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions

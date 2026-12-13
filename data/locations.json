@@ -11,7 +11,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Dopravní hala Technického muzea v Praze skrývá střídající se parní velikány pod jednou prosklenou střechou — nejsnazší první úlovek v celé zemi.",
-    "source": "ntm.cz — dlouholetým centrálním exponátem haly je 375.007 \"Hrboun\" (1911); \"Papoušek\" je přezdívka řady 477.0, ta je vystavená v Lužné, ne v NTM",
+    "source": "https://www.ntm.cz/pro-navstevniky/objekty/hlavni-budova-v-praze",
+    "verifyNote": "Stránka NTM neuvádí 375.007 „Hrboun“ jmenovitě – vystavení stroje ověřit na místě. „Papoušek“ (řada 477.0) je v Lužné, ne v NTM.",
     "hours": [
       {
         "days": [
@@ -40,7 +41,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Funkční točna proměněná v muzeum — jedna z největších sbírek historických lokomotiv v zemi pod jednou střechou výtopny.",
-    "source": "cdnostalgie.cz — 9. května 255, Lužná",
+    "source": "https://www.kudyznudy.cz/aktivity/nejvetsi-zeleznicni-muzeum-v-cr-v-luzne",
+    "verifyNote": "Adresa 9. května 255, Lužná. Web cdnostalgie.cz se nepodařilo automaticky načíst.",
     "hours": [
       {
         "from": "04-01",
@@ -80,16 +82,17 @@
   {
     "id": "krimov",
     "name": "LOKO-MOTIV, výtopna Křimov",
-    "code": "kkStB řada 97",
-    "wheel": "0-6-0, parní",
+    "code": "414.407 (kkStB 175.07)",
+    "wheel": "0-8-0 (D), parní",
     "built": "1896",
     "operator": "Spolek LOKO-MOTIV",
     "lat": 50.486,
     "lon": 13.3015,
     "rarity": "rare",
     "status": "byArrangement",
-    "desc": "Nejstarší provozuschopná lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896, který při životě udržují dobrovolníci hluboko v Krušných horách.",
-    "source": "loko-motiv.cz"
+    "desc": "Nejstarší lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896 z vídeňské lokomotivky StEG. Zatím nejezdí, dobrovolníci ze spolku LOKO-MOTIV na její opravu teprve shánějí peníze; do výtopny hluboko v Krušných horách se dá podívat po domluvě.",
+    "source": "https://www.loko-motiv.cz/loko-414-407/",
+    "verifyNote": "Podle webu spolku je nejstarší lokomotivou ve Křimově 414.407 (kkStB 175.07, StEG 1896), není provozuschopná; návštěva jen po domluvě (https://www.loko-motiv.cz/kontakt/)."
   },
   {
     "id": "zubacka",
@@ -103,7 +106,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejstrmější železniční trať v Česku vede přes hory pomocí ozubnice systému Abt – dnešní pravidelné spoje ji ale už nepotřebují. Ozubnice ožívá jen o vybraných historických a parních jízdách (cca 60 dní v roce), kdy tudy vyjede skutečná ozubnicová lokomotiva.",
-    "source": "zubacka.cz — \"Pravidelný provoz na trati Tanvald - Kořenov - Harrachov je dnes čistě adhezní, tedy bez použití ozubnice\"; ozubnici používají jen historické jízdy s lokomotivou T 426.0 \"Rakušanka\"",
+    "source": "https://zubacka.cz/vozidla/ozubnicova-lokomotiva-rady-715",
     "stops": [
       {
         "name": "Tanvald",
@@ -120,7 +123,8 @@
         "lat": 50.76971,
         "lon": 15.36542
       }
-    ]
+    ],
+    "verifyNote": "Pravidelné vlaky jezdí bez ozubnice; T 426.003 „Rakušanka“ jezdí na zvláštních vlacích. Kalendář: https://zubacka.cz/kalendar-jizd"
   },
   {
     "id": "parni-sobota",
@@ -133,7 +137,9 @@
     "lon": 15.473,
     "rarity": "legendary",
     "status": "eventOnly",
-    "desc": "O vybraných sobotách vypravují heritage dráhy po celé zemi skutečné parní zvláštní vlaky — aktuální trasu na tento víkend sledujte v sezónním kalendáři."
+    "desc": "O vybraných sobotách vypravují heritage dráhy po celé zemi skutečné parní zvláštní vlaky — aktuální trasu na tento víkend sledujte v sezónním kalendáři.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
+    "verifyNote": "Souhrnný kalendář parních jízd – konkrétní termíny jsou v events.json."
   },
   {
     "id": "nostalgic",
@@ -146,7 +152,9 @@
     "lon": 14.4656,
     "rarity": "legendary",
     "status": "eventOnly",
-    "desc": "Placené nostalgické vlaky, které ČD vypravují přes léto na hlavních tratích — pohodlné, naplánované a snadno se k nim dá postavit celý výlet."
+    "desc": "Placené nostalgické vlaky, které ČD vypravují přes léto na hlavních tratích — pohodlné, naplánované a snadno se k nim dá postavit celý výlet.",
+    "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm",
+    "verifyNote": "Přehled nostalgických vlaků ČD; konkrétní jízdy jsou v events.json."
   },
   {
     "id": "jhmd-uzkokolejka",
@@ -160,7 +168,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Přes sto let staré úzké koleje z Jindřichova Hradce mířily kdysi do Nové Bystřice i Obrataně a od jara 2026 na nich pod novým provozovatelem opět pravidelně hrkotá parní i motorová nostalgie jihočeskou krajinou.",
-    "source": "jindrichohradecky.denik.cz — trať prošla insolvencí (2022), v roce 2025 nejezdila vůbec, od jara 2026 obnoven provoz na obou větvích pod novou značkou a provozovatelem Gepard Express",
+    "source": "https://www.kudyznudy.cz/aktivity/trochu-jina-draha-jindrichohradecka-uzkokolejka",
     "stops": [
       {
         "name": "Jindřichův Hradec",
@@ -182,7 +190,8 @@
         "lat": 49.019033,
         "lon": 15.11082
       }
-    ]
+    ],
+    "verifyNote": "Trať prošla insolvencí (2022), v roce 2025 nejezdila, od jara 2026 provoz pod značkou Gepard Express (jindrichohradecky.denik.cz)."
   },
   {
     "id": "osoblazska-uzkokolejka",
@@ -196,7 +205,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejdelší úzkokolejka v Česku se plouží slezskou krajinou k moravsko-slezskému výběžku už přes 125 let a od června do září ji o vybraných dnech ovládne funící parní lokomotiva.",
-    "source": "ceskenoviny.cz — provoz převzala OUD od Českých drah v prosinci 2025",
+    "source": "https://www.kudyznudy.cz/aktivity/uzkorozchodna-zeleznice-tremesna-osoblaha",
     "stops": [
       {
         "name": "Třemešná ve Slezsku",
@@ -218,7 +227,8 @@
         "lat": 50.26783,
         "lon": 17.72251
       }
-    ]
+    ],
+    "verifyNote": "Provoz převzala OUD od Českých drah v prosinci 2025 (ceskenoviny.cz)."
   },
   {
     "id": "muzeum-frydlantske-drahy",
@@ -232,7 +242,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V bývalé výtopně zaniklé úzkokolejky Heřmaničky ukrývají frýdlantští nadšenci vagony i lokomotivu, které kdysi vozily uhlí a cestující do Heřmanic. Muzeum ožívá jen o letních sobotách od června do srpna.",
-    "source": "mesto-frydlant.cz — muzeum sídlí v bývalé výtopně F.O.D. přímo ve Frýdlantu (Žitavská 867), ne v obci Heřmanice"
+    "source": "https://mesto-frydlant.cz",
+    "verifyNote": "Muzeum sídlí v bývalé výtopně F.O.D. ve Frýdlantu (Žitavská 867), ne v Heřmanicích. Konkrétní stránku muzea se nepodařilo dohledat."
   },
   {
     "id": "vytopna-jaromer",
@@ -247,6 +258,7 @@
     "status": "seasonal",
     "desc": "Stoletá parní výtopna kousek od jaroměřského nádraží skrývá sedm parních kolosů, z nichž nejstarší pamatuje rok 1873. Jde o největší spolkové železniční muzeum v zemi, kde pára doslova bydlí.",
     "source": "https://www.vytopnajaromer.cz/",
+    "verifyNote": "Web muzea je jednostránkový – otevírací doba i exponáty jsou přímo na úvodní stránce.",
     "hours": [
       {
         "from": "04-01",
@@ -289,7 +301,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Malá stanice v Zubrnicích se o víkendech a svátcích promění v cíl muzejního vlaku z Ústí nad Labem-Střekova, mezi exponáty čeká i unikátní obnovená parní vodárna.",
-    "source": "https://www.zubrnickazeleznice.cz/",
+    "source": "https://www.zubrnickazeleznice.cz/muzeum",
+    "verifyNote": "Vlaky T3: https://www.zubrnickazeleznice.cz/vlaky",
     "hours": [
       {
         "from": "03-28",
@@ -317,8 +330,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V turnovském depu ze 30. let minulého století opravují a sbírají nadšenci z Kolej-klubu lokomotivy a vagony, které by jinak skončily ve šrotu. Do dep se dostanete hlavně při výjimečných dnech otevřených dveří.",
-    "source": "zdopravy.cz; kpzcr.cz/kontakt; kolejklub.cz — adresa Za Viaduktem, Turnov 511 01; depo si od ČD pronajímá Klub přátel železnic Českého ráje, Kolej-klub je spolupracující spolek se sídlem v Šumburku nad Desnou",
-    "verifyNote": "Adresa potvrzena: depo je přístupné pěšky ulicí Za Viaduktem, Turnov (vlastní zdroj pořadatele, prosinec 2026); přesné GPS souřadnice budovy depa se nepodařilo dohledat — doporučeno ověřit v terénu nebo mapovým nástrojem. Na akce jezdí kyvadlový vlak z nádraží Turnov."
+    "source": "https://kpzcr.cz/kontakt/",
+    "verifyNote": "Adresa potvrzena: depo je přístupné pěšky ulicí Za Viaduktem, Turnov (vlastní zdroj pořadatele, prosinec 2026); přesné GPS souřadnice budovy depa se nepodařilo dohledat — doporučeno ověřit v terénu nebo mapovým nástrojem. Na akce jezdí kyvadlový vlak z nádraží Turnov. Klub přátel železnic Českého ráje: depo otevřeno út a so 9–13, jinak po domluvě. Klub uvádí adresu Nádražní 1109, Turnov – ověřit, zda sedí s „Za Viaduktem“."
   },
   {
     "id": "zeleznicni-muzeum-moravskoslezske",
@@ -332,7 +345,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "V historické odbavovací budově nádraží Ostrava-střed vypráví muzeum příběh slezských a moravských železnic i sousední osoblažské úzkokolejky. Ideální první zastávka pro rodinu ze severní Moravy.",
-    "source": "zmms.cz — Frýdlantská 499/5, Ostrava-střed"
+    "source": "https://www.zmms.cz/cs/?view=category&id=42",
+    "verifyNote": "Frýdlantská 499/5, Ostrava-střed (budova nádraží Ostrava-střed)."
   },
   {
     "id": "elinka-tabor-bechyne",
@@ -346,8 +360,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Elinka, nejstarší provozuschopný elektrický vůz v Česku z roku 1903, jezdí po vůbec první čistě elektrifikované trati v celém Rakousku-Uhersku mezi Táborem a Bechyní. Na její nostalgické jízdy se čeká celý rok.",
-    "source": "kudyznudy.cz — souřadnice opraveny na nádraží Tábor, odkud jízdy vyjíždějí (jezdí jen o sobotách, 4.7.–29.8.2026)",
-    "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé.",
+    "source": "https://www.kudyznudy.cz/akce/elinka-nostalgicke-jizdy-historickym-vlackem",
+    "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé. M 400.001 jezdí z nádraží Tábor jen o sobotách 4. 7.–29. 8. 2026.",
     "stops": [
       {
         "name": "Tábor",
@@ -378,7 +392,7 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Z pražského nádraží Braník vyráží o vybraných letních víkendech parní Posázavský pacifik, legendární trať, kterou kdysi provoněl kouř z lokomotivy i český tramping.",
-    "source": "kudyznudy.cz",
+    "source": "https://www.kudyznudy.cz/aktivity/posazavsky-pacifik-cesta-za-nostalgii-a-zazitky",
     "stops": [
       {
         "name": "Praha-Braník",
@@ -414,7 +428,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V depu u Nezvěstic na Plzeňsku pečuje Iron Monument Club o sesterský stroj proslulé třídy Šlechtična – rychlíkovou lokomotivu 475.111 z roku 1947, kterou spolek příležitostně vypravuje na západočeské tratě.",
-    "source": "imcplzen.cz — adresa č.p. 175, Nezvěstice"
+    "source": "https://www.imcplzen.cz/cz/vozidla.php",
+    "verifyNote": "Web IMC uvádí 475.111 ve sbírce; depo v Nezvěsticích (č.p. 175) web spolku přímo nezmiňuje."
   },
   {
     "id": "muzeum-kraslicke-drahy",
@@ -428,7 +443,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Na nádraží v Kraslicích připomíná malé muzeum zaniklou dráhu do saského Klingenthalu i každodenní dřinu pohraniční železnice. Otvírá jen o sobotách mezi dubnem a říjnem.",
-    "source": "cz-museums.cz (oficiální adresář muzeí ČR) — rok založení 2010; adresa Kapitána Jaroše 713/9, Kraslice dle muzeumkraslice.cz"
+    "source": "https://www.muzeumkraslice.cz/text.php?page=./text/008_muzeum",
+    "verifyNote": "Otevírací doba: https://www.muzeumkraslice.cz/text.php?page=./text/067_oteviraci_doba ; adresa Kapitána Jaroše 713/9 (cz-museums.cz)."
   },
   {
     "id": "kpkv-brno-depo",
@@ -442,7 +458,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V brněnském depu shromáždil Klub přátel kolejových vozidel desítky parních i motorových strojů, včetně provozuschopné lokomotivy z roku 1954. Do sbírky nahlédnete jen při zvláštních jízdách a akcích pro nadšence.",
-    "source": "cs.wikipedia.org — potvrzeno Brno-Dolní nádraží (ne Maloměřice, jak uváděl dřívější odhad)"
+    "source": "https://www.kudyznudy.cz/akce/mikulasska-jizda-kpkv",
+    "verifyNote": "Jízdy KPKV s parní lokomotivou BS 200 213.901. Depo Brno-Dolní nádraží (cs.wikipedia.org); web kpkvbrno.cz se nepodařilo načíst."
   },
   {
     "id": "cd-muzeum-depozitar-olomouc",
@@ -456,7 +473,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V olomouckém depozitáři ČD Muzea dřímá nejstarší provozuschopná parní lokomotiva v Česku, Kocour z roku 1898, po boku slavné rychlíkové Rosničky. Brány se veřejnosti otevírají jen několikrát do roka.",
-    "source": "cdnostalgie.cz — adresa Táborská, u Hodolanského podjezdu, Olomouc"
+    "source": "https://cdnostalgie.cz",
+    "verifyNote": "Adresa Táborská, u Hodolanského podjezdu (cdnostalgie.cz – web se nepodařilo automaticky načíst)."
   },
   {
     "id": "lokomotiva-adolf-liberec",
@@ -470,7 +488,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá tendrovka Adolf z roku 1882 tahala vagony cukrovarské vlečky ještě za časů Rakouska-Uherska – dnes vítá návštěvníky přímo před vchodem Technického muzea Liberec jako nejsnáze dostupný pomník páry v kraji.",
-    "source": "turistika.cz — Železniční pomník parní lokomotiva Adolf",
+    "source": "https://turistika.cz",
+    "verifyNote": "turistika.cz – Železniční pomník parní lokomotiva Adolf (stránku nelze automaticky ověřit).",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -491,7 +510,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V opuštěném depu u českolipského nádraží pečuje parta nadšenců o parní Šlechtičnu a další stroje, které jen párkrát do roka vyvedou ven a rozdýmají pro veřejnost.",
-    "source": "spravazeleznic.cz"
+    "source": "https://spravazeleznic.cz"
   },
   {
     "id": "muzeum-lokalky-rokytnice-v-orlickych-horach",
@@ -505,7 +524,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V roubené výtopně z roku 1906 sídlí muzeum lokálky Doudleby–Vamberk–Rokytnice, jehož srdcem je opravená Vendulka 328.011 – klubáci ji čas od času vyvezou přímo na trať pod horami.",
-    "source": "cs.wikipedia.org — Železniční muzeum Rokytnice v Orlických horách"
+    "source": "https://cs.wikipedia.org",
+    "verifyNote": "Železniční muzeum Rokytnice v Orlických horách"
   },
   {
     "id": "muzeum-prumyslovych-zeleznic-mladejov",
@@ -519,7 +539,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Jedenáct kilometrů úzkokolejky mezi bývalými šamotkami a lomy u Hřebče ožívá párou lokomotiv z let 1918 a 1929 – jízda průmyslovým muzeem v Mladějově je výletem do éry, kdy vlaky vozily hlínu, ne turisty.",
-    "source": "mladejov.cz/muzeum"
+    "source": "https://www.mladejov.cz/muzeum",
+    "verifyNote": "Otevírací doba: https://www.mladejov.cz/oteviraci-doba-muzea"
   },
   {
     "id": "muzeum-starych-stroju-a-technologii-zamberk",
@@ -533,7 +554,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu bývalé textilky Vonwiller v Žamberku se na jednom místě sešly desítky parních strojů, lokomobil i úzkorozchodných lokomotiv – v létě se tu dokonce svezete po tovární úzkokolejce.",
-    "source": "kudyznudy.cz — Muzeum starých strojů Žamberk"
+    "source": "https://www.starestroje.eu/tovarni-zeleznice",
+    "verifyNote": "Otevřeno při akcích, jinak po telefonické domluvě: https://www.starestroje.eu/oteviraci-doba-a-vstupne"
   },
   {
     "id": "depo-letohrad-lzk",
@@ -547,7 +569,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Jednou v roce, o Podorlické parní sobotě, vyjede z letohradského depa naráz až tucet historických strojů – po zbytek roku tu klub potichu opravuje Vendulku, Velkého Bejčka a další legendy páry.",
-    "source": "pardubicezive.eu — Letohradský železniční klub"
+    "source": "https://pardubicezive.eu",
+    "verifyNote": "Letohradský železniční klub"
   },
   {
     "id": "zeleznicni-depozitar-ntm-chomutov",
@@ -561,7 +584,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V bývalém depu u Chomutova skrývá Národní technické muzeum takřka stovku kolejových vozidel včetně druhé nejstarší dochované parní lokomotivy v Česku – haly jsou otevřené od dubna do listopadu.",
-    "source": "muzeum-chomutov.cz"
+    "source": "https://www.muzeum-chomutov.cz/en/for-visitors/opening-hours/exhibition-of-railway-vehicles-chomutov",
+    "verifyNote": "Otevřeno v sezóně 26. 3.–28. 10. 2027."
   },
   {
     "id": "muzeum-prumyslovych-zeleznic-zbysov",
@@ -575,7 +599,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Po bývalé uhelné vlečce mezi Zbýšovem a Zastávkou u Brna dnes jezdí muzejní parní vláček po přerozchodované úzkokolejce – jediné nástupiště se dvěma rozchody v zemi je malým technickým zázrakem.",
-    "source": "mpz.cz"
+    "source": "https://www.mpz.cz/terminy-jizd-historickych-vlaku/"
   },
   {
     "id": "vshkv-depo-valasske-mezirici",
@@ -589,7 +613,7 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Ve valašskomeziříčském depu se o Velkého Bejčka 423.041 stará parta nadšenců z VSHKV – lokomotiva se probouzí k životu hlavně během Rožnovského parního léta na trati k Radhošti.",
-    "source": "lokomotiva.inext.cz"
+    "source": "https://lokomotiva.inext.cz"
   },
   {
     "id": "rajnochovicka-lesni-zeleznice",
@@ -603,8 +627,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Zbytek lesní úzkokolejky z roku 1905, která kdysi svážela dříví z Hostýnských vrchů, obnovuje kousek po kousku parta nadšenců – projížďku si domluvíte předem, vstupné je na dobrovolnou dlaň.",
-    "source": "turistika.cz — Rajnochovická lesní železnice",
-    "verifyNote": "Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu."
+    "source": "https://www.kudyznudy.cz/aktivity/lesni-historicka-zeleznice-v-rajnochovicich",
+    "verifyNote": "Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice"
   },
   {
     "id": "lokomotiva-kafemlejnek-prerov",
@@ -618,7 +642,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá tendrovka přezdívaná Kafemlejnek dosloužila v cukrovaru, než ji přerovští v roce 2006 postavili jako pomník s historickým služebním vozem přímo do parku před nádražím.",
-    "source": "turistika.cz — Kafemlejnek před nádražím v Přerově",
+    "source": "https://turistika.cz",
+    "verifyNote": "NEOVĚŘENO: dohledaný pomníkový Kafemlejnek stál v Českých Budějovicích a byl převezen do Lužné (e15.cz); přerovský pomník nepotvrzen.",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -639,7 +664,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Průmyslová lokomotiva Bufan stávala na podstavci před krnovským nádražím už od sedmdesátých let – kvůli krádežím kovu ji v roce 2014 na sedm let odvezli k opravě do depa v Kněževsi, než se v červnu 2021 slavnostně vrátila zpět na své místo.",
-    "source": "bruntalsky.denik.cz; krnov.cz — potvrzeno: 2014–2021 dočasně v Kněževsi kvůli opravě, od června 2021 zpět na podstavci v Krnově",
+    "source": "https://ct24.ceskatelevize.cz/clanek/regiony/do-krnova-se-vratila-historicka-parni-lokomotiva-symbol-mistniho-nadrazi-ceka-oprava-33319",
+    "verifyNote": "2014–2021 dočasně v Kněževsi kvůli opravě, od června 2021 zpět v Krnově (bruntalsky.denik.cz; krnov.cz).",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -660,7 +686,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V patře studéneckého zámku ukrývá Vagonářské muzeum jedinečný pohled na to, co z místní vagonky vyjíždělo do celého světa – od osobních vozů po modely, které sem táhnou malé i velké milovníky vláčků.",
-    "source": "vagonarske-muzeum.cz"
+    "source": "https://www.vagonarske-muzeum.cz/expozice",
+    "verifyNote": "Panská 229, Studénka; otevírací doba https://www.vagonarske-muzeum.cz/oteviraci-doba"
   },
   {
     "id": "depo-benesov-festival-parnich-lokomotiv",
@@ -674,8 +701,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Necelých sto padesát metrů od benešovského nádraží ožívá stará výtopna, domovský stan spolku Posázavský pacifik — o květnovém setkání a zářijovém Festivalu parních lokomotiv se tu sjíždějí páry z celé republiky i ze zahraničí.",
-    "source": "festivalparnichlokomotiv.cz",
-    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice přibližné (na úrovni nádraží)."
+    "source": "https://www.festivalparnichlokomotiv.cz/program/",
+    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice přibližné (na úrovni nádraží). POZOR: pořadatelé na webu oznamují, že festival po sedmi letech končí (legislativa, ETCS). Další ročník není ohlášen."
   },
   {
     "id": "depo-praha-vrsovice-ctyrkolak",
@@ -689,7 +716,7 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Ve vršovickém depu má od října 2020 domovskou stáj stoletý Čtyřkolák — jednou za rok se probouzí k pražskému Dni železnice a s historickou soupravou vyjíždí na okružní jízdu přes Smíchov a Radotín.",
-    "source": "zdopravy.cz",
+    "source": "https://zdopravy.cz",
     "verifyNote": "Potvrzeno jako \"domovské depo v Praze Vršovicích\" (zdopravy.cz, článek z 2020) — bez konkrétní ulice/adresy. Souřadnice zůstávají přibližné (na úrovni čtvrti/depa); doporučeno upřesnit, pokud se najde přesnější zdroj."
   },
   {
@@ -704,7 +731,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V historickém skladišti přímo na nádraží v Bezdružicích ožívají dobové jízdenky, funkční návěstidla a model kolejiště — muzeum se otevírá jen výjimečně, obvykle po předchozí domluvě nebo na pár akčních dní v roce.",
-    "source": "bezdruzickalokalka.cz",
+    "source": "https://www.bezdruzickalokalka.cz?p=muzeum.html&m=menu_muzeum.html",
     "verifyNote": "Souřadnice upřesněny podle adresy \"Nádraží, 349 53 Bezdružice\" a mapového odkazu na firmy.cz (prosinec 2026). Přesnost na úrovni budovy nádraží/muzea."
   },
   {
@@ -719,8 +746,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Po bývalých uhelných vlečkách mezi Plzní, Nýřany, Zbůchem a Stodem se při zvláštních jízdách prohání brýlatý Brejlovec — připomínka 160 let hornické železnice na Plzeňsku.",
-    "source": "idpk.cz/nostalgie/nyranska-historicka-zeleznice",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce); trasa a jízdní řád ověřeny jen z regionálního tisku, doporučeno dohledat před publikací."
+    "source": "https://www.imcplzen.cz/cz/mdraha1.php",
+    "verifyNote": "Souřadnice přibližné (na úrovni obce); trasa a jízdní řád ověřeny jen z regionálního tisku, doporučeno dohledat před publikací. Stránka IMC Plzeň o Uhelné dráze DIOSS Nýřany; stránka idpk.cz/nostalgie byla prázdná."
   },
   {
     "id": "hornicke-muzeum-krasno",
@@ -734,7 +761,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V bývalém dole Vilém u Krásna vozí od května do října žlutý důlní vláček návštěvníky kolem parních, elektrických i naftových mašinek, které kdysi tahaly uhlí z jam Medard a Libík.",
-    "source": "omks.cz — Hornické muzeum Krásno (adresa Cínová 408, 357 47 Krásno)"
+    "source": "https://omks.cz",
+    "verifyNote": "Hornické muzeum Krásno (adresa Cínová 408, 357 47 Krásno)"
   },
   {
     "id": "historicka-zeleznicni-zastavka-ostrov",
@@ -748,7 +776,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Na cyklostezce vedoucí po náspu nejstrmější adhezní dráhy v Čechách ožívá bývalá zastávka do Jáchymova — dobové fotografie a rekonstruovaná dispečerská kancelář připomínají trať, kterou v roce 1957 umlčelo poslední hvízdnutí.",
-    "source": "icostrov.cz",
+    "source": "https://www.icostrov.cz/zeleznicni-zastavka/",
     "verifyNote": "Nejslabší záznam dávky — na místě skutečně nejsou žádná kolejová vozidla, jde jen o historickou expozici/zastávku na cyklostezce. Souřadnice přibližné.",
     "hours": [
       {
@@ -770,7 +798,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V nádražní budově i sousední výtopně z roku 1897 v Nové Bystřici ožívá historie gmündských úzkokolejek — mezi vitrínami s jízdenkami z 20. let stojí na kusé koleji motorová lokomotiva T 47.020.",
-    "source": "infocentrum.jh.cz",
+    "source": "https://infocentrum.jh.cz",
     "verifyNote": "Souřadnice upřesněny podle adresy \"U nádraží 381, Nová Bystřice\" (firmy.cz, prosinec 2026). Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná budova na opačném konci trati. POZOR: firemní záznam byl označen jako již neaktivní — doporučeno ověřit, zda muzeum stále provozuje před publikací sezóny."
   },
   {
@@ -785,7 +813,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Ve Vimperku, na trati, kterou od roku 1991 opatruje hrstka nadšenců, ožívají lokomotivy jen o slavnostních jízdách na Kubovu Huť — v depu mezitím čeká i promítací Kinematovlak s pohádkami pro nejmenší.",
-    "source": "zakrasnejsivimperk.cz",
+    "source": "https://zakrasnejsivimperk.cz",
     "verifyNote": "Souřadnice upřesněny podle adresy \"Boubínská 17, Vimperk II\" (firmy.cz, prosinec 2026). Přesný seznam lokomotiv nebyl plně potvrzen; firemní záznam je dlouho neaktualizovaný — ověřit aktuální stav spolku."
   },
   {
@@ -800,7 +828,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nádraží, které v anketě roku 2008 obsadilo druhé místo mezi nejkrásnějšími v zemi, léta dřímalo beze stopy páry — teď se úzkokolejka mezi jarem a podzimem znovu probouzí a vlaky se vracejí až do Obrataně.",
-    "source": "pelhrimovsky.denik.cz",
+    "source": "https://pelhrimovsky.denik.cz",
     "verifyNote": "První záznam pro kraj Vysočina. Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná stanice/depo. Souřadnice přibližné; obnovení sezónního provozu pro 2026 doporučeno ověřit blíže datu."
   },
   {
@@ -815,7 +843,7 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Jednou za čas se z Pardubic přes Chrudim, Hlinsko a Chotěboř k Havlíčkovu Brodu prořítí dvouseté tuny válečná Němka — ozvěna Kriegslok, která přežila i angažmá v jugoslávských dolech.",
-    "source": "havlickuvbroddnes.cz",
+    "source": "https://ct24.ceskatelevize.cz/clanek/regiony/vrchol-sezony-parnich-lokomotiv-ozvlastni-nemky-277498",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Vlak, ne pevné místo — ukotveno na Havlíčkově Brodu jako konečné stanici trasy.",
     "stops": [
       {
@@ -857,7 +885,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Bývalá výtopna Pražsko-duchcovské dráhy na hranici Smíchova a Zlíchova skrývá sbírku parních i motorových lokomotiv a vagon Orient Expressu. Nadšenci tu na dnech otevřených dveří ožívají historii údržby a oprav parních strojů přímo v původní hale.",
-    "source": "vytopnazlichov.cz"
+    "source": "https://www.vytopnazlichov.cz/inpage/vytopna-zlichov-historie-a-soucastnost/",
+    "verifyNote": "Web nemá otevírací dobu ani seznam vozidel; kontakt +420 602 656 320."
   },
   {
     "id": "vtm-lesany-zeleznicni-expozice",
@@ -871,7 +900,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Mezi stovkami tanků a děl v Lešanech najdou malí i velcí návštěvníci i kousek vojenské železnice – krátkou trať se šesti dobovými vagony. O prázdninách sem navíc jezdí i historický parní vlak z Prahy-Vršovic.",
-    "source": "vhu.cz"
+    "source": "https://www.vhu.cz/muzea/zakladni-informace-o-vtm-lesany/expozice-vtm-lesany/"
   },
   {
     "id": "zeleznicni-muzeum-zlonice",
@@ -885,7 +914,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V bývalém zemědělském areálu u Zlonic si nadšenci postavili muzeum plné zabezpečovací techniky, parních lokomotiv a malé úzkorozchodné dráhy, po které se děti mohou i svézt. Vše je dílem sběratelů, kteří sbírku budují od konce 90. let.",
-    "source": "cs.wikipedia.org — Železniční muzeum Zlonice"
+    "source": "https://cs.wikipedia.org",
+    "verifyNote": "Železniční muzeum Zlonice"
   },
   {
     "id": "kolinska-reparska-drazka",
@@ -899,7 +929,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejstarší polabská řepařská drážka vozila cukrovku už od roku 1894 a dnes na obnoveném 4,5kilometrovém úseku u Kolína vozí hlavně nadšené rodiny s dětmi. Vlak táhne podle dne buď parní, nebo dieselová mašinka a výlet doplňuje malá expozice o pěstování cukrovky.",
-    "source": "reparskadrazka.cz",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Jízdní řád: https://www.reparskadrazka.cz/jizdni-rad/",
     "hours": [
       {
         "from": "04-20",
@@ -927,7 +958,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Řidiče přijíždějící do Nymburka od Všechlap vítá na kruhovém objezdu odlehčená motorová lokomotiva vyzdvižená na násep — město si tak připomíná svou dlouhou železniční tradici.",
-    "source": "mesto-nymburk.cz",
+    "source": "https://mesto-nymburk.cz",
     "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena.",
     "hours": [
       {
@@ -949,8 +980,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Po zrušení pravidelné dopravy zachránila soukromá společnost aspoň víkendové a prázdninové vlaky na úseku Vlašim–Trhový Štěpánov, takzvané Vlašimce. Je to vzácný příklad malé regionální tratě, kterou nadšenci a provozovatel drží naživu i bez podpory kraje.",
-    "source": "railwaycapital.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce).",
+    "source": "https://railwaycapital.cz/jizdni-rady/vlasimka/",
+    "verifyNote": "Souřadnice přibližné (na úrovni obce). Linka 222; jízdní řád na rok 2027 dopravce zatím neupřesnil.",
     "stops": [
       {
         "name": "Vlašim",
@@ -976,7 +1007,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V dochovaném strážním domku z roku 1827 ožívá historie koněspřežné dráhy do Lince — první mezinárodní železnice na světě. Děti si tu snadno představí, jak to vypadalo, než vůbec nastoupily parní lokomotivy.",
-    "source": "muzeumcb.cz"
+    "source": "https://www.muzeumcb.cz/navstivte-nas/pobocky/muzeum-konesprezky/"
   },
   {
     "id": "expozice-mistni-drahy-kostelec-slavonice-hodice",
@@ -990,7 +1021,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Bývalý výpravčí Jiří Holoubek proměnil nádraží v Hodicích v malé, ale srdečné muzeum místní dráhy plné svítilen, závor a fotografií z provozu lokálky. Za hezkého počasí bývá otevřeno volně, jinak stačí zazvonit a domluvit se.",
-    "source": "hodice.cz"
+    "source": "https://hodice.cz"
   },
   {
     "id": "parni-leto-telc-kafemlejnek",
@@ -1004,7 +1035,7 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "O letních víkendech ožívá lokálka mezi Kostelcem, Telčí, Dačicemi a Slavonicemi funěním legendárního Kafemlejnku — spolek nadšenců k tomu na stanicích chystá programy pro celé rodiny.",
-    "source": "cysnews.cz",
+    "source": "https://cysnews.cz",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
     "stops": [
       {
@@ -1041,8 +1072,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Největším exponátem dobrovického muzea cukrovarnictví je statná parní lokomotiva z 50. let, která kdysi tahala řepu a cukr po továrním areálu. Doplňuje ji i cisterna na melasu z konce 19. století.",
-    "source": "dobrovickamuzea.cz",
-    "verifyNote": "Souřadnice podle firmy.cz/Mapy.cz pro Muzeum cukru a lihu, Palackého nám. 2, Dobrovice (prosinec 2026). Nejde o nezávisle ověřenou polohu samotné lokomotivy v areálu — upřesnit při návštěvě."
+    "source": "https://dobrovickamuzea.cz",
+    "verifyNote": "Souřadnice podle firmy.cz/Mapy.cz pro Muzeum cukru a lihu, Palackého nám. 2, Dobrovice (prosinec 2026). Nejde o nezávisle ověřenou polohu samotné lokomotivy v areálu — upřesnit při návštěvě. NEOVĚŘENO: web muzea ani kudyznudy.cz parní lokomotivu ani cisternu nezmiňují."
   },
   {
     "id": "muzejni-expozice-moldavske-drahy-osek",
@@ -1056,7 +1087,8 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Ve staré výpravní budově zrušené stanice Osek-město provozuje parta nadšenců malé muzeum věnované hornaté trati do Moldavy — najdete tu dobové zabezpečovací a návěstní pomůcky i modelová kolejiště.",
-    "source": "moldavskadraha.cz"
+    "source": "https://www.moldavskadraha.cz/expozice-osek-zeleznicni-muzeum/",
+    "verifyNote": "Dny otevřených dveří: https://www.moldavskadraha.cz/clanek/terminy-dnu-otevrenych-dveri/"
   },
   {
     "id": "senovska-lokalka-kamenicky-senov",
@@ -1070,7 +1102,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Posledních pět kilometrů zrušené sklářské lokálky z České Kamenice do Kamenického Šenova ožívá o víkendech od dubna do října, kdy tu jezdí legendární červený motoráček Hurvínek. Na nádraží nadšenci v letech 2022–2023 obnovili malé železniční muzeum.",
-    "source": "region-ceskesvycarsko.cz",
+    "source": "https://www.kzc.cz?sekce=sklarska_lokalka_senovka",
     "verifyNote": "Souřadnice upřesněny podle adresy \"Nádražní 575, Kamenický Šenov\" (firmy.cz, prosinec 2026).",
     "hours": [
       {
@@ -1111,7 +1143,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu opravny kolejových vozidel ČD Cargo stojí od roku 2003 jako pomník elektrická lokomotiva řady 121 — jediný lokomotivní pomník v Česku, který připomíná elektrickou trakci místo obvyklé páry.",
-    "source": "turistika.cz",
+    "source": "https://turistika.cz",
     "verifyNote": "Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem."
   },
   {
@@ -1126,7 +1158,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Menší sestřička slavné Šlechtičny sloužila desítky let v žateckém cukrovaru, než ji v roce 1992 zachránil Iron Monument Club Plzeň. Dnes stojí opravená přímo v areálu pivovaru Plzeňský Prazdroj jako připomínka toho, jak se kdysi po kolejích vozilo pivo i suroviny.",
-    "source": "plzen.rozhlas.cz"
+    "source": "https://plzen.rozhlas.cz"
   },
   {
     "id": "podkrusnohorske-technicke-muzeum-kopisty",
@@ -1140,7 +1172,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V areálu bývalého hlubinného dolu Julius III se hornický skanzen věnuje těžbě hnědého uhlí — nádvoří muzea postupně zaplňují opravené důlní lokomotivy a vozíky a od roku 2021 tu funguje i unikátní závěsná důlní dráha simulující jízdu hlubinnou chodbou.",
-    "source": "podkrusnohorskemuzeum.cz"
+    "source": "https://www.podkrusnohorskemuzeum.cz/cz/expozice",
+    "verifyNote": "Otevírací doba: https://www.podkrusnohorskemuzeum.cz/cz/oteviraci-doba-a-vstupne"
   },
   {
     "id": "jizerskohorske-technicke-muzeum-bily-potok",
@@ -1154,8 +1187,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Technické muzeum v bývalé textilce v Bílém Potoce mapuje průmyslovou historii Jizerských hor a mezi exponáty má i lokomotivu Reko 422.0108 z roku 1918.",
-    "source": "liberec.rozhlas.cz",
-    "verifyNote": "Souřadnice potvrzeny podle adresy \"Bílý Potok 295\" (firmy.cz, prosinec 2026) — téměř shodné s předchozím odhadem. Muzeum poškodily povodně v roce 2024, po rekonstrukci znovu otevřeno v červnu 2026 — ověřit aktuální otevírací dobu."
+    "source": "https://www.kudyznudy.cz/aktivity/jizerskohorske-technicke-muzeum",
+    "verifyNote": "Souřadnice potvrzeny podle adresy \"Bílý Potok 295\" (firmy.cz, prosinec 2026) — téměř shodné s předchozím odhadem. Muzeum poškodily povodně v roce 2024, po rekonstrukci znovu otevřeno v červnu 2026 — ověřit aktuální otevírací dobu. Lokomotiva Reko 422.0108 – liberec.rozhlas.cz."
   },
   {
     "id": "kozi-draha-decin-telnice-krupka",
@@ -1169,7 +1202,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Trať s kozím jménem — podle koz, které dřív pobíhaly po kolejích a zdržovaly vlaky — ožila po letech odstávky jako turistická linka T11. O víkendech a svátcích od dubna do října vás podkrušnohorskou krajinou z Děčína přes Telnici až do Krupky sveze historický retro motoráček.",
-    "source": "kudyznudy.cz",
+    "source": "https://www.kudyznudy.cz/akce/podkrusnohorsky-motoracek-na-kozi-draze",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
     "stops": [
       {
@@ -1215,7 +1248,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V bývalé vodárně u zastávky Pardubice-Rosice nad Labem si nadšenci z PSHŽD postavili muzeum plné drobných pokladů městské i železniční dopravy. Nejcennějším exponátem je nejstarší dochovaný železniční motorový vůz v Česku z roku 1928, o víkendech doplněný jízdami historického motoráčku Hurvínek.",
-    "source": "pshzd.cz"
+    "source": "https://www.pshzd.cz/museum-rosice.html",
+    "verifyNote": "Web neuvádí M131.1 „Hurvínek“ jmenovitě; sezóna 2027 od poloviny května."
   },
   {
     "id": "zeleznicni-muzeum-kromeriz",
@@ -1229,7 +1263,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V přízemí správní budovy kroměřížského depa, hned vedle nádraží, ožívá svět starých zabezpečovačů, telegrafů i funkčních telefonů Siemens T100. Návštěvníci si mohou vyzkoušet roli výpravčího a prohlédnout si i unikátní ručně otáčenou točnu v depu.",
-    "source": "kmdraha.cz"
+    "source": "https://www.kmdraha.cz/index.php/muzeum-kromeriz",
+    "verifyNote": "Vozidla: https://www.kmdraha.cz/index.php/vozidla-v-nasi-peci"
   },
   {
     "id": "vytopna-veseli-nad-moravou",
@@ -1243,7 +1278,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Parta bývalých i současných zaměstnanců depa vrací k životu jedinečnou parní lokomotivu 1435 EP 1000 — jediný dochovaný exemplář svého druhu na světě, po 23 letech oprav znovu v páře od roku 2018. Vedle ní ve výtopně bydlí i oblíbená motorová Cecula T478.1002.",
-    "source": "spolecnost-zeleznicni.estranky.cz",
+    "source": "https://spolecnost-zeleznicni.estranky.cz",
     "verifyNote": "Souřadnice přibližné (na úrovni stanice/depa)."
   },
   {
@@ -1258,7 +1293,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Na náspu zrušené trati mezi Lupěným a Hněvkovem u Zábřehu vznikl v roce 2011 malebný železniční skanzen s parní lokomotivou řady 317 z roku 1950, mechanickými návěstidly, vodním jeřábem a strážními domky. Procházka po bývalém tělese dráhy s dětmi je volně přístupná celoročně a zdarma.",
-    "source": "cs.wikipedia.org — Železniční skanzen Lupěné",
+    "source": "https://cs.wikipedia.org",
+    "verifyNote": "Železniční skanzen Lupěné",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -1279,7 +1315,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Poslední parní lokomotiva, která ještě v roce 1970 jezdila po kolejích ostravské huti, stojí od roku 1971 jako ctěná památka před ředitelstvím dopravy v areálu dnešní Liberty Ostrava.",
-    "source": "moravskoslezsky.denik.cz",
+    "source": "https://moravskoslezsky.denik.cz",
     "verifyNote": "Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou."
   },
   {
@@ -1294,7 +1330,8 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Největší podnikové muzeum v Česku na místě bývalého dolu Anselm spojuje hornickou i železniční historii Ostravska — kromě vystavené parní lokomotivy 317.123 tu po historickém nádvoří dolu jezdí obnovený důlní vláček s dobovými vozy zvanými pulmany, kterými se kdysi vozili havíři na pracoviště.",
-    "source": "cs.wikipedia.org — Hornické muzeum Landek Park"
+    "source": "https://www.dolnivitkovice.cz/hornicke_muzeum/",
+    "verifyNote": "Odkaz „Hornické muzeum“ z webu landekpark.cz; 317.123 tam není jmenovitě uvedena."
   },
   {
     "id": "vyletni-vlak-bruntal-mala-moravka",
@@ -1308,7 +1345,7 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Na nejstrmější adhezní trati na Moravě a ve Slezsku (sklon až 45 promile) vozí o letních víkendech výletníky nostalgická souprava s motorovou lokomotivou T 334.0966 a historickým vozem z roku 1948. Trať do Malé Morávky vzkřísil v roce 2018 mladý Slezský železniční spolek.",
-    "source": "slezskyzeleznicnispolek.cz",
+    "source": "https://slezskyzeleznicnispolek.cz/tiskove-zpravy/mimoradne-vlaky-do-male-moravky-2018/",
     "stops": [
       {
         "name": "Bruntál",
@@ -1320,7 +1357,8 @@
         "lat": 50.00995,
         "lon": 17.31729
       }
-    ]
+    ],
+    "verifyNote": "NEOVĚŘENO pro 2026/2027: spolek má na webu jen tiskovou zprávu z roku 2018."
   },
   {
     "id": "lokomotiva-ld2-litovel-predmesti",
@@ -1334,7 +1372,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá průmyslová lokomotiva LD2 z roku 1943 stojí volně přístupná hned vedle staniční budovy Litovel-předměstí. Desítky let vozila vápenec z lomů u Mladče a Vitošova pro místní agrochemický podnik a na své dnešní místo dojela naposledy vlastní silou začátkem 80. let.",
-    "source": "vlakemjednoduse.cz",
+    "source": "https://vlakemjednoduse.cz",
     "verifyNote": "Souřadnice přibližné (na úrovni stanice).",
     "hours": [
       {
@@ -1356,8 +1394,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Historický motorový vůz M 262.1183 projíždí Prahou po trase Čakovice–hlavní nádraží–Zličín, o sobotách, nedělích a svátcích po celý rok kromě vánočních svátků.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF), jízdní řád platí od 14. 12. 2025 do 12. 12. 2026",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=prazsky_motoracek",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář KŽC 2026: https://kzc.cz/download/kalendar_2026.pdf",
     "stops": [
       {
         "name": "Praha-Čakovice",
@@ -1400,8 +1438,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Rychlík vyjíždí z Prahy proti proudu Berounky, pod hradem Karlštejn dojede do Berouna a přes Křivoklát dorazí do Rakovníka — cestou projede pěti mosty a pěti tunely. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=rakovnicky_rychlik",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Beroun",
@@ -1449,8 +1487,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Trasa Praha–Mělník–Mšeno vede krajinou Kokořínska. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026 — podle vlastního kalendáře provozovatele naposledy v roce 2026.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Provozovatel v kalendáři 2026 uvádí tuto trať jako 'naposledy' — ověřit před rokem 2027, zda ještě jezdí.",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=kokorinsky_rychlik",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Provozovatel v kalendáři 2026 uvádí tuto trať jako 'naposledy' — ověřit před rokem 2027, zda ještě jezdí. Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Mělník",
@@ -1476,8 +1514,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Rychlík vyjíždí brzy odpoledne z Prahy přes Kladno a Rakovník na severní Plzeňsko do Kralovic, zpět se vrací až večer. Jezdí jen pětkrát do roka.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF); termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12.",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=kralovicky_rychlik",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12. (kalendář KŽC 2026).",
     "stops": [
       {
         "name": "Kladno",
@@ -1508,8 +1546,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejdelší z motoráčků KŽC vede z Prahy přes Mladou Boleslav, Bezděz a Českou Lípu srdcem Lužických hor až do Mikulášovic. Jezdí o sobotách, nedělích a svátcích od 21. 3. do 1. 11. 2026.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kudyznudy.cz/akce/luzickohorsky-rychlik",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Mladá Boleslav hlavní nádraží",
@@ -1557,8 +1595,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Pravidelná víkendová motorová jízda z Prahy do Týnce nad Sázavou podél řeky, jezdí o sobotách, nedělích a svátcích od 21. 3. do 28. 9. 2026.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). POZOR na záměnu: toto je jiná věc než \"posazavsky-pacifik\" (jednorázová parní jízda z Prahy-Braníku, provozovatel Valenta Rail) a jiná než \"depo-benesov-festival-parnich-lokomotiv\" (spolek v Benešově) — tři různé věci se jménem Posázaví.",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=posazavsky_motoracek",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). POZOR na záměnu: toto je jiná věc než \"posazavsky-pacifik\" (jednorázová parní jízda z Prahy-Braníku, provozovatel Valenta Rail) a jiná než \"depo-benesov-festival-parnich-lokomotiv\" (spolek v Benešově) — tři různé věci se jménem Posázaví. Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Vrané nad Vltavou",
@@ -1601,8 +1639,8 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Jediný vlak, který od roku 2006 jezdí po trati mezi zastávkou Bříza obec a stanicí Libochovice — vede z Roudnice nad Labem přes Mšené Lázně a Budyni nad Ohří. Jezdí o sobotách, nedělích a svátcích od 28. 3. do 1. 11. 2026.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF)",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kudyznudy.cz/akce/podripsky-motoracek",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Roudnice nad Labem",
@@ -1652,8 +1690,8 @@
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Vyjíždí ze stanice Praha-Vysočany do Čelákovic a pak na opuštěnou místní trať do Mochova, kde kromě něj žádný jiný osobní vlak nejezdí. V roce 2026 jede jen jednou.",
-    "source": "kzc.cz — Kalendář výletních nostalgických vlaků 2026 (PDF); termín 2026: sobota 5. 12.",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ).",
+    "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=mochovsky_motoracek",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termín 2026: sobota 5. 12.",
     "stops": [
       {
         "name": "Praha-Vysočany",
