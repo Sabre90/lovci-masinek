@@ -768,11 +768,13 @@
     "built": "1927",
     "state": "operational",
     "places": [
-      "depo-benesov-festival-parnich-lokomotiv"
+      "depo-benesov-festival-parnich-lokomotiv",
+      "posazavsky-pacifik"
     ],
-    "desc": "Parní lokomotiva z Benešova, soukromá.",
-    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+    "desc": "Parní lokomotiva, která táhne Posázavský pacifik z Prahy-Braníku.",
+    "source": "https://www.kudyznudy.cz/aktuality/vlak-projede-nejkrasnejsi-trasu-posazavskeho-pacif",
+    "verifyNote": "Kudyznudy (2026): „Poveze jej parní lokomotiva 431.032 Ventilovka.“ Domovské depo Benešov podle de.wikipedia.",
+    "nickname": "Ventilovka"
   },
   {
     "id": "adolf-liberec",
@@ -911,7 +913,8 @@
     "built": "1955",
     "state": "operational",
     "places": [
-      "jhmd-uzkokolejka"
+      "jhmd-uzkokolejka",
+      "vytopna-kamenice-nad-lipou"
     ],
     "desc": "Parní mašina jindřichohradecké úzkokolejky.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
@@ -1003,11 +1006,13 @@
     "kind": "steam",
     "built": "1947",
     "state": "operational",
-    "places": [],
+    "places": [
+      "nostalgic"
+    ],
     "whereabouts": "Depo ČD Brno-Maloměřice, veřejnosti nepřístupné",
     "desc": "Šlechtična Českých drah z Brna.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě. Jezdí na nostalgických vlacích ČD."
   },
   {
     "id": "433-001",
@@ -1015,11 +1020,13 @@
     "kind": "steam",
     "built": "1948",
     "state": "operational",
-    "places": [],
+    "places": [
+      "nostalgic"
+    ],
     "whereabouts": "Brno dolní nádraží, veřejnosti nepřístupné",
     "desc": "Parní lokomotiva Českých drah z Brna.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě. Jezdí na nostalgických vlacích ČD."
   },
   {
     "id": "556-0506",
@@ -1028,11 +1035,13 @@
     "kind": "steam",
     "built": "1958",
     "state": "operational",
-    "places": [],
+    "places": [
+      "nostalgic"
+    ],
     "whereabouts": "České Budějovice, veřejnosti nepřístupné",
     "desc": "Provozní Štokr, jedna z posledních parních lokomotiv vyrobených u nás.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě. Jezdí na nostalgických vlacích ČD."
   },
   {
     "id": "310-072",
@@ -1041,11 +1050,13 @@
     "kind": "steam",
     "built": "1899",
     "state": "operational",
-    "places": [],
+    "places": [
+      "nostalgic"
+    ],
     "whereabouts": "Plzeň, veřejnosti nepřístupné",
     "desc": "Kafemlejnek Českých drah z Plzně.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+    "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě. Jezdí na nostalgických vlacích ČD."
   },
   {
     "id": "464-102",
@@ -1070,5 +1081,459 @@
     "desc": "Parní lokomotiva Národního technického muzea.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
     "verifyNote": "Podle seznamu zachovaných parních lokomotiv na německé Wikipedii; ověřit na místě."
+  },
+  {
+    "id": "t-478-1006",
+    "number": "T 478.1006",
+    "nickname": "Bardotka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rakovnicky-rychlik",
+      "kokorinsky-rychlik",
+      "kralovicky-rychlik",
+      "luzickohorsky-rychlik",
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velká motorová lokomotiva, která táhne výletní rychlíky KŽC s červenými vagony.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=749_006-3/T478.1006",
+    "verifyNote": "Ve vozidlech KŽC (nové číslo 749 006-3). KŽC píše, že rychlíky táhne řada T 478.1; kterou lokomotivu kdy nasadí, neuvádí."
+  },
+  {
+    "id": "t-478-1215",
+    "number": "T 478.1215",
+    "nickname": "Bardotka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rakovnicky-rychlik",
+      "kokorinsky-rychlik",
+      "kralovicky-rychlik",
+      "luzickohorsky-rychlik",
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velká motorová lokomotiva, která táhne výletní rychlíky KŽC s červenými vagony.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=749_253-1/T478.1215",
+    "verifyNote": "Ve vozidlech KŽC (nové číslo 749 253-1). KŽC píše, že rychlíky táhne řada T 478.1; kterou lokomotivu kdy nasadí, neuvádí."
+  },
+  {
+    "id": "t-478-2065",
+    "number": "T 478.2065",
+    "nickname": "Bardotka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rakovnicky-rychlik",
+      "kokorinsky-rychlik",
+      "kralovicky-rychlik",
+      "luzickohorsky-rychlik",
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velká motorová lokomotiva, která táhne výletní rychlíky KŽC s červenými vagony.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=749_259-8/T478.2065",
+    "verifyNote": "Ve vozidlech KŽC (nové číslo 749 259-8). KŽC píše, že rychlíky táhne řada T 478.1; kterou lokomotivu kdy nasadí, neuvádí."
+  },
+  {
+    "id": "t-478-1033",
+    "number": "T 478.1033",
+    "nickname": "Bardotka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rakovnicky-rychlik",
+      "kokorinsky-rychlik",
+      "kralovicky-rychlik",
+      "luzickohorsky-rychlik",
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velká motorová lokomotiva, která táhne výletní rychlíky KŽC s červenými vagony.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=751_033-2/T478.1033",
+    "verifyNote": "Ve vozidlech KŽC (nové číslo 751 033-2). KŽC píše, že rychlíky táhne řada T 478.1; kterou lokomotivu kdy nasadí, neuvádí."
+  },
+  {
+    "id": "m-152-0232",
+    "number": "M 152.0232",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=809_232-2/M152.0232",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-152-0060",
+    "number": "M 152.0060",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_060-4/M152.0060",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-152-0381",
+    "number": "M 152.0381",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_381-4/M152.0381",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-152-0517",
+    "number": "M 152.0517",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_517-3/M152.0517",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-152-0535",
+    "number": "M 152.0535",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_535-5/M152.0535",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-152-0656",
+    "number": "M 152.0656",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_656-9/M152.0656",
+    "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
+  },
+  {
+    "id": "m-262-056",
+    "number": "M 262.056",
+    "nickname": "Kredenc",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velký hranatý motorový vůz, říká se mu Kredenc.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=830_056-8/M262.056",
+    "verifyNote": "Ve vozidlech KŽC; přezdívku „kredenc“ pro řadu M 262.0 uvádí KŽC u Posázavského motoráčku."
+  },
+  {
+    "id": "m-262-0124",
+    "number": "M 262.0124",
+    "nickname": "Kredenc",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velký hranatý motorový vůz, říká se mu Kredenc.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=830_124-4/M262.0124",
+    "verifyNote": "Ve vozidlech KŽC; přezdívku „kredenc“ pro řadu M 262.0 uvádí KŽC u Posázavského motoráčku."
+  },
+  {
+    "id": "m-262-0180",
+    "number": "M 262.0180",
+    "nickname": "Kredenc",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velký hranatý motorový vůz, říká se mu Kredenc.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=830_180-6/M262.0180",
+    "verifyNote": "Ve vozidlech KŽC; přezdívku „kredenc“ pro řadu M 262.0 uvádí KŽC u Posázavského motoráčku."
+  },
+  {
+    "id": "m-262-0209",
+    "number": "M 262.0209",
+    "nickname": "Kredenc",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "posazavsky-motoracek"
+    ],
+    "desc": "Velký hranatý motorový vůz, říká se mu Kredenc.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=830_209-3/M262.0209",
+    "verifyNote": "Ve vozidlech KŽC; přezdívku „kredenc“ pro řadu M 262.0 uvádí KŽC u Posázavského motoráčku."
+  },
+  {
+    "id": "m-262-1168",
+    "number": "M 262.1168",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "desc": "Motorový vůz KŽC.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=831_168-0/M262.1168",
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+  },
+  {
+    "id": "m-262-1212",
+    "number": "M 262.1212",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "desc": "Motorový vůz KŽC.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=831_212-6/M262.1212",
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+  },
+  {
+    "id": "m-286-1008",
+    "number": "M 286.1008",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "desc": "Velký motorový vůz KŽC.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=851_008-3/M286.1008",
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+  },
+  {
+    "id": "t-211-0533",
+    "number": "T 211.0533",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "desc": "Malá posunovací motorová lokomotiva KŽC.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=700_533-3/T211.0533",
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+  },
+  {
+    "id": "t-448-0692",
+    "number": "T 448.0692",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "desc": "Motorová lokomotiva KŽC.",
+    "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=740_692-9/T448.0692",
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+  },
+  {
+    "id": "m-131-1454",
+    "number": "M 131.1454",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "built": "1955",
+    "state": "operational",
+    "places": [
+      "zeleznicni-muzeum-kromeriz"
+    ],
+    "desc": "Malý červený motoráček Kroměřížské dráhy, plně provozuschopný.",
+    "source": "https://www.kmdraha.cz/index.php/vozidla-v-nasi-peci"
+  },
+  {
+    "id": "m-152-0486",
+    "number": "M 152.0486",
+    "nickname": "Osmsetdesítka",
+    "kind": "railcar",
+    "built": "1982",
+    "state": "operational",
+    "places": [
+      "zeleznicni-muzeum-kromeriz"
+    ],
+    "desc": "Motoráček, který se v roce 2024 vrátil z vyřazení a znovu jezdí.",
+    "source": "https://www.kmdraha.cz/index.php/vozidla-v-nasi-peci"
+  },
+  {
+    "id": "m-131-1116",
+    "number": "M 131.1116",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "state": "static",
+    "places": [
+      "muzeum-mhd-a-zeleznice-rosice-nad-labem"
+    ],
+    "desc": "Motoráček Hurvínek z muzea v Rosicích nad Labem.",
+    "source": "https://www.pshzd.cz/museum-rosice.html",
+    "verifyNote": "Web muzea vůz uvádí, stav neuvádí."
+  },
+  {
+    "id": "m-120-206",
+    "number": "M 120.206",
+    "kind": "railcar",
+    "state": "static",
+    "places": [
+      "muzeum-mhd-a-zeleznice-rosice-nad-labem"
+    ],
+    "desc": "Starý motorový vůz z muzea v Rosicích nad Labem.",
+    "source": "https://www.pshzd.cz/museum-rosice.html",
+    "verifyNote": "Web muzea vůz uvádí, stav ani rok neuvádí."
+  },
+  {
+    "id": "t-211-0-lesany",
+    "number": "T 211.0 (VTM Lešany)",
+    "kind": "diesel",
+    "built": "1958",
+    "state": "static",
+    "places": [
+      "vtm-lesany-zeleznicni-expozice"
+    ],
+    "desc": "Malá motorová lokomotiva z roku 1958, sloužila ve vojenských skladech.",
+    "source": "https://www.vhu.cz/muzea/zakladni-informace-o-vtm-lesany/expozice-vtm-lesany/",
+    "verifyNote": "Muzeum neuvádí přesné číslo, jen řadu T 211.0."
+  },
+  {
+    "id": "e127-kopisty",
+    "number": "E127",
+    "kind": "electric",
+    "state": "static",
+    "places": [
+      "podkrusnohorske-technicke-muzeum-kopisty"
+    ],
+    "desc": "Důlní lokomotiva, která odtahovala vozíky s uhlím.",
+    "source": "https://www.podkrusnohorskemuzeum.cz/cz/expozice",
+    "verifyNote": "Muzeum ji uvádí jako nejnovější přírůstek, typ E127."
+  },
+  {
+    "id": "kolin-bn-60-h",
+    "number": "BN 60 H",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "kolin-bnd-30",
+    "number": "BND 30",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "kolin-bne-50-zelena",
+    "number": "BNE 50 (zelená)",
+    "nickname": "Gebusa",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "kolin-bne-50-modra",
+    "number": "BNE 50 (modrá)",
+    "nickname": "Gebusa",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "kolin-bn-30",
+    "number": "BN 30",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "kolin-bn-15",
+    "number": "BN 15",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "kolinska-reparska-drazka"
+    ],
+    "desc": "Malá úzkorozchodná lokomotiva řepařské drážky u Kolína.",
+    "source": "https://www.reparskadrazka.cz/lokomotivy-a-vagony/",
+    "verifyNote": "Drážka ji uvádí ve fotogalerii lokomotiv; rok ani provozní stav neuvádí."
+  },
+  {
+    "id": "siemens-1908-zbysov",
+    "number": "Siemens (1908)",
+    "kind": "electric",
+    "built": "1908",
+    "state": "operational",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-zbysov"
+    ],
+    "desc": "Funkční elektrická úzkorozchodná lokomotiva z roku 1908.",
+    "source": "https://www.mpz.cz/terminy-jizd-historickych-vlaku/",
+    "verifyNote": "Muzeum: „funkční elektrická lokomotiva Siemens z roku 1908“."
+  },
+  {
+    "id": "t-36-002",
+    "number": "T 36.002",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "muzeum-frydlantske-drahy"
+    ],
+    "desc": "Historická úzkorozchodná motorová lokomotiva ve Frýdlantu.",
+    "source": "https://www.mesto-frydlant.cz/cs/turista/zajimavosti-a-cile-ve-frydlantu/zeleznicni-muzeum.html"
+  },
+  {
+    "id": "313-902",
+    "number": "313.902",
+    "nickname": "Průmyslovka",
+    "kind": "steam",
+    "built": "1957",
+    "state": "repair",
+    "places": [
+      "imc-plzen-nezvestice",
+      "lokomotiva-prumyslovka-prazdroj-plzen"
+    ],
+    "desc": "Menší sestřička Šlechtičny, která vozila vagony po továrnách.",
+    "source": "https://www.novinky.cz/clanek/domaci-lide-se-skladaji-na-ohrozenou-masinku-oprava-bude-stat-pres-tri-miliony-korun-40383462",
+    "verifyNote": "Novinky (leden 2022): Průmyslovka (řada 1435 CS 400) patří Iron Monument Clubu, po poruše čekala na opravu. Zda zase stojí v Prazdroji, ověřit."
+  },
+  {
+    "id": "m-120-417",
+    "number": "M 120.417",
+    "nickname": "Věžák",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Depo Šumperk, občas jezdí na nostalgických jízdách",
+    "desc": "Jediný zachovaný předválečný motorák přezdívaný věžák.",
+    "source": "https://www.bezdruzickalokalka.cz?p=vozidla.html&m=menu_vozidla.html",
+    "verifyNote": "Web Bezdružické lokálky: jediný zachovaný kus, deponován v Šumperku."
   }
 ]
