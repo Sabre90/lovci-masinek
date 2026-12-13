@@ -531,6 +531,18 @@ details.nerd dd { margin: 0; }
 .set-sheet { padding-top: 18px; }
 .set-sheet > .sheet-title:first-child { margin-right: 52px; }
 .set-sheet .btn-back { margin-right: 52px; }
+/* ---------- Hlas (js/voice.js) ---------- */
+.set-help { margin: 10px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.btn-say {
+  display: inline-grid; place-items: center; vertical-align: middle;
+  width: 40px; height: 40px; margin: -4px 0 0 6px; padding: 0;
+  background: var(--card); color: var(--ink);
+  border: 2.5px solid var(--ink); border-radius: 50%; cursor: pointer;
+}
+.btn-say svg { width: 22px; height: 22px; }
+.btn-say svg path { fill: currentColor; }
+.btn-say svg path.w { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.btn-say:active { background: var(--ink); color: var(--paper); }
 /* ---------- Akce v okolí (js/notify.js) ---------- */
 .nearby-title .muted { font-family: var(--text); font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; }
 .timetable.nearby { margin-bottom: 4px; box-shadow: 4px 4px 0 var(--ink); }
