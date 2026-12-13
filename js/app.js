@@ -17,6 +17,7 @@
   var VEH_BY_ID = {};
   var LOC_BY_ID = {};
   var V = window.LM_VEHICLES;
+  var Voice = window.LM_VOICE;
   // Album: "v:<id>" = chycená lokomotiva, id místa = razítko navštíveného
   // místa (i všechny úlovky ze starší verze, kdy se chytala místa).
   var caught = {}; // klíč -> ISO datum
@@ -997,6 +998,7 @@
       "</span></div>" +
       '<h2 id="sheetTitle">' +
       loc.name +
+      sayBtnHTML() +
       "</h2>" +
       '<p class="desc">' +
       loc.desc +
@@ -1076,6 +1078,7 @@
       "</span></div>" +
       '<h2 id="sheetTitle">' +
       (v.nickname || v.number) +
+      sayBtnHTML() +
       "</h2>" +
       (v.nickname ? '<p class="vnum-big">' + v.number + "</p>" : "") +
       '<p class="desc">' +
@@ -1134,6 +1137,33 @@
         : '<p class="catch-help left">Takovou mašinku zatím v seznamu nemáme. Razítko místa ale můžeš dostat.</p>'
       : "";
     bindVehicleRows(box);
+  }
+
+  // ---------- Hlas (js/voice.js) ----------
+
+  // Tlačítko s reproduktorem u nadpisu: řekne to znovu. Jen když telefon česky mluví.
+  function sayBtnHTML() {
+    if (!Voice || !Voice.canSpeak()) return "";
+    return (
+      ' <button type="button" class="btn-say" id="sayBtn" aria-label="Přečíst nahlas">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' +
+      "</button>"
+    );
+  }
+
+  function activePhrase() {
+    if (!active || !Voice) return "";
+    if (active.type === "vehicle") {
+      var v = VEH_BY_ID[active.id];
+      if (!v) return "";
+      return Voice.vehiclePhrase(v, caught[V.key(v)] ? "caught" : canCatchVehicle() ? "ready" : "");
+    }
+    var loc = LOC_BY_ID[active.id];
+    return loc ? Voice.placePhrase(loc, canCatch(loc)) : "";
+  }
+
+  function speakActive() {
+    if (Voice) Voice.say(activePhrase());
   }
 
   function renderSheet() {
@@ -1207,6 +1237,8 @@
       });
     });
     if (openNerd && content.querySelector("details.nerd")) content.querySelector("details.nerd").open = true;
+    var say = document.getElementById("sayBtn");
+    if (say) say.addEventListener("click", speakActive);
   }
 
   var lastFocus = null;
@@ -1224,14 +1256,17 @@
   function openSheet(id) {
     sheetBack = null;
     showSheet({ type: "place", id: id });
+    speakActive();
   }
   function openVehicle(id, back) {
     sheetBack = back || null;
     showSheet({ type: "vehicle", id: id });
+    speakActive();
   }
   function closeSheet() {
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
+    if (active && Voice && Voice.supported) window.speechSynthesis.cancel();
     active = null;
     sheetBack = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -1307,6 +1342,13 @@
       sheetBack = null;
       showSheet(back);
     } else closeSheet();
+    // Až po zavření detailu, to totiž rozečtenou větu utne.
+    if (Voice) {
+      if (V.isVehicleKey(key)) {
+        var cv = VEH_BY_ID[V.idFromKey(key)];
+        if (cv) Voice.say(Voice.catchPhrase(cv));
+      } else if (LOC_BY_ID[key]) Voice.say(Voice.stampPhrase(LOC_BY_ID[key]));
+    }
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
@@ -1441,10 +1483,46 @@
     });
   }
 
+  // Nastavení > Hlas: zapnout/vypnout, a když telefon česky neumí, poradit.
+  function initVoiceSwitch() {
+    var wrap = document.getElementById("voiceSwitch");
+    var help = document.getElementById("voiceHelp");
+    if (!wrap || !Voice) return;
+    function render() {
+      var on = Voice.enabled();
+      wrap.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("active", (b.getAttribute("data-voice") === "on") === on);
+      });
+      var st = Voice.status();
+      help.textContent =
+        st === "unsupported"
+          ? "Tenhle prohlížeč neumí mluvit. Zkuste appku otevřít v Safari nebo Chromu."
+          : st === "none"
+          ? "Telefon zatím nemá český hlas, appka proto mlčí. Na iPhonu ho přidáte v Nastavení > Zpřístupnění > Mluvený obsah > Hlasy > Čeština, na Androidu v nastavení Převod textu na řeč (stáhnout češtinu). Pak appku zavřete a znovu otevřete."
+          : "Po klepnutí na mašinku appka řekne, jak se jmenuje a co se děje. Pomůže dětem, které ještě neumí číst. Hlas je přímo v telefonu, nic se nikam neposílá.";
+      help.hidden = false;
+    }
+    wrap.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var on = b.getAttribute("data-voice") === "on";
+        Voice.setEnabled(on);
+        render();
+        if (on) Voice.say("Hlas je zapnutý. Jdeme lovit mašinky!");
+        if (active) renderSheet();
+      });
+    });
+    Voice.onChange(function () {
+      render();
+      if (active) renderSheet();
+    });
+    render();
+  }
+
   function start() {
     loadState();
     renderProgress();
     initThemeSwitch();
+    initVoiceSwitch();
     renderExploreFilters();
     renderExplore();
     renderCollection();
