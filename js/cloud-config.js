@@ -11,6 +11,10 @@ window.LOVCI_CLOUD = {
     appId: "1:365878987738:web:cdc819e01a8abf8bd08ee3",
   },
 
+  // Upozornění na akce v okolí (Web Push, docs/upozorneni.md). Veřejný klíč,
+  // není tajný. Soukromý klíč k němu je jen v GitHub tajemství VAPID_PRIVATE_KEY.
+  vapidPublicKey: "", // doplnit podle docs/upozorneni.md
+
   // Které způsoby přihlášení ukázat. Každý musí být zapnutý i ve Firebase konzoli.
   providers: ["google", "email"], // + "apple", "seznam" po nastavení
 

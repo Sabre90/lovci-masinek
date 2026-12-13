@@ -20,6 +20,10 @@ Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Pap
 - **Hlas pro děti, které neumí číst** (`js/voice.js`): po klepnutí na mašinku nebo místo appka řekne jméno a co se děje („Papoušek. Parní lokomotiva. Můžeš ji chytit!“), po úlovku „Hurá! Nová mašinka v albu: Papoušek.“ Reproduktor u nadpisu to zopakuje. Používá český hlas zabudovaný v telefonu (Web Speech API), nic se neposílá. Když telefon český hlas nemá, appka mlčí a Nastavení > Hlas poradí, jak ho přidat. Vypnutí: Nastavení > Hlas > Mlčet (klíč `vindobona_voice`).
 - Testy: `node tools/test-vehicles.js`, `node tools/test-pictures.js`, `node tools/test-voice.js`.
 
+## Akce v okolí a upozornění (od 13. 12. 2026)
+
+V záložce Lovit je „Brzy v okolí“ (akce na 14 dní do zvolené vzdálenosti) a v Nastavení si rodič může zapnout upozornění do telefonu, která chodí 1–3 dny před akcí. Rozesílá je každý den GitHub Action. Podrobnosti, co se ukládá, nastavení a omezení (iPhone jen z plochy): [`docs/upozorneni.md`](docs/upozorneni.md). Testy: `node tools/test-nearby.js`.
+
 ## Pravidla dat (od 12. 12. 2026)
 
 - **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.

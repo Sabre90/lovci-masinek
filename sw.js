@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v31";
+const CACHE = "lovci-masinek-v32";
 const ASSETS = [
   ".",
   "index.html",
@@ -8,7 +8,9 @@ const ASSETS = [
   "js/vehicles.js",
   "js/pictures.js",
   "js/voice.js",
+  "js/nearby.js",
   "js/app.js",
+  "js/notify.js",
   "js/map.js",
   "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css",
@@ -62,5 +64,41 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() => caches.match(event.request))
+  );
+});
+
+// Upozornění na akce v okolí (posílá tools/send-push.mjs, zapíná js/notify.js).
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Lovci mašinek", {
+      body: data.body || "",
+      tag: data.tag || "akce",
+      icon: "icons/icon-192.png",
+      badge: "icons/icon-192.png",
+      lang: "cs",
+      data: { url: data.url || "./" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || "./", self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (c.url.startsWith(self.registration.scope) && "focus" in c) {
+          if ("navigate" in c && c.url !== target) c.navigate(target).catch(() => {});
+          return c.focus();
+        }
+      }
+      return self.clients.openWindow(target);
+    })
   );
 });
