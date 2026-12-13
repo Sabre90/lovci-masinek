@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v31";
+const CACHE = "lovci-masinek-v32";
 const ASSETS = [
   ".",
   "index.html",
@@ -7,6 +7,7 @@ const ASSETS = [
   "js/photos.js",
   "js/vehicles.js",
   "js/pictures.js",
+  "js/voice.js",
   "js/nearby.js",
   "js/app.js",
   "js/notify.js",

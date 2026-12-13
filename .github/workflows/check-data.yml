@@ -19,4 +19,5 @@ jobs:
       - run: node tools/test-schedule.js
       - run: node tools/test-vehicles.js
       - run: node tools/test-pictures.js
+      - run: node tools/test-voice.js
       - run: node tools/test-nearby.js
