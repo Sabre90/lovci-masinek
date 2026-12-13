@@ -501,17 +501,17 @@
   {
     "id": "spolek-zeleznicni-nostalgie-ceska-lipa",
     "name": "Depo Spolku železniční nostalgie Česká Lípa",
-    "code": "sbírka parních a motorových lokomotiv, mj. \"Šlechtična\"",
+    "code": "475.179 \"Děčínská Líza\"",
     "wheel": "různé, normální rozchod",
-    "built": "—",
+    "built": "1949",
     "operator": "Spolek železniční nostalgie Česká Lípa (ve spolupráci s Centrem historických vozidel ČD Lužná u Rakovníka)",
     "lat": 50.6875,
     "lon": 14.5389,
     "rarity": "rare",
     "status": "byArrangement",
-    "desc": "V opuštěném depu u českolipského nádraží pečuje parta nadšenců o parní Šlechtičnu a další stroje, které jen párkrát do roka vyvedou ven a rozdýmají pro veřejnost.",
+    "desc": "V depu u českolipského nádraží pečuje parta nadšenců o parní Děčínskou Lízu 475.179 a další stroje. Líza je teď v opravě, ale na akcích spolku se tu ukazují i hostující parní mašiny.",
     "source": "https://zdopravy.cz/do-ceske-lipy-se-vrati-slechticna-misto-odstavene-lizy-prijede-nahrada-z-vrutek-178043/",
-    "verifyNote": "Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Šlechtična 475.196 sem jen zajíždí jako host ze Slovenska – ověřit kód."
+    "verifyNote": "Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Lokomotiva je v opravě (zdopravy.cz); rok výroby 1949 ověřit."
   },
   {
     "id": "muzeum-lokalky-rokytnice-v-orlickych-horach",
