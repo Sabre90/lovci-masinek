@@ -582,6 +582,63 @@
   "m-120-417": {
    "desc": "The only surviving pre-war railcar nicknamed věžák (the tower car).",
    "whereabouts": "Šumperk depot, sometimes out on vintage rides"
+  },
+  "702-026": {
+   "desc": "A small shunting engine with the cab at the back and a long nose. It used to move wagons from track to track at stations."
+  },
+  "700-618": {
+   "desc": "The older sister of class 702, also a little shunter. Inside, you change gears almost like in a car."
+  },
+  "710-866": {
+   "desc": "A stronger shunting locomotive with the cab in the middle. In Turnov it still works."
+  },
+  "810-604": {
+   "desc": "A red railcar called Orchestrion, because everything inside it jingles and rattles as it goes."
+  },
+  "m-131-1009": {
+   "desc": "The little wine-red railcar Hurvínek. It pulls the museum train to Zubrnice."
+  },
+  "m-131-1280": {
+   "desc": "Another Hurvínek from the Zubrnice museum railway. It runs on the hilly branch line from Velké Březno."
+  },
+  "krauss-1518": {
+   "desc": "A small narrow-gauge steam engine. It was built in just three months and still pulls steam excursion trains in season."
+  },
+  "krauss-7485": {
+   "desc": "The oldest steam engine in Mladějov. Work on it began back in 1918, and now it is waiting for a big boiler repair."
+  },
+  "bs80-3195": {
+   "desc": "A narrow-gauge steam engine from ČKD in Prague. It used to work at an ironworks; since 2019 it has carried day-trippers in Mladějov."
+  },
+  "900bs200-krasno": {
+   "desc": "A steam locomotive from the open-cast mines around Sokolov. It ran on track wider than narrow gauge and carried brown coal."
+  },
+  "17e3-krasno": {
+   "desc": "An electric mine locomotive that took power from a wire above the track and pulled cars full of coal."
+  },
+  "t-29-043": {
+   "desc": "A diesel locomotive from the coal pits near Sokolov. Now it rests in the museum's outdoor display."
+  },
+  "bnd30-krasno": {
+   "desc": "A small yellow mine locomotive. Five times a day it pulls visitors around the circular line by the museum."
+  },
+  "121-059": {
+   "desc": "A big electric freight locomotive, formerly E 469.1059. It stands as a monument in the depot in Ústí nad Labem."
+  },
+  "1435-ep-1000": {
+   "desc": "A steam engine with water tanks on the sides of its boiler, built by ČKD for factory sidings. The only one of its kind in the world."
+  },
+  "t-478-1002": {
+   "desc": "The diesel locomotive Bardotka in the blue-grey paint it once wore to a trade fair."
+  },
+  "317-lupene": {
+   "desc": "A class 317 steam locomotive on the embankment of a closed line. Next to it stands a water crane that once filled up the engines."
+  },
+  "ld2-litovel": {
+   "desc": "A small industrial diesel locomotive made by Orenstein & Koppel. It stands as a monument right next to the station."
+  },
+  "702-521": {
+   "desc": "A shunting engine on an embankment by a roundabout. It welcomes drivers to Nymburk, a town of railway workers."
   }
  },
  "events": {
