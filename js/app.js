@@ -1372,6 +1372,16 @@
       if (saved === "dark" || saved === "light") current = saved;
     } catch (e) {}
 
+    // Barva stavového řádku telefonu: při ruční volbě jedna barva, jinak podle systému.
+    function applyThemeColor() {
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      metas.forEach(function (m) {
+        var forDark = (m.getAttribute("media") || "").indexOf("dark") >= 0;
+        var dark = current === "dark" || (current === "auto" && forDark);
+        m.setAttribute("content", dark ? "#1d1c22" : "#f3e7cf");
+      });
+    }
+
     function applyActiveState() {
       wrap.querySelectorAll("button").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-theme-choice") === current);
@@ -1394,6 +1404,7 @@
           } catch (e) {}
         }
         applyActiveState();
+        applyThemeColor();
       });
     });
   }
