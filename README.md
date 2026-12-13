@@ -20,6 +20,10 @@ Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Pap
 - **Sady a odznaky** (`js/sets.js`): počítají se samy z dat, nic se neukládá (plynou z alba). Rodiny podle přezdívky sdílené aspoň dvěma mašinkami (všechny Kafemlejnky), 3/10/25 mašinek jednoho druhu (parní, motorové, motoráky, elektrické; stupeň jen když je v datech dost mašinek), celé místo s aspoň 3 mašinkami (jízdy se stejnou partou mašinek jen jednou), Výletník 3/5/10 míst a Legendární lovec 1/3. Odznak je medaile s kreslenou mašinkou a tečkou za každou mašinku v sadě, aby postup viděly i děti, které nečtou; hotový dostane barvu a stužky a při dokončení se ukáže oslava.
 - Testy: `node tools/test-vehicles.js`, `node tools/test-pictures.js`, `node tools/test-sets.js`.
 
+## Akce v okolí a upozornění (od 13. 12. 2026)
+
+V záložce Lovit je „Brzy v okolí“ (akce na 14 dní do zvolené vzdálenosti) a v Nastavení si rodič může zapnout upozornění do telefonu, která chodí 1–3 dny před akcí. Rozesílá je každý den GitHub Action. Podrobnosti, co se ukládá, nastavení a omezení (iPhone jen z plochy): [`docs/upozorneni.md`](docs/upozorneni.md). Testy: `node tools/test-nearby.js`.
+
 ## Pravidla dat (od 12. 12. 2026)
 
 - **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.

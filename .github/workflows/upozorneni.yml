@@ -1,0 +1,35 @@
+name: Upozornění na akce v okolí
+on:
+  schedule:
+    # Každý den v 16:00 UTC (17:00 v zimě, 18:00 v létě českého času).
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Jen vypsat, nic neposílat"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: upozorneni
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout neumí repozitáře se SHA-256 objekty, proto ruční checkout.
+      - name: Checkout (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+      - run: npm install --no-save --no-package-lock --silent web-push@3.6.7
+      - name: Rozeslat upozornění
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: node tools/send-push.mjs

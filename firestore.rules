@@ -23,6 +23,30 @@ service cloud.firestore {
         && request.resource.data.get('new', 0) is int
         && request.resource.data.get('new', 0) - resource.data.get('new', 0) in [0, 1];
     }
+    // Upozornění na akce v okolí (js/notify.js, posílá tools/send-push.mjs).
+    // Id = otisk adresy pro doručení, zná ho jen ten telefon. Uloží se jen
+    // přibližný domov (la/lo = stupně × 10, celá čísla, tedy asi na 10 km)
+    // a vzdálenost. Číst to jde jen serverem (servisní účet), ne z appky.
+    // Pole `sent` (už oznámené akce) zapisuje jen server.
+    match /push/{id} {
+      allow read: if false;
+      allow delete: if id.matches('^[0-9a-f]{32}$');
+      allow create: if validPush() && !('sent' in request.resource.data);
+      allow update: if validPush()
+        && request.resource.data.get('sent', []) == resource.data.get('sent', []);
+      function validPush() {
+        let d = request.resource.data;
+        return id.matches('^[0-9a-f]{32}$')
+          && d.keys().hasOnly(['endpoint', 'p256dh', 'auth', 'la', 'lo', 'r', 'since', 'sent'])
+          && d.endpoint is string && d.endpoint.size() < 1000 && d.endpoint.matches('^https://.+')
+          && d.p256dh is string && d.p256dh.size() < 200
+          && d.auth is string && d.auth.size() < 100
+          && d.la is int && d.la >= 470 && d.la <= 520
+          && d.lo is int && d.lo >= 110 && d.lo <= 200
+          && d.r in [25, 50, 100]
+          && d.since is string && d.since.size() == 10;
+      }
+    }
     match /{document=**} {
       allow read, write: if false;
     }

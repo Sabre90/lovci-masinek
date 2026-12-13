@@ -45,6 +45,7 @@
       <section class="panel active" id="panel-explore">
         <div id="locationBanner"></div>
         <div id="heroArea"></div>
+        <div id="nearbyArea"></div>
         <div class="chips" id="exploreFilters" role="group" aria-label="Filtr"></div>
         <h2 class="list-title" id="exploreTitle">Kam dál za mašinkami</h2>
         <div class="row-list" id="exploreList"></div>
@@ -85,15 +86,20 @@
 
       <section class="panel" id="panel-settings">
         <h2 class="page-title">Nastavení</h2>
-        <p class="page-sub">Účet rodiče, vzhled appky a pravidla hry.</p>
+        <p class="page-sub">Účet rodiče, akce v okolí, vzhled appky a pravidla hry.</p>
 
         <section class="set-block" id="setAccount" aria-labelledby="setAccountH">
           <h3 class="set-head" id="setAccountH"><span class="set-no">1</span>Účet</h3>
           <div id="accountArea"></div>
         </section>
 
+        <section class="set-block" id="setNotify" aria-labelledby="setNotifyH">
+          <h3 class="set-head" id="setNotifyH"><span class="set-no">2</span>Akce v okolí</h3>
+          <div id="notifyArea"></div>
+        </section>
+
         <section class="set-block" aria-labelledby="setThemeH">
-          <h3 class="set-head" id="setThemeH"><span class="set-no">2</span>Vzhled</h3>
+          <h3 class="set-head" id="setThemeH"><span class="set-no">3</span>Vzhled</h3>
           <div class="seg" id="themeSwitch" role="group" aria-label="Vzhled">
             <button type="button" data-theme-choice="auto">Podle telefonu</button>
             <button type="button" data-theme-choice="light">Světlý</button>
@@ -102,7 +108,7 @@
         </section>
 
         <section class="set-block" id="setHelp" aria-labelledby="setHelpH">
-          <h3 class="set-head" id="setHelpH"><span class="set-no">3</span>Jak to funguje</h3>
+          <h3 class="set-head" id="setHelpH"><span class="set-no">4</span>Jak to funguje</h3>
           <ol class="steps">
             <li><strong>Vyber si výlet.</strong> V záložce Lovit jsou muzea, depa a výletní vlaky seřazené podle toho, jak daleko jsou. U každého místa uvidíš, které mašinky tam bydlí.</li>
             <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí a které lokomotivy přijedou, najdeš v jízdním řádu.</li>
@@ -110,7 +116,7 @@
             <li><strong>Plň album.</strong> Každá lokomotiva je jedna známka: běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>? A za každé navštívené místo si můžeš dát razítko.</li>
           </ol>
           <div class="note">
-            <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.</p>
+            <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.</p>
             <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
           </div>
         </section>
@@ -163,7 +169,9 @@
   <script src="js/vehicles.js"></script>
   <script src="js/sets.js"></script>
   <script src="js/pictures.js"></script>
+  <script src="js/nearby.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/notify.js"></script>
   <script src="js/map.js"></script>
   <script type="module" src="js/cloud.js"></script>
 </body>

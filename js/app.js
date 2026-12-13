@@ -1625,6 +1625,7 @@
 
   function onPositionUpdate() {
     renderExplore();
+    emitAlbum("pos", {});
     if (active) renderSheet();
     if (window.LM_MAP) window.LM_MAP.refresh();
   }
@@ -1750,6 +1751,7 @@
     // Otevírací doby se mění s časem, tak jednou za minutu překreslit.
     window.setInterval(function () {
       renderExplore();
+      emitAlbum("tick", {});
       // Detail s rozepsaným hledáním nepřekreslovat pod rukama.
       if (active && !(document.activeElement && document.activeElement.id === "vSearch")) renderSheet();
       if (window.LM_MAP) window.LM_MAP.refresh();
@@ -1767,6 +1769,20 @@
         if (!same) rerenderAll();
       },
       toast: showToast,
+    };
+    // Pro js/notify.js (akce v okolí a upozornění).
+    window.LovciApp = {
+      events: function () {
+        return EVENTS;
+      },
+      locById: LOC_BY_ID,
+      vehById: VEH_BY_ID,
+      pos: function () {
+        return userPos;
+      },
+      today: todayISO,
+      openSheet: openSheet,
+      selectTab: selectTab,
     };
     emitAlbum("ready", {});
   }
