@@ -1,9 +1,8 @@
 name: Ukázky hlasů
 # Jen pro výběr hlasu: namluví stejné věty různými hlasy Azure do samples/.
+# Spouští se jen ručně (Actions > Ukázky hlasů > Run workflow na větvi claude/…),
+# ukázky se uloží do samples/ v té větvi; před sloučením je smažte.
 on:
-  push:
-    branches: ["claude/**"]
-    paths: ["tools/voice-samples.mjs", ".github/workflows/ukazky-hlasu.yml"]
   workflow_dispatch:
 permissions:
   contents: write
