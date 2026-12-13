@@ -121,7 +121,7 @@ vehicles = json.loads((ROOT / "data/vehicles.json").read_text(encoding="utf-8"))
 V_REQUIRED = ["id", "number", "kind", "state", "places", "desc", "source"]
 V_KINDS = {"steam", "diesel", "electric", "railcar"}
 V_STATES = {"operational", "repair", "static"}
-V_KEYS = set(V_REQUIRED) | {"nickname", "built", "whereabouts", "verifyNote"}
+V_KEYS = set(V_REQUIRED) | {"nickname", "built", "whereabouts", "verifyNote", "look"}  # look = obrázek, viz js/pictures.js
 
 ids = set()
 for l in locs:
