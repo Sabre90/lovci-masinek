@@ -125,3 +125,10 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - U míst s poznámkou `verifyNote` je něco k ověření (např. Depo Turnov, Depo Praha-Vršovice, pomník v Nymburce mají jen přibližnou polohu, muzeum v Nové Bystřici možná nefunguje).
 - Rozpoznávání vlaku z fotky by potřebovalo backend. Zatím odloženo.
 - Otevírací doby zatím nemá 56 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.
+
+## Obchody s aplikacemi (připraveno 13. 12. 2026)
+
+- **Ochrana soukromí a podmínky:** `soukromi.html` (česky) a `privacy.html` (anglicky), odkaz v Nastavení > Jak to funguje > Pro rodiče. Když appka začne posílat na internet něco nového, je potřeba upravit obě stránky i odpovědi v `store/README.md`.
+- **Smazání účtu:** Nastavení > Účet > Smazat účet (smaže `albums/{uid}` i přihlášení, album v telefonu zůstane). Obchody to vyžadují.
+- **Texty a obrázky:** `store/` (`node tools/store-assets.js`, `node tools/test-store.js`).
+- **Google Play:** `android/` (Trusted Web Activity z Bubblewrapu), sestavení workflow „Android balíček (Google Play)“. Co zbývá: `docs/google-play.md`.
