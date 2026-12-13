@@ -16,3 +16,4 @@ jobs:
           git fetch -q --depth=1 origin "${GITHUB_SHA}"
           git checkout -q FETCH_HEAD
       - run: python3 tools/check-data.py
+      - run: node tools/test-schedule.js

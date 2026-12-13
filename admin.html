@@ -494,7 +494,11 @@
       if (f.source.value.trim()) updated.source = f.source.value.trim();
       if (f.verifyNote.value.trim()) updated.verifyNote = f.verifyNote.value.trim();
       // Keep fields this form doesn't edit (e.g. route "stops").
-      if (!isNew && loc.stops) updated.stops = loc.stops;
+      if (!isNew) {
+        ["stops", "hours", "hoursSource", "hoursChecked"].forEach(function (k) {
+          if (loc[k] !== undefined) updated[k] = loc[k];
+        });
+      }
 
       if (isNew) {
         state.locations.push(updated);
@@ -616,6 +620,12 @@
       if (f.lon.value.trim()) updated.lon = parseFloat(f.lon.value);
       if (f.lat.value.trim() && f.lon.value.trim()) updated.coordsApprox = true;
       if (f.verifyNote.value.trim()) updated.verifyNote = f.verifyNote.value.trim();
+      // Čas a konec akce formulář zatím neupravuje, ale nesmí je ztratit.
+      if (!isNew) {
+        ["time", "endDate"].forEach(function (k) {
+          if (ev[k] !== undefined) updated[k] = ev[k];
+        });
+      }
 
       if (isNew) {
         state.events.push(updated);

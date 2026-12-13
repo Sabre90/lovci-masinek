@@ -3,13 +3,16 @@
 
 Chyby (exit 1): chybějící pole, duplicitní id, souřadnice mimo Česko,
 neplatný status/rarity, akce odkazující na neexistující místo, špatné datum.
+Chyby i ve formátu otevíracích dob (`hours`) a časů akcí (`time`, `endDate`).
 Varování: vzácnost neodpovídá dostupnosti, prošlé akce, málo akcí na
-příští čtvrtletí, dvě místa skoro na stejném bodě.
+příští čtvrtletí, dvě místa skoro na stejném bodě, otevírací doby ověřené
+před víc než rokem.
 """
 import datetime as dt
 import json
 import math
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -19,6 +22,63 @@ RARITY_RULE = {"permanent": "common", "seasonal": "rare", "byArrangement": "rare
 CZ = (48.55, 51.06, 12.09, 18.86)  # lat min/max, lon min/max
 
 errors, warnings = [], []
+TIME_RANGE = re.compile(r"^([01]\d|2[0-4]):[0-5]\d-([01]\d|2[0-4]):[0-5]\d$")
+TIME_ONE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+HOURS_KEYS = {"from", "to", "days", "holidays", "time", "closed"}
+
+
+def mmdd_ok(v):
+    try:
+        dt.date.fromisoformat("2024-" + v)  # přestupný rok, ať projde i 02-29
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def range_ok(t):
+    if not isinstance(t, str) or not TIME_RANGE.match(t):
+        return False
+    a, b = t.split("-")
+    return a < b
+
+
+def check_hours(lid, l):
+    hours = l.get("hours")
+    if hours is None:
+        return
+    if not isinstance(hours, list) or not hours:
+        errors.append(f"{lid}: 'hours' musí být neprázdný seznam pravidel")
+        return
+    if not l.get("hoursSource"):
+        errors.append(f"{lid}: u 'hours' chybí 'hoursSource' (odkud doba je)")
+    try:
+        checked = dt.date.fromisoformat(l.get("hoursChecked", ""))
+        if checked < dt.date.today() - dt.timedelta(days=400):
+            warnings.append(f"{lid}: otevírací doba ověřena {checked}, je čas ji zkontrolovat")
+    except (TypeError, ValueError):
+        errors.append(f"{lid}: u 'hours' chybí nebo je špatně 'hoursChecked' (YYYY-MM-DD)")
+    for i, r in enumerate(hours):
+        where = f"{lid}: pravidlo {i + 1}"
+        if not isinstance(r, dict):
+            errors.append(f"{where} není objekt")
+            continue
+        for k in set(r) - HOURS_KEYS:
+            errors.append(f"{where}: neznámé pole '{k}'")
+        if not range_ok(r.get("time")):
+            errors.append(f"{where}: 'time' musí být 'HH:MM-HH:MM' se začátkem před koncem, je '{r.get('time')}'")
+        for k in ("from", "to"):
+            if k in r and not mmdd_ok(r[k]):
+                errors.append(f"{where}: '{k}' musí být 'MM-DD', je '{r[k]}'")
+        if ("from" in r) != ("to" in r):
+            errors.append(f"{where}: 'from' a 'to' patří k sobě")
+        days = r.get("days")
+        if days is not None and (not isinstance(days, list) or not days or any(d not in range(1, 8) for d in days)):
+            errors.append(f"{where}: 'days' musí být seznam čísel 1 (po) až 7 (ne)")
+        if "holidays" in r and not isinstance(r["holidays"], bool):
+            errors.append(f"{where}: 'holidays' musí být true/false")
+        for c in r.get("closed", []):
+            if not mmdd_ok(c):
+                errors.append(f"{where}: zavírací den '{c}' musí být 'MM-DD'")
 
 
 def in_cz(lat, lon):
@@ -51,6 +111,7 @@ for l in locs:
         errors.append(f"{lid}: neplatný status '{l.get('status')}'")
     elif l.get("rarity") != RARITY_RULE[l["status"]]:
         warnings.append(f"{lid}: vzácnost '{l.get('rarity')}' neodpovídá dostupnosti '{l['status']}' (čekáno '{RARITY_RULE[l['status']]}')")
+    check_hours(lid, l)
     for s in l.get("stops", []):
         if not in_cz(s.get("lat"), s.get("lon")):
             errors.append(f"{lid}: zastávka '{s.get('name')}' mimo Česko")
@@ -74,7 +135,16 @@ for e in events:
         continue
     if "lat" in e and not in_cz(e.get("lat"), e.get("lon")):
         errors.append(f"akce {eid}: souřadnice mimo Česko")
-    if d < today:
+    if "time" in e and not (range_ok(e["time"]) or (isinstance(e["time"], str) and TIME_ONE.match(e["time"]))):
+        errors.append(f"akce {eid}: 'time' musí být 'HH:MM' nebo 'HH:MM-HH:MM', je '{e['time']}'")
+    if "endDate" in e:
+        try:
+            if dt.date.fromisoformat(e["endDate"]) < d:
+                errors.append(f"akce {eid}: 'endDate' je před 'date'")
+        except (TypeError, ValueError):
+            errors.append(f"akce {eid}: špatné 'endDate' '{e.get('endDate')}'")
+    end = dt.date.fromisoformat(e["endDate"]) if isinstance(e.get("endDate"), str) and re.match(r"^\d{4}-\d{2}-\d{2}$", e["endDate"]) else d
+    if end < today:
         past += 1
     elif d <= today + dt.timedelta(days=92):
         upcoming_quarter += 1
@@ -84,7 +154,8 @@ if past:
 if upcoming_quarter < 3:
     warnings.append(f"na příští 3 měsíce jsou jen {upcoming_quarter} akce — čas doplnit kalendář")
 
-print(f"Místa: {len(locs)}, akce: {len(events)}, akce v příštích 3 měsících: {upcoming_quarter}")
+with_hours = sum(1 for l in locs if l.get("hours"))
+print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), akce: {len(events)}, akce v příštích 3 měsících: {upcoming_quarter}")
 for w in warnings:
     print("VAROVÁNÍ:", w)
 for e in errors:

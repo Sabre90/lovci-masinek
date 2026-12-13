@@ -55,14 +55,14 @@
   }
 
   function todayISO() {
-    var d = new Date();
+    var d = now();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
   function upcomingEvents() {
     var today = todayISO();
     return EVENTS.filter(function (e) {
-      return e.date >= today;
+      return (e.endDate || e.date) >= today;
     }).sort(function (a, b) {
       return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
     });
@@ -197,18 +197,27 @@
 
   // ---------- Geo ----------
 
-  // A location is catchable at its home coordinates, at any station listed
-  // in `stops` (heritage train services), or wherever an upcoming dated
-  // event places it, whichever is nearest.
-  function catchTarget(loc) {
-    var candidates = [loc].concat(
-      loc.stops || [],
-      upcomingEventsFor(loc.id).filter(function (e) {
-        return typeof e.lat === "number" && typeof e.lon === "number";
-      })
-    );
-    if (candidates.length === 1 || !userPos) return candidates[0];
-    return candidates.reduce(function (best, c) {
+  // Kde a kdy se dá chytit, řeší js/schedule.js (otevírací doby, sezóny,
+  // akce ±1 h). Tady jen spojujeme čas s polohou.
+  var S = window.LM_SCHEDULE;
+
+  // Pro testování: ?now=2027-05-01T10:00 nastaví pevný čas.
+  var nowOverride = (function () {
+    try {
+      var v = new URLSearchParams(window.location.search).get("now");
+      var d = v ? new Date(v) : null;
+      return d && !isNaN(d) ? d : null;
+    } catch (e) {
+      return null;
+    }
+  })();
+  function now() {
+    return nowOverride ? new Date(nowOverride.getTime()) : new Date();
+  }
+
+  function nearestPlace(places) {
+    if (!userPos) return places[0];
+    return places.reduce(function (best, c) {
       var dBest = haversineKm(userPos.lat, userPos.lon, best.lat, best.lon);
       var dC = haversineKm(userPos.lat, userPos.lon, c.lat, c.lon);
       return dC < dBest ? c : best;
@@ -217,13 +226,53 @@
 
   function distanceKm(loc) {
     if (!userPos) return null;
-    var t = catchTarget(loc);
+    var t = nearestPlace(S.allPlaces(loc, EVENTS, todayISO()));
     return haversineKm(userPos.lat, userPos.lon, t.lat, t.lon);
   }
 
+  function nearAny(places) {
+    if (!userPos) return false;
+    return places.some(function (p) {
+      return haversineKm(userPos.lat, userPos.lon, p.lat, p.lon) <= CATCH_RADIUS_KM;
+    });
+  }
+
+  // { ready, near, open (okno teď), next (příští okno) }
+  function catchState(loc) {
+    var t = now();
+    var open = S.openNow(loc, EVENTS, t);
+    var readyWin = open.filter(function (w) {
+      return nearAny(w.places);
+    })[0];
+    var near = nearAny(S.allPlaces(loc, EVENTS, todayISO()));
+    return {
+      ready: !!readyWin,
+      near: near,
+      open: readyWin || open[0] || null,
+      next: readyWin ? null : S.nextWindow(loc, EVENTS, t),
+    };
+  }
+
   function canCatch(loc) {
-    var km = distanceKm(loc);
-    return km != null && km <= CATCH_RADIUS_KM;
+    return catchState(loc).ready;
+  }
+
+  // Muzeum je "zavřené", vlak "nejede".
+  function isRide(loc, w) {
+    return (w && w.kind === "event") || !!(loc.stops && loc.stops.length) || loc.status === "eventOnly";
+  }
+
+  // Krátký text do seznamu a na lístek.
+  function whenLabel(loc, st) {
+    if (st.open) return st.open.kind === "event" || isRide(loc) ? "Teď jede" : "Teď otevřeno";
+    if (st.next) return (isRide(loc, st.next) ? "Jede " : "Otevřeno ") + S.whenShort(st.next.start, now(), st.next.approx);
+    return "Termín zatím neznáme";
+  }
+
+  function closedText(loc, st) {
+    var head = isRide(loc, st.next) ? "Teď tu nic nejede" : "Teď je tu zavřeno";
+    if (!st.next) return head + ". Další jízdu zatím neznáme, sleduj jízdní řád.";
+    return head + ", přijď " + S.whenText(st.next.start, now()) + ".";
   }
 
   // ---------- Header ----------
@@ -309,15 +358,16 @@
       return;
     }
     var km = distanceKm(loc);
-    var ready = canCatch(loc);
-    var next = upcomingEventsFor(loc.id)[0];
-    var when = next ? "Jede " + shortDate(next.date) : SHORT_STATUS[loc.status];
+    var st = catchState(loc);
+    var ready = st.ready;
+    var when = st.near && !ready ? (isRide(loc, st.next) ? "Teď nejede" : "Teď zavřeno") : whenLabel(loc, st);
+    var note = st.near && !ready ? '<p class="ticket-note">' + closedText(loc, st) + "</p>" : "";
     var card = el(
       "div",
       "ticket kind-" + kindOf(loc),
       '<div class="ticket-top">' +
         '<span class="ticket-label">' +
-        (ready ? "Je přímo tady!" : "Nejbližší mašinka") +
+        (ready ? "Je přímo tady!" : st.near ? "Jsi u ní" : "Nejbližší mašinka") +
         "</span>" +
         starsHTML(loc.rarity) +
         "</div>" +
@@ -334,7 +384,8 @@
         '</span><span class="ticket-when">' +
         when +
         "</span></div>" +
-        (ready ? '<button type="button" class="btn-catch" id="heroCatch">Chytit!</button>' : "") +
+        note +
+        (ready ? '<button type="button" class="btn-catch" id="heroCatch">Vyfotit a chytit!</button>' : "") +
         "</div>"
     );
     bindActivate(card, function (ev) {
@@ -353,9 +404,8 @@
 
   function rowHTML(loc) {
     var km = distanceKm(loc);
-    var ready = canCatch(loc);
-    var next = upcomingEventsFor(loc.id)[0];
-    var sub = ready ? '<b class="here">Jsi tady, chyť ji!</b>' : next ? "Jede " + shortDate(next.date) : SHORT_STATUS[loc.status];
+    var st = catchState(loc);
+    var sub = st.ready ? '<b class="here">Jsi tady, chyť ji!</b>' : st.near ? closedText(loc, st) : whenLabel(loc, st);
     return (
       artHTML(loc) +
       '<div class="row-main"><div class="row-name">' +
@@ -451,7 +501,11 @@
           "div",
           "stamp r-" + loc.rarity,
           '<div class="stamp-inner">' +
+            '<div class="stamp-pic" data-photo="' +
+            loc.id +
+            '">' +
             artHTML(loc) +
+            "</div>" +
             '<div class="stamp-name">' +
             loc.name +
             "</div>" +
@@ -468,6 +522,19 @@
       grid.appendChild(card);
     });
     area.appendChild(grid);
+    grid.querySelectorAll("[data-photo]").forEach(function (box) {
+      showPhotoIn(box, box.getAttribute("data-photo"));
+    });
+  }
+
+  // Když k úlovku existuje fotka, nahradí kreslenou mašinku.
+  function showPhotoIn(box, id) {
+    if (!box || !window.LM_PHOTOS) return;
+    window.LM_PHOTOS.url(id).then(function (u) {
+      if (!u || !box.isConnected) return;
+      box.innerHTML = '<img class="catch-photo" alt="Moje fotka mašinky" src="' + u + '">';
+      box.classList.add("has-photo");
+    });
   }
 
   // ---------- Sources ----------
@@ -546,14 +613,25 @@
         '<button type="button" class="btn-link" id="uncatchBtn">Omyl? Vrátit zpět</button>'
       );
     }
-    if (canCatch(loc)) {
-      return '<button class="btn-catch big" id="catchBtn">Chytit!</button>';
+    var st = catchState(loc);
+    var approx = st.open && st.open.approx ? '<p class="catch-help">Čas je jen orientační, před výletem ho ověř u provozovatele.</p>' : "";
+    if (st.ready) {
+      return (
+        '<button class="btn-catch big" id="catchBtn">Vyfotit a chytit!</button>' +
+        '<p class="catch-help">Vyfoť mašinku, fotka bude tvoje známka v albu.</p>'
+      );
     }
     var km = distanceKm(loc);
     var label, help;
-    if (km != null) {
+    if (st.near) {
+      label = isRide(loc, st.next) ? "Teď tu nic nejede" : "Teď je zavřeno";
+      help = st.next ? "Přijď " + S.whenText(st.next.start, now()) + "." : "Další termín zatím neznáme, sleduj jízdní řád.";
+      if (st.next && st.next.approx) help += " Čas je jen orientační, ověř ho u provozovatele.";
+    } else if (km != null) {
       label = "Ještě " + kmText(km);
-      help = "Až budeš do " + Math.round(CATCH_RADIUS_KM * 1000) + " m, půjde mašinku chytit.";
+      help = "Až budeš do " + Math.round(CATCH_RADIUS_KM * 1000) + " m, půjde mašinku chytit";
+      help += st.open ? " (" + (isRide(loc, st.open) ? "jede" : "otevřeno") + " do " + S.hhmm(st.open.end) + ")." : st.next ? ", nejbližší termín " + S.whenText(st.next.start, now()) + "." : ". Termín zatím neznáme.";
+      if (approx) help += " Časy jsou orientační.";
     } else if (locationState === "denied") {
       label = "Povol polohu";
       help = "Bez polohy nepoznáme, že jsi na místě.";
@@ -575,6 +653,7 @@
       events
         .map(function (e) {
           var place = sourceLinkHTML(e);
+          if (e.time) place = e.time.replace("-", "–") + (place ? " · " + place : "");
           if (typeof e.lat === "number" && userPos) {
             place = kmText(haversineKm(userPos.lat, userPos.lon, e.lat, e.lon)) + " odsud" + (place ? " · " + place : "");
           }
@@ -608,7 +687,7 @@
     return (
       '<div class="sheet-art kind-' +
       k +
-      '">' +
+      '" id="sheetArt">' +
       ART[k] +
       "</div>" +
       '<div class="sheet-body">' +
@@ -624,7 +703,7 @@
       loc.desc +
       "</p>" +
       '<dl class="facts"><div><dt>Kdy</dt><dd>' +
-      SHORT_STATUS[loc.status] +
+      whenLabel(loc, catchState(loc)) +
       "</dd></div>" +
       (km != null ? "<div><dt>Daleko</dt><dd>" + kmText(km) + "</dd></div>" : "") +
       (loc.built && /\d/.test(loc.built) ? "<div><dt>Rok</dt><dd>" + loc.built + "</dd></div>" : "") +
@@ -657,6 +736,7 @@
     var openNerd = content.querySelector("details.nerd[open]");
     content.innerHTML = sheetInnerHTML(loc);
     if (openNerd) content.querySelector("details.nerd").open = true;
+    if (caught[loc.id]) showPhotoIn(document.getElementById("sheetArt"), loc.id);
     var btn = document.getElementById("catchBtn");
     if (btn)
       btn.addEventListener("click", function () {
@@ -706,8 +786,32 @@
     if (navigator.vibrate) navigator.vibrate([30, 40, 90]);
   }
 
+  // Chytit = vyfotit. Foťák otevřeme hned v kliknutí (jinak ho prohlížeč
+  // zablokuje), chycení se zapíše až s fotkou. Fotka se nevyhodnocuje.
   function doCatch(loc) {
     if (!canCatch(loc)) return;
+    var input = document.getElementById("photoInput");
+    input.value = "";
+    input.onchange = function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var save = window.LM_PHOTOS
+        ? window.LM_PHOTOS.compress(file).then(function (b) {
+            return window.LM_PHOTOS.put(loc.id, b);
+          })
+        : Promise.reject();
+      save
+        .catch(function () {
+          showToast("Fotku se nepodařilo uložit, známka je ale tvoje.");
+        })
+        .then(function () {
+          finishCatch(loc);
+        });
+    };
+    input.click();
+  }
+
+  function finishCatch(loc) {
     caught[loc.id] = new Date().toISOString();
     saveState();
     playCatchFx(loc);
@@ -722,6 +826,7 @@
 
   function doUncatch(loc) {
     delete caught[loc.id];
+    if (window.LM_PHOTOS) window.LM_PHOTOS.remove(loc.id).catch(function () {});
     saveState();
     renderProgress();
     closeSheet();
@@ -857,6 +962,11 @@
 
     requestLocation();
     registerServiceWorker();
+    // Otevírací doby se mění s časem, tak jednou za minutu překreslit.
+    window.setInterval(function () {
+      renderExplore();
+      if (activeId) renderSheet();
+    }, 60000);
   }
 
   Promise.all([

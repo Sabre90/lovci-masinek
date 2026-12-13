@@ -5,7 +5,8 @@
     "date": "2026-12-12",
     "title": "Vánoční jízdy Kroměříž–Tovačov, 12.–13. 12.",
     "desc": "Historické motoráčky Kroměřížské dráhy vozí cestující mezi Kroměříží a Tovačovem.",
-    "source": "https://kmdraha.cz/akce/115-vanocni-jizdy"
+    "source": "https://kmdraha.cz/akce/115-vanocni-jizdy",
+    "endDate": "2026-12-13"
   },
   {
     "id": "nostalgic-2026-12-12-roznov",
@@ -62,7 +63,8 @@
     "date": "2026-12-29",
     "title": "Vánoční parní jízdy na Zubačce, 29.–30. 12.",
     "desc": "Sváteční parní provoz na ozubnicové dráze Kořenov–Harrachov mezi svátky.",
-    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/"
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
+    "endDate": "2026-12-30"
   },
   {
     "id": "jhmd-2026-12-31-silvestr",
@@ -70,7 +72,8 @@
     "date": "2026-12-31",
     "title": "Silvestrovská parní jízda z Jindřichova Hradce",
     "desc": "Parní vlak po úzkokolejce z Jindřichova Hradce do Kamenice nad Lipou a zpět, odjezd v 10:05.",
-    "source": "https://www.kudyznudy.cz/akce/silvestrovska-jizda-parnim-vlakem"
+    "source": "https://www.kudyznudy.cz/akce/silvestrovska-jizda-parnim-vlakem",
+    "time": "10:05"
   },
   {
     "id": "kolinska-reparska-drazka-2026-12-31",
@@ -86,6 +89,7 @@
     "date": "2027-01-01",
     "title": "Novoroční jízda v Mladějově",
     "desc": "První vláček roku na mladějovské úzkokolejce, odjezd ve 12:00.",
-    "source": "https://www.mladejov.cz/uvodni-stranka"
+    "source": "https://www.mladejov.cz/uvodni-stranka",
+    "time": "12:00"
   }
 ]

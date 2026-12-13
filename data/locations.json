@@ -11,7 +11,22 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Dopravní hala Technického muzea v Praze skrývá střídající se parní velikány pod jednou prosklenou střechou — nejsnazší první úlovek v celé zemi.",
-    "source": "ntm.cz — dlouholetým centrálním exponátem haly je 375.007 \"Hrboun\" (1911); \"Papoušek\" je přezdívka řady 477.0, ta je vystavená v Lužné, ne v NTM"
+    "source": "ntm.cz — dlouholetým centrálním exponátem haly je 375.007 \"Hrboun\" (1911); \"Papoušek\" je přezdívka řady 477.0, ta je vystavená v Lužné, ne v NTM",
+    "hours": [
+      {
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "time": "09:00-18:00"
+      }
+    ],
+    "hoursSource": "https://prague.eu/cs/objevujte/narodni-technicke-muzeum/ — út–ne 9–18, po zavřeno",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "luzna",
@@ -25,7 +40,42 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Funkční točna proměněná v muzeum — jedna z největších sbírek historických lokomotiv v zemi pod jednou střechou výtopny.",
-    "source": "cdnostalgie.cz — 9. května 255, Lužná"
+    "source": "cdnostalgie.cz — 9. května 255, Lužná",
+    "hours": [
+      {
+        "from": "04-01",
+        "to": "05-31",
+        "days": [
+          6,
+          7
+        ],
+        "time": "09:30-17:00"
+      },
+      {
+        "from": "06-01",
+        "to": "08-31",
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "time": "09:30-17:00"
+      },
+      {
+        "from": "09-01",
+        "to": "10-31",
+        "days": [
+          6,
+          7
+        ],
+        "time": "09:30-17:00"
+      }
+    ],
+    "hoursSource": "https://prague.eu/cs/objevujte/muzeum-ceskych-drah-v-luzne-u-rakovnika/ — duben–květen a září–říjen so–ne, červen–srpen út–ne, 9:30–17; listopad–březen zavřeno",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "krimov",
@@ -196,7 +246,36 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Stoletá parní výtopna kousek od jaroměřského nádraží skrývá sedm parních kolosů, z nichž nejstarší pamatuje rok 1873. Jde o největší spolkové železniční muzeum v zemi, kde pára doslova bydlí.",
-    "source": "https://www.vytopnajaromer.cz/"
+    "source": "https://www.vytopnajaromer.cz/",
+    "hours": [
+      {
+        "from": "04-01",
+        "to": "06-30",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "09:00-16:00"
+      },
+      {
+        "from": "07-01",
+        "to": "08-31",
+        "time": "09:00-16:00"
+      },
+      {
+        "from": "09-01",
+        "to": "10-31",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "09:00-16:00"
+      }
+    ],
+    "hoursSource": "https://www.vytopnajaromer.cz/en — duben–červen a září–říjen so, ne a svátky, červenec–srpen denně, 9–16; listopad–březen jen po domluvě",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "zubrnicka-muzealni-zeleznice",
@@ -210,7 +289,21 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Malá stanice v Zubrnicích se o víkendech a svátcích promění v cíl muzejního vlaku z Ústí nad Labem-Střekova, mezi exponáty čeká i unikátní obnovená parní vodárna.",
-    "source": "https://www.zubrnickazeleznice.cz/"
+    "source": "https://www.zubrnickazeleznice.cz/",
+    "hours": [
+      {
+        "from": "03-28",
+        "to": "11-01",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — so, ne a svátky 28. 3.–1. 11.; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "depo-turnov-kolej-klub",
@@ -377,7 +470,14 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá tendrovka Adolf z roku 1882 tahala vagony cukrovarské vlečky ještě za časů Rakouska-Uherska – dnes vítá návštěvníky přímo před vchodem Technického muzea Liberec jako nejsnáze dostupný pomník páry v kraji.",
-    "source": "turistika.cz — Železniční pomník parní lokomotiva Adolf"
+    "source": "turistika.cz — Železniční pomník parní lokomotiva Adolf",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "spolek-zeleznicni-nostalgie-ceska-lipa",
@@ -518,7 +618,14 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá tendrovka přezdívaná Kafemlejnek dosloužila v cukrovaru, než ji přerovští v roce 2006 postavili jako pomník s historickým služebním vozem přímo do parku před nádražím.",
-    "source": "turistika.cz — Kafemlejnek před nádražím v Přerově"
+    "source": "turistika.cz — Kafemlejnek před nádražím v Přerově",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "lokomotiva-bufan-krnov",
@@ -532,7 +639,14 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Průmyslová lokomotiva Bufan stávala na podstavci před krnovským nádražím už od sedmdesátých let – kvůli krádežím kovu ji v roce 2014 na sedm let odvezli k opravě do depa v Kněževsi, než se v červnu 2021 slavnostně vrátila zpět na své místo.",
-    "source": "bruntalsky.denik.cz; krnov.cz — potvrzeno: 2014–2021 dočasně v Kněževsi kvůli opravě, od června 2021 zpět na podstavci v Krnově"
+    "source": "bruntalsky.denik.cz; krnov.cz — potvrzeno: 2014–2021 dočasně v Kněževsi kvůli opravě, od června 2021 zpět na podstavci v Krnově",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "vagonarske-muzeum-studenka",
@@ -635,7 +749,14 @@
     "status": "permanent",
     "desc": "Na cyklostezce vedoucí po náspu nejstrmější adhezní dráhy v Čechách ožívá bývalá zastávka do Jáchymova — dobové fotografie a rekonstruovaná dispečerská kancelář připomínají trať, kterou v roce 1957 umlčelo poslední hvízdnutí.",
     "source": "icostrov.cz",
-    "verifyNote": "Nejslabší záznam dávky — na místě skutečně nejsou žádná kolejová vozidla, jde jen o historickou expozici/zastávku na cyklostezce. Souřadnice přibližné."
+    "verifyNote": "Nejslabší záznam dávky — na místě skutečně nejsou žádná kolejová vozidla, jde jen o historickou expozici/zastávku na cyklostezce. Souřadnice přibližné.",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "uzkokolejne-muzeum-nova-bystrice",
@@ -778,7 +899,21 @@
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nejstarší polabská řepařská drážka vozila cukrovku už od roku 1894 a dnes na obnoveném 4,5kilometrovém úseku u Kolína vozí hlavně nadšené rodiny s dětmi. Vlak táhne podle dne buď parní, nebo dieselová mašinka a výlet doplňuje malá expozice o pěstování cukrovky.",
-    "source": "reparskadrazka.cz"
+    "source": "reparskadrazka.cz",
+    "hours": [
+      {
+        "from": "04-20",
+        "to": "10-04",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "09:00-18:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — víkendy a svátky od 20. 4. do prvního říjnového víkendu; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "nymburk-lokomotiva-pomnik",
@@ -793,7 +928,14 @@
     "status": "permanent",
     "desc": "Řidiče přijíždějící do Nymburka od Všechlap vítá na kruhovém objezdu odlehčená motorová lokomotiva vyzdvižená na násep — město si tak připomíná svou dlouhou železniční tradici.",
     "source": "mesto-nymburk.cz",
-    "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena."
+    "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena.",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "vlasimka-vlasim-trhovy-stepanov",
@@ -929,7 +1071,33 @@
     "status": "seasonal",
     "desc": "Posledních pět kilometrů zrušené sklářské lokálky z České Kamenice do Kamenického Šenova ožívá o víkendech od dubna do října, kdy tu jezdí legendární červený motoráček Hurvínek. Na nádraží nadšenci v letech 2022–2023 obnovili malé železniční muzeum.",
     "source": "region-ceskesvycarsko.cz",
-    "verifyNote": "Souřadnice upřesněny podle adresy \"Nádražní 575, Kamenický Šenov\" (firmy.cz, prosinec 2026)."
+    "verifyNote": "Souřadnice upřesněny podle adresy \"Nádražní 575, Kamenický Šenov\" (firmy.cz, prosinec 2026).",
+    "hours": [
+      {
+        "from": "03-28",
+        "to": "11-01",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "08:00-19:00"
+      },
+      {
+        "from": "06-01",
+        "to": "10-04",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — víkendy 28. 3.–1. 11., od června do 4. 10. i všední dny; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "lokomotivni-pomnik-e469-usti-nad-labem",
@@ -1019,7 +1187,21 @@
         "lat": 50.67237,
         "lon": 13.87561
       }
-    ]
+    ],
+    "hours": [
+      {
+        "from": "03-28",
+        "to": "11-01",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — víkendy a svátky 28. 3.–1. 11.; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "muzeum-mhd-a-zeleznice-rosice-nad-labem",
@@ -1076,7 +1258,14 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Na náspu zrušené trati mezi Lupěným a Hněvkovem u Zábřehu vznikl v roce 2011 malebný železniční skanzen s parní lokomotivou řady 317 z roku 1950, mechanickými návěstidly, vodním jeřábem a strážními domky. Procházka po bývalém tělese dráhy s dětmi je volně přístupná celoročně a zdarma.",
-    "source": "cs.wikipedia.org — Železniční skanzen Lupěné"
+    "source": "cs.wikipedia.org — Železniční skanzen Lupěné",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "lokomotiva-317-015-liberty-ostrava",
@@ -1146,7 +1335,14 @@
     "status": "permanent",
     "desc": "Malá průmyslová lokomotiva LD2 z roku 1943 stojí volně přístupná hned vedle staniční budovy Litovel-předměstí. Desítky let vozila vápenec z lomů u Mladče a Vitošova pro místní agrochemický podnik a na své dnešní místo dojela naposledy vlastní silou začátkem 80. let.",
     "source": "vlakemjednoduse.cz",
-    "verifyNote": "Souřadnice přibližné (na úrovni stanice)."
+    "verifyNote": "Souřadnice přibližné (na úrovni stanice).",
+    "hours": [
+      {
+        "time": "06:00-22:00"
+      }
+    ],
+    "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "prazsky-motoracek",
@@ -1178,7 +1374,19 @@
         "lat": 50.06438,
         "lon": 14.29738
       }
-    ]
+    ],
+    "hours": [
+      {
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — celoročně so, ne a svátky; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "rakovnicky-rychlik",
@@ -1215,7 +1423,19 @@
         "lat": 50.09898,
         "lon": 13.73651
       }
-    ]
+    ],
+    "hours": [
+      {
+        "from": "03-21",
+        "to": "11-01",
+        "days": [
+          6
+        ],
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — soboty 21. 3.–1. 11. (zdroj uvádí i neděle, bereme jistější soboty); hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "kokorinsky-rychlik",
@@ -1311,7 +1531,19 @@
         "lat": 50.98475,
         "lon": 14.3362
       }
-    ]
+    ],
+    "hours": [
+      {
+        "from": "03-21",
+        "to": "11-01",
+        "days": [
+          6
+        ],
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — soboty 21. 3.–1. 11.; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "posazavsky-motoracek",
@@ -1343,7 +1575,19 @@
         "lat": 49.83427,
         "lon": 14.59203
       }
-    ]
+    ],
+    "hours": [
+      {
+        "from": "03-28",
+        "to": "10-28",
+        "days": [
+          7
+        ],
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — neděle od posledního březnového víkendu do 28. 10. (zdroj jinde uvádí celé víkendy, bereme jistější neděle); hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "podripsky-motoracek",
@@ -1380,7 +1624,21 @@
         "lat": 50.41097,
         "lon": 14.05506
       }
-    ]
+    ],
+    "hours": [
+      {
+        "from": "03-28",
+        "to": "11-01",
+        "days": [
+          6,
+          7
+        ],
+        "holidays": true,
+        "time": "08:00-19:00"
+      }
+    ],
+    "hoursSource": "kudyznudy.cz Kalendář 2026 — víkendy a svátky 28. 3.–1. 11.; hodiny orientační",
+    "hoursChecked": "2026-12-12"
   },
   {
     "id": "mochovsky-motoracek",

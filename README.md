@@ -12,6 +12,21 @@ Hra pro rodiny s dětmi: jeďte za skutečnými historickými vlaky v Česku, �
 - **Tratě mají zastávky.** Výletní vlaky (rychlíky, motoráčky, úzkokolejky) mají pole `stops` se seznamem stanic. Chytit je jde do 300 m od kterékoli z nich, nejen na konečné. Souřadnice stanic jsou z veřejných jízdních řádů CIS JŘ (GTFS export v repozitáři tangero/jizdni-rady-czech-republic).
 - **Kontrola před vydáním:** `python3 tools/check-data.py`. Běží i automaticky na GitHubu při každém pushi a pull requestu.
 
+## Kdy se dá chytat (od 12. 12. 2026)
+
+Mašinku jde chytit, jen když tam opravdu je. Hlídá to `js/schedule.js` (testy: `node tools/test-schedule.js`):
+
+- **Místa s polem `hours`** jdou chytit jen v uvedených časech. Pravidlo je `{ "from": "04-01", "to": "10-31", "days": [6, 7], "holidays": true, "time": "09:00-17:00" }`. `from`/`to` je sezóna (MM-DD, opakuje se každý rok, nevyplněno = celý rok), `days` dny v týdnu 1 = pondělí až 7 = neděle (nevyplněno = denně), `holidays` přidá státní svátky včetně Velikonoc, `closed` zavřené dny (MM-DD). Ke každému `hours` patří `hoursSource` (odkud) a `hoursChecked` (kdy ověřeno). Kontrola varuje, když je ověření starší než ~13 měsíců.
+- **Akce z `events.json`** otevírají okno hodinu před začátkem až hodinu po konci. `time` je `"10:00-16:00"` (od–do) nebo `"10:05"` (odjezd, počítá se 3 h provozu). Bez `time` platí 9–17 (tedy 8–18 s rezervou) a appka čas označí jako orientační. Vícedenní akce mají `endDate`. Při akci se chytá na místě akce (`lat`/`lon`), jinak u místa a na jeho zastávkách.
+- **Místa bez `hours`** dostanou náhradní orientační dobu: `permanent` a `byArrangement` denně 9–17, `seasonal` soboty, neděle a svátky od dubna do října 9–17, `eventOnly` jen při akcích. Appka u nich dítěti řekne, že čas je orientační.
+- Mimo čas appka ukáže „Teď tu nic nejede / Teď je tu zavřeno, přijď v sobotu v 10:00“. Pro test času jde přidat `?now=2027-05-01T10:00`.
+- Pomníkové lokomotivy a volně přístupné venkovní expozice mají `hours` 6–22 denně.
+- U tratí z kalendáře KŽC (sezóna 2026) jsou ověřené dny, hodiny jsou orientační (8–19). Až vyjde kalendář 2027, je dobré dny zkontrolovat.
+
+## Fotka při chycení
+
+Chytit = vyfotit. Tlačítko otevře foťák telefonu, fotka se zmenší (max 1024 px, JPEG) a uloží jen v telefonu do IndexedDB (`js/photos.js`). V albu pak nahradí kreslenou mašinku. Fotka se nijak nevyhodnocuje, důkaz je poloha a čas. `LM_PHOTOS.setBackend()` umožní později přidat cloud.
+
 ## Kalendář akcí: čtvrtletní aktualizace
 
 Pořadatelé nevydávají termíny jednou za rok, ale průběžně, takže kalendář se doplňuje každé čtvrtletí (1. ledna, dubna, července a října):
@@ -31,7 +46,7 @@ Appka běží z GitHub Pages na https://sabre90.github.io/lovci-masinek/ (HTTPS 
 
 - Čisté HTML/CSS/JS bez backendu a bez build kroku, nasazené jako statická PWA. Funguje i offline.
 - Album se ukládá jen v telefonu (`localStorage`), nic se nikam neposílá.
-- Chytit jde mašinku jen do 300 m od místa (`CATCH_RADIUS_KM` v `js/app.js`). U tratí platí kterákoli zastávka ze `stops`, u akcí i místo konání.
+- Chytit jde mašinku jen do 300 m od místa (`CATCH_RADIUS_KM` v `js/app.js`) a jen v čase, kdy tam opravdu je (viz výše). U tratí platí kterákoli zastávka ze `stops`, u akcí i místo konání.
 - Vzhled: tištěná jízdenka a album známek. Ploché barvy, černé obrysy, písmo Zilla Slab (OFL) přibalené v `fonts/`, světlý i tmavý režim.
 
 ## Spuštění na počítači
@@ -49,6 +64,8 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 ## Struktura
 
 - `index.html`, `css/style.css`, `js/app.js` – appka
+- `js/schedule.js` – kdy se dá chytat (otevírací doby, sezóny, akce), `tools/test-schedule.js` – jeho testy
+- `js/photos.js` – fotky úlovků v telefonu
 - `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
@@ -58,4 +75,5 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 ## Co dál
 
 - U míst s poznámkou `verifyNote` je něco k ověření (např. Depo Turnov, Depo Praha-Vršovice, pomník v Nymburce mají jen přibližnou polohu, muzeum v Nové Bystřici možná nefunguje).
-- Rozpoznávání vlaku z fotky a synchronizace alba mezi zařízeními by potřebovaly backend. Zatím odloženo.
+- Rozpoznávání vlaku z fotky by potřebovalo backend. Zatím odloženo.
+- Otevírací doby zatím nemá 56 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.

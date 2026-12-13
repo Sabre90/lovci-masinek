@@ -63,11 +63,11 @@
         <ol class="steps">
           <li><strong>Najdi mašinku.</strong> V záložce Lovit jsou historické vlaky seřazené podle toho, jak daleko jsou.</li>
           <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí, najdeš v jízdním řádu.</li>
-          <li><strong>Chyť ji!</strong> Až budeš do 300 metrů, objeví se tlačítko Chytit.</li>
+          <li><strong>Chyť ji!</strong> Až budeš do 300 metrů a mašinka tam opravdu bude (muzeum má otevřeno, vlak jede), vyfoť ji. Fotka se stane tvou známkou v albu.</li>
           <li><strong>Plň album.</strong> Běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>?</li>
         </ol>
         <div class="note">
-          <p><strong>Pro rodiče.</strong> Aplikace neukládá žádné osobní údaje. Album zůstává jen v tomto telefonu a poloha slouží jen k výpočtu vzdálenosti.</p>
+          <p><strong>Pro rodiče.</strong> Aplikace neukládá žádné osobní údaje. Album i fotky úlovků zůstávají jen v tomto telefonu, nikam se neposílají a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti.</p>
           <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
         </div>
         <h3 class="small-title">Vzhled</h3>
@@ -109,8 +109,11 @@
       <div class="rubber"><span class="rubber-big">Uloveno!</span><span class="rubber-small" id="stampDate"></span></div>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
   </div>
 
+  <script src="js/schedule.js"></script>
+  <script src="js/photos.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
