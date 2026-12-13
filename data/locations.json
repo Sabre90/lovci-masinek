@@ -937,7 +937,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Řidiče přijíždějící do Nymburka od Všechlap vítá na kruhovém objezdu odlehčená motorová lokomotiva vyzdvižená na násep — město si tak připomíná svou dlouhou železniční tradici.",
-    "source": "https://mesto-nymburk.cz",
+    "source": "https://zdopravy.cz/nymburk-ma-druhou-lokomotivu-na-prijezdu-do-mesta-pripomina-jeho-zeleznicni-historii-130706/",
     "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena.",
     "hours": [
       {
@@ -1099,7 +1099,7 @@
   {
     "id": "lokomotivni-pomnik-e469-usti-nad-labem",
     "name": "Lokomotivní pomník E 469.110",
-    "code": "E 469.110 (121.059-0)",
+    "code": "E 469.1059 (121.059)",
     "wheel": "Co'Co', elektrická (Škoda, 1960)",
     "built": "1960",
     "operator": "ČD Cargo – SOKV Ústí nad Labem",
@@ -1108,7 +1108,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu opravny kolejových vozidel ČD Cargo stojí od roku 2003 jako pomník elektrická lokomotiva řady 121 — jediný lokomotivní pomník v Česku, který připomíná elektrickou trakci místo obvyklé páry.",
-    "source": "https://turistika.cz",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_121",
     "verifyNote": "Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem."
   },
   {
@@ -1243,7 +1243,7 @@
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Parta bývalých i současných zaměstnanců depa vrací k životu jedinečnou parní lokomotivu 1435 EP 1000 — jediný dochovaný exemplář svého druhu na světě, po 23 letech oprav znovu v páře od roku 2018. Vedle ní ve výtopně bydlí i oblíbená motorová Cecula T478.1002.",
-    "source": "https://spolecnost-zeleznicni.estranky.cz",
+    "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-ep-1000/parni-lokomotiva-1435-ep-1000-ckd.html",
     "verifyNote": "Souřadnice přibližné (na úrovni stanice/depa)."
   },
   {
@@ -1258,7 +1258,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Na náspu zrušené trati mezi Lupěným a Hněvkovem u Zábřehu vznikl v roce 2011 malebný železniční skanzen s parní lokomotivou řady 317 z roku 1950, mechanickými návěstidly, vodním jeřábem a strážními domky. Procházka po bývalém tělese dráhy s dětmi je volně přístupná celoročně a zdarma.",
-    "source": "https://cs.wikipedia.org",
+    "source": "https://cs.wikipedia.org/wiki/%C5%BDelezni%C4%8Dn%C3%AD_skanzen_Lup%C4%9Bn%C3%A9",
     "verifyNote": "Železniční skanzen Lupěné",
     "hours": [
       {
@@ -1337,7 +1337,7 @@
     "rarity": "common",
     "status": "permanent",
     "desc": "Malá průmyslová lokomotiva LD2 z roku 1943 stojí volně přístupná hned vedle staniční budovy Litovel-předměstí. Desítky let vozila vápenec z lomů u Mladče a Vitošova pro místní agrochemický podnik a na své dnešní místo dojela naposledy vlastní silou začátkem 80. let.",
-    "source": "https://vlakemjednoduse.cz",
+    "source": "https://www.vlakemjednoduse.cz/hodnoceni-nadrazi/litovel-predmesti/",
     "verifyNote": "Souřadnice přibližné (na úrovni stanice).",
     "hours": [
       {

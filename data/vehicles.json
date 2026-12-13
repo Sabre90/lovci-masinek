@@ -1535,5 +1535,254 @@
     "desc": "Jediný zachovaný předválečný motorák přezdívaný věžák.",
     "source": "https://www.bezdruzickalokalka.cz?p=vozidla.html&m=menu_vozidla.html",
     "verifyNote": "Web Bezdružické lokálky: jediný zachovaný kus, deponován v Šumperku."
+  },
+  {
+    "id": "702-026",
+    "number": "702.026",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "depo-turnov-kolej-klub"
+    ],
+    "desc": "Malá posunovací mašinka s kabinou vzadu a dlouhým čumákem. Na nádražích kdysi přestavovala vagony z koleje na kolej.",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_702",
+    "verifyNote": "Seznam historických lokomotiv řady 702 na české Wikipedii: 702.026 (Kolej-klub, depo Turnov). Provozní stav neuveden."
+  },
+  {
+    "id": "700-618",
+    "number": "700.618",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "depo-turnov-kolej-klub"
+    ],
+    "desc": "Starší sestřička řady 702, taky malá posunovačka. Uvnitř se řadí rychlosti skoro jako v autě.",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_700",
+    "verifyNote": "Seznam historických lokomotiv řady 700 na české Wikipedii: 700.618 (Kolej-klub, depo Turnov). Provozní stav neuveden."
+  },
+  {
+    "id": "710-866",
+    "number": "710.866",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "depo-turnov-kolej-klub"
+    ],
+    "desc": "Silnější posunovací lokomotiva s kabinou uprostřed. V Turnově je pořád v provozu.",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_710",
+    "verifyNote": "Seznam historických lokomotiv řady 710 na české Wikipedii: 710.866 (Kolej-klub, depo Turnov) – provozní."
+  },
+  {
+    "id": "810-604",
+    "number": "810.604",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "static",
+    "places": [
+      "depo-turnov-kolej-klub"
+    ],
+    "desc": "Červený motorák, kterému se říká Orchestrion, protože za jízdy všechno v něm cinká a drnčí.",
+    "source": "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_810",
+    "verifyNote": "Seznam vozů řady 810 na české Wikipedii: 810.604 (Kolej-klub, depo Turnov). Provozní stav neuveden."
+  },
+  {
+    "id": "m-131-1009",
+    "number": "M 131.1009",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "zubrnicka-muzealni-zeleznice"
+    ],
+    "desc": "Malý vínově červený motoráček Hurvínek. Vozí muzejní vlak do Zubrnic.",
+    "source": "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_M_131.1",
+    "verifyNote": "Česká Wikipedie, seznam zachovaných vozů M 131.1: M 131.1009 (Zubrnická museální železnice). Muzeum v Zubrnicích je v sezóně 2026 podle svého webu zavřené – ověřit jízdy."
+  },
+  {
+    "id": "m-131-1280",
+    "number": "M 131.1280",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "zubrnicka-muzealni-zeleznice"
+    ],
+    "desc": "Další Hurvínek ze zubrnické muzejní železnice. Jezdí po kopcovité lokálce z Velkého Března.",
+    "source": "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_M_131.1",
+    "verifyNote": "Česká Wikipedie, seznam zachovaných vozů M 131.1: M 131.1280 (Zubrnická museální železnice), bez poznámky „neprovozní“. Ostatní zubrnické Hurvínky jsou neprovozní, proto nepřidány."
+  },
+  {
+    "id": "krauss-1518",
+    "number": "Krauss 1518",
+    "nickname": "Pětka",
+    "kind": "steam",
+    "built": "1929",
+    "state": "operational",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-mladejov"
+    ],
+    "desc": "Malá parní mašinka na úzké koleji. Postavili ji za pouhé tři měsíce a dodnes v sezóně tahá parní výletní vlaky.",
+    "source": "https://www.mladejov.cz/krauss-linz-1518",
+    "verifyNote": "Web Mladějovské průmyslové dráhy: v Mladějově s číslem 5 (Pětka), po opravě od června 2022 opět v provozu."
+  },
+  {
+    "id": "krauss-7485",
+    "number": "Krauss 7485",
+    "nickname": "Jednička",
+    "kind": "steam",
+    "built": "1920",
+    "state": "repair",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-mladejov"
+    ],
+    "desc": "Nejstarší parní mašinka v Mladějově. Stavět ji začali už v roce 1918 a teď čeká na velkou opravu kotle.",
+    "source": "https://www.mladejov.cz/krauss-linz-7485",
+    "verifyNote": "Web Mladějovské průmyslové dráhy: číslo 1 (Jednička), dodána 1920, od konce sezóny 2021 mimo provoz kvůli stavu kotle."
+  },
+  {
+    "id": "bs80-3195",
+    "number": "BS 80 (ČKD 3195)",
+    "kind": "steam",
+    "built": "1952",
+    "state": "operational",
+    "places": [
+      "muzeum-prumyslovych-zeleznic-mladejov"
+    ],
+    "desc": "Parní mašinka pro úzkou kolej z pražské ČKD. Dřív jezdila v železárnách, od roku 2019 vozí výletníky v Mladějově.",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_BS_80",
+    "verifyNote": "Česká Wikipedie, tabulka lokomotiv BS 80: výrobní číslo 3195, Mladějov na Moravě, od roku 2019 v provozu na muzejní železnici."
+  },
+  {
+    "id": "900bs200-krasno",
+    "number": "900 BS 200",
+    "kind": "steam",
+    "state": "static",
+    "places": [
+      "hornicke-muzeum-krasno"
+    ],
+    "desc": "Parní lokomotiva z povrchových dolů na Sokolovsku. Jezdila po koleji širší než úzkokolejka a vozila hnědé uhlí.",
+    "source": "https://cs.wikipedia.org/wiki/Hornick%C3%A9_muzeum_Kr%C3%A1sno",
+    "verifyNote": "Česká Wikipedie: mezi nejzajímavější exponáty patří parní lokomotiva typu ČKD 900BS200 (rozchod 900 mm, lomy Medard a Libík). Číslo kusu neuvedeno."
+  },
+  {
+    "id": "17e3-krasno",
+    "number": "17E3",
+    "kind": "electric",
+    "state": "static",
+    "places": [
+      "hornicke-muzeum-krasno"
+    ],
+    "desc": "Elektrická důlní lokomotiva, která brala proud z drátu nad kolejí a tahala vozy s uhlím.",
+    "source": "https://cs.wikipedia.org/wiki/Hornick%C3%A9_muzeum_Kr%C3%A1sno",
+    "verifyNote": "Česká Wikipedie: elektrická lokomotiva ZVIL 17E3 ve venkovní expozici. Číslo kusu neuvedeno."
+  },
+  {
+    "id": "t-29-043",
+    "number": "T 29.043",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "hornicke-muzeum-krasno"
+    ],
+    "desc": "Motorová lokomotiva z uhelných lomů u Sokolova. Teď odpočívá ve venkovní expozici muzea.",
+    "source": "https://cs.wikipedia.org/wiki/Hornick%C3%A9_muzeum_Kr%C3%A1sno",
+    "verifyNote": "Česká Wikipedie: dieselová lokomotiva T29.043 mezi nejzajímavějšími exponáty (rozchod 900 mm)."
+  },
+  {
+    "id": "bnd30-krasno",
+    "number": "BND 30 (Krásno)",
+    "kind": "diesel",
+    "built": "1973",
+    "state": "operational",
+    "places": [
+      "hornicke-muzeum-krasno"
+    ],
+    "desc": "Malá žlutá důlní lokomotiva. Pětkrát denně tahá návštěvníky po okružní trati kolem muzea.",
+    "source": "https://cs.wikipedia.org/wiki/D%C5%AFln%C3%AD_dr%C3%A1ha",
+    "verifyNote": "Česká Wikipedie (Důlní dráha): v Krásně tahá vlaky po okružní trati lokomotiva BND 30 z roku 1973; muzeum má dvě (Hornické muzeum Krásno). Číslo kusu neuvedeno."
+  },
+  {
+    "id": "121-059",
+    "number": "121.059",
+    "kind": "electric",
+    "state": "static",
+    "places": [
+      "lokomotivni-pomnik-e469-usti-nad-labem"
+    ],
+    "desc": "Velká elektrická nákladní lokomotiva, dříve E 469.1059. Stojí jako pomník v depu v Ústí nad Labem.",
+    "source": "https://cs.wikipedia.org/wiki/Lokomotiva_121",
+    "verifyNote": "Česká Wikipedie: 121.059 (České dráhy, vystavena na pomníku v DKV Ústí nad Labem). Areál není volně přístupný."
+  },
+  {
+    "id": "1435-ep-1000",
+    "number": "1435 EP 1000",
+    "nickname": "Tisícovka",
+    "kind": "steam",
+    "built": "1956",
+    "state": "operational",
+    "places": [
+      "vytopna-veseli-nad-moravou"
+    ],
+    "desc": "Parní mašinka s vodními nádržemi po stranách kotle, postavená v ČKD pro tovární vlečky. Jediná svého druhu na světě.",
+    "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-ep-1000/parni-lokomotiva-1435-ep-1000-ckd.html",
+    "verifyNote": "Web Společnosti železniční (2012) popisuje rekonstrukci od 1994; podle záznamu místa je od 2018 znovu v páře – ověřit aktuální stav."
+  },
+  {
+    "id": "t-478-1002",
+    "number": "T 478.1002",
+    "kind": "diesel",
+    "built": "1964",
+    "state": "static",
+    "places": [
+      "vytopna-veseli-nad-moravou"
+    ],
+    "desc": "Motorová lokomotiva Bardotka v modrošedém nátěru, ve kterém kdysi jezdila na veletrh.",
+    "nickname": "Bardotka",
+    "look": {
+      "livery": {
+        "body": "#5b7fa6",
+        "accent": "#d7d9de"
+      }
+    },
+    "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-t478.1002/motorova-lokomotiva-t478.1002.html",
+    "verifyNote": "Web Společnosti železniční: v LD Veselí nad Moravou od 8. 7. 2011 na obnovu, muzejní exponát, modrošedý veletržní nátěr."
+  },
+  {
+    "id": "317-lupene",
+    "number": "317 (Lupěné)",
+    "kind": "steam",
+    "built": "1950",
+    "state": "static",
+    "places": [
+      "zeleznicni-skanzen-lupene"
+    ],
+    "desc": "Parní lokomotiva řady 317 na náspu zrušené trati. Vedle ní stojí vodní jeřáb, ze kterého se mašinám kdysi doplňovala voda.",
+    "source": "https://cs.wikipedia.org/wiki/%C5%BDelezni%C4%8Dn%C3%AD_skanzen_Lup%C4%9Bn%C3%A9",
+    "verifyNote": "Česká Wikipedie: historická parní lokomotiva řady 317 z roku 1950; přesné číslo kusu neuvedeno."
+  },
+  {
+    "id": "ld2-litovel",
+    "number": "LD 2 (Litovel)",
+    "kind": "diesel",
+    "built": "1943",
+    "state": "static",
+    "places": [
+      "lokomotiva-ld2-litovel-predmesti"
+    ],
+    "desc": "Malá průmyslová motorová lokomotiva od firmy Orenstein & Koppel. Stojí jako pomník hned vedle nádraží.",
+    "source": "https://www.vlakemjednoduse.cz/hodnoceni-nadrazi/litovel-predmesti/",
+    "verifyNote": "Vlakem jednoduše: vedle staniční budovy Litovel předměstí stojí jako pomník lokomotiva LD 2, podle štítku z roku 1943 (O&K Nordhausen)."
+  },
+  {
+    "id": "702-521",
+    "number": "702.521",
+    "kind": "diesel",
+    "state": "static",
+    "places": [
+      "nymburk-lokomotiva-pomnik"
+    ],
+    "desc": "Posunovací mašinka na náspu u kruhového objezdu. Vítá řidiče v Nymburce, městě železničářů.",
+    "source": "https://zdopravy.cz/nymburk-ma-druhou-lokomotivu-na-prijezdu-do-mesta-pripomina-jeho-zeleznicni-historii-130706/",
+    "verifyNote": "Zdopravy.cz: 702.521-6 stojí na umělém náspu u kruhového objezdu silnic I/38 a II/503 ve Všechlapech; ze 60. let."
   }
 ]

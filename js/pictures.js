@@ -59,7 +59,7 @@
     [/^404\./, { shape: "steamTankBig", livery: "black" }],
     [/^U ?57/, { shape: "steamTank", livery: "black", narrow: true }],
     [/^U ?46/, { shape: "steamTank", livery: "black", narrow: true }],
-    [/^(ČKD|Henschel|Wolf)/, { shape: "steamTank", livery: "black", narrow: true }],
+    [/^(ČKD|Henschel|Wolf|Krauss|BS 80|900 BS)/, { shape: "steamTank", livery: "black", narrow: true }],
     // --- motorové ---
     [/^T 478\.[12]/, { shape: "box", livery: "redCream", nose: "round" }],
     [/^T 478\.3/, { shape: "box", livery: "redCream", nose: "glasses" }],
@@ -68,8 +68,9 @@
     [/^T 444/, { shape: "centerCab", livery: "redCream" }],
     [/^T 426/, { shape: "centerCab", livery: "redCream" }],
     [/^T (466|448|669)/, { shape: "hoodCab", livery: "redCream" }],
-    [/^T (211|212|334)/, { shape: "shunter", livery: "redCream" }],
-    [/^T (47|36)\./, { shape: "shunter", livery: "greenCream", narrow: true }],
+    [/^(T (211|212|334)|70[02]\.|710\.)/, { shape: "shunter", livery: "redCream" }],
+    [/^LD ?2/, { shape: "shunter", livery: "greenCream" }],
+    [/^T (47|36|29)\./, { shape: "shunter", livery: "greenCream", narrow: true }],
     [/^BNE 50 \(modrá/, { shape: "shunter", livery: "blue", narrow: true }],
     [/^BNE 50/, { shape: "shunter", livery: "greenCream", narrow: true }],
     [/^BN/, { shape: "shunter", livery: "yellow", narrow: true }],
@@ -77,14 +78,14 @@
     [/^E 499/, { shape: "box", livery: "blue", nose: "flat", panto: true }],
     [/^E 669/, { shape: "centerCab", livery: "brownCream", panto: true }],
     [/^E 212/, { shape: "shunter", livery: "blue" }],
-    [/^E127/, { shape: "mine", livery: "yellow" }],
+    [/^(E127|17E)/, { shape: "mine", livery: "yellow" }],
     [/^Siemens/, { shape: "mine", livery: "blue", pole: true }],
     [/^M 400/, { shape: "railcar", livery: "redCream", panto: true, axles: 2 }],
     // --- motoráky ---
     [/^M 124/, { shape: "railcar", livery: "brownCream", chimney: true, axles: 2 }],
     [/^M 131/, { shape: "railcar", livery: "wine", axles: 2, short: true }],
     [/^M 120/, { shape: "railcar", livery: "redCream", tower: true, axles: 2 }],
-    [/^M 152/, { shape: "railcar", livery: "redCream", axles: 2 }],
+    [/^(M 152|810\.)/, { shape: "railcar", livery: "redCream", axles: 2 }],
     [/^M (240|262|286)/, { shape: "railcar", livery: "redCream" }],
   ];
 
