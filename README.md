@@ -19,6 +19,10 @@ Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Pap
 - **Kreslené obrázky mašinek** (`js/pictures.js`): každá mašinka má obrázek, aby ji poznaly i děti, které neumí číst. Tvar (parní s tendrem, tendrovka, motorová s kabinou uprostřed, skříňová, motorák…) a nátěr se berou podle řady z čísla (`RULES`), neznámá řada dostane výchozí podle `kind`. Konkrétní mašinku jde upřesnit volitelným polem `look`, např. `"look": {"shape": "steamTank", "livery": "green"}` nebo vlastními barvami `"look": {"livery": {"body": "#2a5d9f"}}`. Barvy podle skutečných nátěrů (Wikipedie): Papoušek modrý s červeným pojezdem, Albatros modrobílý, Mikádo a Rosnička zelené, Hurvínek vínový, Hektor modrokrémový, Sergej zelený se žlutým pruhem; ostatní parní černé s červenými koly, motoráky a motorové červené s krémovým pruhem.
 - Testy: `node tools/test-vehicles.js`, `node tools/test-pictures.js`.
 
+## Akce v okolí a upozornění (od 13. 12. 2026)
+
+V záložce Lovit je „Brzy v okolí“ (akce na 14 dní do zvolené vzdálenosti) a v Nastavení si rodič může zapnout upozornění do telefonu, která chodí 1–3 dny před akcí. Rozesílá je každý den GitHub Action. Podrobnosti, co se ukládá, nastavení a omezení (iPhone jen z plochy): [`docs/upozorneni.md`](docs/upozorneni.md). Testy: `node tools/test-nearby.js`.
+
 ## Pravidla dat (od 12. 12. 2026)
 
 - **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.
