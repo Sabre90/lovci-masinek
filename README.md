@@ -23,7 +23,7 @@ Známka v albu je jedna konkrétní lokomotiva nebo motorák (např. 477.043 Pap
 
 ## Jazyky: čeština a angličtina (od 13. 12. 2026)
 
-Appka umí česky a anglicky. Jazyk se volí v Nastavení > Jazyk (Podle telefonu / Čeština / English, klíč `vindobona_lang`). „Podle telefonu“ dá češtinu každému, kdo má mezi jazyky telefonu češtinu nebo slovenštinu, ostatním angličtinu. Po změně se appka načte znovu.
+Appka umí česky a anglicky. Jazyk se volí v Nastavení > Jazyk (Čeština / English, klíč `vindobona_lang`). Dokud si ho nikdo nevybere, platí jazyk podle telefonu: čeština pro každého, kdo má mezi jazyky telefonu češtinu nebo slovenštinu, ostatním angličtina. Po změně se appka načte znovu.
 
 - **Texty v kódu jsou česky** a `t("…")` / `tn(n, "…", "…", "…")` z `js/i18n.js` je přeloží. Český text je zároveň klíč do slovníku `js/lang/en.js`. Chybí-li překlad, ukáže se česky. Pevné texty v `index.html` se překládají samy (každý text, který má ve slovníku překlad).
 - **Data:** popisy míst a mašinek, `whereabouts` a názvy akcí jsou anglicky v `data/en.json`. Jména míst, mašinek a přezdívky zůstávají česky. Co v `data/en.json` chybí, ukáže se česky a `tools/check-data.py` na to upozorní varováním.

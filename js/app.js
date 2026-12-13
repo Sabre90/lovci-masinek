@@ -1797,23 +1797,21 @@
     render();
   }
 
-  // Nastavení > Jazyk: podle telefonu, čeština, angličtina. Po změně se appka
+  // Nastavení > Jazyk: čeština, nebo angličtina. Dokud si nikdo nevybere,
+  // platí jazyk podle telefonu (js/i18n.js detect). Po změně se appka
   // načte znovu (texty se čtou jen jednou při startu).
   function initLangSwitch() {
     var wrap = document.getElementById("langSwitch");
     if (!wrap) return;
-    var choice = I.choice() || "auto";
+    var current = I.lang();
     wrap.querySelectorAll("button").forEach(function (b) {
       var c = b.getAttribute("data-lang");
-      b.classList.toggle("active", c === choice);
-      b.setAttribute("aria-pressed", c === choice ? "true" : "false");
+      b.classList.toggle("active", c === current);
+      b.setAttribute("aria-pressed", c === current ? "true" : "false");
       b.addEventListener("click", function () {
-        if (c === choice) return;
-        var before = I.lang();
-        I.setChoice(c === "auto" ? null : c);
-        choice = c;
-        if (I.lang() !== before) window.location.reload();
-        else initLangSwitch();
+        if (c === current) return;
+        I.setChoice(c);
+        window.location.reload();
       });
     });
   }
