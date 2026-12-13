@@ -17,6 +17,8 @@
   var VEH_BY_ID = {};
   var LOC_BY_ID = {};
   var V = window.LM_VEHICLES;
+  var Sets = window.LM_SETS;
+  var SETS = []; // sady a odznaky (js/sets.js), počítají se z dat po načtení
   // Album: "v:<id>" = chycená lokomotiva, id místa = razítko navštíveného
   // místa (i všechny úlovky ze starší verze, kdy se chytala místa).
   var caught = {}; // klíč -> ISO datum
@@ -592,6 +594,8 @@
     if (!vehicleCount()) {
       area.appendChild(el("p", "empty", "Album je zatím prázdné. První mašinka čeká na tvůj výlet!"));
     }
+    renderBadgeStrip(area);
+    area.appendChild(el("h3", "small-title", "Známky"));
     var grid = el("div", "album");
     // Pevné pořadí jako ve skutečném albu: chycená známka zaplní své
     // políčko, takže dítě vidí, co mu ještě chybí.
@@ -690,6 +694,274 @@
       box.innerHTML = '<img class="catch-photo" alt="Moje fotka" src="' + u + '">';
       box.classList.add("has-photo");
     });
+  }
+
+  // ---------- Sady a odznaky ----------
+  // Odznak = kulatá medaile s obrázkem mašinky. Kolem dokola tečky, jedna
+  // za každou mašinku v sadě, takže i dítě, které nečte, vidí, kolik mu
+  // chybí. Hotový odznak dostane barvu a stužky.
+
+  var BADGE_STRIP = 6; // kolik odznaků je vidět rovnou v albu
+  var STAR_ART =
+    '<svg viewBox="0 0 20 20" class="badge-star"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg>';
+
+  function setProgress(set) {
+    return Sets.progress(set, caught, VEHICLES, LOC_BY_ID);
+  }
+
+  function setById(id) {
+    for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i];
+    return null;
+  }
+
+  function badgeRingSVG(p) {
+    var cx = 50,
+      cy = 50,
+      out = "";
+    if (p.goal <= 14) {
+      // jedna tečka za každou mašinku
+      for (var i = 0; i < p.goal; i++) {
+        var a = -Math.PI / 2 + (2 * Math.PI * i) / p.goal;
+        var x = (cx + 42 * Math.cos(a)).toFixed(1);
+        var y = (cy + 42 * Math.sin(a)).toFixed(1);
+        out += '<circle class="pip' + (i < p.got ? " on" : "") + '" cx="' + x + '" cy="' + y + '" r="' + (p.goal > 10 ? 3.4 : 4.4) + '"/>';
+      }
+    } else {
+      // velké sady: plný oblouk
+      var len = 2 * Math.PI * 42;
+      var on = (len * p.got) / p.goal;
+      out +=
+        '<circle class="arc-bg" cx="50" cy="50" r="42"/>' +
+        (p.got
+          ? '<circle class="arc-on" cx="50" cy="50" r="42" stroke-dasharray="' + on.toFixed(1) + " " + len.toFixed(1) + '" transform="rotate(-90 50 50)"/>'
+          : "");
+    }
+    return (
+      '<svg viewBox="0 0 100 100" class="medal-ring">' +
+      (p.done ? '<path class="ribbon" d="M30 70 20 99l12-6 8 9 6-24z"/><path class="ribbon" d="M70 70l10 29-12-6-8 9-6-24z"/>' : "") +
+      '<circle class="band" cx="50" cy="50" r="48"/>' +
+      out +
+      '<circle class="disc" cx="50" cy="50" r="35"/>' +
+      "</svg>"
+    );
+  }
+
+  function badgeFaceHTML(set) {
+    if (set.icon.vehicle && VEH_BY_ID[set.icon.vehicle]) return Pictures.svg(VEH_BY_ID[set.icon.vehicle]);
+    if (set.icon.art === "museum") return ART.museum;
+    return STAR_ART;
+  }
+
+  // Medaile sama (bez popisku); big = v detailu sady a v oslavě.
+  function medalHTML(set, p, big) {
+    return (
+      '<div class="medal tone-' +
+      set.tone +
+      (p.done ? " done" : "") +
+      (big ? " big" : "") +
+      '" aria-hidden="true">' +
+      badgeRingSVG(p) +
+      '<div class="medal-face">' +
+      badgeFaceHTML(set) +
+      "</div>" +
+      (set.tier || set.group === "trips" ? '<span class="medal-goal">' + set.goal + "</span>" : "") +
+      "</div>"
+    );
+  }
+
+  function badgeCardHTML(set, p) {
+    return (
+      '<div class="badge' +
+      (p.done ? " done" : "") +
+      '" data-set="' +
+      set.id +
+      '" role="button" tabindex="0" aria-label="Odznak ' +
+      set.title +
+      ", " +
+      set.sub +
+      ": " +
+      p.got +
+      " z " +
+      p.goal +
+      (p.done ? ", hotovo" : "") +
+      '">' +
+      medalHTML(set, p) +
+      '<div class="badge-count">' +
+      p.got +
+      "<small>/" +
+      p.goal +
+      "</small></div>" +
+      '<div class="badge-name">' +
+      set.title +
+      "</div></div>"
+    );
+  }
+
+  function bindBadges(container) {
+    container.querySelectorAll("[data-set]").forEach(function (b) {
+      bindActivate(b, function () {
+        var fromAll = !!(active && active.type === "badges");
+        sheetBack = null;
+        showSheet({ type: "set", id: b.getAttribute("data-set"), fromAll: fromAll });
+      });
+    });
+  }
+
+  function renderBadgeStrip(area) {
+    if (!SETS.length) return;
+    var rows = Sets.ordered(SETS, caught, VEHICLES, LOC_BY_ID);
+    var nDone = SETS.filter(function (s) {
+      return setProgress(s).done;
+    }).length;
+    area.appendChild(el("h3", "small-title", "Odznaky " + '<small class="muted">' + nDone + " z " + SETS.length + "</small>"));
+    var wrap = el(
+      "div",
+      "badges",
+      rows
+        .slice(0, BADGE_STRIP)
+        .map(function (r) {
+          return badgeCardHTML(r.set, r.p);
+        })
+        .join("")
+    );
+    area.appendChild(wrap);
+    bindBadges(wrap);
+    var more = el("button", "btn-plain", "Všechny odznaky (" + SETS.length + ")");
+    more.type = "button";
+    more.addEventListener("click", function () {
+      sheetBack = null;
+      showSheet({ type: "badges" });
+    });
+    area.appendChild(more);
+  }
+
+  var GROUP_TITLE = {
+    family: "Rodiny mašinek",
+    kind: "Druhy mašinek",
+    place: "Celé místo",
+    trips: "Výlety",
+    legend: "Legendy",
+  };
+
+  function allBadgesInnerHTML() {
+    var html = '<h2 class="sheet-title" id="sheetTitle">Odznaky</h2>' +
+      '<p class="catch-help left">Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.</p>';
+    ["family", "kind", "place", "trips", "legend"].forEach(function (g) {
+      var list = SETS.filter(function (s) {
+        return s.group === g;
+      });
+      if (!list.length) return;
+      html +=
+        '<h3 class="small-title">' +
+        GROUP_TITLE[g] +
+        '</h3><div class="badges">' +
+        list
+          .map(function (s) {
+            return badgeCardHTML(s, setProgress(s));
+          })
+          .join("") +
+        "</div>";
+    });
+    return html;
+  }
+
+  function setInnerHTML(set) {
+    var p = setProgress(set);
+    var html =
+      (active.fromAll ? '<button type="button" class="btn-back" id="sheetBackBtn">← Všechny odznaky</button>' : "") +
+      '<div class="set-head-big">' +
+      medalHTML(set, p, true) +
+      '<h2 class="sheet-title" id="sheetTitle">' +
+      set.title +
+      "</h2>" +
+      '<p class="set-sub">' +
+      set.sub +
+      "</p>" +
+      '<div class="badge-count big">' +
+      p.got +
+      "<small>/" +
+      p.goal +
+      "</small></div>" +
+      (p.done ? '<p class="set-done">Hotovo! Odznak je tvůj.</p>' : "") +
+      "</div>";
+    if (set.members) {
+      // Chycené napřed, ať je vidět, co už dítě má.
+      var list = set.members
+        .map(function (id) {
+          return VEH_BY_ID[id];
+        })
+        .filter(Boolean);
+      list.sort(function (a, b) {
+        return (caught[V.key(b)] ? 1 : 0) - (caught[V.key(a)] ? 1 : 0);
+      });
+      if (set.tier) html += '<p class="catch-help left">Počítá se kterákoli z těchto mašinek.</p>';
+      html += vGridHTML(list, false);
+    } else {
+      var visited = Sets.placesVisited(caught, VEHICLES, LOC_BY_ID).map(function (id) {
+        return LOC_BY_ID[id];
+      });
+      html += '<p class="catch-help left">Počítá se každé místo, kde máš razítko nebo kde bydlí chycená mašinka.</p>';
+      html += visited
+        .map(function (l) {
+          return '<div class="row" data-loc="' + l.id + '" role="button" tabindex="0">' + artHTML(l) + '<div class="row-main"><div class="row-name">' + l.name + "</div></div></div>";
+        })
+        .join("");
+    }
+    return html;
+  }
+
+  function renderSetSheet(content) {
+    if (active.type === "badges") {
+      content.innerHTML = '<div class="sheet-body set-sheet">' + allBadgesInnerHTML() + "</div>";
+      bindBadges(content);
+      return;
+    }
+    var set = setById(active.id);
+    if (!set) return;
+    content.innerHTML = '<div class="sheet-body set-sheet">' + setInnerHTML(set) + "</div>";
+    var back = document.getElementById("sheetBackBtn");
+    if (back)
+      back.addEventListener("click", function () {
+        sheetBack = null;
+        showSheet({ type: "badges" });
+      });
+    var here = active;
+    content.querySelectorAll(".vrow").forEach(function (row) {
+      bindActivate(row, function () {
+        openVehicle(row.getAttribute("data-vid"), { type: "set", id: set.id, fromAll: here.fromAll, label: set.title });
+      });
+    });
+    content.querySelectorAll("[data-loc]").forEach(function (row) {
+      bindActivate(row, function () {
+        openSheet(row.getAttribute("data-loc"));
+      });
+    });
+  }
+
+  // Oslava nového odznaku: velká medaile přes obrazovku, po razítku „Uloveno!“.
+  function playBadgeFx(won) {
+    var fx = document.getElementById("badgeFx");
+    if (!fx || !won.length) return;
+    var set = won[0];
+    fx.innerHTML =
+      '<div class="badge-fx-card">' +
+      medalHTML(set, setProgress(set), true) +
+      '<div class="badge-fx-title">Nový odznak!</div>' +
+      '<div class="badge-fx-name">' +
+      set.title +
+      "</div></div>";
+    fx.classList.remove("play");
+    void fx.offsetWidth;
+    fx.classList.add("play");
+    if (navigator.vibrate) navigator.vibrate([60, 60, 60, 60, 160]);
+    showToast(
+      "Nový odznak: " +
+        won
+          .map(function (s) {
+            return s.title + " (" + s.sub + ")";
+          })
+          .join(", ")
+    );
   }
 
   // ---------- Sources ----------
@@ -1142,6 +1414,7 @@
     var openNerd = content.querySelector("details.nerd[open]");
     var searchVal = document.getElementById("vSearch") ? document.getElementById("vSearch").value : "";
     var searchFocused = document.activeElement && document.activeElement.id === "vSearch";
+    if (active.type === "set" || active.type === "badges") return renderSetSheet(content);
     if (active.type === "vehicle") {
       var v = VEH_BY_ID[active.id];
       if (!v) return;
@@ -1296,7 +1569,9 @@
   }
 
   function finishCatch(key, label) {
+    var before = Object.assign({}, caught);
     caught[key] = new Date().toISOString();
+    var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
     rememberUndone(key, false);
     saveState();
     emitAlbum("catch", { id: key, at: caught[key] });
@@ -1312,6 +1587,10 @@
       renderCollection();
       showToast((V.isVehicleKey(key) ? "Nová známka v albu: " : "Máš ") + label);
     }, 400);
+    if (won.length)
+      window.setTimeout(function () {
+        playBadgeFx(won);
+      }, 1700);
   }
 
   function doUncatch(key, label) {
@@ -1513,6 +1792,7 @@
       VEHICLES.forEach(function (v) {
         VEH_BY_ID[v.id] = v;
       });
+      SETS = Sets ? Sets.build(VEHICLES, LOC_BY_ID) : [];
       start();
     })
     .catch(function (err) {
