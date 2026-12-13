@@ -74,10 +74,17 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 
 `admin.html` (např. http://localhost:8000/admin.html) je lokální editor míst a akcí. V Chrome/Edge ukládá rovnou do souborů v `data/`. V appce pro rodiny není odkazovaný.
 
+## Mapa (od 13. 12. 2026)
+
+Záložka Mapa (`js/map.js`) ukazuje všechna místa jako malé lístky s kreslenou mašinkou (při oddálení jen barevné tečky), tratě výletních vlaků podle `stops` a polohu dítěte. Co je dnes otevřené nebo jede, má žlutý štítek „Dnes“, co právě teď zelený; přepínač „Jen dnes“ schová zbytek a pod mapou je seznam dnešních míst. Místa „po domluvě“ s jen odhadnutou dobou se jako „dnes“ neukazují. Klepnutí na značku otevře detail místa.
+
+Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, licence BSD) a načte se až při otevření mapy. Podklad jsou dlaždice OpenStreetMap (`tile.openstreetmap.org`) s povinným uvedením „© přispěvatelé OpenStreetMap“ v rohu mapy. Ty jsou zdarma jen pro malý provoz podle [pravidel OSM](https://operations.osmfoundation.org/policies/tiles/), dlaždice se proto neukládají do offline cache. Kdyby appka hodně vyrostla, je potřeba přejít na jiného poskytovatele dlaždic (stačí změnit `TILE_URL` v `js/map.js`).
+
 ## Struktura
 
 - `index.html`, `css/style.css`, `js/app.js` – appka
 - `js/schedule.js` – kdy se dá chytat (otevírací doby, sezóny, akce), `tools/test-schedule.js` – jeho testy
+- `js/map.js`, `vendor/leaflet/` – mapa míst a dnešních jízd
 - `js/photos.js` – fotky úlovků v telefonu
 - `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)

@@ -1304,6 +1304,7 @@
     renderExplore();
     renderCollection();
     if (active) renderSheet();
+    if (window.LM_MAP) window.LM_MAP.refresh();
   }
 
   // Chytit = vyfotit. Foťák otevřeme hned v kliknutí (jinak ho prohlížeč
@@ -1381,12 +1382,14 @@
     });
     if (tab === "collection") renderCollection();
     if (tab === "calendar") renderCalendar();
+    if (window.LM_MAP) window.LM_MAP.visible(tab === "map");
     window.scrollTo(0, 0);
   }
 
   function onPositionUpdate() {
     renderExplore();
     if (active) renderSheet();
+    if (window.LM_MAP) window.LM_MAP.refresh();
   }
 
   // For local testing without physically visiting a site: ?lat=..&lon=..
@@ -1548,6 +1551,7 @@
       renderExplore();
       // Detail s rozepsaným hledáním nepřekreslovat pod rukama.
       if (active && !(document.activeElement && document.activeElement.id === "vSearch")) renderSheet();
+      if (window.LM_MAP) window.LM_MAP.refresh();
     }, 60000);
 
     window.LovciAlbum = {
@@ -1565,6 +1569,45 @@
     };
     emitAlbum("ready", {});
   }
+
+  // Pro mapu (js/map.js): data a pomocníci, ať se logika nepíše dvakrát.
+  window.LM_APP = {
+    locations: function () {
+      return LOCATIONS;
+    },
+    events: function () {
+      return EVENTS;
+    },
+    vehiclesAt: function (loc) {
+      return V.at(VEHICLES, loc.id);
+    },
+    todaysEventVehicles: function (loc) {
+      return todaysEventVehicles(loc);
+    },
+    userPos: function () {
+      return userPos;
+    },
+    now: now,
+    todayISO: todayISO,
+    kindOf: kindOf,
+    vehicleKind: vehicleKind,
+    artSVG: function (loc) {
+      return ART[kindOf(loc)];
+    },
+    isCaught: function (key) {
+      return !!caught[key];
+    },
+    vKey: function (v) {
+      return V.key(v);
+    },
+    placeDone: placeDone,
+    catchState: catchState,
+    isRide: isRide,
+    rowHTML: rowHTML,
+    bindActivate: bindActivate,
+    el: el,
+    openSheet: openSheet,
+  };
 
   Promise.all([
     fetch("data/locations.json").then(function (r) {
