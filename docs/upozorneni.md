@@ -24,14 +24,15 @@ Nic o dítěti ani o albu, žádný účet. Id záznamu je otisk adresy pro doru
 
 1. **Pravidla:** Firebase konzole → **Firestore Database** → **Rules** → vložit celý [`firestore.rules`](../firestore.rules) → **Publish**.
 2. **Servisní účet:** Firebase konzole → ozubené kolo → **Project settings** → **Service accounts** → **Generate new private key** → stáhne se JSON soubor.
-3. **Tajemství na GitHubu:** repozitář → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
+3. **Klíče pro upozornění:** Firebase konzole → **Project settings** → **Cloud Messaging** → dole **Web configuration / Web Push certificates** → **Generate key pair**. Zobrazí se veřejný klíč (dlouhý řetězec začínající `B…`); přes tři tečky → **Show private key** i soukromý. Veřejný patří do `js/cloud-config.js` jako `vapidPublicKey` (stačí ho poslat Claudovi), soukromý jen do tajemství níže.
+4. **Tajemství na GitHubu:** repozitář → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
    - `FIREBASE_SERVICE_ACCOUNT` = celý obsah staženého JSON souboru,
-   - `VAPID_PRIVATE_KEY` = soukromý klíč k `vapidPublicKey` z `js/cloud-config.js` (Claude ho předal zvlášť, do repozitáře nepatří).
-4. Zkouška: **Actions** → **Upozornění na akce v okolí** → **Run workflow** (nechat zaškrtnuté „Jen vypsat“) → v logu je vidět, komu by co přišlo.
+   - `VAPID_PRIVATE_KEY` = soukromý klíč z kroku 3 (do repozitáře nepatří).
+5. Zkouška: **Actions** → **Upozornění na akce v okolí** → **Run workflow** (nechat zaškrtnuté „Jen vypsat“) → v logu je vidět, komu by co přišlo.
 
-Dokud tajemství chybí, akce jen vypíše, co chybí, a skončí bez chyby.
+Dokud `vapidPublicKey` je prázdný, appka ukazuje jen „Brzy v okolí“ a u upozornění „brzy přibudou“. Dokud tajemství chybí, akce jen vypíše, co chybí, a skončí bez chyby.
 
-Nový pár klíčů (kdyby unikl soukromý): `npx web-push generate-vapid-keys`, veřejný do `js/cloud-config.js`, soukromý do tajemství. Dosavadní odběry pak přestanou fungovat a rodiče musí upozornění zapnout znovu.
+Nový pár klíčů (kdyby unikl soukromý): ve Firebase konzoli znovu, veřejný do `js/cloud-config.js`, soukromý do tajemství. Dosavadní odběry pak přestanou fungovat a rodiče musí upozornění zapnout znovu.
 
 ## Omezení
 
