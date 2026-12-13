@@ -1,0 +1,30 @@
+name: Ukázky hlasů
+# Jen pro výběr hlasu: namluví stejné věty různými hlasy Azure do samples/.
+# Spouští se jen ručně (Actions > Ukázky hlasů > Run workflow na větvi claude/…),
+# ukázky se uloží do samples/ v té větvi; před sloučením je smažte.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=5 origin "$BRANCH"
+          git checkout -q -B "$BRANCH" FETCH_HEAD
+      - env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: node tools/voice-samples.mjs
+      - env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git add -A samples
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Ukázky hlasů" && git push -q origin "$BRANCH"

@@ -18,8 +18,11 @@ const Sets = require("../js/sets.js");
 const vehicles = require("../data/vehicles.json");
 const locations = require("../data/locations.json");
 
-const VOICE = process.env.AZURE_VOICE || "cs-CZ-VlastaNeural";
-const RATE = "-8%"; // o kousek pomaleji, pro malé děti
+// Hlas vybral Tomas z ukázek 2026-12-13 (tools/voice-samples.mjs): nový český
+// hlas Grant. Bez úprav tempa a výšky, ty zněly hůř. Změna hlasu = audio/voice.txt
+// se liší, takže se přegenerují všechny věty.
+const VOICE = process.env.AZURE_VOICE || "cs-CZ-Grant:MAI-Voice-2.1";
+const VOICE_FILE = path.join(AUDIO, "voice.txt");
 const dry = process.argv.includes("--dry");
 
 const byId = Object.fromEntries(locations.map((l) => [l.id, l]));
@@ -39,7 +42,12 @@ try {
   manifest = JSON.parse(readFileSync(path.join(AUDIO, "index.json"), "utf8"));
 } catch {}
 const onDisk = new Set(readdirSync(AUDIO).filter((f) => f.endsWith(".mp3")));
-const missing = texts.filter((t) => !(manifest[t] === Voice.fileFor(t) && onDisk.has(Voice.fileFor(t))));
+let lastVoice = "cs-CZ-VlastaNeural"; // první sada nahrávek, ještě bez voice.txt
+try {
+  lastVoice = readFileSync(VOICE_FILE, "utf8").trim();
+} catch {}
+const sameVoice = lastVoice === VOICE;
+const missing = texts.filter((t) => !(sameVoice && manifest[t] === Voice.fileFor(t) && onDisk.has(Voice.fileFor(t))));
 console.log(`Vět: ${texts.length}, chybí nahrávek: ${missing.length} (${missing.join("").length} znaků)`);
 if (dry) {
   missing.slice(0, 20).forEach((t) => console.log("  " + t));
@@ -57,7 +65,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function synth(text) {
-  const ssml = `<speak version="1.0" xml:lang="cs-CZ"><voice name="${VOICE}"><prosody rate="${RATE}">${esc(text)}</prosody></voice></speak>`;
+  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="cs-CZ"><voice name="${VOICE}">${esc(text)}</voice></speak>`;
   for (let attempt = 1; ; attempt++) {
     const r = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST",
@@ -94,3 +102,4 @@ for (const f of readdirSync(AUDIO)) {
   if (f.endsWith(".mp3") && !files[f]) unlinkSync(path.join(AUDIO, f));
 }
 writeFileSync(path.join(AUDIO, "index.json"), JSON.stringify(keep, null, 1) + "\n");
+writeFileSync(VOICE_FILE, VOICE + "\n");

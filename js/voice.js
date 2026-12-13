@@ -2,7 +2,7 @@
 // řekne jméno mašinky a co se děje. Sama od sebe nikdy nemluví.
 //
 // Hlas telefonu zněl roboticky, proto appka pouští nahrávky namluvené
-// předem neuronovým hlasem Azure (cs-CZ-VlastaNeural). Vyrábí je
+// předem neuronovým hlasem Azure (cs-CZ-Grant:MAI-Voice-2.1). Vyrábí je
 // tools/make-audio.mjs v GitHub Actions (.github/workflows/nahravky.yml)
 // po každé změně dat; audio/index.json říká, který text je v kterém souboru.
 // Věta se skládá z několika nahrávek („Papoušek. Parní lokomotiva.“ +
