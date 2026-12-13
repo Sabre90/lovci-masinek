@@ -720,7 +720,6 @@ details.nerd dd { margin: 0; }
   width: 100%; padding: 10px 12px; font: inherit; font-size: 1.05rem; color: var(--ink); background: var(--card);
   border: 2.5px solid var(--ink); border-radius: 10px;
 }
-.next-rank { margin: 10px 0 0; font-size: 0.95rem; }
 .diplomas { display: grid; gap: 8px; }
 .diploma {
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 8px 10px;
@@ -775,6 +774,7 @@ details.nerd dd { margin: 0; }
   #printArea .hb-list li.on { color: #22232e; font-weight: 700; }
   #printArea .hb-box { width: 3.2mm; height: 3.2mm; border: 0.3mm solid #22232e; display: inline-grid; place-items: center; font-size: 7pt; line-height: 1; }
   #printArea .hb-date { margin-left: auto; font-weight: 400; }
+  #printArea .hb-blank { flex: 1; border-bottom: 0.3mm dotted #999; height: 3mm; }
   #printArea .rank-stamp .rk-ring, #printArea .rank-stamp text { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
   /* Diplom: jedna strana A4. */

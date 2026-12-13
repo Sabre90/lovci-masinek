@@ -412,8 +412,6 @@
     "Nová hodnost!": "New rank!",
     "Nová hodnost: {title}! Diplom najdeš v albu.": "New rank: {title}! Your diploma is in the album.",
     "{n} místo": ["{n} place", "{n} places"],
-    "Do hodnosti {title} ti chybí {n} úlovek.": ["{n} more catch to reach {title}.", "{n} more catches to reach {title}."],
-    "Diplom za {n} úlovek": ["Diploma for {n} catch", "Diploma for {n} catches"],
     "za {n} úlovek v albu Lovců mašinek hodnost": ["for {n} catch in the Engine Hunters album, the rank of", "for {n} catches in the Engine Hunters album, the rank of"],
   };
   if (typeof module !== "undefined" && module.exports) module.exports = EN;

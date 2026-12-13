@@ -993,51 +993,36 @@
     area.appendChild(label);
     area.appendChild(el("p", "catch-help left", t("Jméno zůstane jen v tomhle telefonu. Nikam se neposílá a nepřenáší se ani s účtem.")));
 
-    if (st.next)
-      area.appendChild(
-        el(
-          "p",
-          "next-rank",
-          tn(st.next.missing, "Do hodnosti {title} ti chybí {n} úlovek.", "Do hodnosti {title} ti chybí {n} úlovky.", "Do hodnosti {title} ti chybí {n} úlovků.", { title: "<strong>" + esc(st.next.title) + "</strong>" })
-        )
-      );
-
     var pb = el("button", "btn-plain", t("Vytisknout průkaz"));
     pb.type = "button";
     pb.addEventListener("click", printHunterCard);
     area.appendChild(pb);
 
-    // Diplom za každou hodnost: získané jdou vytisknout, další čekají.
+    // Diplom za každou získanou hodnost. Další hodnosti se dopředu
+    // neukazují: odměna má být překvapení, ne úkol (slíbená odměna
+    // dětem bere radost ze sbírání).
+    var got = st.levels.slice(1).filter(function (l) {
+      return l.reached;
+    });
+    if (!got.length) return;
     var list = el("div", "diplomas");
-    st.levels.slice(1).forEach(function (l) {
-      var row;
-      if (l.reached) {
-        row = el(
-          "button",
-          "diploma dl-got",
-          rankStampSVG(l.index, l.title) +
-            '<span class="dl-text"><span class="dl-title">' + esc(l.title) + '</span><span class="dl-sub">' +
-            t("Diplom · {date}", { date: dateText(l.reached) }) +
-            '</span></span><span class="dl-act">' + t("Vytisknout") + "</span>"
-        );
-        row.type = "button";
-        row.setAttribute("aria-label", t("Vytisknout diplom: {title}", { title: l.title }));
-        row.addEventListener("click", function () {
-          printDiploma(l.index);
-        });
-      } else {
-        row = el(
-          "div",
-          "diploma",
-          rankStampSVG(l.index, l.title) +
-            '<span class="dl-text"><span class="dl-title">' + esc(l.title) + '</span><span class="dl-sub">' +
-            tn(l.at, "Diplom za {n} úlovek", "Diplom za {n} úlovky", "Diplom za {n} úlovků") +
-            "</span></span>"
-        );
-      }
+    got.forEach(function (l) {
+      var row = el(
+        "button",
+        "diploma dl-got",
+        rankStampSVG(l.index, l.title) +
+          '<span class="dl-text"><span class="dl-title">' + esc(l.title) + '</span><span class="dl-sub">' +
+          t("Diplom · {date}", { date: dateText(l.reached) }) +
+          '</span></span><span class="dl-act">' + t("Vytisknout") + "</span>"
+      );
+      row.type = "button";
+      row.setAttribute("aria-label", t("Vytisknout diplom: {title}", { title: l.title }));
+      row.addEventListener("click", function () {
+        printDiploma(l.index);
+      });
       list.appendChild(row);
     });
-    area.appendChild(el("h3", "small-title", t("Diplomy") + ' <small class="muted">' + t("{n} z {total}", { n: st.index, total: st.levels.length - 1 }) + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Diplomy")));
     area.appendChild(list);
   }
 
@@ -1065,10 +1050,10 @@
         .slice(1)
         .map(function (l) {
           return (
-            '<li class="' + (l.reached ? "on" : "") + '"><span class="hb-box">' + (l.reached ? "✓" : "") + "</span>" +
-            esc(l.title) + ' <small>(' + l.at + ")</small>" +
-            (l.reached ? '<span class="hb-date">' + dateText(l.reached) + "</span>" : "") +
-            "</li>"
+            // Další hodnosti jen jako prázdné řádky: co přijde, je překvapení.
+            (l.reached
+              ? '<li class="on"><span class="hb-box">✓</span>' + esc(l.title) + '<span class="hb-date">' + dateText(l.reached) + "</span></li>"
+              : '<li><span class="hb-box"></span><span class="hb-blank"></span></li>')
           );
         })
         .join("") +
