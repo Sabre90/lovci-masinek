@@ -23,9 +23,9 @@ Mašinku jde chytit, jen když tam opravdu je. Hlídá to `js/schedule.js` (test
 - Pomníkové lokomotivy a volně přístupné venkovní expozice mají `hours` 6–22 denně.
 - U tratí z kalendáře KŽC (sezóna 2026) jsou ověřené dny, hodiny jsou orientační (8–19). Až vyjde kalendář 2027, je dobré dny zkontrolovat.
 
-## Fotka při chycení
+## Chycení s fotkou i bez
 
-Chytit = vyfotit. Tlačítko otevře foťák telefonu, fotka se zmenší (max 1024 px, JPEG) a uloží jen v telefonu do IndexedDB (`js/photos.js`). V albu pak nahradí kreslenou mašinku. Fotka se nijak nevyhodnocuje, důkaz je poloha a čas. `LM_PHOTOS.setBackend()` umožní později přidat cloud.
+Chytit jde dvěma způsoby, oba platí jen na místě a ve správný čas: „Vyfotit a chytit“ nebo „Chytit bez fotky“ (pro ty, kdo nechtějí fotit, známka pak zůstane kreslená). Tlačítko s fotkou otevře foťák telefonu, fotka se zmenší (max 1024 px, JPEG) a uloží jen v telefonu do IndexedDB (`js/photos.js`). V albu pak nahradí kreslenou mašinku. Fotka se nijak nevyhodnocuje, důkaz je poloha a čas. `LM_PHOTOS.setBackend()` umožní později přidat cloud.
 
 ## Kalendář akcí: čtvrtletní aktualizace
 

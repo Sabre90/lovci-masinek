@@ -155,6 +155,7 @@ header.top {
 .btn-catch:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-catch:disabled { background: transparent; color: var(--ink-soft); border-style: dashed; box-shadow: none; cursor: default; font-size: 1.25rem; }
 .btn-link { display: block; margin: 8px auto 0; background: none; border: 0; color: var(--ink-soft); font-weight: 700; font-size: 0.9rem; padding: 10px; cursor: pointer; text-decoration: underline; }
+.btn-plain { display: block; width: 100%; margin: 10px 0 0; padding: 12px; background: var(--card); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 12px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
 .catch-help { text-align: center; color: var(--ink-soft); font-size: 0.9rem; margin: 8px 0 0; }
 
 /* ---------- Filter chips ---------- */

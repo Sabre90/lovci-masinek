@@ -385,7 +385,7 @@
         when +
         "</span></div>" +
         note +
-        (ready ? '<button type="button" class="btn-catch" id="heroCatch">Vyfotit a chytit!</button>' : "") +
+        (ready ? '<button type="button" class="btn-catch" id="heroCatch">Chytit!</button>' : "") +
         "</div>"
     );
     bindActivate(card, function (ev) {
@@ -398,7 +398,7 @@
     if (hc)
       hc.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        doCatch(loc);
+        openSheet(loc.id); // v detailu si dítě vybere: s fotkou, nebo bez
       });
   }
 
@@ -618,7 +618,8 @@
     if (st.ready) {
       return (
         '<button class="btn-catch big" id="catchBtn">Vyfotit a chytit!</button>' +
-        '<p class="catch-help">Vyfoť mašinku, fotka bude tvoje známka v albu.</p>'
+        '<button type="button" class="btn-plain" id="catchNoPhotoBtn">Chytit bez fotky</button>' +
+        '<p class="catch-help">S fotkou bude známka v albu tvoje vlastní. Bez fotky dostaneš kreslenou.</p>'
       );
     }
     var km = distanceKm(loc);
@@ -741,6 +742,11 @@
     if (btn)
       btn.addEventListener("click", function () {
         doCatch(loc);
+      });
+    var npbtn = document.getElementById("catchNoPhotoBtn");
+    if (npbtn)
+      npbtn.addEventListener("click", function () {
+        if (canCatch(loc)) finishCatch(loc);
       });
     var unbtn = document.getElementById("uncatchBtn");
     if (unbtn)
