@@ -36,7 +36,7 @@ Odpovědi odpovídají tomu, co appka dělá k 13. 12. 2026 (viz `soukromi.html`
 | Typ údaje (Play) | Shromažďováno | Volitelné | Účel |
 |---|---|---|---|
 | Osobní údaje → E-mailová adresa | Ano | Ano (jen s účtem) | Funkce aplikace, Správa účtu |
-| Osobní údaje → Jméno | Ano | Ano (z účtu Google) | Správa účtu |
+| Osobní údaje → Jméno | Ano | Ano (z účtu Google; jméno z průkazu lovce jen s účtem) | Správa účtu, Funkce aplikace |
 | Osobní údaje → ID uživatele | Ano | Ano | Funkce aplikace, Správa účtu |
 | Poloha → Přibližná poloha | Ano | Ano (jen s upozorněními) | Funkce aplikace |
 | Aktivita v aplikaci → Jiné akce (seznam chycených mašinek) | Ano | Ano (jen s účtem) | Funkce aplikace |
@@ -48,5 +48,5 @@ Neuvádí se: přesná poloha a fotky (zůstávají v telefonu, Google za „shr
 
 - **Kategorie:** Cestování, vedlejší Vzdělávání. Ne kategorie Děti (ta zakazuje odkazy ven bez rodičovské zábrany a má přísnější kontrolu).
 - **Věkové hodnocení:** 4+.
-- **Soukromí (App Privacy):** Kontaktní údaje (e-mail, jméno), Identifikátory (ID uživatele, zařízení pro upozornění), Poloha (přibližná), Obsah uživatele (album). Vše „spojené s uživatelem“, ne „ke sledování“. Účel: funkce aplikace.
+- **Soukromí (App Privacy):** Kontaktní údaje (e-mail, jméno; i jméno z průkazu lovce, když je účet), Identifikátory (ID uživatele, zařízení pro upozornění), Poloha (přibližná), Obsah uživatele (album). Vše „spojené s uživatelem“, ne „ke sledování“. Účel: funkce aplikace.
 - **Podpora:** URL `https://github.com/Sabre90/lovci-masinek/issues` nebo e-mail.
