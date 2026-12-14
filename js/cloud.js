@@ -381,11 +381,11 @@ async function startSync(u) {
       // Jméno na průkazu: platí to z účtu, jinak se do účtu uloží to z telefonu.
       const remoteName = (snap.exists() && snap.data().name) || "";
       const localName = cleanName(album.name());
-      const doc = { caught: merged, updatedAt: f.serverTimestamp() };
-      if (!remoteName && localName) doc.name = localName;
-      await f.setDoc(ref, doc, { merge: true });
+      await f.setDoc(ref, { caught: merged, updatedAt: f.serverTimestamp() }, { merge: true });
       album.replace(merged);
+      // Jméno zvlášť: kdyby zápis jména selhal, album se uloží i tak.
       if (remoteName) album.setName(remoteName);
+      else if (localName) onName({ detail: { name: localName } });
       window.localStorage.setItem(UID_KEY, u.uid);
       if (added > 0) album.toast(I.tn(added, "Do účtu přibyla {n} známka z tohoto telefonu", "Do účtu přibyly {n} známky z tohoto telefonu", "Do účtu přibylo {n} známek z tohoto telefonu"));
     } catch (err) {
