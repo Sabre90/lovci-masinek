@@ -18,6 +18,7 @@
 
   var STORAGE_KEY = "vindobona_voice"; // "off" = vypnuto, jinak zapnuto
   var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
+  var M = root.LM_MOMENTS || (typeof require === "function" ? require("./moments.js") : null);
 
   // Složka s nahrávkami: čeština audio/, ostatní audio/<jazyk>/.
   function dir(lang) {
@@ -42,6 +43,8 @@
       atPlace: I.t("Jsi na místě, můžeš chytat!"),
       badges: I.t("Odznaky. Za každou celou sadu dostaneš odznak."),
       badgeDone: I.t("Hotovo, odznak je tvůj!"),
+      doneVehicle: I.t("Hotovo! Mašinka je v albu."),
+      doneStamp: I.t("Hotovo! Razítko je v albu."),
     };
   }
 
@@ -110,6 +113,18 @@
     return [I.t("Odznak {name}.", { name: set.proper ? cz(name) : name }), p.done ? texts().badgeDone : countPhrase(p.got, p.goal)];
   }
 
+  // Překvapivý odznak za zážitek (js/moments.js): jméno a co to bylo.
+  function momentPhrases(m) {
+    return [I.t("Odznak {name}.", { name: m.title }), m.sub];
+  }
+
+  // Obrazovka „Hotovo“ po chycení: co se stalo a úkol (když je).
+  function donePhrases(isVehicle, task) {
+    var out = [isVehicle ? texts().doneVehicle : texts().doneStamp];
+    if (task) out.push(task.text);
+    return out;
+  }
+
   // Všechny věty, které appka může říct: podle nich se vyrábějí nahrávky.
   function allTexts(vehicles, locations, sets) {
     var seen = {};
@@ -134,6 +149,14 @@
       add(setPhrases(s, { done: true })[0]);
       for (var n = 0; n < s.goal; n++) add(countPhrase(n, s.goal));
     });
+    if (M) {
+      M.list().forEach(function (m) {
+        momentPhrases(m).forEach(add);
+      });
+      M.tasks().forEach(function (tk) {
+        add(tk.text);
+      });
+    }
     return out;
   }
 
@@ -159,6 +182,8 @@
     placePhrases: placePhrases,
     badgesPhrases: badgesPhrases,
     setPhrases: setPhrases,
+    momentPhrases: momentPhrases,
+    donePhrases: donePhrases,
     allTexts: allTexts,
     fileFor: fileFor,
   };

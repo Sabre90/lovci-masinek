@@ -325,21 +325,81 @@
     },
   };
 
+  // Kde na obrázku je komín, okno strojvůdce, tendr, sběrač a kola:
+  // [cx, cy, rx, ry] pro kroužek u úkolu po chycení (js/moments.js).
+  // Část, kterou tvar nemá, chybí, a úkol se pak nenabídne.
+  var WHEELS_LONG = [60, 56, 56, 10];
+  var SPOTS = {
+    steamTender: function () {
+      return { chimney: [18, 16, 9, 10], cab: [75.5, 27, 9, 9], tender: [100, 37, 17, 16], wheels: WHEELS_LONG };
+    },
+    steamTankBig: function () {
+      return { chimney: [21, 16, 9, 10], cab: [85.5, 26, 9, 9], wheels: WHEELS_LONG };
+    },
+    steamTank: function (o) {
+      return { chimney: o.narrow ? [26.5, 12, 10, 10] : [27, 16, 9, 10], cab: [87, 26, 9, 9], wheels: [56, 56, 32, 10] };
+    },
+    steamOld: function () {
+      return { chimney: [23, 11, 12, 10], cab: [72, 30, 9, 11], tender: [96, 42, 18, 14], wheels: [60, 56, 58, 12] };
+    },
+    box: function (o) {
+      var s = { cab: [17, 27, 9, 9], wheels: [60, 57, 52, 9] };
+      if (o.panto) s.panto = [40, 9, 12, 8];
+      return s;
+    },
+    centerCab: function (o) {
+      var s = { cab: [60, 25, 11, 9], wheels: [60, 57, 52, 9] };
+      if (o.panto) s.panto = [60, 8, 12, 8];
+      return s;
+    },
+    hoodCab: function () {
+      return { cab: [87, 24, 10, 9], wheels: [60, 57, 52, 9] };
+    },
+    shunter: function () {
+      return { cab: [85, 24, 12, 9], wheels: [60, 57, 30, 9] };
+    },
+    mine: function (o) {
+      var s = { cab: [41, 32, 10, 8], wheels: [60, 57, 26, 8] };
+      if (o.pole) s.panto = [80, 9, 9, 8];
+      return s;
+    },
+    railcar: function (o) {
+      var x0 = o.short ? 16 : 6;
+      var s = { cab: [x0 + 8.5, 27, 9, 9], wheels: [60, 57, o.short ? 44 : 54, 8] };
+      if (o.panto) s.panto = [60, 8, 12, 8];
+      if (o.chimney) s.chimney = [x0 + 13, 7, 7, 8];
+      return s;
+    },
+  };
+
+  function spots(v) {
+    var look = lookFor(v);
+    return SPOTS[look.shape] ? SPOTS[look.shape](look) : {};
+  }
+
   // SVG obrázek mašinky. Pozadí kreslí CSS (papír), sem patří jen kolej a vozidlo.
-  function svg(v) {
+  // opts.mark = část, kterou ukázat kroužkem ("chimney", "cab", "tender", "panto", "wheels").
+  function svg(v, opts) {
     var look = lookFor(v);
     var body = SHAPES[look.shape](look.colors, look);
+    var mark = opts && opts.mark ? spots(v)[opts.mark] : null;
     return (
-      '<svg viewBox="0 0 120 72" class="vpic-svg" aria-hidden="true" focusable="false">' +
+      '<svg viewBox="0 0 120 72" class="vpic-svg" aria-hidden="true" focusable="false"' + (mark ? ' overflow="visible"' : "") + ">" +
       '<path d="M0 66h120" stroke="' + INK + '" stroke-width="2.5"/>' +
       '<path d="M6 69h8M24 69h8M42 69h8M60 69h8M78 69h8M96 69h8" stroke="' + INK + '" stroke-width="2" opacity=".35"/>' +
       '<g stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
       body +
-      "</g></svg>"
+      "</g>" +
+      (mark
+        ? '<g class="vpic-mark" fill="none"><ellipse cx="' + mark[0] + '" cy="' + mark[1] + '" rx="' + (mark[2] + 3) + '" ry="' + (mark[3] + 3) +
+          '" stroke="#fffaf0" stroke-width="5"/><ellipse cx="' + mark[0] + '" cy="' + mark[1] + '" rx="' + (mark[2] + 3) + '" ry="' + (mark[3] + 3) +
+          '" stroke="' + INK + '" stroke-width="2.6" stroke-dasharray="5 3.5"/></g>'
+        : "") +
+      "</svg>"
     );
   }
 
-  var api = { svg: svg, lookFor: lookFor, LIVERIES: LIVERIES, SHAPES: SHAPES };
+  var api = { svg: svg, spots: spots, lookFor: lookFor, LIVERIES: LIVERIES, SHAPES: SHAPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Pictures = api;
 })(this);
