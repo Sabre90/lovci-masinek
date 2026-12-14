@@ -12,6 +12,7 @@ const ASSETS = [
   "js/photos.js",
   "js/vehicles.js",
   "js/sets.js",
+  "js/levels.js",
   "js/pictures.js",
   "js/voice.js",
   "audio/index.json",
