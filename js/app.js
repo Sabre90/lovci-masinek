@@ -146,14 +146,7 @@
   var RARITY_STARS = { common: 1, rare: 2, legendary: 3 };
   var RARITY_NAME = { common: t("Běžná"), rare: t("Vzácná"), legendary: t("Legendární") };
 
-  var LEVELS = [
-    [0, t("Začínající lovec")],
-    [3, t("Mladý výpravčí")],
-    [10, t("Pomocník strojvůdce")],
-    [20, t("Strojvůdce")],
-    [40, t("Mistr mašinek")],
-    [70, t("Legenda kolejí")],
-  ];
+  var Levels = window.LM_LEVELS; // hodnosti, průkaz a diplomy (js/levels.js)
 
   // Picture "kind" derived from the free-text traction field.
   function kindOf(loc) {
@@ -362,12 +355,7 @@
     document.getElementById("progressTotal").textContent = VEHICLES.length;
     document.getElementById("progressRing").setAttribute("aria-label", t("Moje album: {n} mašinek z {total}", { n: n, total: VEHICLES.length }));
     // Úroveň počítá mašinky i razítka míst, ať nikdo po přechodu nespadne níž.
-    var score = n + placeCount();
-    var level = LEVELS[0][1];
-    LEVELS.forEach(function (l) {
-      if (score >= l[0]) level = l[1];
-    });
-    document.getElementById("levelName").textContent = level;
+    document.getElementById("levelName").textContent = Levels.status(caught, LOC_BY_ID).title;
     var about = document.getElementById("locationCountAbout");
     if (about) about.textContent = VEHICLES.length;
   }
@@ -598,6 +586,7 @@
     if (!vehicleCount()) {
       area.appendChild(el("p", "empty", t("Album je zatím prázdné. První mašinka čeká na tvůj výlet!")));
     }
+    renderHunterCard(area);
     renderBadgeStrip(area);
     area.appendChild(el("h3", "small-title", t("Známky")));
     var grid = el("div", "album");
@@ -785,6 +774,7 @@
       box.id = "printArea";
       document.body.appendChild(box);
     }
+    box.className = "";
     var got = VEHICLES.filter(function (v) {
       return caught[V.key(v)];
     });
@@ -884,6 +874,243 @@
     Promise.all(waits).then(function () {
       window.print();
     });
+  }
+
+  // ---------- Průkaz lovce a diplomy ----------
+  // Hodnost plyne z alba (js/levels.js). Jméno na průkaz si dítě napíše
+  // samo a zůstává jen v tomhle telefonu: nesynchronizuje se s účtem,
+  // neposílá se nikam a do tisku jde jen z localStorage.
+
+  var NAME_KEY = "vindobona_hunter_name";
+  var NAME_MAX = 30;
+
+  function hunterName() {
+    try {
+      return (window.localStorage.getItem(NAME_KEY) || "").slice(0, NAME_MAX);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function setHunterName(v) {
+    v = (v || "").replace(/\s+/g, " ").slice(0, NAME_MAX);
+    try {
+      if (v.trim()) window.localStorage.setItem(NAME_KEY, v);
+      else window.localStorage.removeItem(NAME_KEY);
+    } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // Mašinky chycené do daného okamžiku, od nejstarší.
+  function vehiclesCaughtBy(until) {
+    return VEHICLES.filter(function (v) {
+      var at = caught[V.key(v)];
+      return at && (!until || at <= until);
+    }).sort(function (a, b) {
+      return caught[V.key(a)] < caught[V.key(b)] ? -1 : 1;
+    });
+  }
+
+  // Obrázek na průkaz: první chycená mašinka, jinak Papoušek (nebo první v datech).
+  function cardVehicle() {
+    var got = vehiclesCaughtBy(null);
+    return got[0] || VEH_BY_ID["477-043"] || VEHICLES[0];
+  }
+
+  // Kulaté razítko hodnosti: nahoře „Lovci mašinek“, dole stupeň, uprostřed hodnost.
+  var stampSeq = 0;
+  function rankStampSVG(idx, title) {
+    var id = "rk" + ++stampSeq;
+    var words = title.split(" ");
+    var lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [title];
+    var mid = lines
+      .map(function (l, i) {
+        var y = lines.length > 1 ? 58 + i * 15 : 65;
+        return '<text x="60" y="' + y + '" text-anchor="middle" class="rk-mid">' + esc(l) + "</text>";
+      })
+      .join("");
+    return (
+      '<svg class="rank-stamp" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><path id="' + id + 't" d="M 18 60 A 42 42 0 0 1 102 60"/><path id="' + id + 'b" d="M 16 60 A 44 44 0 0 0 104 60"/></defs>' +
+      '<circle cx="60" cy="60" r="56" class="rk-ring"/><circle cx="60" cy="60" r="34" class="rk-ring thin"/>' +
+      '<text class="rk-arc"><textPath href="#' + id + 't" startOffset="50%" text-anchor="middle">' + esc(t("Lovci mašinek").toUpperCase()) + "</textPath></text>" +
+      '<text class="rk-arc"><textPath href="#' + id + 'b" startOffset="50%" text-anchor="middle">' + esc(t("Stupeň {n}", { n: idx }).toUpperCase()) + "</textPath></text>" +
+      mid +
+      "</svg>"
+    );
+  }
+
+  // Přední strana průkazu (v appce i v tisku).
+  function hunterCardHTML(st, name) {
+    var v = cardVehicle();
+    var places = placeCount();
+    return (
+      '<div class="hcard">' +
+      '<div class="hcard-head"><span>' + t("Průkaz Lovce mašinek") + "</span>" +
+      (st.since ? '<span class="hcard-no">' + t("č.") + " " + Levels.cardNo(st.since) + "</span>" : "") +
+      "</div>" +
+      '<div class="hcard-body">' +
+      '<div class="hcard-pic">' + Pictures.svg(v) + "</div>" +
+      '<div class="hcard-fields">' +
+      '<div class="hf"><span class="hf-l">' + t("Jméno") + '</span><span class="hf-v hf-name">' + (name ? esc(name) : "&nbsp;") + "</span></div>" +
+      '<div class="hf"><span class="hf-l">' + t("Hodnost") + '</span><span class="hf-v">' + esc(st.title) + "</span></div>" +
+      '<div class="hf"><span class="hf-l">' + t("V albu") + '</span><span class="hf-v">' +
+      tn(vehicleCount(), "{n} mašinka", "{n} mašinky", "{n} mašinek") +
+      (places ? " · " + tn(places, "{n} místo", "{n} místa", "{n} míst") : "") +
+      "</span></div>" +
+      (st.since ? '<div class="hf"><span class="hf-l">' + t("Lovcem od") + '</span><span class="hf-v">' + dateText(st.since) + "</span></div>" : "") +
+      "</div>" +
+      (st.index > 0 ? '<div class="hcard-stamp">' + rankStampSVG(st.index, st.title) + "</div>" : "") +
+      "</div></div>"
+    );
+  }
+
+  function renderHunterCard(area) {
+    var st = Levels.status(caught, LOC_BY_ID);
+    area.appendChild(el("h3", "small-title", t("Průkaz lovce")));
+    var cardBox = el("div", "hcard-wrap", hunterCardHTML(st, hunterName()));
+    area.appendChild(cardBox);
+
+    var label = el("label", "hname", '<span class="hname-l">' + t("Jméno na průkazu a diplomu") + "</span>");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = NAME_MAX;
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.placeholder = t("Napiš své jméno");
+    input.value = hunterName();
+    input.addEventListener("input", function () {
+      setHunterName(input.value);
+      var n = cardBox.querySelector(".hf-name");
+      if (n) n.innerHTML = hunterName() ? esc(hunterName()) : "&nbsp;";
+    });
+    label.appendChild(input);
+    area.appendChild(label);
+    area.appendChild(el("p", "catch-help left", t("Jméno zůstane jen v tomhle telefonu. Nikam se neposílá a nepřenáší se ani s účtem.")));
+
+    var pb = el("button", "btn-plain", t("Vytisknout průkaz"));
+    pb.type = "button";
+    pb.addEventListener("click", printHunterCard);
+    area.appendChild(pb);
+
+    // Diplom za každou získanou hodnost. Další hodnosti se dopředu
+    // neukazují: odměna má být překvapení, ne úkol (slíbená odměna
+    // dětem bere radost ze sbírání).
+    var got = st.levels.slice(1).filter(function (l) {
+      return l.reached;
+    });
+    if (!got.length) return;
+    var list = el("div", "diplomas");
+    got.forEach(function (l) {
+      var row = el(
+        "button",
+        "diploma dl-got",
+        rankStampSVG(l.index, l.title) +
+          '<span class="dl-text"><span class="dl-title">' + esc(l.title) + '</span><span class="dl-sub">' +
+          t("Diplom · {date}", { date: dateText(l.reached) }) +
+          '</span></span><span class="dl-act">' + t("Vytisknout") + "</span>"
+      );
+      row.type = "button";
+      row.setAttribute("aria-label", t("Vytisknout diplom: {title}", { title: l.title }));
+      row.addEventListener("click", function () {
+        printDiploma(l.index);
+      });
+      list.appendChild(row);
+    });
+    area.appendChild(el("h3", "small-title", t("Diplomy")));
+    area.appendChild(list);
+  }
+
+  function printBox(cls, html) {
+    var box = document.getElementById("printArea");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "printArea";
+      document.body.appendChild(box);
+    }
+    box.className = cls || "";
+    box.innerHTML = html;
+    window.setTimeout(function () {
+      window.print();
+    }, 50);
+  }
+
+  // Průkaz ve skutečné velikosti platební karty: přední a zadní strana
+  // vedle sebe, přeložit podél čárkované čáry a vystřihnout.
+  function printHunterCard() {
+    var st = Levels.status(caught, LOC_BY_ID);
+    var back =
+      '<div class="hcard back"><div class="hcard-head"><span>' + t("Hodnosti") + "</span></div><ol class=\"hb-list\">" +
+      st.levels
+        .slice(1)
+        .map(function (l) {
+          return (
+            // Další hodnosti jen jako prázdné řádky: co přijde, je překvapení.
+            (l.reached
+              ? '<li class="on"><span class="hb-box">✓</span>' + esc(l.title) + '<span class="hb-date">' + dateText(l.reached) + "</span></li>"
+              : '<li><span class="hb-box"></span><span class="hb-blank"></span></li>')
+          );
+        })
+        .join("") +
+      "</ol></div>";
+    printBox(
+      "pa-card",
+      '<p class="pc-help">' + t("Vystřihni podél plné čáry a přelož podél čárkované.") + "</p>" +
+        '<div class="pc-pair">' + hunterCardHTML(st, hunterName()) + back + "</div>"
+    );
+  }
+
+  function printDiploma(idx) {
+    var st = Levels.status(caught, LOC_BY_ID);
+    var l = st.levels[idx];
+    if (!l || !l.reached) return;
+    var name = hunterName();
+    var vs = vehiclesCaughtBy(l.reached).slice(0, 8);
+    printBox(
+      "pa-diploma",
+      '<div class="dp"><div class="dp-in">' +
+        '<div class="dp-top">' + t("Lovci mašinek") + "</div>" +
+        '<div class="dp-title">' + t("Diplom") + "</div>" +
+        '<div class="dp-line">' + t("Tento diplom získává") + "</div>" +
+        '<div class="dp-name' + (name ? "" : " empty") + '">' + (name ? esc(name) : "&nbsp;") + "</div>" +
+        '<div class="dp-line">' + tn(l.at, "za {n} úlovek v albu Lovců mašinek hodnost", "za {n} úlovky v albu Lovců mašinek hodnost", "za {n} úlovků v albu Lovců mašinek hodnost") + "</div>" +
+        '<div class="dp-rank">' + esc(l.title) + "</div>" +
+        '<div class="dp-stamp">' + rankStampSVG(l.index, l.title) + "</div>" +
+        (vs.length
+          ? '<div class="dp-vs">' +
+            vs
+              .map(function (v) {
+                return '<div class="dp-v"><div class="dp-pic">' + Pictures.svg(v) + '</div><div class="dp-num">' + esc(v.nickname || v.number) + "</div></div>";
+              })
+              .join("") +
+            "</div>"
+          : "") +
+        '<div class="dp-foot"><div><span class="dp-sig">' + dateText(l.reached) + "</span>" + t("Datum") + '</div><div><span class="dp-sig">&nbsp;</span>' +
+        t("Podpis parťáka z výletů") +
+        "</div></div>" +
+        "</div></div>"
+    );
+  }
+
+  function playLevelFx(idx) {
+    var fx = document.getElementById("badgeFx");
+    var title = Levels.status(caught, LOC_BY_ID).levels[idx].title;
+    if (fx) {
+      fx.innerHTML =
+        '<div class="badge-fx-card"><div class="level-fx-stamp">' + rankStampSVG(idx, title) + "</div>" +
+        '<div class="badge-fx-title">' + t("Nová hodnost!") + "</div>" +
+        '<div class="badge-fx-name">' + esc(title) + "</div></div>";
+      fx.classList.remove("play");
+      void fx.offsetWidth;
+      fx.classList.add("play");
+    }
+    if (navigator.vibrate) navigator.vibrate([60, 60, 160]);
+    showToast(t("Nová hodnost: {title}! Diplom najdeš v albu.", { title: title }));
   }
 
   // Fotka známky: vlastní, nebo (u známky převedené ze starší verze) fotka
@@ -1856,6 +2083,11 @@
       window.setTimeout(function () {
         playBadgeFx(won);
       }, 1700);
+    var up = Levels.levelUp(before, caught, LOC_BY_ID);
+    if (up > 0)
+      window.setTimeout(function () {
+        playLevelFx(up);
+      }, won.length ? 4500 : 1700);
   }
 
   function doUncatch(key, label) {
