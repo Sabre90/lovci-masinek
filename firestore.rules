@@ -1,13 +1,17 @@
 rules_version = '2';
-// Každý účet vidí a mění jen své vlastní album: albums/{uid}.
+// Každý účet vidí a mění jen své vlastní album: albums/{uid}
+// (caught = úlovky, name = jméno na průkazu lovce).
 service cloud.firestore {
   match /databases/{database}/documents {
     match /albums/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['caught', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['caught', 'updatedAt', 'name'])
         && request.resource.data.caught is map
-        && request.resource.data.caught.size() < 1000;
+        && request.resource.data.caught.size() < 1000
+        // Jméno dítěte na průkazu lovce (křestní jméno nebo přezdívka).
+        && request.resource.data.get('name', '') is string
+        && request.resource.data.get('name', '').size() <= 30;
     }
     // Anonymní počítadlo používání (js/stats.js): stats/2026-12-13 a stats/2026-12.
     // Z appky jde jen přičíst +1, číst se to dá jen ve Firebase konzoli.

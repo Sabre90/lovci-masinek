@@ -26,6 +26,7 @@ let user = null;
 let unsubscribeAlbum = null;
 let syncState = "idle"; // idle | syncing | synced | offline
 let busy = false;
+let nameTimer = null; // čekající zápis jména na průkazu do účtu
 let emailOpen = false;
 let message = null; // { text, kind: "error" | "info" }
 
@@ -377,8 +378,14 @@ async function startSync(u) {
       const local = album.get();
       const merged = mergeAlbums(remote, local);
       const added = Object.keys(merged).length - Object.keys(remote).length;
-      await f.setDoc(ref, { caught: merged, updatedAt: f.serverTimestamp() }, { merge: true });
+      // Jméno na průkazu: platí to z účtu, jinak se do účtu uloží to z telefonu.
+      const remoteName = (snap.exists() && snap.data().name) || "";
+      const localName = cleanName(album.name());
+      const doc = { caught: merged, updatedAt: f.serverTimestamp() };
+      if (!remoteName && localName) doc.name = localName;
+      await f.setDoc(ref, doc, { merge: true });
       album.replace(merged);
+      if (remoteName) album.setName(remoteName);
       window.localStorage.setItem(UID_KEY, u.uid);
       if (added > 0) album.toast(I.tn(added, "Do účtu přibyla {n} známka z tohoto telefonu", "Do účtu přibyly {n} známky z tohoto telefonu", "Do účtu přibylo {n} známek z tohoto telefonu"));
     } catch (err) {
@@ -398,6 +405,12 @@ async function startSync(u) {
     (snap) => {
       const data = snap.exists() ? snap.data() : {};
       album.replace(data.caught || {});
+      // Jméno se z účtu převezme, jen když nečeká vlastní zápis z telefonu.
+      // Účet bez jména (třeba z doby před průkazem) dostane to z telefonu.
+      if (!nameTimer && !snap.metadata.hasPendingWrites) {
+        if (data.name) album.setName(data.name);
+        else if (cleanName(album.name()) && !snap.metadata.fromCache) onName({ detail: { name: album.name() } });
+      }
       const next = snap.metadata.hasPendingWrites || snap.metadata.fromCache ? (navigator.onLine ? "syncing" : "offline") : "synced";
       if (next !== syncState) {
         syncState = next;
@@ -428,6 +441,27 @@ function onUncatch(ev) {
   f.updateDoc(ref, new f.FieldPath("caught", ev.detail.id), f.deleteField(), "updatedAt", f.serverTimestamp()).catch((e) =>
     console.warn("[účet] uložení", e)
   );
+}
+
+// Jméno na průkazu lovce: nanejvýš 30 znaků (stejně jako firestore.rules).
+function cleanName(v) {
+  return String(v || "").replace(/\s+/g, " ").trim().slice(0, 30);
+}
+
+// Dítě píše po písmenkách, do účtu se jméno uloží až chvíli po dopsání.
+function onName(ev) {
+  if (!user || !fb) return;
+  const uid = user.uid;
+  window.clearTimeout(nameTimer);
+  nameTimer = window.setTimeout(() => {
+    nameTimer = null;
+    if (!user || user.uid !== uid) return;
+    const f = fb.fs;
+    const name = cleanName(ev.detail.name);
+    f.setDoc(f.doc(fb.db, "albums", uid), { name: name || f.deleteField(), updatedAt: f.serverTimestamp() }, { merge: true }).catch((e) =>
+      console.warn("[účet] jméno", e)
+    );
+  }, 800);
 }
 
 // ---------- Boot ----------
@@ -468,6 +502,7 @@ async function boot() {
 
   document.addEventListener("lovci:catch", onCatch);
   document.addEventListener("lovci:uncatch", onUncatch);
+  document.addEventListener("lovci:name", onName);
 
   await seznamFinish();
   fb.auth.getRedirectResult(fb.authInstance).catch(fail);

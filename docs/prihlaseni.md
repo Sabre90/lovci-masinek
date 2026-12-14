@@ -5,7 +5,7 @@ Album se dál ukládá v telefonu (localStorage) a appka jde používat bez při
 - **Sloučení:** při prvním přihlášení na telefonu se úlovky z telefonu přidají k těm v účtu (nic se neztratí, u stejné mašinky zůstane dřívější datum).
 - **Offline:** chycení bez signálu se uloží v telefonu a do účtu se pošle, až bude připojení.
 - **Odhlášení:** album zůstane v telefonu, jen se přestane synchronizovat.
-- **Co se ukládá:** jen ID chycených mašinek a datum úlovku. Žádná poloha, žádné fotky.
+- **Co se ukládá:** ID chycených mašinek, datum úlovku a jméno na průkazu lovce, pokud ho dítě vyplnilo (pole `name`, nanejvýš 30 znaků; stačí křestní jméno nebo přezdívka). Žádná poloha, žádné fotky.
 
 | Způsob | Co je potřeba | Cena |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Seznam nabízí OAuth 2, ale ne OpenID Connect, takže ho Firebase neumí napoji
 ## Na co si dát pozor
 
 - **iPhone a appka na ploše:** Google a Apple se přihlašují v okně (popupu). Pokud ho appka spuštěná z plochy nepustí, zkusí se přesměrování, které na GitHub Pages v Safari nemusí projít. E-mail a Seznam tímhle netrpí. Kdyby to na iPhonu zlobilo, řešením je vlastní doména pro appku.
-- **Děti:** přihlašuje se rodič, dítě účet nepotřebuje. Appka neukládá jméno dítěte ani polohu.
+- **Děti:** přihlašuje se rodič, dítě účet nepotřebuje. Appka neukládá polohu. Jméno dítěte jen to, které si samo napíše na průkaz lovce (křestní jméno nebo přezdívka); bez přihlášení zůstane jen v telefonu.
 - **Smazání účtu:** stačí smazat uživatele v Authentication → Users a jeho dokument v `albums` ve Firestore.
 
 ## Lokální test bez skutečného Firebase
