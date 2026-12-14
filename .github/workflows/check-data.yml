@@ -20,6 +20,7 @@ jobs:
       - run: node tools/test-vehicles.js
       - run: node tools/test-pictures.js
       - run: node tools/test-sets.js
+      - run: node tools/test-moments.js
       - run: node tools/test-levels.js
       - run: node tools/test-voice.js
       - run: node tools/test-nearby.js
