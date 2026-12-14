@@ -397,7 +397,7 @@
     "Průkaz lovce": "Hunter card",
     "Jméno na průkazu a diplomu": "Name on the card and diploma",
     "Napiš své jméno": "Write your name",
-    "Jméno zůstane jen v tomhle telefonu. Nikam se neposílá a nepřenáší se ani s účtem.": "The name stays on this phone only. It is never sent anywhere, not even with your account.",
+    "Stačí křestní jméno nebo přezdívka. S přihlášeným účtem se jméno uloží i do účtu, jinak zůstane jen v tomhle telefonu.": "A first name or nickname is enough. When signed in, the name is also saved to the account, otherwise it stays on this phone only.",
     "Vytisknout průkaz": "Print hunter card",
     "Diplom · {date}": "Diploma · {date}",
     "Vytisknout": "Print",

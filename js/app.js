@@ -878,8 +878,8 @@
 
   // ---------- Průkaz lovce a diplomy ----------
   // Hodnost plyne z alba (js/levels.js). Jméno na průkaz si dítě napíše
-  // samo a zůstává jen v tomhle telefonu: nesynchronizuje se s účtem,
-  // neposílá se nikam a do tisku jde jen z localStorage.
+  // samo. Je v telefonu (localStorage) a s přihlášeným účtem i v účtu
+  // (albums/{uid}.name, js/cloud.js), aby se neztratilo s telefonem.
 
   var NAME_KEY = "vindobona_hunter_name";
   var NAME_MAX = 30;
@@ -892,12 +892,20 @@
     }
   }
 
-  function setHunterName(v) {
+  // fromCloud = jméno přišlo z účtu (js/cloud.js), neposílat ho zpátky.
+  function setHunterName(v, fromCloud) {
     v = (v || "").replace(/\s+/g, " ").slice(0, NAME_MAX);
+    var before = hunterName();
     try {
       if (v.trim()) window.localStorage.setItem(NAME_KEY, v);
       else window.localStorage.removeItem(NAME_KEY);
     } catch (e) {}
+    if (!fromCloud) emitAlbum("name", { name: v.trim() });
+    else if (hunterName() !== before) {
+      // Přepsat průkaz a políčko, jen když do něj dítě zrovna nepíše.
+      var input = document.querySelector(".hname input");
+      if (!input || document.activeElement !== input) renderCollection();
+    }
   }
 
   function esc(s) {
@@ -991,7 +999,7 @@
     });
     label.appendChild(input);
     area.appendChild(label);
-    area.appendChild(el("p", "catch-help left", t("Jméno zůstane jen v tomhle telefonu. Nikam se neposílá a nepřenáší se ani s účtem.")));
+    area.appendChild(el("p", "catch-help left", t("Stačí křestní jméno nebo přezdívka. S přihlášeným účtem se jméno uloží i do účtu, jinak zůstane jen v tomhle telefonu.")));
 
     var pb = el("button", "btn-plain", t("Vytisknout průkaz"));
     pb.type = "button";
@@ -2320,6 +2328,11 @@
         if (!same) rerenderAll();
       },
       toast: showToast,
+      // Jméno na průkazu lovce (js/cloud.js ho drží v účtu).
+      name: hunterName,
+      setName: function (v) {
+        setHunterName(v, true);
+      },
     };
     // Pro js/notify.js (akce v okolí a upozornění).
     window.LovciApp = {
