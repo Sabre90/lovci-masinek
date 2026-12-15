@@ -10,6 +10,7 @@ Cíl: aby appku našel Google, Seznam, Bing i AI nástroje (ChatGPT, Claude, Per
 | `llms.txt` | krátké shrnutí appky v Markdownu přímo pro AI nástroje |
 | `sitemap.xml` | seznam adres pro vyhledávače |
 | `admin.html` | `noindex`, aby se administrace neobjevovala ve výsledcích |
+| `google05a707f3bd3eecbe.html` | ověření vlastnictví pro Google Search Console, **nemazat** |
 | `tools/test-seo.js` | kontrola v CI, že JSON-LD jde přečíst a nic nechybí |
 
 Appka si po načtení sama nastaví titulek okna na „Lovci mašinek“, takže delší titulek vidí jen vyhledávače.
