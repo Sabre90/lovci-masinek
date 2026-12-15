@@ -134,4 +134,15 @@ t("hlas má věty pro zážitky, úkoly a obrazovku Hotovo", () => {
   Voice.donePhrases(false, null).forEach((s) => assert.ok(all.has(s), s));
 });
 
+t("řekni dítěti: věta a otázka pro každou mašinku", () => {
+  vehicles.forEach((v) => {
+    const x = M.tell(v, 2026);
+    assert.ok(x.fact, "chybí věta: " + v.id);
+    assert.ok(x.ask && x.ask.endsWith("?"), v.id);
+  });
+  assert.equal(M.tell({ kind: "steam", nickname: "Papoušek", built: "1955" }, 2026).ask, "Proč jí asi říkají Papoušek?");
+  assert.ok(M.tell({ kind: "diesel", built: "1963" }, 2026).ask.indexOf("1963") > 0);
+  assert.ok(M.tell({ kind: "diesel", state: "operational" }, 2026).ask.indexOf("výlet") > 0);
+});
+
 console.log("ok", n, "testů zážitků");

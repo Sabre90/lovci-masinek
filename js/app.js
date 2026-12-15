@@ -1982,6 +1982,17 @@
     return '<button class="btn-catch big" disabled>' + t("Až budeš u ní") + '</button><p class="catch-help">' + help + "</p>";
   }
 
+  // „Řekni dítěti“: pro rodiče, schované pod jedním řádkem, ať detail
+  // mašinky zůstane klidný (js/moments.js tell).
+  function tellHTML(v) {
+    if (!M) return "";
+    var x = M.tell(v, now().getFullYear());
+    return (
+      '<details class="nerd tell"><summary>' + t("Řekni dítěti") + "</summary>" +
+      "<p>" + x.fact + "</p><p><strong>" + t("Zeptej se:") + "</strong> " + esc(x.ask) + "</p></details>"
+    );
+  }
+
   function vehicleInnerHTML(v) {
     var k = vehicleKind(v);
     var r = vehicleRarity(v);
@@ -2020,6 +2031,7 @@
       (km != null ? "<div><dt>" + t("Daleko") + "</dt><dd>" + kmText(km) + "</dd></div>" : "") +
       "</dl>" +
       vehicleCatchBlockHTML(v) +
+      tellHTML(v) +
       (places.length
         ? '<h3 class="sheet-h">' + t("Kde ji potkáš") + '</h3><div class="row-list">' +
           places

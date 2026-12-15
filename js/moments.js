@@ -271,7 +271,29 @@
     return pool[hash((v.id || "") + "#") % pool.length];
   }
 
+  // ---------- Řekni dítěti ----------
+  // Pro rodiče: jedna věta, co dítěti o mašince říct, a jedna otázka, na
+  // kterou se ho zeptat. Skládá se z ověřených dat (druh, přezdívka, rok
+  // výroby), takže ji má každá mašinka a nic se nevymýšlí.
+  function tell(v, year) {
+    var fact = {
+      steam: I.t("Parní mašina jezdí na uhlí a vodu: oheň ohřeje vodu na páru a pára roztáčí kola."),
+      diesel: I.t("Motorová lokomotiva má uvnitř velký motor na naftu, jako má auto, jen mnohem větší."),
+      railcar: I.t("Motorák je vagon s vlastním motorem, takže lokomotivu nepotřebuje."),
+      electric: I.t("Elektrická lokomotiva jezdí na elektřinu, kterou většinou bere z drátu nad tratí."),
+    }[v.kind];
+    var built = parseInt(v.built, 10);
+    var ask;
+    if (v.nickname) ask = I.t("Proč jí asi říkají {nickname}?", { nickname: v.nickname });
+    else if (built && year && year - built >= 10)
+      ask = I.t("Postavili ji v roce {year}. Byl už tehdy na světě někdo z naší rodiny?", { year: built });
+    else if (v.state === "operational") ask = I.t("Kam bychom se s ní vydali na výlet?");
+    else ask = I.t("Jakou přezdívku jí vymyslíme?");
+    return { fact: fact || "", ask: ask };
+  }
+
   var api = {
+    tell: tell,
     PREFIX: PREFIX,
     PICTS: PICTS,
     list: list,

@@ -488,6 +488,17 @@
     "Zamávej mašince na rozloučenou.": "Wave goodbye to the engine.",
     "Hotovo! Mašinka je v albu.": "Done! The engine is in your album.",
     "Hotovo! Razítko je v albu.": "Done! The stamp is in your album.",
+    // ---------- Řekni dítěti (js/moments.js tell) ----------
+    "Řekni dítěti": "Tell your child",
+    "Zeptej se:": "Ask:",
+    "Parní mašina jezdí na uhlí a vodu: oheň ohřeje vodu na páru a pára roztáčí kola.": "A steam engine runs on coal and water: the fire heats the water into steam, and the steam turns the wheels.",
+    "Motorová lokomotiva má uvnitř velký motor na naftu, jako má auto, jen mnohem větší.": "A diesel locomotive has a big diesel engine inside, like a car's, only much bigger.",
+    "Motorák je vagon s vlastním motorem, takže lokomotivu nepotřebuje.": "A railcar is a carriage with its own engine, so it doesn't need a locomotive.",
+    "Elektrická lokomotiva jezdí na elektřinu, kterou většinou bere z drátu nad tratí.": "An electric locomotive runs on electricity, usually taken from a wire above the track.",
+    "Proč jí asi říkají {nickname}?": "Why do you think people call it {nickname}?",
+    "Postavili ji v roce {year}. Byl už tehdy na světě někdo z naší rodiny?": "It was built in {year}. Was anyone in our family alive back then?",
+    "Kam bychom se s ní vydali na výlet?": "Where would we go on a trip with it?",
+    "Jakou přezdívku jí vymyslíme?": "What nickname shall we give it?",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = EN;
   else root.LM_I18N.add("en", EN);
