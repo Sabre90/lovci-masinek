@@ -25,3 +25,4 @@ jobs:
       - run: node tools/test-voice.js
       - run: node tools/test-nearby.js
       - run: node tools/test-i18n.js
+      - run: node tools/test-seo.js

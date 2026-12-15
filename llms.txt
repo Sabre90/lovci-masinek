@@ -1,0 +1,30 @@
+# Lovci mašinek (Engine Hunters)
+
+> Bezplatná hra pro děti a rodiče na výlety za skutečnými historickými vlaky v Česku. V železničních muzeích, výtopnách a na parních jízdách dítě chytí každou lokomotivu, kterou vidí, do alba známek. Chytit ji jde jen na místě (do 300 m), když je otevřeno nebo vlak jede. Bez reklam, bez nákupů, funguje bez účtu.
+>
+> A free game for children and parents: visit railway museums, engine sheds and steam rides in Czechia and catch every historic locomotive in a stamp album. No ads, no purchases, no account needed. Czech and English.
+
+Appka běží v prohlížeči jako webová aplikace (PWA), dá se přidat na plochu telefonu: https://sabre90.github.io/lovci-masinek/
+
+## Co appka umí
+
+- Přes 70 míst v Česku: železniční muzea, výtopny, úzkokolejky, zubačka a výletní vlaky, seřazená podle vzdálenosti.
+- Přes 130 konkrétních historických lokomotiv a motoráků (např. 477.043 „Papoušek“), každá jako známka: běžná, vzácná nebo legendární.
+- Jízdní řád parních jízd a akcí, doplňovaný každý týden, a mapa míst s filtrem „Jen dnes“.
+- Odznaky za celé sady, deník výletů, průkaz lovce a album k vytištění.
+- Kreslené obrázky mašinek a namluvené texty pro děti, které ještě nečtou.
+- Upozornění na akce v okolí, jen když je rodič zapne.
+
+## Pro koho
+
+Rodiny s dětmi, které rády jezdí na výlety za vlaky, a fanoušci železniční historie. Hraje dítě spolu s rodičem.
+
+## Soukromí a bezpečnost
+
+- Fotky úlovků a poloha zůstávají v telefonu. Účet rodiče je dobrovolný a slouží jen k záloze alba.
+- Mašinky se chytají v muzeích, depech a na akcích, ke kolejím se nechodí.
+- Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je ověřte u provozovatele. Appka nemá vztah k muzeím ani dopravcům.
+
+## Odkazy
+
+- [Appka](https://sabre90.github.io/lovci-masinek/): hra v prohlížeči, česky i anglicky
