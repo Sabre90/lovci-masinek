@@ -23,8 +23,6 @@
     "Jízdní řád": "Timetable",
     "Dny, kdy mašinky vyjíždějí ven. Nejlepší chvíle chytit vzácný kus.": "Days when the engines come out. The best time to catch a rare one.",
     "Nastavení": "Settings",
-    "Účet rodiče, akce v okolí, vzhled, hlas a jazyk appky a pravidla hry.":
-      "Parent account, events nearby, the app's look, voice and language, and how to play.",
     "Účet": "Account",
     "Akce v okolí": "Events nearby",
     "Vzhled": "Look",
@@ -49,6 +47,8 @@
     "Každá lokomotiva je jedna známka: běžné, vzácné i legendární. Zvládneš všech":
       "Every locomotive is one stamp: common, rare and legendary. Can you get all",
     "? A za každé navštívené místo si můžeš dát razítko.": "? You can also stamp every place you visit.",
+    "Další nastavení": "More settings",
+    "Pro rodiče a bezpečnost": "For parents and safety",
     "Pro rodiče.": "For parents.",
     "Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.":
       "Without signing in, the app stores no personal data and the album stays on this phone only. If you sign in, your account stores only the list of caught engines and when they were caught. Catch photos always stay on this phone and nothing analyses them. Location is only used to work out distances and is never sent anywhere. The one exception is event notifications, if you turn them on: then an approximate home location (to within 10 km) is saved. The app also adds one, anonymously, to a counter of how many phones opened it that day, without identifying the phone or the child.",

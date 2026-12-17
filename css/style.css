@@ -435,6 +435,7 @@ details.nerd dd { margin: 0; }
 
 /* ---------- Nastavení ---------- */
 .set-block { margin: 0 0 26px; }
+#panel-settings > .page-title { margin-bottom: 18px; }
 .set-head {
   display: flex; align-items: center; gap: 10px;
   font-family: var(--display); font-size: 1.35rem; line-height: 1;
@@ -447,6 +448,33 @@ details.nerd dd { margin: 0; }
   font-size: 1.05rem; background: var(--ink); color: var(--paper);
 }
 .set-block .steps { margin-top: 4px; }
+
+/* Další nastavení: sbalené řádky, otevře se jen to, co je potřeba */
+.set-list { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 8px; }
+.set-more {
+  background: var(--card);
+  border: 2.5px solid var(--ink); border-radius: 10px;
+}
+.set-more > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 14px;
+  font-family: var(--display); font-size: 1.15rem; line-height: 1.1;
+}
+.set-more > summary::-webkit-details-marker { display: none; }
+.set-more > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px;
+  border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.set-more[open] > summary { border-bottom: 2px solid var(--rule); }
+.set-more[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.set-more > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.set-more-body { padding: 12px 14px 14px; font-size: 0.95rem; }
+.set-more-body > p { margin: 0 0 10px; }
+.set-more-body > p:last-child { margin-bottom: 0; }
+.set-more-body .steps { margin-top: 0; }
+.set-more-body .fine { margin: 12px 0 0; }
 
 /* ---------- Kreslené obrázky mašinek (js/pictures.js) ----------
    Obrázek je „vytištěný“ na papíře, proto má i v tmavém režimu světlé pozadí
@@ -977,9 +1005,13 @@ details.tell + details.nerd { margin-top: 12px; }
   .page-sub { max-width: 62ch; }
 
   /* Nastavení ve dvou sloupcích */
-  #panel-settings.active { column-count: 2; column-gap: 36px; }
-  #panel-settings > .page-title, #panel-settings > .page-sub { column-span: all; }
-  #panel-settings .set-block { break-inside: avoid; }
+  #panel-settings.active {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr; column-gap: 36px; align-items: start;
+  }
+  #panel-settings > .page-title { grid-column: 1 / -1; }
+  #panel-settings > .set-block { grid-column: 1; }
+  #panel-settings > .set-list { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
 
   .toast { bottom: 28px; }
 }
