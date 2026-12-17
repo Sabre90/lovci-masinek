@@ -2536,6 +2536,50 @@
     });
   }
 
+  // Nastavení > Přidat na plochu: návod pro zařízení, které rodič drží.
+  // Kde to prohlížeč umí (Chrome, Edge), nabídne i tlačítko instalace.
+  var installEvent = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installEvent = e;
+    var b = document.getElementById("installBtn");
+    if (b) b.hidden = false;
+  });
+  function initInstall() {
+    var done = document.getElementById("installDone");
+    var how = document.getElementById("installHow");
+    var btn = document.getElementById("installBtn");
+    if (!done || !how) return;
+    function standalone() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    }
+    if (standalone()) {
+      done.hidden = false;
+      how.hidden = true;
+      return;
+    }
+    var ua = navigator.userAgent;
+    var os = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      ? "ios" : /Android/.test(ua) ? "android" : "";
+    if (os) {
+      how.querySelectorAll(".install-os").forEach(function (el) {
+        el.hidden = el.getAttribute("data-os") !== os;
+      });
+    }
+    btn.hidden = !installEvent;
+    btn.addEventListener("click", function () {
+      if (!installEvent) return;
+      var ev = installEvent;
+      installEvent = null;
+      btn.hidden = true;
+      ev.prompt();
+    });
+    window.addEventListener("appinstalled", function () {
+      done.hidden = false;
+      how.hidden = true;
+    });
+  }
+
   // Nastavení > Hlas: zapnout/vypnout, a když telefon česky neumí, poradit.
   function initVoiceSwitch() {
     var wrap = document.getElementById("voiceSwitch");
@@ -2594,6 +2638,7 @@
     renderProgress();
     initThemeSwitch();
     initVoiceSwitch();
+    initInstall();
     initLangSwitch();
     renderExploreFilters();
     renderExplore();

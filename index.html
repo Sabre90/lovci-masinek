@@ -140,6 +140,39 @@
         </section>
 
         <div class="set-list" aria-label="Další nastavení">
+          <details class="set-more" id="setInstall">
+            <summary><span class="set-more-t">Přidat na plochu</span></summary>
+            <div class="set-more-body">
+              <p id="installDone" hidden>Mašinky už máte na ploše. Otevírejte je odtud, jako každou jinou appku.</p>
+              <div id="installHow">
+                <p>Mašinky se pak otevřou z ikony na ploše jako appka, na celou obrazovku a bez adresního řádku.</p>
+                <button type="button" class="btn-plain" id="installBtn" hidden>Přidat na plochu</button>
+                <div class="install-os" data-os="ios">
+                  <h4 class="install-h">iPhone a iPad</h4>
+                  <ol class="install-steps">
+                    <li>Otevřete lovcimasinek.cz v Safari.</li>
+                    <li>Klepněte na tlačítko Sdílet (čtvereček se šipkou nahoru).</li>
+                    <li>Vyberte Přidat na plochu a potvrďte Přidat.</li>
+                  </ol>
+                </div>
+                <div class="install-os" data-os="android">
+                  <h4 class="install-h">Android</h4>
+                  <ol class="install-steps">
+                    <li>Otevřete lovcimasinek.cz v Chrome.</li>
+                    <li>Klepněte na tři tečky vpravo nahoře.</li>
+                    <li>Vyberte Přidat na plochu (nebo Instalovat aplikaci) a potvrďte.</li>
+                  </ol>
+                </div>
+                <div class="install-os" data-os="pc">
+                  <h4 class="install-h">Počítač</h4>
+                  <ol class="install-steps">
+                    <li>V Chrome nebo Edge klepněte na ikonu instalace vpravo v adresním řádku.</li>
+                    <li>Potvrďte Instalovat.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </details>
           <details class="set-more" id="setNotify">
             <summary><span class="set-more-t">Akce v okolí</span></summary>
             <div class="set-more-body">
