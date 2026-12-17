@@ -1701,5 +1701,20 @@
       }
     ],
     "verifyNote": "Trasy se liší podle jízdy, proto jsou zastávkami jen společná nádraží; konkrétní cíl má každá akce v events.json. Jízdy s moderní lokomotivou (např. Pražské tunely, EffiShunter 1000) se nepřidávají. Rok výroby Hydry (původně řada 852) ověřit."
+  },
+  {
+    "id": "zeleznicni-muzeum-knezeves",
+    "name": "Železniční muzeum Kněževes (vlečka Kněževes, KHKD)",
+    "code": "sbírka Klubu historie kolejové dopravy: 11 parních a 3 motorové lokomotivy, 3 motorové vozy, přes 70 vagonů",
+    "wheel": "normální i úzký rozchod",
+    "built": "klub založen 1981",
+    "operator": "Herkules KHKD s. r. o. (Klub historie kolejové dopravy)",
+    "lat": 50.142318,
+    "lon": 13.640661,
+    "rarity": "rare",
+    "status": "byArrangement",
+    "desc": "Na bývalé vlečce v Kněževsi u Rakovníka stojí sbírka starých parních a motorových mašinek a vagonů. Prohlédnout si ji jde při jízdách historických vlaků nebo po domluvě telefonem.",
+    "source": "https://www.kudyznudy.cz/aktivity/zeleznicni-muzeum-kolesovka-vlecka-knezeves",
+    "verifyNote": "Otevřeno jen při jízdách historických vlaků nebo po telefonické domluvě (+420 602 373 431, info@khkd.cz). Souřadnice z firmy.cz (Libušina 194, Kněževes). Pravidelné jízdy Kolešovky podle firmy.cz skončily 2021, kudyznudy ale uvádí jízdy Kolešovky i v roce 2026."
   }
 ]

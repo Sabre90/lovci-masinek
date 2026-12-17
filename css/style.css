@@ -499,6 +499,9 @@ details.nerd dd { margin: 0; }
 .medal.done .band { fill: var(--t); }
 .medal.done .pip { fill: #fffaf0; stroke: #22232e; }
 .medal.done .pip.on { fill: #fffaf0; }
+/* startovní hvězdička: má ji každá sada hned od začátku */
+.medal-ring .pip.start { fill: var(--t); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.medal.done .pip.start { fill: #fffaf0; stroke: #22232e; }
 .medal.done .arc-on { stroke: #fffaf0; }
 .medal-face { position: absolute; left: 22%; right: 22%; top: 30%; bottom: 30%; display: grid; place-items: center; }
 .medal-face svg { width: 100%; height: auto; display: block; }
@@ -799,4 +802,194 @@ details.nerd dd { margin: 0; }
   #printArea .dp-foot { display: flex; justify-content: space-between; width: 100%; gap: 20mm; font-size: 10pt; margin-top: 8mm; }
   #printArea .dp-foot > div { flex: 1; }
   #printArea .dp-sig { display: block; border-bottom: 0.4mm solid #22232e; min-height: 8mm; font-family: var(--display); font-size: 13pt; margin-bottom: 1mm; }
+}
+
+/* ---------- Zážitky a obrazovka „Hotovo“ (js/moments.js) ---------- */
+.tone-moment { --t: var(--blue); }
+.pict { width: 100%; height: 100%; display: block; }
+.moment-face { left: 25%; right: 25%; top: 25%; bottom: 25%; }
+.done-sheet { padding-top: 16px; }
+.done-sheet .sheet-title { margin-right: 52px; }
+.done-what { margin: 0 0 14px; font-weight: 700; }
+.task-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--ink); padding: 12px;
+}
+.task-card.ok { border-style: dashed; box-shadow: none; }
+.task-pict { flex: 0 0 56px; height: 56px; padding: 6px; background: #f6ead2; border: 2px solid var(--ink); border-radius: 10px; }
+.task-main { flex: 1; min-width: 0; }
+.task-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); }
+.task-text { margin: 4px 0 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.15; }
+.task-btn { width: auto; display: inline-block; margin-top: 10px; padding: 8px 18px; }
+.task-ok { display: inline-block; margin-top: 10px; padding: 4px 12px; border: 3px double var(--green); border-radius: 6px; color: var(--green); font-family: var(--display); font-size: 1.2rem; transform: rotate(-4deg); }
+.pick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pick {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 4px 6px; background: var(--card); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 12px; font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+}
+.pick .pict { width: 44px; height: 44px; }
+.pick.on { background: var(--mustard); color: #22232e; box-shadow: inset 0 0 0 2px #22232e; }
+.done-btn { margin-top: 20px; font-size: 1.3rem; }
+.vpic-mark { animation: markpulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes markpulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .vpic-mark { animation: none; } }
+.badge.moment .badge-name { margin-top: 12px; }
+.pick .pict { width: 50px; height: 50px; padding: 4px; background: #f6ead2; border: 2px solid #22232e; border-radius: 50%; }
+.pick.on .pict { background: #fffaf0; }
+details.tell { margin-top: 16px; padding-top: 10px; }
+details.tell p { margin: 8px 0 0; font-size: 0.95rem; }
+details.tell + details.nerd { margin-top: 12px; }
+
+/* =====================================================================
+   Rozvržení podle zařízení
+   - telefon na výšku (do 699 px): výchozí styl výše, jeden sloupec
+   - telefon na šířku (nízká obrazovka): menší hlavička, lišta a obrázky
+   - tablet (od 700 px): širší stránka, seznamy ve 2 sloupcích,
+     detail jako okno uprostřed místo vysunutí zdola
+   - počítač a tablet na šířku (od 1100 px): menu vlevo, víc sloupců
+   Jen pro obrazovku, tisk (výše) zůstává beze změny.
+   ===================================================================== */
+
+/* Výřezy a zaoblené rohy (iPhone na šířku, Android s kamerou v displeji) */
+@media screen {
+  header.top {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  main {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .tabbar {
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+  button, .row, .tt-row, .chip { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Myš: jemná odezva při najetí (na dotykových zařízeních se nepoužije) */
+@media screen and (hover: hover) and (pointer: fine) {
+  .row, .ticket, .diploma.dl-got { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .row:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .ticket:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+  .tt-row:not(.static):hover { background: var(--paper); }
+  .tabbar button:hover { color: var(--ink); }
+  .chip:hover, .btn-plain:hover, .map-me:hover { filter: brightness(0.97); }
+}
+
+/* ---------- Tablet (a telefon na šířku) ---------- */
+@media screen and (min-width: 700px) {
+  .app { max-width: 820px; }
+  header.top, main {
+    padding-left: max(28px, env(safe-area-inset-left));
+    padding-right: max(28px, env(safe-area-inset-right));
+  }
+  .chips { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+  .map-head .chips { margin-left: -28px; }
+
+  .row-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .album, .badges { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+  .vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .diplomas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ticket-art { height: 200px; }
+  .hcard-wrap + .hname, .hcard-wrap + .hname + .catch-help, .hcard-wrap + .hname + .catch-help + .btn-plain { max-width: 420px; }
+  .map-box { height: min(66dvh, 720px); }
+
+  /* Detail místa / mašinky: okno uprostřed */
+  .sheet {
+    top: 50%; bottom: auto;
+    max-width: 580px; max-height: min(88dvh, 900px);
+    border-bottom: 2.5px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: translate(-50%, -46%);
+    opacity: 0; visibility: hidden;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s linear 0.2s;
+    padding-bottom: 24px;
+  }
+  .sheet.show {
+    transform: translate(-50%, -50%);
+    opacity: 1; visibility: visible;
+    transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
+  }
+  .sheet-art { height: 220px; }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Telefon na šířku: šetřit výškou ---------- */
+@media screen and (orientation: landscape) and (max-height: 520px) {
+  header.top { position: static; padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .app-name { font-size: 1.4rem; }
+  .album-badge { padding: 2px 10px 3px; }
+  .ab-num { font-size: 1.15rem; }
+  main { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .tabbar { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+  .tabbar button { flex-direction: row; justify-content: center; gap: 6px; padding: 6px 4px; font-size: 0.8rem; max-width: 150px; }
+  .tabbar svg { width: 22px; height: 22px; }
+  .ticket-art, .sheet-art { height: 130px; }
+  .sheet { max-height: calc(100dvh - 16px); }
+  .map-box { height: calc(100dvh - 150px); min-height: 220px; }
+  .page-title { font-size: 1.6rem; margin-top: 10px; }
+  .toast { bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Počítač a tablet na šířku: menu vlevo ---------- */
+@media screen and (min-width: 1100px) and (min-height: 521px) {
+  .app {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head head" "nav main";
+  }
+  header.top { grid-area: head; padding-left: 28px; padding-right: 28px; }
+  main { grid-area: main; padding: 12px 36px 48px; min-width: 0; }
+  .chips { margin-left: -36px; margin-right: -36px; padding-left: 36px; padding-right: 36px; }
+  .map-head .chips { margin-left: -36px; }
+
+  .tabbar {
+    grid-area: nav;
+    position: sticky; top: 76px; bottom: auto; left: auto; right: auto;
+    align-self: start;
+    flex-direction: column; justify-content: flex-start; gap: 4px;
+    height: calc(100dvh - 76px);
+    padding: 20px 14px;
+    border-top: 0; border-right: 2.5px solid var(--ink);
+  }
+  .tabbar button {
+    flex: none; max-width: none;
+    flex-direction: row; justify-content: flex-start; gap: 12px;
+    padding: 11px 12px; border-radius: 10px;
+    font-size: 1rem; text-align: left;
+  }
+  .tabbar button[aria-selected="true"] { background: var(--card); box-shadow: inset 0 0 0 2.5px var(--ink); }
+
+  /* Lovit: lístek a „Brzy v okolí“ vedle sebe, když je obojí */
+  #panel-explore.active { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  #panel-explore > * { grid-column: 1 / -1; }
+  #panel-explore > #heroArea { grid-column: 1; }
+  #panel-explore > #nearbyArea { grid-column: 2; }
+  #panel-explore:has(#nearbyArea:empty) > #heroArea { grid-column: 1 / -1; max-width: 620px; }
+  #panel-explore > #nearbyArea:empty { display: none; }
+  #panel-explore > #locationBanner:empty { display: none; }
+
+  .album, .badges { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .vgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .map-box { height: max(460px, calc(100dvh - 300px)); }
+  .page-sub { max-width: 62ch; }
+
+  /* Nastavení ve dvou sloupcích */
+  #panel-settings.active { column-count: 2; column-gap: 36px; }
+  #panel-settings > .page-title, #panel-settings > .page-sub { column-span: all; }
+  #panel-settings .set-block { break-inside: avoid; }
+
+  .toast { bottom: 28px; }
+}
+
+/* Velký monitor: lístky ve 3 sloupcích */
+@media screen and (min-width: 1500px) and (min-height: 521px) {
+  .app { max-width: 1400px; }
+  .row-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

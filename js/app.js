@@ -25,6 +25,7 @@
   var Sets = window.LM_SETS;
   var SETS = []; // sady a odznaky (js/sets.js), počítají se z dat po načtení
   var Voice = window.LM_VOICE;
+  var M = window.LM_MOMENTS; // zážitky a úkoly po chycení (js/moments.js)
   // Album: "v:<id>" = chycená lokomotiva, id místa = razítko navštíveného
   // místa (i všechny úlovky ze starší verze, kdy se chytala místa).
   var caught = {}; // klíč -> ISO datum
@@ -588,6 +589,7 @@
     }
     renderHunterCard(area);
     renderBadgeStrip(area);
+    renderMomentStrip(area);
     area.appendChild(el("h3", "small-title", t("Známky")));
     var grid = el("div", "album");
     // Pevné pořadí jako ve skutečném albu: chycená známka zaplní své
@@ -878,8 +880,8 @@
 
   // ---------- Průkaz lovce a diplomy ----------
   // Hodnost plyne z alba (js/levels.js). Jméno na průkaz si dítě napíše
-  // samo a zůstává jen v tomhle telefonu: nesynchronizuje se s účtem,
-  // neposílá se nikam a do tisku jde jen z localStorage.
+  // samo. Je v telefonu (localStorage) a s přihlášeným účtem i v účtu
+  // (albums/{uid}.name, js/cloud.js), aby se neztratilo s telefonem.
 
   var NAME_KEY = "vindobona_hunter_name";
   var NAME_MAX = 30;
@@ -892,12 +894,20 @@
     }
   }
 
-  function setHunterName(v) {
+  // fromCloud = jméno přišlo z účtu (js/cloud.js), neposílat ho zpátky.
+  function setHunterName(v, fromCloud) {
     v = (v || "").replace(/\s+/g, " ").slice(0, NAME_MAX);
+    var before = hunterName();
     try {
       if (v.trim()) window.localStorage.setItem(NAME_KEY, v);
       else window.localStorage.removeItem(NAME_KEY);
     } catch (e) {}
+    if (!fromCloud) emitAlbum("name", { name: v.trim() });
+    else if (hunterName() !== before) {
+      // Přepsat průkaz a políčko, jen když do něj dítě zrovna nepíše.
+      var input = document.querySelector(".hname input");
+      if (!input || document.activeElement !== input) renderCollection();
+    }
   }
 
   function esc(s) {
@@ -991,7 +1001,7 @@
     });
     label.appendChild(input);
     area.appendChild(label);
-    area.appendChild(el("p", "catch-help left", t("Jméno zůstane jen v tomhle telefonu. Nikam se neposílá a nepřenáší se ani s účtem.")));
+    area.appendChild(el("p", "catch-help left", t("Stačí křestní jméno nebo přezdívka. S přihlášeným účtem se jméno uloží i do účtu, jinak zůstane jen v tomhle telefonu.")));
 
     var pb = el("button", "btn-plain", t("Vytisknout průkaz"));
     pb.type = "button";
@@ -1154,27 +1164,42 @@
     return null;
   }
 
+  // Hvězdička nahoře je „startovní razítko“: každá sada ho má hned od
+  // začátku, takže dítě nezačíná od prázdné kartičky (endowed progress,
+  // Nunes a Drèze 2006). Počet mašinek pod medailí zůstává poctivý.
+  function startStarSVG(x, y, r) {
+    var pts = [];
+    for (var k = 0; k < 10; k++) {
+      var rr = k % 2 ? r * 0.45 : r;
+      var a = -Math.PI / 2 + (Math.PI * k) / 5;
+      pts.push((x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1));
+    }
+    return '<polygon class="pip start" points="' + pts.join(" ") + '"/>';
+  }
+
   function badgeRingSVG(p) {
     var cx = 50,
       cy = 50,
-      out = "";
+      out = "",
+      slots = p.goal + 1; // + startovní hvězdička
     if (p.goal <= 14) {
-      // jedna tečka za každou mašinku
-      for (var i = 0; i < p.goal; i++) {
-        var a = -Math.PI / 2 + (2 * Math.PI * i) / p.goal;
+      // hvězdička za start a jedna tečka za každou mašinku
+      var r = p.goal > 10 ? 3.4 : 4.4;
+      for (var i = 1; i < slots; i++) {
+        var a = -Math.PI / 2 + (2 * Math.PI * i) / slots;
         var x = (cx + 42 * Math.cos(a)).toFixed(1);
         var y = (cy + 42 * Math.sin(a)).toFixed(1);
-        out += '<circle class="pip' + (i < p.got ? " on" : "") + '" cx="' + x + '" cy="' + y + '" r="' + (p.goal > 10 ? 3.4 : 4.4) + '"/>';
+        out += '<circle class="pip' + (i <= p.got ? " on" : "") + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
       }
+      out += startStarSVG(cx, cy - 42, r * 1.5);
     } else {
-      // velké sady: plný oblouk
+      // velké sady: plný oblouk, kousek už vybarvený za start
       var len = 2 * Math.PI * 42;
-      var on = (len * p.got) / p.goal;
+      var on = (len * (p.got + 1)) / slots;
       out +=
         '<circle class="arc-bg" cx="50" cy="50" r="42"/>' +
-        (p.got
-          ? '<circle class="arc-on" cx="50" cy="50" r="42" stroke-dasharray="' + on.toFixed(1) + " " + len.toFixed(1) + '" transform="rotate(-90 50 50)"/>'
-          : "");
+        '<circle class="arc-on" cx="50" cy="50" r="42" stroke-dasharray="' + on.toFixed(1) + " " + len.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+        startStarSVG(cx, cy - 42, 6);
     }
     return (
       '<svg viewBox="0 0 100 100" class="medal-ring">' +
@@ -1244,10 +1269,10 @@
   function renderBadgeStrip(area) {
     if (!SETS.length) return;
     var rows = Sets.ordered(SETS, caught, VEHICLES, LOC_BY_ID);
-    var nDone = SETS.filter(function (s) {
-      return setProgress(s).done;
+    var nDone = rows.filter(function (r) {
+      return r.p.done;
     }).length;
-    area.appendChild(el("h3", "small-title", t("Odznaky") + ' <small class="muted">' + t("{n} z {total}", { n: nDone, total: SETS.length }) + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Odznaky") + ' <small class="muted">' + t("{n} z {total}", { n: nDone, total: rows.length }) + "</small>"));
     var wrap = el(
       "div",
       "badges",
@@ -1260,7 +1285,7 @@
     );
     area.appendChild(wrap);
     bindBadges(wrap);
-    var more = el("button", "btn-plain", t("Všechny odznaky ({n})", { n: SETS.length }));
+    var more = el("button", "btn-plain", t("Všechny odznaky ({n})", { n: rows.length }));
     more.type = "button";
     more.addEventListener("click", function () {
       sheetBack = null;
@@ -1279,9 +1304,16 @@
 
   function allBadgesInnerHTML() {
     var html = '<h2 class="sheet-title" id="sheetTitle">' + t("Odznaky") + "</h2>" +
-      '<p class="catch-help left">' + t("Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.") + "</p>";
+      '<p class="catch-help left">' + t("Za každou sadu dostaneš odznak. Hvězdička nahoře je za start, tu máš hned. Tečky ukazují, kolik mašinek už máš.") + "</p>";
+    // Zážitky: jen ty získané, ostatní jsou překvapení.
+    var got = M ? M.earned(caught) : [];
+    if (got.length) html += '<h3 class="small-title">' + t("Zážitky") + '</h3><div class="badges">' + got.map(momentCardHTML).join("") + "</div>";
+    // Ze stupňů jen hotové a nejbližší další: další kroky jsou překvapení.
+    var vis = Sets.visible(SETS, caught, VEHICLES, LOC_BY_ID).map(function (r) {
+      return r.set;
+    });
     ["family", "kind", "place", "trips", "legend"].forEach(function (g) {
-      var list = SETS.filter(function (s) {
+      var list = vis.filter(function (s) {
         return s.group === g;
       });
       if (!list.length) return;
@@ -1329,7 +1361,7 @@
       list.sort(function (a, b) {
         return (caught[V.key(b)] ? 1 : 0) - (caught[V.key(a)] ? 1 : 0);
       });
-      if (set.tier) html += '<p class="catch-help left">' + t("Počítá se kterákoli z těchto mašinek.") + "</p>";
+      if (set.goal < list.length) html += '<p class="catch-help left">' + t("Počítá se kterákoli z těchto mašinek.") + "</p>";
       html += vGridHTML(list, false);
     } else {
       var visited = Sets.placesVisited(caught, VEHICLES, LOC_BY_ID).map(function (id) {
@@ -1349,6 +1381,20 @@
     if (active.type === "badges") {
       content.innerHTML = '<div class="sheet-body set-sheet">' + allBadgesInnerHTML() + "</div>";
       bindBadges(content);
+      bindMoments(content);
+      return;
+    }
+    if (active.type === "moment") {
+      var m = M && M.byId(active.id);
+      if (!m) return;
+      content.innerHTML = '<div class="sheet-body set-sheet">' + momentInnerHTML(m) + "</div>";
+      var sayM = document.getElementById("sayBtn");
+      if (sayM) sayM.addEventListener("click", speakActive);
+      var backM = document.getElementById("sheetBackBtn");
+      if (backM)
+        backM.addEventListener("click", function () {
+          showSheet({ type: "badges" });
+        });
       return;
     }
     var set = setById(active.id);
@@ -1400,6 +1446,194 @@
           .join(", "),
       })
     );
+  }
+
+  // ---------- Zážitky (překvapivé odznaky, js/moments.js) ----------
+  // Dítě je dopředu nevidí: v albu se ukáže jen ten, který už má.
+
+  function momentMedalHTML(m, big) {
+    return (
+      '<div class="medal tone-moment done' + (big ? " big" : "") + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 100 100" class="medal-ring">' +
+      '<path class="ribbon" d="M30 70 20 99l12-6 8 9 6-24z"/><path class="ribbon" d="M70 70l10 29-12-6-8 9-6-24z"/>' +
+      '<circle class="band" cx="50" cy="50" r="48"/><circle class="disc" cx="50" cy="50" r="35"/></svg>' +
+      '<div class="medal-face moment-face">' + (M.PICTS[m.pict] || "") + "</div></div>"
+    );
+  }
+
+  function momentCardHTML(e) {
+    return (
+      '<div class="badge done moment" data-moment="' + e.m.id + '" role="button" tabindex="0" aria-label="' +
+      esc(t("Odznak {title}: {sub}", { title: e.m.title, sub: e.m.sub })) + '">' +
+      momentMedalHTML(e.m) +
+      '<div class="badge-name">' + e.m.title + "</div></div>"
+    );
+  }
+
+  function bindMoments(container) {
+    container.querySelectorAll("[data-moment]").forEach(function (b) {
+      bindActivate(b, function () {
+        var fromAll = !!(active && active.type === "badges");
+        sheetBack = null;
+        showSheet({ type: "moment", id: b.getAttribute("data-moment"), fromAll: fromAll });
+      });
+    });
+  }
+
+  function renderMomentStrip(area) {
+    if (!M) return;
+    var got = M.earned(caught);
+    if (!got.length) return;
+    area.appendChild(el("h3", "small-title", t("Zážitky")));
+    var wrap = el("div", "badges", got.map(momentCardHTML).join(""));
+    area.appendChild(wrap);
+    bindMoments(wrap);
+  }
+
+  function momentInnerHTML(m) {
+    var at = caught[M.key(m.id)];
+    return (
+      (active.fromAll ? '<button type="button" class="btn-back" id="sheetBackBtn">← ' + t("Všechny odznaky") + "</button>" : "") +
+      '<div class="set-head-big">' +
+      momentMedalHTML(m, true) +
+      '<h2 class="sheet-title" id="sheetTitle">' + m.title + sayBtnHTML() + "</h2>" +
+      '<p class="set-sub">' + m.sub + "</p>" +
+      (at ? '<p class="set-done">' + t("Získáno {date}", { date: dateText(at) }) + "</p>" : "") +
+      "</div>"
+    );
+  }
+
+  // Oslava zážitku: přijde jako překvapení, nikdo ho předem neslíbil.
+  function playMomentFx(list) {
+    var fx = document.getElementById("badgeFx");
+    if (!fx || !list.length) return;
+    fx.innerHTML =
+      '<div class="badge-fx-card">' +
+      momentMedalHTML(list[0], true) +
+      '<div class="badge-fx-title">' + t("Překvapení!") + "</div>" +
+      '<div class="badge-fx-name">' +
+      list
+        .map(function (m) {
+          return m.title;
+        })
+        .join(", ") +
+      "</div></div>";
+    fx.classList.remove("play");
+    void fx.offsetWidth;
+    fx.classList.add("play");
+    if (navigator.vibrate) navigator.vibrate([40, 50, 40, 50, 120]);
+    showToast(
+      t("Překvapení! Nový odznak: {list}", {
+        list: list
+          .map(function (m) {
+            return m.title;
+          })
+          .join(", "),
+      })
+    );
+  }
+
+  // ---------- Hotovo po chycení ----------
+  // Klidná obrazovka místo dalšího lovu: co je v albu, malý úkol na
+  // mašinku (pro dítě a rodiče, nic se nehodnotí) a nepovinně kdo byl
+  // s námi a jaké je počasí (z toho můžou přijít překvapivé odznaky).
+
+  function doneVehicle(d) {
+    return V.isVehicleKey(d.key) ? VEH_BY_ID[V.idFromKey(d.key)] : null;
+  }
+
+  function doneTask(d) {
+    var v = doneVehicle(d);
+    return v && M ? M.taskFor(v, Pictures.spots(v)) : null;
+  }
+
+  function pickChipsHTML(how, d) {
+    return (
+      '<div class="pick-row">' +
+      M.picks(how)
+        .map(function (m) {
+          var on = !!d.picked[m.id];
+          return (
+            '<button type="button" class="pick' + (on ? " on" : "") + '" data-pick="' + m.id + '" aria-pressed="' + on + '">' +
+            M.PICTS[m.pict] + "<span>" + m.label + "</span></button>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function doneInnerHTML(d) {
+    var v = doneVehicle(d);
+    var loc = v ? null : LOC_BY_ID[d.key];
+    var task = doneTask(d);
+    var art = v
+      ? '<div class="sheet-art vpic kind-' + vehicleKind(v) + '" id="sheetArt">' + Pictures.svg(v, task && task.mark ? { mark: task.mark } : null) + "</div>"
+      : loc
+      ? '<div class="sheet-art kind-' + kindOf(loc) + '" id="sheetArt">' + ART[kindOf(loc)] + "</div>"
+      : "";
+    var html =
+      art +
+      '<div class="sheet-body done-sheet">' +
+      '<h2 class="sheet-title" id="sheetTitle">' + t("Hotovo!") + sayBtnHTML() + "</h2>" +
+      '<p class="done-what">' + (v ? t("{name} je v albu.", { name: esc(v.nickname || v.number) }) : t("Razítko je v albu.")) + "</p>";
+    if (task)
+      html +=
+        '<div class="task-card' + (d.taskDone ? " ok" : "") + '">' +
+        '<div class="task-pict">' + M.PICTS[task.pict] + "</div>" +
+        '<div class="task-main"><div class="task-label">' + t("Úkol na místě") + "</div>" +
+        '<p class="task-text">' + task.text + "</p>" +
+        (d.taskDone
+          ? '<div class="task-ok">' + t("Šikovné!") + "</div>"
+          : '<button type="button" class="btn-plain task-btn" id="taskDoneBtn">' + t("Splněno") + "</button>") +
+        "</div></div>";
+    html +=
+      '<h3 class="small-title">' + t("Kdo dnes lovil s tebou?") + "</h3>" +
+      pickChipsHTML("with", d) +
+      '<h3 class="small-title">' + t("Jaké je počasí?") + "</h3>" +
+      pickChipsHTML("weather", d) +
+      '<p class="catch-help left">' + t("Nepovinné. Pro rodiče: uloží se jen případný odznak, ne kdo s kým byl.") + "</p>" +
+      '<button type="button" class="btn-catch big done-btn" id="doneBtn">' + t("Hotovo, jdeme na výlet") + "</button>" +
+      (d.back ? '<button type="button" class="btn-link" id="doneMoreBtn">' + t("Chytit tady další mašinku") + "</button>" : "") +
+      "</div>";
+    return html;
+  }
+
+  function bindDoneSheet(content, d) {
+    var tb = document.getElementById("taskDoneBtn");
+    if (tb)
+      tb.addEventListener("click", function () {
+        d.taskDone = true;
+        if (navigator.vibrate) navigator.vibrate(40);
+        renderSheet();
+      });
+    content.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-pick");
+        d.picked[id] = !d.picked[id];
+        b.classList.toggle("on", d.picked[id]);
+        b.setAttribute("aria-pressed", String(d.picked[id]));
+        var m = M.byId(id);
+        if (d.picked[id] && m && !caught[M.key(id)]) {
+          addMoments([m], new Date().toISOString());
+          renderCollection();
+          playFxQueue([
+            function () {
+              playMomentFx([m]);
+            },
+          ]);
+        }
+      });
+    });
+    document.getElementById("doneBtn").addEventListener("click", function () {
+      closeSheet();
+      showToast(t("Hezký výlet!"));
+    });
+    var more = document.getElementById("doneMoreBtn");
+    if (more)
+      more.addEventListener("click", function () {
+        showSheet(d.back);
+      });
   }
 
   // ---------- Sources ----------
@@ -1767,6 +2001,17 @@
     return '<button class="btn-catch big" disabled>' + t("Až budeš u ní") + '</button><p class="catch-help">' + help + "</p>";
   }
 
+  // „Řekni dítěti“: pro rodiče, schované pod jedním řádkem, ať detail
+  // mašinky zůstane klidný (js/moments.js tell).
+  function tellHTML(v) {
+    if (!M) return "";
+    var x = M.tell(v, now().getFullYear());
+    return (
+      '<details class="nerd tell"><summary>' + t("Řekni dítěti") + "</summary>" +
+      "<p>" + x.fact + "</p><p><strong>" + t("Zeptej se:") + "</strong> " + esc(x.ask) + "</p></details>"
+    );
+  }
+
   function vehicleInnerHTML(v) {
     var k = vehicleKind(v);
     var r = vehicleRarity(v);
@@ -1805,6 +2050,7 @@
       (km != null ? "<div><dt>" + t("Daleko") + "</dt><dd>" + kmText(km) + "</dd></div>" : "") +
       "</dl>" +
       vehicleCatchBlockHTML(v) +
+      tellHTML(v) +
       (places.length
         ? '<h3 class="sheet-h">' + t("Kde ji potkáš") + '</h3><div class="row-list">' +
           places
@@ -1874,6 +2120,11 @@
       return Voice.vehiclePhrases(v, caught[V.key(v)] ? "caught" : canCatchVehicle() ? "ready" : "");
     }
     if (active.type === "badges") return Voice.badgesPhrases();
+    if (active.type === "moment") {
+      var m = M && M.byId(active.id);
+      return m ? Voice.momentPhrases(m) : [];
+    }
+    if (active.type === "done") return Voice.donePhrases(!!doneVehicle(active), doneTask(active));
     if (active.type === "set") {
       var set = setById(active.id);
       return set ? Voice.setPhrases(set, setProgress(set)) : [];
@@ -1892,7 +2143,14 @@
     var openNerd = content.querySelector("details.nerd[open]");
     var searchVal = document.getElementById("vSearch") ? document.getElementById("vSearch").value : "";
     var searchFocused = document.activeElement && document.activeElement.id === "vSearch";
-    if (active.type === "set" || active.type === "badges") return renderSetSheet(content);
+    if (active.type === "set" || active.type === "badges" || active.type === "moment") return renderSetSheet(content);
+    if (active.type === "done") {
+      content.innerHTML = doneInnerHTML(active);
+      bindDoneSheet(content, active);
+      var sayD = document.getElementById("sayBtn");
+      if (sayD) sayD.addEventListener("click", speakActive);
+      return;
+    }
     if (active.type === "vehicle") {
       var v = VEH_BY_ID[active.id];
       if (!v) return;
@@ -2057,37 +2315,92 @@
     input.click();
   }
 
+  // Kde dítě právě chytá: id míst, výletní vlak, běžící akce (pro zážitky).
+  function catchContext() {
+    var ctx = { at: now(), places: [], ride: false, event: false };
+    readyContexts().forEach(function (c) {
+      ctx.places.push(c.loc.id);
+      if (c.loc.stops && c.loc.stops.length) ctx.ride = true;
+      c.wins.forEach(function (w) {
+        if (w.kind === "event") ctx.event = true;
+      });
+    });
+    return ctx;
+  }
+
+  function locIds() {
+    return LOCATIONS.map(function (l) {
+      return l.id;
+    });
+  }
+
+  // Zapíše zážitky do alba (klíč "z:<id>"), záloha v účtu je dostane taky.
+  function addMoments(list, at) {
+    list.forEach(function (m) {
+      var k = M.key(m.id);
+      if (caught[k]) return;
+      caught[k] = at;
+      emitAlbum("catch", { id: k, at: at });
+    });
+    if (list.length) saveState();
+  }
+
+  // Oslavy po chycení jdou po sobě, ať se nepřekrývají: odznak, zážitek, hodnost.
+  var fxTimer = null;
+  function playFxQueue(steps) {
+    window.clearTimeout(fxTimer);
+    (function next(i) {
+      if (i >= steps.length) return;
+      steps[i]();
+      fxTimer = window.setTimeout(function () {
+        next(i + 1);
+      }, 2800);
+    })(0);
+  }
+
   function finishCatch(key, label) {
     var before = Object.assign({}, caught);
     var catchV = V.isVehicleKey(key) ? VEH_BY_ID[V.idFromKey(key)] : null;
     var newSer = catchV ? V.newSeries(catchV, before, VEHICLES) : null;
+    var ctx = catchContext();
     caught[key] = new Date().toISOString();
     var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
+    var moments = M ? M.onCatch(before, caught, ctx, VEHICLES, locIds()) : [];
     rememberUndone(key, false);
     saveState();
     emitAlbum("catch", { id: key, at: caught[key] });
+    if (moments.length) addMoments(moments, caught[key]);
     playCatchFx(newSer);
     renderProgress();
-    var back = active && active.type === "vehicle" ? sheetBack : null;
-    if (back) {
-      sheetBack = null;
-      showSheet(back);
-    } else closeSheet();
+    // Po chycení klidná obrazovka „Hotovo“ s úkolem, ne hned další lov.
+    // Zpátky k místu se dá dojít odkazem, nikdo dítě nepostrkuje.
+    var back = active && active.type === "vehicle" ? sheetBack : active && active.type === "place" ? { type: "place", id: active.id, label: LOC_BY_ID[active.id].name } : null;
+    sheetBack = null;
+    showSheet({ type: "done", key: key, label: label, back: back && back.type === "place" ? back : null, picked: {} });
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
       if (newSer) showToast(t("První mašinka řady {series}! Nová známka v albu: {name}", { series: newSer, name: label }));
       else showToast(V.isVehicleKey(key) ? t("Nová známka v albu: {name}", { name: label }) : t("Máš {name}", { name: label }));
     }, 400);
+    var steps = [];
     if (won.length)
-      window.setTimeout(function () {
+      steps.push(function () {
         playBadgeFx(won);
-      }, 1700);
+      });
+    if (moments.length)
+      steps.push(function () {
+        playMomentFx(moments);
+      });
     var up = Levels.levelUp(before, caught, LOC_BY_ID);
     if (up > 0)
-      window.setTimeout(function () {
+      steps.push(function () {
         playLevelFx(up);
-      }, won.length ? 4500 : 1700);
+      });
+    if (steps.length)
+      fxTimer = window.setTimeout(function () {
+        playFxQueue(steps);
+      }, 1700);
   }
 
   function doUncatch(key, label) {
@@ -2324,6 +2637,11 @@
         if (!same) rerenderAll();
       },
       toast: showToast,
+      // Jméno na průkazu lovce (js/cloud.js ho drží v účtu).
+      name: hunterName,
+      setName: function (v) {
+        setHunterName(v, true);
+      },
     };
     // Pro js/notify.js (akce v okolí a upozornění).
     window.LovciApp = {

@@ -25,7 +25,7 @@ Odpovědi odpovídají tomu, co appka dělá k 13. 12. 2026 (viz `soukromi.html`
   - Proč ne jen pro děti: zásady Google zakazují appkám výhradně pro děti žádat o polohu a chytání polohu potřebuje (počítá se jen v telefonu).
   - Přihlášení přes Google je jen pro rodiče a je dobrovolné. Kdyby Google při kontrole chtěl, přidáme před přihlášení „rodičovskou zábranu“ (jednoduchý příklad pro dospělé).
 - **Kategorie:** Cestování a místní informace. Štítky: Rodina, Vzdělávání.
-- **Kontakt:** e-mail vývojáře (povinný, bude veřejný), web `https://sabre90.github.io/lovci-masinek/`.
+- **Kontakt:** e-mail vývojáře `lovcimasinek@gmail.com` (povinný, bude veřejný), web `https://sabre90.github.io/lovci-masinek/`.
 
 ### Bezpečnost dat (Data safety)
 
@@ -49,4 +49,4 @@ Neuvádí se: přesná poloha a fotky (zůstávají v telefonu, Google za „shr
 - **Kategorie:** Cestování, vedlejší Vzdělávání. Ne kategorie Děti (ta zakazuje odkazy ven bez rodičovské zábrany a má přísnější kontrolu).
 - **Věkové hodnocení:** 4+.
 - **Soukromí (App Privacy):** Kontaktní údaje (e-mail, jméno; i jméno z průkazu lovce, když je účet), Identifikátory (ID uživatele, zařízení pro upozornění), Poloha (přibližná), Obsah uživatele (album). Vše „spojené s uživatelem“, ne „ke sledování“. Účel: funkce aplikace.
-- **Podpora:** URL `https://github.com/Sabre90/lovci-masinek/issues` nebo e-mail.
+- **Podpora:** e-mail `lovcimasinek@gmail.com`, web `https://sabre90.github.io/lovci-masinek/`.

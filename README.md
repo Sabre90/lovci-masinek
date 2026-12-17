@@ -29,6 +29,17 @@ Průzkum trhu nenašel appku, která dělá totéž, ale tři nápady od příbu
 - **Deník výletů** (podle deníku návštěv v Ekimemo a sbírky zážitků v Placerionu): v albu jsou úlovky seskupené po dnech, s místem a kreslenými mašinkami. Nic se neukládá navíc, plyne z dat úlovků (`diary` v `js/vehicles.js`).
 - **Tisk alba** (podle exportu alba do PDF v TrainKeeperu a papírových pasů s razítky): tlačítko „Vytisknout album“ připraví tiskovou stránku se známkami (s fotkou, když je) a deníkem výletů. Rodič ji vytiskne, nebo uloží jako PDF.
 
+## Po chycení: Hotovo, úkol a překvapivé odznaky (od 15. 12. 2026)
+
+Podle průzkumu motivace (odměna jako nečekaná oslava, ne slib; žádné série dní, „jen dnes“ ani náhodné balíčky):
+
+- **Klidná obrazovka „Hotovo“:** po chycení se dítě nevrací rovnou k dalšímu lovu. Uvidí „Hotovo! Papoušek je v albu.“, malý úkol a velké tlačítko „Hotovo, jdeme na výlet“. K dalším mašinkám na místě vede jen nenápadný odkaz.
+- **Obrázkový úkol** (`taskFor` v `js/moments.js`): „Najdi komín“, „Najdi tendr“, „Spočítej velká kola“, „Zamávej mašince“… Úkol je pro stejnou mašinku vždy stejný (nic se nelosuje) a když se týká části mašinky, kreslený obrázek ji ukáže čárkovaným kroužkem (`spots` v `js/pictures.js`, úkol se nabídne jen, když tvar tu část má). Nic se nehodnotí, „Splněno“ jen orazítkuje „Šikovné!“. Reproduktor úkol přečte.
+- **Překvapivé odznaky za zážitek** (`js/moments.js`): dítě je dopředu nevidí, v albu („Zážitky“) jsou jen získané. Samy se poznají: První úlovek, Výlet vlakem (trať se zastávkami), Na slavnosti (běží akce), Ranní ptáče (před 9:00), Zimní lovec, Vánoční mašinka (24.–26. 12.), Velký lovecký den (5 mašinek za den), Dvě místa za den, Zase tady (místo z dřívějšího výletu). Na obrazovce Hotovo může rodič nepovinně klepnout, kdo byl s nimi (babička, děda, máma, táta, sourozenec, kamarád) a jaké je počasí (slunce, déšť, sníh), což dá odznaky jako „Lov s babičkou“ nebo „Mašinka v dešti“.
+- **Ukládání:** odznak je v albu jako klíč `z:<id>` s datem, takže se zálohuje do účtu stejně jako úlovky (pravidla Firestore se nemění). Kdo s kým jel ani počasí se neukládá, jen případný odznak. Hodnosti, sady, deník ani počty klíče `z:` nepočítají.
+- **Řekni dítěti** (`tell` v `js/moments.js`): v detailu mašinky je pod jedním zavřeným řádkem věta pro rodiče, co dítěti říct (podle druhu: pára, nafta, motorák, elektřina), a otázka („Proč jí asi říkají Papoušek?“, „Postavili ji v roce 1963. Byl už tehdy na světě někdo z naší rodiny?“). Skládá se jen z ověřených dat, takže ji má každá mašinka.
+- Testy: `node tools/test-moments.js`.
+
 ## Jazyky: čeština a angličtina (od 13. 12. 2026)
 
 Appka umí česky a anglicky. Jazyk se volí v Nastavení > Jazyk (Čeština / English, klíč `vindobona_lang`). Dokud si ho nikdo nevybere, platí jazyk podle telefonu: čeština pro každého, kdo má mezi jazyky telefonu češtinu nebo slovenštinu, ostatním angličtina. Po změně se appka načte znovu.
@@ -113,7 +124,7 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
-- `data/locations.json` – 74 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
+- `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions

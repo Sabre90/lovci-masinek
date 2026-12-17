@@ -1,36 +1,5 @@
 [
   {
-    "id": "kromeriz-2026-12-12-tovacov",
-    "locationId": "zeleznicni-muzeum-kromeriz",
-    "date": "2026-12-12",
-    "title": "Vánoční jízdy Kroměříž–Tovačov, 12.–13. 12.",
-    "desc": "Historické motoráčky Kroměřížské dráhy vozí cestující mezi Kroměříží a Tovačovem.",
-    "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
-    "endDate": "2026-12-13"
-  },
-  {
-    "id": "nostalgic-2026-12-12-roznov",
-    "locationId": "vshkv-depo-valasske-mezirici",
-    "date": "2026-12-12",
-    "title": "Rožnovský vánoční expres",
-    "desc": "Parní Velký bejček z roku 1924 veze cestující z Valašského Meziříčí na vánoční jarmark do Rožnova pod Radhoštěm a zpět.",
-    "source": "https://www.kudyznudy.cz/akce/roznovsky-vanocni-expres",
-    "lat": 49.4592,
-    "lon": 18.1478,
-    "coordsApprox": true,
-    "vehicles": [
-      "423-041"
-    ]
-  },
-  {
-    "id": "zubacka-2026-12-12-svarak",
-    "locationId": "zubacka",
-    "date": "2026-12-12",
-    "title": "Svařák na Zubačce",
-    "desc": "Adventní jízdy historickým motorovým vozem mezi Kořenovem a Harrachovem. Tentokrát místo parní lokomotivy jede motorák.",
-    "source": "https://zubacka.cz/kalendar-jizd"
-  },
-  {
     "id": "kromeriz-2026-12-19-olomouc",
     "locationId": "zeleznicni-muzeum-kromeriz",
     "date": "2026-12-19",
@@ -39,7 +8,11 @@
     "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
     "lat": 49.5925,
     "lon": 17.2785,
-    "coordsApprox": true
+    "coordsApprox": true,
+    "vehicles": [
+      "m-131-1454",
+      "m-152-0486"
+    ]
   },
   {
     "id": "kromeriz-2026-12-27-vizovice",
@@ -50,7 +23,11 @@
     "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
     "lat": 49.2265,
     "lon": 17.6625,
-    "coordsApprox": true
+    "coordsApprox": true,
+    "vehicles": [
+      "m-131-1454",
+      "m-152-0486"
+    ]
   },
   {
     "id": "posazavsky-pacifik-2026-12-27-vanocni",
@@ -75,11 +52,12 @@
   {
     "id": "jhmd-2026-12-31-silvestr",
     "locationId": "jhmd-uzkokolejka",
-    "date": "2026-12-31",
-    "title": "Silvestrovská parní jízda z Jindřichova Hradce",
-    "desc": "Parní vlak po úzkokolejce z Jindřichova Hradce do Kamenice nad Lipou a zpět, odjezd v 10:05.",
-    "source": "https://www.kudyznudy.cz/akce/silvestrovska-jizda-parnim-vlakem",
-    "time": "10:05"
+    "date": "2026-12-30",
+    "title": "Silvestrovská parní jízda a 120 let Obrataňky, 30.–31. 12.",
+    "desc": "Parní vlak po úzkokolejce z Jindřichova Hradce do Kamenice nad Lipou a zpět, oba dny odjezd v 10:05. Slaví se 120 let trati do Obrataně.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovska-parni-jizda-120-let-obratanky/",
+    "time": "10:05-15:17",
+    "endDate": "2026-12-31"
   },
   {
     "id": "kolinska-reparska-drazka-2026-12-31",
@@ -99,6 +77,18 @@
     "time": "12:00"
   },
   {
+    "id": "kromeriz-2027-01-09-zdounky",
+    "locationId": "zeleznicni-muzeum-kromeriz",
+    "date": "2027-01-09",
+    "title": "Motoráčkem do Zdounek na rozhlednu Zdenička",
+    "desc": "Historické motoráčky Kroměřížské dráhy jedou do Zdounek, odkud se jde pěšky na rozhlednu Zdenička.",
+    "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
+    "vehicles": [
+      "m-131-1454",
+      "m-152-0486"
+    ]
+  },
+  {
     "id": "valenta-2027-03-06-marianske-lazne",
     "locationId": "valenta-rail-vyletni-rychliky",
     "date": "2027-03-06",
@@ -108,5 +98,14 @@
     "time": "08:00",
     "lat": 50.08309,
     "lon": 14.43598
+  },
+  {
+    "id": "posazavsky-pacifik-2027-04-24",
+    "locationId": "posazavsky-pacifik",
+    "date": "2027-04-24",
+    "time": "09:50-16:50",
+    "title": "Posázavský pacifik z Prahy-Braníku",
+    "desc": "Parní vlak vyjede z Braníku třikrát za den: ráno přes měchenický most do Bojanovic, odpoledne přes Davle a tunely do Jílového u Prahy.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-parni-vlak-branik/"
   }
 ]

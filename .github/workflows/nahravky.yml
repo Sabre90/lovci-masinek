@@ -10,6 +10,7 @@ on:
       - "data/**"
       - "js/voice.js"
       - "js/sets.js"
+      - "js/moments.js"
       - "js/i18n.js"
       - "js/lang/**"
       - "tools/make-audio.mjs"
