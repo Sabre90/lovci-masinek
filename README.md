@@ -124,7 +124,7 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
-- `data/locations.json` – 74 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
+- `data/locations.json` – 75 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions

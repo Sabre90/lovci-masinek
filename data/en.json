@@ -222,6 +222,9 @@
   },
   "valenta-rail-vyletni-rychliky": {
    "desc": "The Prague operator Valenta Rail runs excursion expresses with historic engines a few times a year: the railcar “Hydra” or the locomotive “Bardotka” with red carriages. You can only catch them on the day of the trip at the station they leave from."
+  },
+  "zeleznicni-muzeum-knezeves": {
+   "desc": "On a former siding in Kněževes near Rakovník stands a collection of old steam and diesel engines and carriages. You can see it during historic train rides or by phoning ahead."
   }
  },
  "vehicles": {
@@ -639,18 +642,18 @@
   },
   "702-521": {
    "desc": "A shunting engine on an embankment by a roundabout. It welcomes drivers to Nymburk, a town of railway workers."
+  },
+  "310-901": {
+   "desc": "A small steam engine built by Škoda, resting at the museum in Zlonice."
+  },
+  "ok-10390": {
+   "desc": "A steam engine from the German firm Orenstein & Koppel, standing at the museum in Zlonice."
+  },
+  "u-37-008": {
+   "desc": "A narrow-gauge steam engine from 1899, owned by the Klub historie kolejové dopravy (railway history club)."
   }
  },
  "events": {
-  "kromeriz-2026-12-12-tovacov": {
-   "title": "Christmas rides Kroměříž–Tovačov, 12–13 Dec"
-  },
-  "nostalgic-2026-12-12-roznov": {
-   "title": "Rožnov Christmas Express"
-  },
-  "zubacka-2026-12-12-svarak": {
-   "title": "Mulled wine on the rack railway"
-  },
   "kromeriz-2026-12-19-olomouc": {
    "title": "Christmas circular rides around Olomouc"
   },
@@ -664,7 +667,7 @@
    "title": "Christmas steam rides on the rack railway, 29–30 Dec"
   },
   "jhmd-2026-12-31-silvestr": {
-   "title": "New Year's Eve steam ride from Jindřichův Hradec"
+   "title": "New Year's Eve steam ride and 120 years of the Obrataňka line, 30–31 Dec"
   },
   "kolinska-reparska-drazka-2026-12-31": {
    "title": "New Year's Eve rides on the sugar-beet railway"
@@ -674,6 +677,12 @@
   },
   "valenta-2027-03-06-marianske-lazne": {
    "title": "By the Hydra railcar to Mariánské Lázně"
+  },
+  "kromeriz-2027-01-09-zdounky": {
+   "title": "By historic railcar to Zdounky and the Zdenička lookout tower"
+  },
+  "posazavsky-pacifik-2027-04-24": {
+   "title": "Posázavský pacifik steam train from Praha-Braník"
   }
  }
 }

@@ -1784,5 +1784,44 @@
     "desc": "Posunovací mašinka na náspu u kruhového objezdu. Vítá řidiče v Nymburce, městě železničářů.",
     "source": "https://zdopravy.cz/nymburk-ma-druhou-lokomotivu-na-prijezdu-do-mesta-pripomina-jeho-zeleznicni-historii-130706/",
     "verifyNote": "Zdopravy.cz: 702.521-6 stojí na umělém náspu u kruhového objezdu silnic I/38 a II/503 ve Všechlapech; ze 60. let."
+  },
+  {
+    "id": "310-901",
+    "number": "310.901",
+    "kind": "steam",
+    "built": "1926",
+    "state": "static",
+    "places": [
+      "zeleznicni-muzeum-zlonice"
+    ],
+    "desc": "Malá parní mašinka ze Škodovky, odpočívá v muzeu ve Zlonicích.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (stav „abgestellt“, odstavená); ověřit na místě."
+  },
+  {
+    "id": "ok-10390",
+    "number": "O&K 10390",
+    "kind": "steam",
+    "built": "1923",
+    "state": "static",
+    "places": [
+      "zeleznicni-muzeum-zlonice"
+    ],
+    "desc": "Parní mašinka od německé firmy Orenstein & Koppel, stojí v muzeu ve Zlonicích.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (stav „abgestellt“, odstavená); ověřit na místě."
+  },
+  {
+    "id": "u-37-008",
+    "number": "U 37.008",
+    "kind": "steam",
+    "built": "1899",
+    "state": "static",
+    "places": [
+      "zeleznicni-muzeum-knezeves"
+    ],
+    "desc": "Parní mašinka pro úzkou kolej z roku 1899, patří Klubu historie kolejové dopravy.",
+    "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
+    "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (majitel Herkules KHKD, stanoviště Kněževes, stav neuveden); ověřit na místě."
   }
 ]
