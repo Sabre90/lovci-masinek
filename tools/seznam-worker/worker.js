@@ -10,8 +10,8 @@
 // Proměnné (Cloudflare → Worker → Settings → Variables, typ Secret):
 //   SEZNAM_CLIENT_ID, SEZNAM_CLIENT_SECRET
 //   FIREBASE_SERVICE_ACCOUNT  – celý JSON klíče servisního účtu z Firebase
-//   ALLOWED_ORIGIN            – např. https://sabre90.github.io
-//   ALLOWED_REDIRECT          – např. https://sabre90.github.io/lovci-masinek/
+//   ALLOWED_ORIGIN            – např. https://lovcimasinek.cz
+//   ALLOWED_REDIRECT          – např. https://lovcimasinek.cz/
 
 const SEZNAM_TOKEN = "https://login.seznam.cz/api/v1/oauth/token";
 const FIREBASE_AUD = "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit";

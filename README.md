@@ -4,7 +4,7 @@ Pozor: klíče v `localStorage` mají kvůli starším instalacím předponu `vi
 
 Hra pro rodiny s dětmi: jeďte za skutečnými historickými vlaky v Česku, „chyťte“ je na místě a doplňte si album známek.
 
-Živá verze: https://sabre90.github.io/lovci-masinek/
+Živá verze: https://lovcimasinek.cz/
 
 ## Chytají se jednotlivé lokomotivy (od 13. 12. 2026)
 
@@ -88,7 +88,7 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas př
 
 ## Instalace do telefonu
 
-Appka běží z GitHub Pages na https://sabre90.github.io/lovci-masinek/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
+Appka běží z GitHub Pages na https://lovcimasinek.cz/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
 
 ## Jak to funguje
 
