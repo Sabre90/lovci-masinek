@@ -98,6 +98,7 @@
     "Po domluvě": "By appointment",
     "Hledám, kde právě jsi…": "Finding where you are…",
     "Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.": "Without your location I can't tell what's nearby. Allow it in your browser settings.",
+    "Na iPhonu: Nastavení → Soukromí a zabezpečení → Polohové služby → prohlížeč → Při používání aplikace.": "On iPhone: Settings → Privacy & Security → Location Services → your browser → While Using the App.",
     "Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.": "Can't find your location right now. Try outside or in a moment.",
     ", chyceno {n}": ", {n} caught",
     "Teď nejede": "Not running now",

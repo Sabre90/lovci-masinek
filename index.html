@@ -2,6 +2,12 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8" />
+  <script>
+    // Poloha a instalace fungují jen přes https: adresu bez https hned přesměrovat.
+    if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      location.replace("https:" + location.href.slice(5));
+    }
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Lovci mašinek – hra pro děti na výlety za historickými vlaky v Česku</title>
   <meta name="apple-mobile-web-app-title" content="Mašinky" />
