@@ -141,8 +141,8 @@
     "Celé místo": "Whole place",
     "Výlety": "Trips",
     "Legendy": "Legends",
-    "Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.":
-      "You get a badge for every complete set. The dots around it show how many engines you already have.",
+    "Za každou sadu dostaneš odznak. Hvězdička nahoře je za start, tu máš hned. Tečky ukazují, kolik mašinek už máš.":
+      "You get a badge for every set. The star at the top is for starting, you have it right away. The dots show how many engines you already have.",
     "Hotovo! Odznak je tvůj.": "Done! The badge is yours.",
     "Počítá se kterákoli z těchto mašinek.": "Any of these engines counts.",
     "Počítá se každé místo, kde máš razítko nebo kde bydlí chycená mašinka.": "Every place counts where you have a visit stamp or where an engine you caught lives.",
@@ -154,6 +154,8 @@
     "Elektrický lovec": "Electric hunter",
     "Celá rodina: {count}": "The whole family: {count}",
     "Všechny odsud: {count}": "All from here: {count}",
+    "Odsud: {count}": "From here: {count}",
+    "Z rodiny: {count}": "From the family: {count}",
     "Výletník": "Day tripper",
     "Legendární lovec": "Legendary hunter",
 

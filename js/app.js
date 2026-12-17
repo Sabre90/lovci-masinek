@@ -1164,27 +1164,42 @@
     return null;
   }
 
+  // Hvězdička nahoře je „startovní razítko“: každá sada ho má hned od
+  // začátku, takže dítě nezačíná od prázdné kartičky (endowed progress,
+  // Nunes a Drèze 2006). Počet mašinek pod medailí zůstává poctivý.
+  function startStarSVG(x, y, r) {
+    var pts = [];
+    for (var k = 0; k < 10; k++) {
+      var rr = k % 2 ? r * 0.45 : r;
+      var a = -Math.PI / 2 + (Math.PI * k) / 5;
+      pts.push((x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1));
+    }
+    return '<polygon class="pip start" points="' + pts.join(" ") + '"/>';
+  }
+
   function badgeRingSVG(p) {
     var cx = 50,
       cy = 50,
-      out = "";
+      out = "",
+      slots = p.goal + 1; // + startovní hvězdička
     if (p.goal <= 14) {
-      // jedna tečka za každou mašinku
-      for (var i = 0; i < p.goal; i++) {
-        var a = -Math.PI / 2 + (2 * Math.PI * i) / p.goal;
+      // hvězdička za start a jedna tečka za každou mašinku
+      var r = p.goal > 10 ? 3.4 : 4.4;
+      for (var i = 1; i < slots; i++) {
+        var a = -Math.PI / 2 + (2 * Math.PI * i) / slots;
         var x = (cx + 42 * Math.cos(a)).toFixed(1);
         var y = (cy + 42 * Math.sin(a)).toFixed(1);
-        out += '<circle class="pip' + (i < p.got ? " on" : "") + '" cx="' + x + '" cy="' + y + '" r="' + (p.goal > 10 ? 3.4 : 4.4) + '"/>';
+        out += '<circle class="pip' + (i <= p.got ? " on" : "") + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
       }
+      out += startStarSVG(cx, cy - 42, r * 1.5);
     } else {
-      // velké sady: plný oblouk
+      // velké sady: plný oblouk, kousek už vybarvený za start
       var len = 2 * Math.PI * 42;
-      var on = (len * p.got) / p.goal;
+      var on = (len * (p.got + 1)) / slots;
       out +=
         '<circle class="arc-bg" cx="50" cy="50" r="42"/>' +
-        (p.got
-          ? '<circle class="arc-on" cx="50" cy="50" r="42" stroke-dasharray="' + on.toFixed(1) + " " + len.toFixed(1) + '" transform="rotate(-90 50 50)"/>'
-          : "");
+        '<circle class="arc-on" cx="50" cy="50" r="42" stroke-dasharray="' + on.toFixed(1) + " " + len.toFixed(1) + '" transform="rotate(-90 50 50)"/>' +
+        startStarSVG(cx, cy - 42, 6);
     }
     return (
       '<svg viewBox="0 0 100 100" class="medal-ring">' +
@@ -1254,10 +1269,10 @@
   function renderBadgeStrip(area) {
     if (!SETS.length) return;
     var rows = Sets.ordered(SETS, caught, VEHICLES, LOC_BY_ID);
-    var nDone = SETS.filter(function (s) {
-      return setProgress(s).done;
+    var nDone = rows.filter(function (r) {
+      return r.p.done;
     }).length;
-    area.appendChild(el("h3", "small-title", t("Odznaky") + ' <small class="muted">' + t("{n} z {total}", { n: nDone, total: SETS.length }) + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Odznaky") + ' <small class="muted">' + t("{n} z {total}", { n: nDone, total: rows.length }) + "</small>"));
     var wrap = el(
       "div",
       "badges",
@@ -1270,7 +1285,7 @@
     );
     area.appendChild(wrap);
     bindBadges(wrap);
-    var more = el("button", "btn-plain", t("Všechny odznaky ({n})", { n: SETS.length }));
+    var more = el("button", "btn-plain", t("Všechny odznaky ({n})", { n: rows.length }));
     more.type = "button";
     more.addEventListener("click", function () {
       sheetBack = null;
@@ -1289,12 +1304,16 @@
 
   function allBadgesInnerHTML() {
     var html = '<h2 class="sheet-title" id="sheetTitle">' + t("Odznaky") + "</h2>" +
-      '<p class="catch-help left">' + t("Za každou celou sadu dostaneš odznak. Tečky kolem ukazují, kolik mašinek už máš.") + "</p>";
+      '<p class="catch-help left">' + t("Za každou sadu dostaneš odznak. Hvězdička nahoře je za start, tu máš hned. Tečky ukazují, kolik mašinek už máš.") + "</p>";
     // Zážitky: jen ty získané, ostatní jsou překvapení.
     var got = M ? M.earned(caught) : [];
     if (got.length) html += '<h3 class="small-title">' + t("Zážitky") + '</h3><div class="badges">' + got.map(momentCardHTML).join("") + "</div>";
+    // Ze stupňů jen hotové a nejbližší další: další kroky jsou překvapení.
+    var vis = Sets.visible(SETS, caught, VEHICLES, LOC_BY_ID).map(function (r) {
+      return r.set;
+    });
     ["family", "kind", "place", "trips", "legend"].forEach(function (g) {
-      var list = SETS.filter(function (s) {
+      var list = vis.filter(function (s) {
         return s.group === g;
       });
       if (!list.length) return;
@@ -1342,7 +1361,7 @@
       list.sort(function (a, b) {
         return (caught[V.key(b)] ? 1 : 0) - (caught[V.key(a)] ? 1 : 0);
       });
-      if (set.tier) html += '<p class="catch-help left">' + t("Počítá se kterákoli z těchto mašinek.") + "</p>";
+      if (set.goal < list.length) html += '<p class="catch-help left">' + t("Počítá se kterákoli z těchto mašinek.") + "</p>";
       html += vGridHTML(list, false);
     } else {
       var visited = Sets.placesVisited(caught, VEHICLES, LOC_BY_ID).map(function (id) {

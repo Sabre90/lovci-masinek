@@ -101,6 +101,32 @@ t("pořadí: hotové první, ze stupňů jen nejnižší nesplněný", () => {
   assert.deepStrictEqual(vylet, ["vylet:3"]);
 });
 
+t("velká sada se dělí na malé kroky, další krok až po předchozím", () => {
+  const big = [];
+  for (let i = 1; i <= 12; i++) big.push({ id: "o" + i, number: "475." + i, nickname: "Orchestrion", kind: "steam", state: "static", places: ["muzeum"] });
+  const ss = S.build(big, locs);
+  const fam = ss.filter((s) => s.ladder === "rodina:Orchestrion").map((s) => [s.id, s.goal, s.tier]);
+  assert.deepStrictEqual(fam, [
+    ["rodina:Orchestrion:5", 5, 1],
+    ["rodina:Orchestrion:10", 10, 2],
+    ["rodina:Orchestrion", 12, 3],
+  ]);
+  const al = {};
+  const vis = (n) => {
+    for (let i = 1; i <= n; i++) al[V.key("o" + i)] = "x";
+    return S.visible(ss, al, big, locs).filter((r) => r.set.ladder === "rodina:Orchestrion").map((r) => r.set.id);
+  };
+  assert.deepStrictEqual(vis(0), ["rodina:Orchestrion:5"]);
+  assert.deepStrictEqual(vis(5), ["rodina:Orchestrion:5", "rodina:Orchestrion:10"]);
+  // malá rodina se nedělí
+  assert.ok(!byId["rodina:Kafemlejnek"].tier);
+});
+
+t("stupně druhu po malých krocích", () => {
+  assert.deepStrictEqual(S.TIERS, [3, 6, 10, 15, 20, 25]);
+  for (let i = 1; i < S.TIERS.length; i++) assert.ok(S.TIERS[i] - S.TIERS[i - 1] <= 5);
+});
+
 t("skutečná data: každá sada má členy, cíl a obrázek", () => {
   const vehicles = require("../data/vehicles.json");
   const L = {};
