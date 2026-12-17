@@ -125,20 +125,13 @@
 
       <section class="panel" id="panel-settings">
         <h2 class="page-title">Nastavení</h2>
-        <p class="page-sub">Účet rodiče, akce v okolí, vzhled, hlas a jazyk appky a pravidla hry.</p>
-
         <section class="set-block" id="setAccount" aria-labelledby="setAccountH">
           <h3 class="set-head" id="setAccountH"><span class="set-no">1</span>Účet</h3>
           <div id="accountArea"></div>
         </section>
 
-        <section class="set-block" id="setNotify" aria-labelledby="setNotifyH">
-          <h3 class="set-head" id="setNotifyH"><span class="set-no">2</span>Akce v okolí</h3>
-          <div id="notifyArea"></div>
-        </section>
-
         <section class="set-block" aria-labelledby="setThemeH">
-          <h3 class="set-head" id="setThemeH"><span class="set-no">3</span>Vzhled</h3>
+          <h3 class="set-head" id="setThemeH"><span class="set-no">2</span>Vzhled</h3>
           <div class="seg" id="themeSwitch" role="group" aria-label="Vzhled">
             <button type="button" data-theme-choice="auto">Podle telefonu</button>
             <button type="button" data-theme-choice="light">Světlý</button>
@@ -146,38 +139,52 @@
           </div>
         </section>
 
-        <section class="set-block" id="setVoice" aria-labelledby="setVoiceH">
-          <h3 class="set-head" id="setVoiceH"><span class="set-no">4</span>Hlas</h3>
-          <div class="seg" id="voiceSwitch" role="group" aria-label="Hlas">
-            <button type="button" data-voice="on">Mluvit</button>
-            <button type="button" data-voice="off">Mlčet</button>
-          </div>
-          <p class="set-help" id="voiceHelp" hidden></p>
-        </section>
-
-        <section class="set-block" id="setLang" aria-labelledby="setLangH">
-          <h3 class="set-head" id="setLangH"><span class="set-no">5</span><span lang="cs">Jazyk</span> · <span lang="en">Language</span></h3>
-          <div class="seg" id="langSwitch" role="group" aria-label="Jazyk / Language">
-            <button type="button" data-lang="cs" lang="cs">Čeština</button>
-            <button type="button" data-lang="en" lang="en">English</button>
-          </div>
-        </section>
-
-        <section class="set-block" id="setHelp" aria-labelledby="setHelpH">
-          <h3 class="set-head" id="setHelpH"><span class="set-no">6</span>Jak to funguje</h3>
-          <ol class="steps">
-            <li><strong>Vyber si výlet.</strong> V záložce Lovit jsou muzea, depa a výletní vlaky seřazené podle toho, jak daleko jsou. U každého místa uvidíš, které mašinky tam bydlí.</li>
-            <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí a které lokomotivy přijedou, najdeš v jízdním řádu.</li>
-            <li><strong>Chyť každou zvlášť!</strong> Až budeš do 300 metrů a místo bude otevřené (nebo vlak pojede), vyber mašinku, kterou máš před sebou, třeba 477.043 Papouška, a chyť ji. Na akci s dvaceti lokomotivami jich tak můžeš chytit dvacet. Když ji v seznamu nevidíš, najdi ji podle čísla.</li>
-            <li><strong>Plň album.</strong> Každá lokomotiva je jedna známka: běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>? A za každé navštívené místo si můžeš dát razítko.</li>
-          </ol>
-          <div class="note">
-            <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.</p>
-            <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
-          </div>
-        </section>
-
-        <p class="fine">Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.</p>
+        <div class="set-list" aria-label="Další nastavení">
+          <details class="set-more" id="setNotify">
+            <summary><span class="set-more-t">Akce v okolí</span></summary>
+            <div class="set-more-body">
+              <div id="notifyArea"></div>
+            </div>
+          </details>
+          <details class="set-more" id="setVoice">
+            <summary><span class="set-more-t">Hlas</span></summary>
+            <div class="set-more-body">
+              <div class="seg" id="voiceSwitch" role="group" aria-label="Hlas">
+                <button type="button" data-voice="on">Mluvit</button>
+                <button type="button" data-voice="off">Mlčet</button>
+              </div>
+              <p class="set-help" id="voiceHelp" hidden></p>
+            </div>
+          </details>
+          <details class="set-more" id="setLang">
+            <summary><span class="set-more-t"><span lang="cs">Jazyk</span> · <span lang="en">Language</span></span></summary>
+            <div class="set-more-body">
+              <div class="seg" id="langSwitch" role="group" aria-label="Jazyk / Language">
+                <button type="button" data-lang="cs" lang="cs">Čeština</button>
+                <button type="button" data-lang="en" lang="en">English</button>
+              </div>
+            </div>
+          </details>
+          <details class="set-more" id="setHelp">
+            <summary><span class="set-more-t">Jak to funguje</span></summary>
+            <div class="set-more-body">
+              <ol class="steps">
+                <li><strong>Vyber si výlet.</strong> V záložce Lovit jsou muzea, depa a výletní vlaky seřazené podle toho, jak daleko jsou. U každého místa uvidíš, které mašinky tam bydlí.</li>
+                <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí a které lokomotivy přijedou, najdeš v jízdním řádu.</li>
+                <li><strong>Chyť každou zvlášť!</strong> Až budeš do 300 metrů a místo bude otevřené (nebo vlak pojede), vyber mašinku, kterou máš před sebou, třeba 477.043 Papouška, a chyť ji. Na akci s dvaceti lokomotivami jich tak můžeš chytit dvacet. Když ji v seznamu nevidíš, najdi ji podle čísla.</li>
+                <li><strong>Plň album.</strong> Každá lokomotiva je jedna známka: běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>? A za každé navštívené místo si můžeš dát razítko.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="set-more" id="setParents">
+            <summary><span class="set-more-t">Pro rodiče a bezpečnost</span></summary>
+            <div class="set-more-body">
+              <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.</p>
+              <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
+              <p class="fine">Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.</p>
+            </div>
+          </details>
+        </div>
       </section>
     </main>
 
