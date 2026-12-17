@@ -401,7 +401,10 @@
     var box = document.getElementById("locationBanner");
     var msg = null;
     if (locationState === "idle" || locationState === "requesting") msg = t("Hledám, kde právě jsi…");
-    else if (locationState === "denied") msg = t("Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.");
+    else if (locationState === "denied") {
+      msg = t("Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.");
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) msg += " " + t("Na iPhonu: Nastavení → Soukromí a zabezpečení → Polohové služby → prohlížeč → Při používání aplikace.");
+    }
     else if (locationState === "unavailable") msg = t("Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.");
     box.innerHTML = msg ? '<p class="notice">' + msg + "</p>" : "";
   }
