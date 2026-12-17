@@ -22,7 +22,7 @@ Firebase na tarifu Spark (zdarma, bez karty) bohatě stačí: Firestore má 50 0
 2. **Build → Authentication → Get started → Sign-in method**
    - **Google** → Enable → vyplň support e-mail → Save.
    - **Email/Password** → Enable (první přepínač, „Email link“ nech vypnutý) → Save.
-3. **Authentication → Settings → Authorized domains → Add domain** → `sabre90.github.io`.
+3. **Authentication → Settings → Authorized domains → Add domain** → `lovcimasinek.cz` a `www.lovcimasinek.cz` (starou `sabre90.github.io` nechat).
 4. **Build → Firestore Database → Create database** → lokace `eur3 (europe-west)` → **Start in production mode**.
 5. Ve Firestore záložka **Rules** → nahraď obsah textem ze souboru [`firestore.rules`](../firestore.rules) → **Publish**.
 6. **Project settings (ozubené kolo) → General → Your apps → ikona `</>` (Web)** → název `Lovci mašinek`, Firebase Hosting nezaškrtávat → Register app.
@@ -48,8 +48,8 @@ Potřebuješ členství v Apple Developer Program (99 USD/rok).
 Seznam nabízí OAuth 2, ale ne OpenID Connect, takže ho Firebase neumí napojit přímo. Přihlášení dokončí malý worker na Cloudflare ([`tools/seznam-worker/worker.js`](../tools/seznam-worker/worker.js)): převezme od Seznamu jednorázový kód a vydá Firebase token pro účet `seznam:<id>`. Klientské tajemství tak nikdy není v kódu webu.
 
 1. **Seznam:** <https://vyvojari.seznam.cz/oauth/admin> → přihlas se → přidej službu:
-   - název `Lovci mašinek`, URL `https://sabre90.github.io/lovci-masinek/`
-   - redirect URI: `https://sabre90.github.io/lovci-masinek/` (přesně takhle, s lomítkem na konci)
+   - název `Lovci mašinek`, URL `https://lovcimasinek.cz/`
+   - redirect URI: `https://lovcimasinek.cz/` (přesně takhle, s lomítkem na konci)
    - oprávnění (scope): `identity`
    - Poznamenej si **client_id** a **client_secret**.
 2. **Firebase servisní klíč:** Project settings → **Service accounts** → **Generate new private key** → stáhne se JSON. Ten je tajný, nikam ho neposílej, vložíš ho jen do Cloudflare.
@@ -58,8 +58,8 @@ Seznam nabízí OAuth 2, ale ne OpenID Connect, takže ho Firebase neumí napoji
    - `SEZNAM_CLIENT_ID` = client_id ze Seznamu
    - `SEZNAM_CLIENT_SECRET` = client_secret ze Seznamu
    - `FIREBASE_SERVICE_ACCOUNT` = celý obsah staženého JSON
-   - `ALLOWED_ORIGIN` = `https://sabre90.github.io`
-   - `ALLOWED_REDIRECT` = `https://sabre90.github.io/lovci-masinek/`
+   - `ALLOWED_ORIGIN` = `https://lovcimasinek.cz`
+   - `ALLOWED_REDIRECT` = `https://lovcimasinek.cz/`
 5. **Pošli mi client_id ze Seznamu a adresu workeru** (`https://lovci-seznam.<něco>.workers.dev`). Obojí je veřejné, doplním do `js/cloud-config.js`.
 
 ## Na co si dát pozor

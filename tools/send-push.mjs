@@ -145,7 +145,7 @@ async function main() {
   }
 
   const webpush = require("web-push");
-  webpush.setVapidDetails("https://sabre90.github.io/lovci-masinek/", publicKey, process.env.VAPID_PRIVATE_KEY);
+  webpush.setVapidDetails("https://lovcimasinek.cz/", publicKey, process.env.VAPID_PRIVATE_KEY);
 
   const today = process.env.TODAY || pragueToday();
   const events = readJSON("data/events.json");
