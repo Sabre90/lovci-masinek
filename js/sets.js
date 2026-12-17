@@ -13,12 +13,18 @@
   var I = root.LM_I18N || (typeof require === "function" ? require("./i18n.js") : null);
 
   // Stupně „kolik mašinek jednoho druhu“. Stupeň se nabídne, jen když
-  // je v datech dost mašinek, aby šel splnit.
-  var TIERS = [3, 10, 25];
+  // je v datech dost mašinek, aby šel splnit. Malé kroky (nejvýš o 5):
+  // blízký cíl táhne víc než vzdálený (goal gradient, Kivetz 2006).
+  var TIERS = [3, 6, 10, 15, 20, 25];
   var PLACE_TIERS = [3, 5, 10];
   var LEGEND_TIERS = [1, 3];
   var MIN_FAMILY = 2; // přezdívka sdílená aspoň dvěma mašinkami = rodina
   var MIN_PLACE = 3; // místo s aspoň třemi mašinkami = sada „celé místo“
+  // Velká rodina nebo místo (víc než SMALL mašinek) se rozdělí na malé
+  // kroky po STEP (5, 10, 15…) a na konci celá sada. Další krok se ukáže,
+  // až je předchozí hotový, takže dítě má před sebou vždy malou sadu.
+  var SMALL = 6;
+  var STEP = 5;
 
   // Druhy: motorák (railcar) má vlastní odznak, motorová lokomotiva vlastní.
   var KIND_TEXT = {
@@ -60,6 +66,40 @@
     });
   }
 
+  // Kroky velké sady: 5, 10, 15… (poslední krok aspoň 2 před celou sadou).
+  function steps(goal) {
+    var out = [];
+    if (goal <= SMALL) return out;
+    for (var n = STEP; n <= goal - 2; n += STEP) out.push(n);
+    return out;
+  }
+
+  // Přidá sadu a před ni její malé kroky; všechny sdílejí `ladder`
+  // a mají `tier`, celá sada si nechává své id (odznaky se neukládají,
+  // ale ať se id nemění).
+  function pushLadder(sets, full, stepSub) {
+    var st = steps(full.goal);
+    if (!st.length) {
+      sets.push(full);
+      return;
+    }
+    st.forEach(function (n, i) {
+      var step = {};
+      Object.keys(full).forEach(function (k) {
+        step[k] = full[k];
+      });
+      step.id = full.id + ":" + n;
+      step.sub = stepSub(n);
+      step.goal = n;
+      step.tier = i + 1;
+      step.ladder = full.id;
+      sets.push(step);
+    });
+    full.tier = st.length + 1;
+    full.ladder = full.id;
+    sets.push(full);
+  }
+
   // Seznam všech sad. Každá má: id, group, title, sub, goal, tone,
   // icon ({ vehicle: id } nebo { art: "museum" | "star" }) a members
   // (id mašinek, které se do ní počítají; u výletníka null = počítají se místa).
@@ -87,7 +127,7 @@
       })
       .forEach(function (n) {
         var list = fam[n];
-        sets.push({
+        pushLadder(sets, {
           id: "rodina:" + n,
           group: "family",
           title: n,
@@ -97,6 +137,8 @@
           tone: toneOfKind(list[0].kind),
           icon: { vehicle: list[0].id },
           members: ids(list),
+        }, function (k) {
+          return I.t("Z rodiny: {count}", { count: count(k) });
         });
       });
 
@@ -150,7 +192,7 @@
       })
       .forEach(function (p) {
         var list = byPlace[p];
-        sets.push({
+        pushLadder(sets, {
           id: "misto:" + p,
           group: "place",
           title: locById[p].name,
@@ -161,6 +203,8 @@
           place: p,
           icon: { vehicle: face(list, null, true) },
           members: ids(list),
+        }, function (k) {
+          return I.t("Odsud: {count}", { count: count(k) });
         });
       });
 
@@ -245,21 +289,31 @@
     });
   }
 
-  // Pořadí na stránce alba: hotové odznaky, pak ty nejblíž splnění.
-  // U stupňů (3/10/25) se ukáže jen nejnižší nesplněný, ať tam nejsou tři
-  // skoro stejné odznaky vedle sebe.
-  function ordered(sets, album, vehicles, locById) {
+  function ladderOf(set) {
+    return set.ladder || set.id.split(":").slice(0, -1).join(":");
+  }
+
+  // Sady, které dítě vidí: všechny bez stupňů, hotové stupně a z každého
+  // žebříčku jen nejnižší nesplněný. Další kroky se dopředu neukazují
+  // (žádné nekonečné úrovně), přijdou, až je ten předchozí hotový.
+  // Vrací řádky { set, p, i } v pořadí dat.
+  function visible(sets, album, vehicles, locById) {
     var rows = sets.map(function (s, i) {
       return { set: s, p: progress(s, album, vehicles, locById), i: i };
     });
     var shownTier = {};
-    rows = rows.filter(function (r) {
+    return rows.filter(function (r) {
       if (!r.set.tier || r.p.done) return true;
-      var g = r.set.id.split(":").slice(0, -1).join(":");
+      var g = ladderOf(r.set);
       if (shownTier[g]) return false;
       shownTier[g] = true;
       return true;
     });
+  }
+
+  // Pořadí na stránce alba: hotové odznaky, pak ty nejblíž splnění.
+  function ordered(sets, album, vehicles, locById) {
+    var rows = visible(sets, album, vehicles, locById);
     rows.sort(function (a, b) {
       if (a.p.done !== b.p.done) return a.p.done ? -1 : 1;
       var ra = a.p.got / a.p.goal;
@@ -276,6 +330,7 @@
     progress: progress,
     newlyDone: newlyDone,
     ordered: ordered,
+    visible: visible,
     placesVisited: placesVisited,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
