@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v50";
+const CACHE = "lovci-masinek-v51";
 const ASSETS = [
   ".",
   "index.html",
@@ -62,8 +62,13 @@ self.addEventListener("fetch", (event) => {
   // Sign-in and Firestore traffic must go straight to the network.
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin && url.hostname !== "www.gstatic.com") return;
+  // Vlastní soubory: GitHub Pages je posílá s max-age=600, takže by prohlížeč
+  // ještě 10 minut po vydání mohl vzít starý kód z HTTP cache (a lišta
+  // „Je tu nová verze“ by po Obnovit načetla zase starou). no-cache = vždy
+  // se zeptat serveru, nezměněné soubory přijdou jako krátké 304.
+  const req = url.origin === self.location.origin ? new Request(event.request, { cache: "no-cache" }) : event.request;
   event.respondWith(
-    fetch(event.request)
+    fetch(req)
       .then((response) => {
         if (response.ok) {
           const clone = response.clone();

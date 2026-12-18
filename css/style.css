@@ -380,6 +380,27 @@ details.nerd dd { margin: 0; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* Lišta „Je tu nová verze“ (registerServiceWorker v app.js) */
+.update-bar {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 75;
+  transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); color: var(--ink);
+  border: 2.5px solid var(--ink); border-radius: 10px; box-shadow: 4px 4px 0 var(--ink);
+  padding: 8px 8px 8px 14px; font-weight: 700; font-size: 0.92rem;
+}
+.update-bar[hidden] { display: none; }
+.update-text { flex: 1 1 auto; }
+.update-go {
+  font: inherit; font-weight: 800; cursor: pointer;
+  background: var(--red); color: #fff; border: 2px solid var(--ink); border-radius: 6px;
+  padding: 7px 14px; min-height: 40px;
+}
+.update-later {
+  font: inherit; cursor: pointer; background: none; border: 0; color: var(--ink-soft);
+  width: 36px; min-height: 40px; font-size: 1rem;
+}
+
 /* Fotka úlovku místo kreslené mašinky (známka v albu, detail) */
 .stamp-pic { width: 100%; }
 .stamp-pic.has-photo { aspect-ratio: 4 / 3; border: 2px solid #22232e; border-radius: 3px; overflow: hidden; background: #22232e; }
@@ -989,7 +1010,7 @@ details.tell + details.nerd { margin-top: 12px; }
     transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
   }
   .sheet-art { height: 220px; }
-  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .toast, .update-bar { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Telefon na šířku: šetřit výškou ---------- */
@@ -1006,7 +1027,7 @@ details.tell + details.nerd { margin-top: 12px; }
   .sheet { max-height: calc(100dvh - 16px); }
   .map-box { height: calc(100dvh - 150px); min-height: 220px; }
   .page-title { font-size: 1.6rem; margin-top: 10px; }
-  .toast { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .toast, .update-bar { bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Počítač a tablet na šířku: menu vlevo ---------- */
@@ -1063,7 +1084,7 @@ details.tell + details.nerd { margin-top: 12px; }
   #panel-settings > .set-block { grid-column: 1; }
   #panel-settings > .set-list { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; }
 
-  .toast { bottom: 28px; }
+  .toast, .update-bar { bottom: 28px; }
 }
 
 /* Velký monitor: lístky ve 3 sloupcích */
