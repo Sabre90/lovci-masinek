@@ -542,11 +542,11 @@
     "built": "1913",
     "state": "operational",
     "places": [
-      "vytopna-jaromer"
+      "depo-turnov-kolej-klub"
     ],
-    "desc": "Malý Kafemlejnek, který táhne parní vlaky z Jaroměře.",
-    "source": "https://www.vytopnajaromer.cz/en",
-    "verifyNote": "Web výtopny ji ukazuje v čele parního vlaku; de.wikipedia ji vede v Turnově."
+    "desc": "Malý Kafemlejnek turnovského klubu, vozí parní vlaky po Českém ráji i na akce po celé republice.",
+    "source": "https://kpzcr.cz/",
+    "verifyNote": "KPŽČR Turnov: „pečujeme o naši parní lokomotivu“, v kalendáři akcí lokomotiva 310, starý web klubu má adresu 3100134.cz. Dříve chybně u Výtopny Jaroměř (tam jen hostovala), opraveno 2026-12-18."
   },
   {
     "id": "310-006",
