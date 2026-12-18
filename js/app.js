@@ -2231,6 +2231,8 @@
     document.getElementById("sheetContent").innerHTML = "";
     renderSheet();
     document.getElementById("sheet").scrollTop = 0;
+    // Stránka pod oknem se nesmí posouvat (kolečko myši, touchpad, prst).
+    document.documentElement.classList.add("sheet-open");
     document.getElementById("scrim").classList.add("show");
     document.getElementById("sheet").classList.add("show");
     document.getElementById("sheetClose").focus();
@@ -2244,6 +2246,7 @@
     showSheet({ type: "vehicle", id: id });
   }
   function closeSheet() {
+    document.documentElement.classList.remove("sheet-open");
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
     if (Voice) Voice.stop();
@@ -2421,7 +2424,22 @@
     }, 200);
   }
 
+  // Záložka přežije obnovení stránky (F5, stažení dolů), ne zavření appky:
+  // po novém spuštění se začíná zase na Lovit.
+  var TAB_KEY = "vindobona_tab";
+  function savedTab() {
+    try {
+      var tab = window.sessionStorage.getItem(TAB_KEY);
+      return tab && document.getElementById("panel-" + tab) ? tab : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function selectTab(tab) {
+    try {
+      window.sessionStorage.setItem(TAB_KEY, tab);
+    } catch (e) {}
     document.querySelectorAll(".panel").forEach(function (p) {
       p.classList.remove("active");
     });
@@ -2657,6 +2675,8 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && active) closeSheet();
     });
+    var startTab = savedTab();
+    if (startTab && startTab !== "explore") selectTab(startTab);
 
     requestLocation();
     registerServiceWorker();
