@@ -527,6 +527,9 @@ details.nerd dd { margin: 0; }
 .set-more-body > p:last-child { margin-bottom: 0; }
 .set-more-body .steps { margin-top: 0; }
 .set-more-body .fine { margin: 12px 0 0; }
+a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none; }
+.set-more-body .btn-plain + .fine { margin-top: 10px; }
+.contact-mail { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
 .install-os { margin-top: 14px; }
 .install-os[hidden] { display: none; }
 .install-h { font-family: var(--display); font-size: 1.05rem; margin: 0 0 6px; }
