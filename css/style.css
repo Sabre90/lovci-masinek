@@ -1100,3 +1100,4 @@ details.tell + details.nerd { margin-top: 12px; }
   .app { max-width: 1400px; }
   .row-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.privacy-link { color: var(--ink); font-weight: 700; }
