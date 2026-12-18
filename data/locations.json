@@ -498,7 +498,8 @@
     "status": "seasonal",
     "desc": "Na nádraží v Kraslicích připomíná malé muzeum zaniklou dráhu do saského Klingenthalu i každodenní dřinu pohraniční železnice. Otvírá jen o sobotách mezi dubnem a říjnem.",
     "source": "https://www.muzeumkraslice.cz/text.php?page=./text/008_muzeum",
-    "verifyNote": "Otevírací doba: https://www.muzeumkraslice.cz/text.php?page=./text/067_oteviraci_doba ; adresa Kapitána Jaroše 713/9 (cz-museums.cz).",
+    "verifyNote": "Vyřazeno 2026-12-18: muzeum vystavuje jen zabezpečovací techniku a modely, žádnou lokomotivu ani motorák (railtarget.cz, kudyznudy.cz). Otevírací doba: https://www.muzeumkraslice.cz/text.php?page=./text/067_oteviraci_doba ; adresa Kapitána Jaroše 713/9 (cz-museums.cz).",
+    "retired": true,
     "tripHours": "v sezoně jen v sobotu 9–16, jindy po domluvě",
     "tripSource": "https://www.muzeumkraslice.cz/text.php?page=./text/008_muzeum",
     "tripChecked": "2026-12-18",
@@ -797,7 +798,8 @@
     "status": "seasonal",
     "desc": "V patře studéneckého zámku ukrývá Vagonářské muzeum jedinečný pohled na to, co z místní vagonky vyjíždělo do celého světa – od osobních vozů po modely, které sem táhnou malé i velké milovníky vláčků.",
     "source": "https://www.vagonarske-muzeum.cz/expozice",
-    "verifyNote": "Panská 229, Studénka; otevírací doba https://www.vagonarske-muzeum.cz/oteviraci-doba",
+    "verifyNote": "Vyřazeno 2026-12-18: expozice stojí na modelech vozů, skutečné kolejové vozidlo web muzea neuvádí. Panská 229, Studénka; otevírací doba https://www.vagonarske-muzeum.cz/oteviraci-doba",
+    "retired": true,
     "tripHours": "květen–září út–ne a svátky 10–16; březen, duben, říjen a listopad jen so, ne a svátky 10–16",
     "tripSource": "https://www.vagonarske-muzeum.cz/oteviraci-doba",
     "tripChecked": "2026-12-18",
@@ -921,7 +923,7 @@
     "status": "permanent",
     "desc": "Na cyklostezce vedoucí po náspu nejstrmější adhezní dráhy v Čechách ožívá bývalá zastávka do Jáchymova — dobové fotografie a rekonstruovaná dispečerská kancelář připomínají trať, kterou v roce 1957 umlčelo poslední hvízdnutí.",
     "source": "https://www.icostrov.cz/zeleznicni-zastavka/",
-    "verifyNote": "Nejslabší záznam dávky — na místě skutečně nejsou žádná kolejová vozidla, jde jen o historickou expozici/zastávku na cyklostezce. Souřadnice přibližné.",
+    "verifyNote": "Vyřazeno 2026-12-18: jen informační tabule a dispečerská kancelář, žádné vozidlo. Nejslabší záznam dávky — na místě skutečně nejsou žádná kolejová vozidla, jde jen o historickou expozici/zastávku na cyklostezce. Souřadnice přibližné.",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -929,6 +931,7 @@
     ],
     "hoursSource": "venkovní pomník/expozice volně přístupná; chytat jde 6–22 h",
     "hoursChecked": "2026-12-12",
+    "retired": true,
     "tripHours": "venku, volně přístupné",
     "tripSource": "https://www.icostrov.cz/zeleznicni-zastavka/",
     "tripChecked": "2026-12-18",
@@ -1202,6 +1205,8 @@
     "status": "seasonal",
     "desc": "V dochovaném strážním domku z roku 1827 ožívá historie koněspřežné dráhy do Lince — první mezinárodní železnice na světě. Děti si tu snadno představí, jak to vypadalo, než vůbec nastoupily parní lokomotivy.",
     "source": "https://www.muzeumcb.cz/navstivte-nas/pobocky/muzeum-konesprezky/",
+    "retired": true,
+    "verifyNote": "Vyřazeno 2026-12-18: koněspřežná dráha, žádná lokomotiva.",
     "train": {
       "station": "České Budějovice jižní zastávka",
       "km": 1.1
@@ -1220,7 +1225,8 @@
     "status": "byArrangement",
     "desc": "Bývalý výpravčí Jiří Holoubek proměnil nádraží v Hodicích v malé, ale srdečné muzeum místní dráhy plné svítilen, závor a fotografií z provozu lokálky. Za hezkého počasí bývá otevřeno volně, jinak stačí zazvonit a domluvit se.",
     "source": "https://www.e15.cz/magazin/nadrazi-v-hodicich-si-fotili-i-japonci-847649",
-    "verifyNote": "Článek popisuje sbírku Jiřího Holoubka kolem nádraží Hodice, ne formálně otevřené muzeum – návštěvu ověřit.",
+    "verifyNote": "Vyřazeno 2026-12-18: soukromá sbírka drobných předmětů, vůz zatím jen v plánu (e15.cz). Článek popisuje sbírku Jiřího Holoubka kolem nádraží Hodice, ne formálně otevřené muzeum – návštěvu ověřit.",
+    "retired": true,
     "train": {
       "station": "Hodice",
       "km": 0.6
@@ -1276,7 +1282,8 @@
     "status": "byArrangement",
     "desc": "Ve staré výpravní budově zrušené stanice Osek-město provozuje parta nadšenců malé muzeum věnované hornaté trati do Moldavy — najdete tu dobové zabezpečovací a návěstní pomůcky i modelová kolejiště.",
     "source": "https://www.moldavskadraha.cz/expozice-osek-zeleznicni-muzeum/",
-    "verifyNote": "Dny otevřených dveří: https://www.moldavskadraha.cz/clanek/terminy-dnu-otevrenych-dveri/",
+    "verifyNote": "Vyřazeno 2026-12-18: dobové pomůcky a modelová kolejiště, žádné vozidlo. Dny otevřených dveří: https://www.moldavskadraha.cz/clanek/terminy-dnu-otevrenych-dveri/",
+    "retired": true,
     "train": {
       "station": "Osek město",
       "km": 0.0
@@ -1903,7 +1910,7 @@
     "status": "seasonal",
     "desc": "Jediný vlak, který od roku 2006 jezdí po trati mezi zastávkou Bříza obec a stanicí Libochovice — vede z Roudnice nad Labem přes Mšené Lázně a Budyni nad Ohří. Jezdí o sobotách, nedělích a svátcích od 28. 3. do 1. 11. 2026.",
     "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=podripsky_motoracek",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář výletních nostalgických vlaků 2026 (PDF)",
+    "verifyNote": "Vyřazeno 2026-12-18: podle kalendáře KŽC 2026 (https://kzc.cz/download/kalendar_2026.pdf) je 2026 poslední rok, trať se od 2027 ruší. Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kalendář výletních nostalgických vlaků 2026 (PDF)",
     "stops": [
       {
         "name": "Roudnice nad Labem",
@@ -1939,7 +1946,8 @@
       }
     ],
     "hoursSource": "kudyznudy.cz Kalendář 2026 — víkendy a svátky 28. 3.–1. 11.; hodiny orientační",
-    "hoursChecked": "2026-12-12"
+    "hoursChecked": "2026-12-12",
+    "retired": true
   },
   {
     "id": "mochovsky-motoracek",

@@ -16,7 +16,8 @@
     eventOnly: t("Pouze při akcích — sledujte kalendář"),
   };
 
-  var LOCATIONS = [];
+  var LOCATIONS = []; // jen aktivní místa (seznam, mapa, lovení)
+  var ALL_LOCATIONS = []; // i vyřazená místa ("retired"): ať razítka v albu nezmizí
   var EVENTS = [];
   var VEHICLES = [];
   var VEH_BY_ID = {};
@@ -69,7 +70,7 @@
     var r = V.migrate(
       album,
       VEHICLES,
-      LOCATIONS.map(function (l) {
+      ALL_LOCATIONS.map(function (l) {
         return l.id;
       }),
       undoneList()
@@ -794,9 +795,14 @@
     });
 
     // Razítka navštívených míst (sem patří i úlovky ze starší verze appky).
-    var visited = LOCATIONS.filter(function (l) {
+    var visited = ALL_LOCATIONS.filter(function (l) {
       return caught[l.id];
     });
+    var placesTotal =
+      LOCATIONS.length +
+      visited.filter(function (l) {
+        return l.retired;
+      }).length;
     renderDiary(area);
     if (vehicleCount() || visited.length) {
       var pb = el("button", "btn-plain print-btn", t("Vytisknout album"));
@@ -805,7 +811,7 @@
       area.appendChild(pb);
       area.appendChild(el("p", "catch-help left", t("Vytiskne známky a deník výletů na papír, nebo je uloží jako PDF.")));
     }
-    area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: LOCATIONS.length }) + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: placesTotal }) + "</small>"));
     if (!visited.length) {
       area.appendChild(el("p", "catch-help left", t("Na každém místě si můžeš orazítkovat návštěvu.")));
       return;
@@ -846,7 +852,7 @@
     return V.diary(
       caught,
       VEHICLES,
-      LOCATIONS.map(function (l) {
+      ALL_LOCATIONS.map(function (l) {
         return l.id;
       })
     );
@@ -3042,11 +3048,14 @@
           }),
   ])
     .then(function (results) {
-      LOCATIONS = results[0];
+      ALL_LOCATIONS = results[0];
+      LOCATIONS = ALL_LOCATIONS.filter(function (l) {
+        return !l.retired;
+      });
       EVENTS = results[1];
       VEHICLES = results[2];
       if (results[3]) I.addData(I.lang(), results[3]);
-      LOCATIONS.forEach(function (l) {
+      ALL_LOCATIONS.forEach(function (l) {
         LOC_BY_ID[l.id] = l;
       });
       VEHICLES.forEach(function (v) {

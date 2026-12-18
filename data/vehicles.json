@@ -214,13 +214,13 @@
     "nickname": "Prasátko",
     "kind": "diesel",
     "built": "1960",
-    "state": "static",
+    "state": "operational",
     "places": [
-      "luzna"
+      "muzeum-zeleznice-bezdruzice"
     ],
-    "desc": "Malá posunovací motorová lokomotiva.",
-    "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
-    "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
+    "desc": "Malá posunovací motorová lokomotiva z roku 1960. Domov má ve výtopně v Bezdružicích a občas vyjede na trať.",
+    "source": "https://bezdruzickalokalka.cz/?m=menu_vozidla.html&p=vozidla%2Flok211.html",
+    "verifyNote": "Web Bezdružické lokálky: domovská výtopna Bezdružice, „provozní exponát“, ukazuje se při akcích. Patří do sbírky ČD Muzea (proto byla dřív chybně v Lužné)."
   },
   {
     "id": "t-435-0058",
@@ -875,11 +875,12 @@
     "state": "operational",
     "places": [
       "senovska-lokalka-kamenicky-senov",
-      "kozi-draha-decin-telnice-krupka"
+      "kozi-draha-decin-telnice-krupka",
+      "mochovsky-motoracek"
     ],
     "desc": "Červený motoráček Hurvínek, malý a hlučný.",
     "source": "https://www.kzc.cz?sekce=sklarska_lokalka_senovka",
-    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí. Mochovský motoráček 5. 12. 2026 podle kalendáře KŽC 2026 (https://kzc.cz/download/kalendar_2026.pdf)."
   },
   {
     "id": "t-334-0966",
@@ -1318,11 +1319,12 @@
     "number": "T 211.0533",
     "kind": "diesel",
     "state": "operational",
-    "places": [],
-    "whereabouts": "Vozidlo KŽC Group, jezdí na jejich výletních vlacích z Prahy",
+    "places": [
+      "mochovsky-motoracek"
+    ],
     "desc": "Malá posunovací motorová lokomotiva KŽC.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_lokomotivy&vozidlo=700_533-3/T211.0533",
-    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí."
+    "verifyNote": "Ve vozidlech KŽC; na které trati jezdí, KŽC neuvádí. Mochovský motoráček 5. 12. 2026 podle kalendáře KŽC 2026 (https://kzc.cz/download/kalendar_2026.pdf)."
   },
   {
     "id": "t-448-0692",
@@ -1823,5 +1825,69 @@
     "desc": "Parní mašinka pro úzkou kolej z roku 1899, patří Klubu historie kolejové dopravy.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
     "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (majitel Herkules KHKD, stanoviště Kněževes, stav neuveden); ověřit na místě."
+  },
+  {
+    "id": "bnd30-rajnochovice",
+    "number": "BND 30 (Rajnochovice)",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rajnochovicka-lesni-zeleznice"
+    ],
+    "desc": "Malá úzkorozchodná motorová lokomotiva. Vozí návštěvníky po obnovené lesní železnici.",
+    "source": "https://hravestroje.cz/rajnochovicka-lesni-zeleznice",
+    "verifyNote": "Článek: „Na podzim jezdily lokomotivy BND 30, BN 30U a DH70“. Číslo stroje neuvádí."
+  },
+  {
+    "id": "bn30u-rajnochovice",
+    "number": "BN 30U (Rajnochovice)",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rajnochovicka-lesni-zeleznice"
+    ],
+    "desc": "Malá úzkorozchodná motorová lokomotiva Rajnochovické lesní železnice.",
+    "source": "https://hravestroje.cz/rajnochovicka-lesni-zeleznice",
+    "verifyNote": "Článek: „Na podzim jezdily lokomotivy BND 30, BN 30U a DH70“. Číslo stroje neuvádí."
+  },
+  {
+    "id": "dh70-rajnochovice",
+    "number": "DH 70 (Rajnochovice)",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "rajnochovicka-lesni-zeleznice"
+    ],
+    "desc": "Úzkorozchodná motorová lokomotiva, největší z rajnochovické trojice.",
+    "source": "https://hravestroje.cz/rajnochovicka-lesni-zeleznice",
+    "verifyNote": "Článek: „Na podzim jezdily lokomotivy BND 30, BN 30U a DH70“. Číslo stroje neuvádí."
+  },
+  {
+    "id": "m-240-0028",
+    "number": "M 240.0028",
+    "nickname": "Singrovka",
+    "kind": "railcar",
+    "built": "1963",
+    "state": "operational",
+    "places": [
+      "vlasimka-vlasim-trhovy-stepanov"
+    ],
+    "desc": "Motorový vůz z roku 1963, přezdívaný Singrovka. Jezdí na Vlašimce do Trhového Štěpánova.",
+    "source": "https://www.vlaky.net/zeleznice/kratke-spravy/44347-OBRAZEM-Vlasimka-s-motorovym-vozem-Singrovka/",
+    "verifyNote": "Vůz Railway Capital; článek z 2024 píše „například motorovým vozem Singrovka“, takže může jet i jiný vůz."
+  },
+  {
+    "id": "m-131-1513",
+    "number": "M 131.1513",
+    "nickname": "Hurvínek",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "nyranska-historicka-zeleznice"
+    ],
+    "whereabouts": "Výtopna Křimov (LOKO-MOTIV), jezdí i na akcích ve Vimperku",
+    "desc": "Malý červený motoráček Hurvínek z výtopny Křimov. Pravidelně jezdí na Nýřanském železničním září.",
+    "source": "https://www.loko-motiv.cz/akce-2024/",
+    "verifyNote": "„Pravidelným účastníkem těchto historických jízd pořádaných klubem IMC Plzeň je také Hurvínek M131.1513 z výtopny Křimov.“"
   }
 ]

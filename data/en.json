@@ -308,7 +308,7 @@
    "desc": "A steam railcar: boiler and carriage in one. It was built in 1903."
   },
   "t-211-0101": {
-   "desc": "A small diesel shunting locomotive."
+   "desc": "A small diesel shunting engine from 1960. Its home is the engine shed in Bezdružice, and it sometimes goes out on the line."
   },
   "t-435-0058": {
    "desc": "A diesel locomotive that used to shunt wagons at stations."
@@ -685,6 +685,22 @@
   },
   "u-37-008": {
    "desc": "A narrow-gauge steam engine from 1899, owned by the Klub historie kolejové dopravy (railway history club)."
+  },
+  "bnd30-rajnochovice": {
+   "desc": "A small narrow-gauge diesel engine. It takes visitors along the restored forest railway."
+  },
+  "bn30u-rajnochovice": {
+   "desc": "A small narrow-gauge diesel engine of the Rajnochovice forest railway."
+  },
+  "dh70-rajnochovice": {
+   "desc": "A narrow-gauge diesel engine, the biggest of the Rajnochovice three."
+  },
+  "m-240-0028": {
+   "desc": "A railcar from 1963, nicknamed Singrovka. It runs on the Vlašimka line to Trhový Štěpánov."
+  },
+  "m-131-1513": {
+   "desc": "A small red Hurvínek railcar from the Křimov engine shed. It runs every year at the Nýřany railway days.",
+   "whereabouts": "Křimov engine shed (LOKO-MOTIV club); also runs at events in Vimperk"
   }
  },
  "events": {

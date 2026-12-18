@@ -69,6 +69,11 @@
     "Pro rodiče.": "For parents.",
     "Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.":
       "Without signing in, the app stores no personal data and the album stays on this phone only. If you sign in, your account stores only the list of caught engines and when they were caught. Catch photos always stay on this phone and nothing analyses them. Location is only used to work out distances and is never sent anywhere. The one exception is event notifications, if you turn them on: then an approximate home location (to within 10 km) is saved. The app also adds one, anonymously, to a counter of how many phones opened it that day, without identifying the phone or the child.",
+    "Napište nám": "Write to us",
+    "Něco nefunguje, chybí tu mašinka nebo máte nápad? Napište nám, každou zprávu si přečteme.":
+      "Something not working, an engine missing, or got an idea? Write to us, we read every message.",
+    "Napsat e-mail": "Send an e-mail",
+    "Adresa:": "Address:",
     "Bezpečnost.": "Safety.",
     "Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.": "We catch engines in museums, depots and at events. Never go onto the tracks.",
     "Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.":
