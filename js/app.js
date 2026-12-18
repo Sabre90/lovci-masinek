@@ -2935,6 +2935,10 @@
 
   function start() {
     I.translateDOM(document.body);
+    if (I.lang() === "en")
+      document.querySelectorAll("[data-href-en]").forEach(function (a) {
+        a.setAttribute("href", a.getAttribute("data-href-en"));
+      });
     document.title = t("Lovci mašinek");
     loadState();
     renderProgress();

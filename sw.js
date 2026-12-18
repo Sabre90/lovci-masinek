@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v54";
+const CACHE = "lovci-masinek-v55";
 // Nahrávky mají v názvu otisk obsahu (audio/ab12cd34.mp3), takže se nemění
 // a můžou zůstat i přes nové verze appky. Dlaždice mapy mají vlastní
 // omezenou schránku, ať telefon nezaplní.
@@ -18,6 +18,9 @@ let slowUntil = 0;
 const ASSETS = [
   ".",
   "index.html",
+  "soukromi.html",
+  "privacy.html",
+  "css/doc.css",
   "css/style.css",
   "js/i18n.js",
   "js/lang/en.js",

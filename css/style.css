@@ -443,6 +443,10 @@ details.nerd dd { margin: 0; }
 .acc-form .btn-link { margin: 0 auto; padding: 4px 10px; }
 .acc-msg { margin: 12px 0 0; padding: 8px 10px; border-left: 4px solid var(--blue); background: var(--paper); font-size: 0.9rem; font-weight: 700; }
 .acc-msg.err { border-left-color: var(--red); }
+.btn-link.acc-del-open { margin-top: 0; font-size: 0.8rem; font-weight: 600; }
+.acc-del { margin-top: 10px; border-color: var(--red); }
+.acc-del-lead { margin: 0; font-size: 0.9rem; font-weight: 700; }
+.acc-btn.acc-danger { background: var(--red); color: #fff; }
 .album-cloud { display: block; width: 100%; margin: 0 0 16px; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink-soft); background: none; cursor: pointer; }
 .album-cloud strong { color: var(--ink); text-decoration: underline; }
 
@@ -1098,3 +1102,4 @@ details.nerd.plan + details.nerd { margin-top: 12px; }
   .app { max-width: 1400px; }
   .row-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+.privacy-link { color: var(--ink); font-weight: 700; }

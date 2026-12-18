@@ -29,6 +29,7 @@ let busy = false;
 let nameTimer = null; // čekající zápis jména na průkazu do účtu
 let emailOpen = false;
 let message = null; // { text, kind: "error" | "info" }
+let deleteOpen = false; // "Smazat účet" confirmation step shown
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -114,8 +115,27 @@ function signedInHTML() {
         <p class="pass-sync"><span class="dot ${syncState}"></span>${esc(state)}</p>
         ${messageHTML()}
         <button type="button" class="btn-link" id="accSignOut">${t("Odhlásit")}</button>
+        ${deleteHTML(via)}
       </div>
     </div>`;
+}
+
+// Deleting the account (required by the app stores): album in the account and
+// the login itself. The album on this phone stays.
+function deleteHTML(via) {
+  if (!deleteOpen)
+    return `<button type="button" class="btn-link acc-del-open" id="accDeleteOpen">${t("Smazat účet")}</button>`;
+  const pwd = via === "password"
+    ? `<label>${t("Heslo")}<input type="password" name="password" autocomplete="current-password" required /></label>`
+    : "";
+  return `<form class="acc-form acc-del" id="accDeleteForm" novalidate>
+      <p class="acc-del-lead">${t("Smaže se účet i album uložené v účtu. Album v tomto telefonu zůstane. Vrátit to nejde.")}</p>
+      ${pwd}
+      <div class="acc-form-row">
+        <button type="submit" class="acc-btn acc-danger" ${busy ? "disabled" : ""}>${t("Smazat účet natrvalo")}</button>
+        <button type="button" class="acc-btn" id="accDeleteCancel" ${busy ? "disabled" : ""}>${t("Nechat")}</button>
+      </div>
+    </form>`;
 }
 
 function render() {
@@ -173,6 +193,25 @@ function bind() {
   }
   const out = document.getElementById("accSignOut");
   if (out) out.addEventListener("click", signOut);
+  const delOpen = document.getElementById("accDeleteOpen");
+  if (delOpen)
+    delOpen.addEventListener("click", () => {
+      deleteOpen = true;
+      message = null;
+      render();
+    });
+  const delCancel = document.getElementById("accDeleteCancel");
+  if (delCancel)
+    delCancel.addEventListener("click", () => {
+      deleteOpen = false;
+      render();
+    });
+  const delForm = document.getElementById("accDeleteForm");
+  if (delForm)
+    delForm.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      deleteAccount(delForm.password ? delForm.password.value : "");
+    });
 }
 
 // ---------- Errors ----------
@@ -284,6 +323,49 @@ async function signOut() {
   await fb.auth.signOut(fb.authInstance);
   message = { kind: "info", text: t("Odhlášeno. Album zůstává v tomto telefonu.") };
   render();
+}
+
+async function deleteAccount(password) {
+  const a = fb.auth;
+  const f = fb.fs;
+  const u = user;
+  const via = (u.providerData[0] && u.providerData[0].providerId) || "";
+  busy = true;
+  message = null;
+  render();
+  try {
+    // Firebase deletes a login only right after signing in, so confirm first.
+    if (via === "password") {
+      await a.reauthenticateWithCredential(u, a.EmailAuthProvider.credential(u.email, password));
+    } else if (via === "google.com") {
+      const p = new a.GoogleAuthProvider();
+      p.setCustomParameters({ prompt: "select_account", login_hint: u.email || "" });
+      await a.reauthenticateWithPopup(u, p);
+    } else if (via === "apple.com") {
+      await a.reauthenticateWithPopup(u, new a.OAuthProvider("apple.com"));
+    }
+    // Stop mirroring first, or the emptied account would empty this phone's album.
+    if (unsubscribeAlbum) unsubscribeAlbum();
+    unsubscribeAlbum = null;
+    await f.deleteDoc(f.doc(fb.db, "albums", u.uid));
+    await a.deleteUser(u);
+    try {
+      window.localStorage.removeItem(UID_KEY);
+    } catch (e) {}
+    busy = false;
+    deleteOpen = false;
+    message = { kind: "info", text: t("Účet je smazaný. Album zůstává v tomto telefonu.") };
+    render();
+  } catch (err) {
+    console.warn("[účet] smazání", err);
+    busy = false;
+    const code = (err && err.code) || "";
+    if (code === "auth/requires-recent-login")
+      message = { kind: "error", text: t("Z bezpečnosti se prosím odhlaste, znovu přihlaste a smažte účet hned potom.") };
+    else message = { kind: "error", text: code.startsWith("auth/") ? errorText(err) : t("Smazání se nepovedlo. Zkuste to prosím znovu.") };
+    render();
+    if (user && !unsubscribeAlbum) startSync(user);
+  }
 }
 
 // ---------- Seznam (OAuth 2 → worker → Firebase custom token) ----------

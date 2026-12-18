@@ -136,3 +136,8 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - U míst s poznámkou `verifyNote` je něco k ověření (např. Depo Turnov, Depo Praha-Vršovice, pomník v Nymburce mají jen přibližnou polohu, muzeum v Nové Bystřici možná nefunguje).
 - Rozpoznávání vlaku z fotky by potřebovalo backend. Zatím odloženo.
 - Otevírací doby zatím nemá 56 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.
+
+## Ochrana soukromí (od 18. 12. 2026)
+
+- **Ochrana soukromí a podmínky:** `soukromi.html` (česky) a `privacy.html` (anglicky), odkaz v Nastavení > Jak to funguje > Pro rodiče. Kontakt `lovcimasinek@gmail.com`. Když appka začne posílat na internet něco nového, je potřeba stránky upravit.
+- **Smazání účtu:** Nastavení > Účet > Smazat účet (smaže `albums/{uid}` i přihlášení, album v telefonu zůstane).
