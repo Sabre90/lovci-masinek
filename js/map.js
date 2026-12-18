@@ -391,12 +391,21 @@
       attributionControl: true,
     });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    L.tileLayer(TILE_URL, {
-      maxZoom: 19,
-      attribution: ATTRIBUTION,
-      className: "lm-tiles",
-      crossOrigin: false,
-    }).addTo(map);
+    // CORS: service worker (sw.js) si pak může dlaždice uložit pro cestu
+    // bez signálu. Kdyby server podkladu CORS přestal posílat, při chybách
+    // na signálu a bez jediné načtené dlaždice přepneme na obyčejné načítání.
+    var tiles = L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION, className: "lm-tiles", crossOrigin: true });
+    var loadedTile = false;
+    var tileErrors = 0;
+    tiles.on("tileload", function () {
+      loadedTile = true;
+    });
+    tiles.on("tileerror", function () {
+      if (loadedTile || navigator.onLine === false || ++tileErrors < 4) return;
+      map.removeLayer(tiles);
+      L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION, className: "lm-tiles", crossOrigin: false }).addTo(map);
+    });
+    tiles.addTo(map);
     layers = {
       routes: L.layerGroup().addTo(map),
       places: L.layerGroup().addTo(map),
@@ -433,6 +442,15 @@
         renderTodayList();
       });
   }
+
+  // Bez signálu: dlaždice jsou jen ty, které už telefon někdy načetl.
+  function offlineNote() {
+    var note = document.getElementById("mapOffline");
+    if (note) note.hidden = navigator.onLine !== false;
+  }
+  window.addEventListener("online", offlineNote);
+  window.addEventListener("offline", offlineNote);
+  offlineNote();
 
   function refresh() {
     if (shown && map) render();

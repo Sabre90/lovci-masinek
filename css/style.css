@@ -680,6 +680,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
   font-family: var(--text);
 }
 .map-box.is-error { display: grid; place-items: center; }
+.map-offline { margin: 8px 2px 0; font-size: 0.85rem; color: var(--ink-soft); }
 .map-box .leaflet-container, .map-box.leaflet-container { background: #e9dcc0; font: inherit; }
 /* Podklad trochu do papírova, ať mapa ladí s lístky; v tmavém režimu převrácený. */
 .map-box .lm-tiles { filter: sepia(0.35) saturate(0.7) contrast(0.95) brightness(1.02); }
