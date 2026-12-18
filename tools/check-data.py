@@ -8,7 +8,9 @@ Varování: vzácnost neodpovídá dostupnosti, prošlé akce, málo akcí na
 příští čtvrtletí, dvě místa skoro na stejném bodě, otevírací doby ověřené
 před víc než rokem, zdroj chybí nebo vede jen na úvodní stránku webu (odkaz
 má mířit na konkrétní mašinku, muzeum nebo akci; vysvětlující text patří do
-verifyNote).
+verifyNote). Plán výletu (`tripHours`, `tripParking`) musí mít `tripSource`
+a `tripChecked`; `train` musí mít stanici a buď `km` (z tools/nearest-station.py),
+nebo `source` (ručně ověřeno).
 
 Lokomotivy (data/vehicles.json): chyby při chybějícím poli, neznámém druhu
 nebo stavu, odkazu na neexistující místo, duplicitním id nebo čísle; akce
@@ -90,6 +92,30 @@ def check_hours(lid, l):
 generic_sources = []
 
 
+def check_trip(lid, l):
+    """Plán výletu: texty potřebují zdroj a datum ověření, vlak název stanice."""
+    if l.get("tripHours") or l.get("tripParking"):
+        if not l.get("tripSource"):
+            errors.append(f"{lid}: u 'tripHours'/'tripParking' chybí 'tripSource' (odkud to je)")
+        else:
+            check_source(f"{lid} (plán výletu)", l["tripSource"])
+        try:
+            checked = dt.date.fromisoformat(l.get("tripChecked", ""))
+            if checked < dt.date.today() - dt.timedelta(days=400):
+                warnings.append(f"{lid}: plán výletu ověřen {checked}, je čas ho zkontrolovat")
+        except (TypeError, ValueError):
+            errors.append(f"{lid}: u plánu výletu chybí nebo je špatně 'tripChecked' (YYYY-MM-DD)")
+    tr = l.get("train")
+    if tr is None:
+        return
+    if not isinstance(tr, dict) or not isinstance(tr.get("station"), str) or not tr["station"]:
+        errors.append(f"{lid}: 'train' musí mít 'station'")
+    elif tr.get("source"):
+        check_source(f"{lid} (vlak)", tr["source"])
+    elif not isinstance(tr.get("km"), (int, float)):
+        errors.append(f"{lid}: 'train' bez 'source' musí mít 'km' (spočítá tools/nearest-station.py)")
+
+
 def check_source(label, src):
     """Zdroj musí být jedna URL konkrétní stránky, ne jen doména."""
     if not src:
@@ -141,6 +167,7 @@ for l in locs:
     elif l.get("rarity") != RARITY_RULE[l["status"]]:
         warnings.append(f"{lid}: vzácnost '{l.get('rarity')}' neodpovídá dostupnosti '{l['status']}' (čekáno '{RARITY_RULE[l['status']]}')")
     check_hours(lid, l)
+    check_trip(lid, l)
     check_source(lid, l.get("source"))
     for s in l.get("stops", []):
         if not in_cz(s.get("lat"), s.get("lon")):
