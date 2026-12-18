@@ -3062,23 +3062,23 @@
   };
 
   Promise.all([
-    fetch("data/locations.json").then(function (r) {
+    fetch("data/locations.json", { cache: "no-cache" }).then(function (r) {
       return r.json();
     }),
-    fetch("data/events.json")
+    fetch("data/events.json", { cache: "no-cache" })
       .then(function (r) {
         return r.json();
       })
       .catch(function () {
         return [];
       }),
-    fetch("data/vehicles.json").then(function (r) {
+    fetch("data/vehicles.json", { cache: "no-cache" }).then(function (r) {
       return r.json();
     }),
     // Překlady popisů z dat (data/en.json); bez nich zůstanou česky.
     I.lang() === "cs"
       ? null
-      : fetch("data/" + I.lang() + ".json")
+      : fetch("data/" + I.lang() + ".json", { cache: "no-cache" })
           .then(function (r) {
             return r.ok ? r.json() : null;
           })

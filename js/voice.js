@@ -263,7 +263,7 @@
   if (root.fetch && root.Audio) {
     loadStored();
     root
-      .fetch(DIR + "index.json")
+      .fetch(DIR + "index.json", { cache: "no-cache" })
       .then(function (r) {
         return r.ok ? r.json() : {};
       })
