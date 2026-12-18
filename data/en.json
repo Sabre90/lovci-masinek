@@ -1,11 +1,14 @@
 {
- "_note": "Anglické texty k datům (js/i18n.js d()). Jen popisy, názvy akcí a whereabouts; jména míst a mašinek zůstávají česky. Co tu chybí, ukáže se česky.",
+ "_note": "Anglické texty k datům (js/i18n.js d()). Jen popisy, názvy akcí, whereabouts a plán výletu (tripHours, tripParking, trainNote); jména míst a mašinek zůstávají česky. Co tu chybí, ukáže se česky.",
  "locations": {
   "ntm": {
-   "desc": "The transport hall of the National Technical Museum in Prague keeps a changing line-up of giant steam engines under one big glass roof — the easiest first catch in the whole country."
+   "desc": "The transport hall of the National Technical Museum in Prague keeps a changing line-up of giant steam engines under one big glass roof — the easiest first catch in the whole country.",
+   "tripHours": "Tue–Sun 9–18, closed on Mondays (open on public holidays)",
+   "tripParking": "paid car park by the museum (65 CZK per hour) or paid street parking in front of the entrance"
   },
   "luzna": {
-   "desc": "A working turntable turned into a museum — one of the biggest collections of historic locomotives in the country, all under the roof of one engine shed."
+   "desc": "A working turntable turned into a museum — one of the biggest collections of historic locomotives in the country, all under the roof of one engine shed.",
+   "tripHours": "April–May and September–October Sat–Sun 9:30–17; June–August Tue–Sun 9:30–17"
   },
   "krimov": {
    "desc": "The oldest locomotive on this list — an Austro-Hungarian veteran built in 1896 by the StEG locomotive works in Vienna. It doesn't run yet; volunteers from the LOKO-MOTIV club are still raising money to repair it. You can visit the engine shed deep in the Ore Mountains by appointment."
@@ -26,13 +29,18 @@
    "desc": "The longest narrow-gauge line in the Czech Republic has been crawling through the Silesian countryside for over 125 years, and on selected days from June to September a puffing steam locomotive takes over."
   },
   "muzeum-frydlantske-drahy": {
-   "desc": "In the old engine shed of the closed Heřmaničky narrow-gauge line, enthusiasts from Frýdlant keep the carriages and the locomotive that once carried coal and passengers to Heřmanice. The museum only opens on summer Saturdays from June to August."
+   "desc": "In the old engine shed of the closed Heřmaničky narrow-gauge line, enthusiasts from Frýdlant keep the carriages and the locomotive that once carried coal and passengers to Heřmanice. The museum only opens on summer Saturdays from June to August.",
+   "tripHours": "June–August on Saturdays 9–16",
+   "tripParking": "free in the town centre or by the railway station"
   },
   "vytopna-jaromer": {
-   "desc": "This hundred-year-old steam engine shed near Jaroměř station is home to seven steam giants, the oldest dating from 1873. It is the biggest club-run railway museum in the country, where steam really lives."
+   "desc": "This hundred-year-old steam engine shed near Jaroměř station is home to seven steam giants, the oldest dating from 1873. It is the biggest club-run railway museum in the country, where steam really lives.",
+   "tripHours": "April–June and September–October Sat, Sun and holidays 9–16; July–August daily 9–16; otherwise by arrangement"
   },
   "zubrnicka-muzealni-zeleznice": {
-   "desc": "At weekends and on holidays the little station in Zubrnice becomes the end of the line for a museum train from Ústí nad Labem-Střekov. Among the exhibits is a unique restored steam water tower."
+   "desc": "At weekends and on holidays the little station in Zubrnice becomes the end of the line for a museum train from Ústí nad Labem-Střekov. Among the exhibits is a unique restored steam water tower.",
+   "tripHours": "with the train season (weekends and holidays roughly April–October), check before you go",
+   "trainNote": "seasonal line T3 from Ústí nad Labem-Střekov, about 40 minutes"
   },
   "depo-turnov-kolej-klub": {
    "desc": "In the Turnov depot from the 1930s, Kolej-klub enthusiasts collect and repair locomotives and carriages that would otherwise end up as scrap. You can mainly get in on special open days."
@@ -50,7 +58,8 @@
    "desc": "In the depot near Nezvěstice in the Plzeň region, the Iron Monument Club looks after a sister engine of the famous Šlechtična class — express locomotive 475.111 from 1947, which the club takes out now and then on West Bohemian lines."
   },
   "muzeum-kraslicke-drahy": {
-   "desc": "At Kraslice station a small museum remembers the lost line to Klingenthal in Saxony and the hard daily work of a border railway. It only opens on Saturdays between April and October."
+   "desc": "At Kraslice station a small museum remembers the lost line to Klingenthal in Saxony and the hard daily work of a border railway. It only opens on Saturdays between April and October.",
+   "tripHours": "in season only on Saturdays 9–16, other times by arrangement"
   },
   "kpkv-brno-depo": {
    "desc": "In its Brno depot, the Rail Vehicle Friends' Club has gathered dozens of steam and diesel engines, including a working locomotive from 1954. You can only see the collection during special rides and events for enthusiasts."
@@ -59,7 +68,8 @@
    "desc": "In the Czech Railways Museum store in Olomouc sleeps the oldest working steam locomotive in the Czech Republic, Kocour from 1898, next to the famous express engine Rosnička. The gates open to the public only a few times a year."
   },
   "lokomotiva-adolf-liberec": {
-   "desc": "The little tank engine Adolf (1882) pulled wagons on a sugar factory siding back in Austria-Hungary. Today it welcomes visitors right outside the Technical Museum in Liberec, the easiest steam monument to reach in the region."
+   "desc": "The little tank engine Adolf (1882) pulled wagons on a sugar factory siding back in Austria-Hungary. Today it welcomes visitors right outside the Technical Museum in Liberec, the easiest steam monument to reach in the region.",
+   "tripHours": "outdoors, open to everyone"
   },
   "spolek-zeleznicni-nostalgie-ceska-lipa": {
    "desc": "In the depot by Česká Lípa station, a group of enthusiasts looks after the steam engine Děčínská Líza 475.179 and other machines. Líza is under repair right now, but visiting steam engines show up at the club's events."
@@ -68,19 +78,23 @@
    "desc": "A timber engine shed from 1906 houses the museum of the Doudleby–Vamberk–Rokytnice branch line. Its heart is the restored Vendulka 328.011, which the club now and then takes out on the line below the mountains."
   },
   "muzeum-prumyslovych-zeleznic-mladejov": {
-   "desc": "Eleven kilometres of narrow gauge between old fireclay works and quarries near Hřebeč come alive with steam engines from 1918 and 1929 — a ride through the industrial museum in Mladějov takes you back to when trains carried clay, not tourists."
+   "desc": "Eleven kilometres of narrow gauge between old fireclay works and quarries near Hřebeč come alive with steam engines from 1918 and 1929 — a ride through the industrial museum in Mladějov takes you back to when trains carried clay, not tourists.",
+   "tripHours": "1 May–30 Sep; May, June and September Tue–Sun, July and August daily; usually 10–16, Sundays 10–15"
   },
   "muzeum-starych-stroju-a-technologii-zamberk": {
-   "desc": "In the old Vonwiller textile mill in Žamberk, dozens of steam engines, traction engines and narrow-gauge locomotives have come together in one place — in summer you can even ride the factory narrow-gauge line."
+   "desc": "In the old Vonwiller textile mill in Žamberk, dozens of steam engines, traction engines and narrow-gauge locomotives have come together in one place — in summer you can even ride the factory narrow-gauge line.",
+   "tripHours": "guided tours in season from April to October, off-season by phone at least a day ahead"
   },
   "depo-letohrad-lzk": {
    "desc": "Once a year, on the Podorlická steam Saturday, up to a dozen historic engines roll out of the Letohrad depot at once. The rest of the year the club quietly repairs Vendulka, Velký Bejček and other steam legends."
   },
   "zeleznicni-depozitar-ntm-chomutov": {
-   "desc": "In a former depot near Chomutov, the National Technical Museum keeps almost a hundred rail vehicles, including the second oldest surviving steam locomotive in the Czech Republic. The halls are open from April to November."
+   "desc": "In a former depot near Chomutov, the National Technical Museum keeps almost a hundred rail vehicles, including the second oldest surviving steam locomotive in the Czech Republic. The halls are open from April to November.",
+   "tripHours": "summer season only (2027: 26 March–28 October)"
   },
   "muzeum-prumyslovych-zeleznic-zbysov": {
-   "desc": "On an old coal siding between Zbýšov and Zastávka u Brna, a little museum steam train now runs on a regauged narrow-gauge line. Its platform serving two track gauges, the only one in the country, is a small technical wonder."
+   "desc": "On an old coal siding between Zbýšov and Zastávka u Brna, a little museum steam train now runs on a regauged narrow-gauge line. Its platform serving two track gauges, the only one in the country, is a small technical wonder.",
+   "tripHours": "selected summer Saturdays when the trains run; other times by arrangement"
   },
   "vshkv-depo-valasske-mezirici": {
    "desc": "In the Valašské Meziříčí depot, enthusiasts from VSHKV look after Velký Bejček 423.041. The locomotive mostly wakes up for the Rožnov steam summer on the line towards Radhošť."
@@ -89,10 +103,12 @@
    "desc": "What is left of a 1905 forest narrow-gauge line that once carried timber from the Hostýn Hills is being restored bit by bit by enthusiasts. Arrange a ride in advance; admission is whatever you want to give."
   },
   "lokomotiva-bufan-krnov": {
-   "desc": "The industrial locomotive Bufan has stood on a plinth outside Krnov station since the 1970s. Because of metal thieves it was taken away for repairs to the depot in Kněžev in 2014, and seven years later, in June 2021, it ceremonially returned to its spot."
+   "desc": "The industrial locomotive Bufan has stood on a plinth outside Krnov station since the 1970s. Because of metal thieves it was taken away for repairs to the depot in Kněžev in 2014, and seven years later, in June 2021, it ceremonially returned to its spot.",
+   "tripHours": "outdoors, open to everyone"
   },
   "vagonarske-muzeum-studenka": {
-   "desc": "Upstairs in Studénka castle, the Wagon Museum shows what the local wagon works sent all over the world — from passenger coaches to models that attract train lovers big and small."
+   "desc": "Upstairs in Studénka castle, the Wagon Museum shows what the local wagon works sent all over the world — from passenger coaches to models that attract train lovers big and small.",
+   "tripHours": "May–September Tue–Sun and holidays 10–16; March, April, October and November Sat, Sun and holidays only 10–16"
   },
   "depo-benesov-festival-parnich-lokomotiv": {
    "desc": "Less than 150 metres from Benešov station, an old engine shed, home of the Posázavský pacifik club, comes alive. For the May meet-up and the September Steam Locomotive Festival, steam engines arrive from all over the country and from abroad."
@@ -101,19 +117,25 @@
    "desc": "Since October 2020 the hundred-year-old Čtyřkolák has had its home stable in the Vršovice depot. Once a year it wakes up for Prague's Railway Day and runs a circular trip via Smíchov and Radotín with a historic train."
   },
   "muzeum-zeleznice-bezdruzice": {
-   "desc": "In the historic goods shed right at Bezdružice station, old tickets, working signals and a model railway come to life. The museum opens only rarely, usually by appointment or on a few event days a year."
+   "desc": "In the historic goods shed right at Bezdružice station, old tickets, working signals and a model railway come to life. The museum opens only rarely, usually by appointment or on a few event days a year.",
+   "tripHours": "only during events on the line, other times by arrangement",
+   "tripParking": "for visitors right on site"
   },
   "nyranska-historicka-zeleznice": {
    "desc": "On former coal sidings between Plzeň, Nýřany, Zbůch and Stod, the bespectacled Brejlovec races along during special rides — a reminder of 160 years of the mining railway in the Plzeň region."
   },
   "hornicke-muzeum-krasno": {
-   "desc": "At the old Vilém mine near Krásno, a yellow mine train carries visitors from May to October past steam, electric and diesel engines that once pulled coal out of the Medard and Libík pits."
+   "desc": "At the old Vilém mine near Krásno, a yellow mine train carries visitors from May to October past steam, electric and diesel engines that once pulled coal out of the Medard and Libík pits.",
+   "tripHours": "1 March–30 October Wed–Sun 9–12 and 13–17"
   },
   "historicka-zeleznicni-zastavka-ostrov": {
-   "desc": "On a cycle path along the embankment of the steepest adhesion railway in Bohemia, the old halt on the line to Jáchymov comes alive again — period photos and a rebuilt dispatcher's office remember a line that fell silent with a last whistle in 1957."
+   "desc": "On a cycle path along the embankment of the steepest adhesion railway in Bohemia, the old halt on the line to Jáchymov comes alive again — period photos and a rebuilt dispatcher's office remember a line that fell silent with a last whistle in 1957.",
+   "tripHours": "outdoors, open to everyone"
   },
   "uzkokolejne-muzeum-nova-bystrice": {
-   "desc": "In the station building and neighbouring engine shed from 1897 in Nová Bystřice, the history of the Gmünd narrow-gauge lines comes alive. Among the display cases with tickets from the 1920s, diesel locomotive T 47.020 stands on a dead-end track."
+   "desc": "In the station building and neighbouring engine shed from 1897 in Nová Bystřice, the history of the Gmünd narrow-gauge lines comes alive. Among the display cases with tickets from the 1920s, diesel locomotive T 47.020 stands on a dead-end track.",
+   "tripHours": "daily in July and August",
+   "trainNote": "the museum is right at the narrow-gauge station, trains from Jindřichův Hradec"
   },
   "stifteruv-posumavsky-zeleznicni-spolek-vimperk": {
    "desc": "In Vimperk, on a line a handful of enthusiasts have cared for since 1991, the locomotives only come out for festive rides to Kubova Huť. Meanwhile the depot also has the Kinematovlak, a cinema train showing fairy tales for the youngest."
@@ -128,7 +150,9 @@
    "desc": "The former engine shed of the Prague–Duchcov railway on the border of Smíchov and Zlíchov hides a collection of steam and diesel locomotives and an Orient Express carriage. On open days, enthusiasts bring the history of steam engine maintenance to life in the original hall."
   },
   "vtm-lesany-zeleznicni-expozice": {
-   "desc": "Among hundreds of tanks and guns in Lešany, visitors young and old will also find a piece of military railway — a short line with six period wagons. In the summer holidays a historic steam train even comes here from Prague-Vršovice."
+   "desc": "Among hundreds of tanks and guns in Lešany, visitors young and old will also find a piece of military railway — a short line with six period wagons. In the summer holidays a historic steam train even comes here from Prague-Vršovice.",
+   "tripHours": "June and September Sat–Sun 9:30–17:30; July–August Tue–Sun 9:30–17:30; free entry",
+   "trainNote": "then walk across the bridge to the museum"
   },
   "zeleznicni-muzeum-zlonice": {
    "desc": "On an old farm site near Zlonice, enthusiasts have built a museum full of signalling equipment, steam locomotives and a small narrow-gauge railway that children can ride. It is all the work of collectors who have been building it since the late 1990s."
@@ -137,7 +161,8 @@
    "desc": "The oldest sugar-beet railway in the Elbe lowlands has carried beet since 1894, and today its restored 4.5-kilometre section near Kolín mostly carries happy families with children. Depending on the day, a steam or diesel engine pulls the train, and a small exhibition about growing sugar beet completes the trip."
   },
   "nymburk-lokomotiva-pomnik": {
-   "desc": "Drivers coming into Nymburk from Všechlapy are greeted at a roundabout by a diesel locomotive lifted onto an embankment — the town's way of remembering its long railway tradition."
+   "desc": "Drivers coming into Nymburk from Všechlapy are greeted at a roundabout by a diesel locomotive lifted onto an embankment — the town's way of remembering its long railway tradition.",
+   "tripHours": "outdoors, open to everyone"
   },
   "vlasimka-vlasim-trhovy-stepanov": {
    "desc": "When regular services ended, a private company saved at least the weekend and holiday trains on the Vlašim–Trhový Štěpánov section, known as Vlašimka. It is a rare example of a small regional line kept alive by enthusiasts and its operator without support from the region."
@@ -164,37 +189,46 @@
    "desc": "The smaller sister of the famous Šlechtična served for decades at the Žatec sugar factory until the Iron Monument Club Plzeň rescued it in 1992. Today it stands restored right inside the Pilsner Urquell brewery, a reminder of how beer and raw materials once travelled by rail."
   },
   "podkrusnohorske-technicke-muzeum-kopisty": {
-   "desc": "On the site of the former Julius III deep mine, this mining open-air museum is about brown coal mining. Restored mine locomotives and tubs are gradually filling the yard, and since 2021 there is also a unique suspended mine railway that simulates a ride through a deep tunnel."
+   "desc": "On the site of the former Julius III deep mine, this mining open-air museum is about brown coal mining. Restored mine locomotives and tubs are gradually filling the yard, and since 2021 there is also a unique suspended mine railway that simulates a ride through a deep tunnel.",
+   "tripHours": "1 March–31 October Tue–Sun 9–15, closed on Mondays and public holidays",
+   "trainNote": "any train on the Most–Litvínov line, then about 400 m on foot"
   },
   "jizerskohorske-technicke-muzeum-bily-potok": {
-   "desc": "The technical museum in a former textile mill in Bílý Potok covers the industrial history of the Jizera Mountains, and its exhibits include the Reko locomotive 422.0108 from 1918."
+   "desc": "The technical museum in a former textile mill in Bílý Potok covers the industrial history of the Jizera Mountains, and its exhibits include the Reko locomotive 422.0108 from 1918.",
+   "tripHours": "1 May–31 August Sat–Sun 10–17",
+   "tripParking": "limited by the museum in season because of building work, better park elsewhere"
   },
   "kozi-draha-decin-telnice-krupka": {
    "desc": "The line with a goat's name — after the goats that used to wander on the tracks and hold up the trains — has come back to life after years out of use as tourist line T11. At weekends and on holidays from April to October, a vintage retro railcar takes you through the foothills of the Ore Mountains from Děčín via Telnice to Krupka."
   },
   "muzeum-mhd-a-zeleznice-rosice-nad-labem": {
-   "desc": "In a former water tower by the Pardubice-Rosice nad Labem stop, PSHŽD enthusiasts have built a museum full of little treasures of city and railway transport. The most precious exhibit is the oldest surviving railway railcar in the Czech Republic, from 1928, and at weekends there are rides on the historic railcar Hurvínek."
+   "desc": "In a former water tower by the Pardubice-Rosice nad Labem stop, PSHŽD enthusiasts have built a museum full of little treasures of city and railway transport. The most precious exhibit is the oldest surviving railway railcar in the Czech Republic, from 1928, and at weekends there are rides on the historic railcar Hurvínek.",
+   "tripHours": "mid-May to mid-September on Saturdays 9–16, other times by arrangement"
   },
   "zeleznicni-muzeum-kromeriz": {
-   "desc": "On the ground floor of the Kroměříž depot office building, right next to the station, a world of old signalling equipment, telegraphs and working Siemens T100 telephones comes alive. Visitors can try being the dispatcher and see the unique hand-turned turntable in the depot."
+   "desc": "On the ground floor of the Kroměříž depot office building, right next to the station, a world of old signalling equipment, telegraphs and working Siemens T100 telephones comes alive. Visitors can try being the dispatcher and see the unique hand-turned turntable in the depot.",
+   "tripHours": "in summer on Saturdays 9–17 (2026: 4 July–29 August)"
   },
   "vytopna-veseli-nad-moravou": {
    "desc": "A group of former and current depot workers is bringing back to life the unique steam locomotive 1435 EP 1000 — the only surviving engine of its kind in the world, back in steam since 2018 after 23 years of repairs. The popular diesel Cecula T478.1002 lives next to it in the engine shed."
   },
   "zeleznicni-skanzen-lupene": {
-   "desc": "On the embankment of a closed line between Lupěné and Hněvkov near Zábřeh, a charming railway open-air museum was created in 2011, with a class 317 steam locomotive from 1950, mechanical signals, a water crane and guard houses. A walk along the old trackbed with children is free and open all year."
+   "desc": "On the embankment of a closed line between Lupěné and Hněvkov near Zábřeh, a charming railway open-air museum was created in 2011, with a class 317 steam locomotive from 1950, mechanical signals, a water crane and guard houses. A walk along the old trackbed with children is free and open all year.",
+   "tripHours": "outdoors, open to everyone"
   },
   "lokomotiva-317-015-liberty-ostrava": {
    "desc": "The last steam locomotive still working on the tracks of the Ostrava steelworks in 1970 has stood since 1971 as an honoured monument outside the transport offices in what is now Liberty Ostrava."
   },
   "hornicke-muzeum-landek-park": {
-   "desc": "The biggest company museum in the Czech Republic, on the site of the former Anselm mine, brings together the mining and railway history of the Ostrava region. Besides the steam locomotive 317.123 on display, a restored mine train with period cars called pullmans, which once took miners to work, runs around the historic mine yard."
+   "desc": "The biggest company museum in the Czech Republic, on the site of the former Anselm mine, brings together the mining and railway history of the Ostrava region. Besides the steam locomotive 317.123 on display, a restored mine train with period cars called pullmans, which once took miners to work, runs around the historic mine yard.",
+   "tripHours": "Tue–Sun 10–18"
   },
   "vyletni-vlak-bruntal-mala-moravka": {
    "desc": "On the steepest adhesion line in Moravia and Silesia (gradients up to 45 per mille), a vintage train with diesel locomotive T 334.0966 and a historic coach from 1948 takes day-trippers out on summer weekends. The young Silesian Railway Club brought the line to Malá Morávka back to life in 2018."
   },
   "lokomotiva-ld2-litovel-predmesti": {
-   "desc": "The small industrial locomotive LD2 from 1943 stands, open to all, right next to the Litovel-předměstí station building. For decades it carried limestone from the quarries near Mladeč and Vitošov for a local agrochemical company, and it drove to its present spot under its own power for the last time in the early 1980s."
+   "desc": "The small industrial locomotive LD2 from 1943 stands, open to all, right next to the Litovel-předměstí station building. For decades it carried limestone from the quarries near Mladeč and Vitošov for a local agrochemical company, and it drove to its present spot under its own power for the last time in the early 1980s.",
+   "tripHours": "outdoors, open to everyone"
   },
   "prazsky-motoracek": {
    "desc": "The historic railcar M 262.1183 crosses Prague on the route Čakovice–main station–Zličín on Saturdays, Sundays and holidays all year round except over Christmas."
