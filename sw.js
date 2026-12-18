@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v54";
+const CACHE = "lovci-masinek-v55";
 // Nahrávky mají v názvu otisk obsahu (audio/ab12cd34.mp3), takže se nemění
 // a můžou zůstat i přes nové verze appky. Dlaždice mapy mají vlastní
 // omezenou schránku, ať telefon nezaplní.
