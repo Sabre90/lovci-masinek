@@ -45,7 +45,9 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* Otevřené okno (detail, sada, odznaky): pozadí stojí. */
+html.sheet-open { overflow: hidden; }
 body {
   margin: 0;
   background: var(--paper);
@@ -303,11 +305,11 @@ header.top {
 .tabbar button[aria-selected="true"] span { background: var(--mustard); color: #22232e; padding: 0 6px; border-radius: 3px; }
 
 /* ---------- Sheet ---------- */
-.scrim { position: fixed; inset: 0; background: rgba(20, 18, 24, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 40; }
+.scrim { position: fixed; inset: 0; overscroll-behavior: contain; touch-action: none; background: rgba(20, 18, 24, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 40; }
 .scrim.show { opacity: 1; pointer-events: auto; }
 .sheet {
   position: fixed; left: 50%; bottom: 0; z-index: 50;
-  width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto;
+  width: 100%; max-width: 480px; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
   background: var(--paper);
   border: 2.5px solid var(--ink); border-bottom: 0;
   border-radius: 16px 16px 0 0;
@@ -374,6 +376,7 @@ details.nerd dd { margin: 0; }
   padding: 11px 16px; border-radius: 8px;
   font-weight: 700; font-size: 0.9rem; max-width: 90%; text-align: center;
   opacity: 0; transition: all 0.25s ease;
+  pointer-events: none; /* neviditelná hláška nesmí brát kliknutí tlačítkům pod sebou */
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
