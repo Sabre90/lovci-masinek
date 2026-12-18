@@ -2657,10 +2657,46 @@
     );
   }
 
+  // Nová verze: sw.js se při každém vydání mění (CACHE v…), nový service
+  // worker se hned ujme stránky (skipWaiting + clients.claim) a tady
+  // přijde „controllerchange“. Běžící stránka má ale pořád starý kód,
+  // tak dole ukážeme lištu s tlačítkem Obnovit. Appka spuštěná z plochy
+  // se často jen vrací z pozadí a nenačítá se znovu, proto se o novou
+  // verzi ptáme i při každém návratu do popředí (nejvýš jednou za 30 min).
+  var UPDATE_CHECK_MS = 30 * 60 * 1000;
+
+  function showUpdateBar() {
+    var bar = document.getElementById("updateBar");
+    if (!bar || !bar.hidden) return;
+    bar.hidden = false;
+    document.getElementById("updateReload").addEventListener("click", function () {
+      window.location.reload();
+    });
+    document.getElementById("updateLater").addEventListener("click", function () {
+      bar.hidden = true;
+    });
+  }
+
   function registerServiceWorker() {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
-    }
+    if (!("serviceWorker" in navigator)) return;
+    // Bez řídicího workeru = první spuštění, to je už nejnovější verze.
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) showUpdateBar();
+      hadController = true;
+    });
+    navigator.serviceWorker
+      .register("sw.js")
+      .then(function (reg) {
+        var lastCheck = Date.now();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState !== "visible") return;
+          if (Date.now() - lastCheck < UPDATE_CHECK_MS) return;
+          lastCheck = Date.now();
+          reg.update().catch(function () {});
+        });
+      })
+      .catch(function () {});
   }
 
   var THEME_STORAGE_KEY = "vindobona_theme";

@@ -7,6 +7,9 @@
   var EN = {
     // ---------- Pevné texty (index.html) ----------
     "Lovci mašinek": "Engine Hunters",
+    "Je tu nová verze aplikace.": "A new version of the app is ready.",
+    "Obnovit": "Reload",
+    "Teď ne": "Not now",
     "Moje album": "My album",
     "Album": "Album",
     "Filtr": "Filter",
