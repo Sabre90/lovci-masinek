@@ -19,6 +19,17 @@
   var KEY = "vindobona_nearby"; // { r: 50, push: { id, la, lo } | null }
   var LIST_DAYS = 14;
   var LIST_MAX = 3;
+  // Na počítači je vedle lístku místo, tak ukázat víc akcí.
+  function wide() {
+    return !!(window.matchMedia && window.matchMedia("(min-width: 1100px) and (min-height: 521px)").matches);
+  }
+  function listMax() {
+    return wide() ? 5 : LIST_MAX;
+  }
+  // …a dívat se dál dopředu, ať sloupec vedle lístku není prázdný.
+  function listDays() {
+    return wide() ? 45 : LIST_DAYS;
+  }
 
   function load() {
     try {
@@ -66,19 +77,20 @@
       return;
     }
     var today = a.today();
-    var items = N.soon(a.events(), a.locById, o.pos, today, { days: LIST_DAYS, radiusKm: state.r });
+    var items = N.soon(a.events(), a.locById, o.pos, today, { days: listDays(), radiusKm: state.r });
     var html =
       '<h2 class="list-title nearby-title">' + t("Brzy v okolí") + ' <span class="muted">' +
       (o.home ? t("do {r} km od domova", { r: state.r }) : t("do {r} km", { r: state.r })) +
       "</span></h2>";
     if (!items.length) {
       html +=
-        '<p class="nearby-none">' + t("Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.") + " " +
+        '<p class="nearby-none">' + (wide() ? t("Na příštích šest týdnů tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.") : t("Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.")) + " " +
         '<button type="button" class="btn-inline" data-nearby-more>' + t("Celý jízdní řád") + "</button></p>";
       box.innerHTML = html;
     } else {
       html += '<div class="timetable nearby">';
-      items.slice(0, LIST_MAX).forEach(function (it, i) {
+      var max = listMax();
+      items.slice(0, max).forEach(function (it, i) {
         var vs = (it.event.vehicles || [])
           .map(function (id) {
             return a.vehById[id];
@@ -92,12 +104,12 @@
           '<div class="tt-date"><span class="tt-w">' + esc(lab.top) + '</span><span class="nb-date">' + esc(lab.bottom) + "</span></div>" +
           '<div class="tt-main"><div class="tt-title">' + esc(I.d("events", it.event, "title") || (it.loc ? it.loc.name : "")) + "</div>" +
           '<div class="tt-place">' + sub + "</div></div>" +
-          '<div class="nb-km">' + esc(N.kmShort(it.km)) + "</div>" +
+          '<div class="nb-km">' + esc(o.home || !a.kmText ? N.kmShort(it.km) : a.kmText(it.km)) + "</div>" +
           "</div>";
       });
       html += "</div>";
-      if (items.length > LIST_MAX)
-        html += '<button type="button" class="btn-link nearby-more" data-nearby-more>' + t("Další akce ({n}) v jízdním řádu", { n: items.length - LIST_MAX }) + "</button>";
+      if (items.length > max)
+        html += '<button type="button" class="btn-link nearby-more" data-nearby-more>' + t("Další akce ({n}) v jízdním řádu", { n: items.length - max }) + "</button>";
       box.innerHTML = html;
       box.querySelectorAll("[data-nearby]").forEach(function (row) {
         var it = items[+row.getAttribute("data-nearby")];

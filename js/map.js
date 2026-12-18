@@ -160,12 +160,78 @@
     });
   }
 
+  function rank(info) {
+    return info.now ? 2 : info.today ? 1 : 0;
+  }
+
+  function placeMarker(e, detailed) {
+    var loc = e.loc,
+      info = e.info;
+    var m = L.marker(e.p, {
+      icon: markerIcon(loc, info, detailed),
+      title: loc.name,
+      alt: loc.name,
+      keyboard: true,
+      riseOnHover: true,
+      zIndexOffset: info.now ? 2000 : info.today ? 1000 : 0,
+    });
+    var label = todayLabel(loc, info);
+    m.bindTooltip(loc.name + (label ? " · " + label : ""), { direction: "top", offset: [0, detailed ? -48 : -10], className: "lm-tip" });
+    m.on("click", function () {
+      A.openSheet(loc.id);
+    });
+    m.addTo(layers.places);
+  }
+
+  function clusterMarker(g) {
+    var best = g.items.reduce(function (m, e) {
+      return Math.max(m, rank(e.info));
+    }, 0);
+    var state = best === 2 ? " is-now" : best === 1 ? " is-today" : "";
+    var pts = g.items.map(function (e) {
+      return e.p;
+    });
+    var names = g.items
+      .map(function (e) {
+        return e.loc.name;
+      })
+      .filter(function (n, i, arr) {
+        return arr.indexOf(n) === i;
+      });
+    var n = g.items.length;
+    var m = L.marker(pts[0], {
+      icon: L.divIcon({
+        className: "lm-pin-wrap",
+        html: '<span class="lm-cluster' + state + '">' + n + "</span>",
+        iconSize: [40, 40],
+        iconAnchor: [20, 20],
+      }),
+      title: t("Víc míst ({n}), přibliž", { n: n }),
+      alt: t("Víc míst ({n}), přibliž", { n: n }),
+      keyboard: true,
+      zIndexOffset: 500 + best * 1000,
+    });
+    m.bindTooltip(names.slice(0, 4).join(", ") + (names.length > 4 ? " …" : ""), { direction: "top", offset: [0, -20], className: "lm-tip" });
+    m.on("click", function () {
+      var b = L.latLngBounds(pts);
+      var z = Math.min(map.getBoundsZoom(b, false, L.point(60, 60)), map.getMaxZoom());
+      if (z <= map.getZoom()) z = map.getZoom() + 2;
+      if (map.getZoom() >= 16) {
+        A.openSheet(g.items[0].loc.id);
+        return;
+      }
+      map.setView(b.getCenter(), Math.min(z, 17));
+    });
+    m.addTo(layers.places);
+  }
+
   function render() {
     if (!map) return;
     var detailed = map.getZoom() >= DETAIL_ZOOM;
     layers.routes.clearLayers();
     layers.places.clearLayers();
     var todayCount = 0;
+    var entries = [];
     A.locations().forEach(function (loc) {
       var info = todayInfo(loc);
       if (info.today) todayCount++;
@@ -177,21 +243,32 @@
         if (typeof e.lat === "number") pts.push([e.lat, e.lon]);
       });
       pts.forEach(function (p) {
-        var m = L.marker(p, {
-          icon: markerIcon(loc, info, detailed),
-          title: loc.name,
-          alt: loc.name,
-          keyboard: true,
-          riseOnHover: true,
-          zIndexOffset: info.now ? 2000 : info.today ? 1000 : 0,
-        });
-        var label = todayLabel(loc, info);
-        m.bindTooltip(loc.name + (label ? " · " + label : ""), { direction: "top", offset: [0, detailed ? -48 : -10], className: "lm-tip" });
-        m.on("click", function () {
-          A.openSheet(loc.id);
-        });
-        m.addTo(layers.places);
+        entries.push({ loc: loc, info: info, p: p });
       });
+    });
+    // Blízké značky (třeba v Praze) se slijí do kolečka s počtem, ať se
+    // nepřekrývají. Klik na kolečko mapu přiblíží.
+    var R = detailed ? 58 : 24;
+    var zoom = map.getZoom();
+    entries.sort(function (a, b) {
+      return rank(b.info) - rank(a.info);
+    });
+    var groups = [];
+    entries.forEach(function (e) {
+      var xy = map.project(e.p, zoom);
+      var g = null;
+      for (var i = 0; i < groups.length; i++) {
+        if (groups[i].xy.distanceTo(xy) < R) {
+          g = groups[i];
+          break;
+        }
+      }
+      if (g) g.items.push(e);
+      else groups.push({ xy: xy, items: [e] });
+    });
+    groups.forEach(function (g) {
+      if (g.items.length === 1) placeMarker(g.items[0], detailed);
+      else clusterMarker(g);
     });
     renderMe();
     renderTodayList();
@@ -325,16 +402,9 @@
       places: L.layerGroup().addTo(map),
       me: L.layerGroup().addTo(map),
     };
-    var lastDetailed = null;
-    map.on("zoomend", function () {
-      var d = map.getZoom() >= DETAIL_ZOOM;
-      if (d !== lastDetailed) {
-        lastDetailed = d;
-        render();
-      }
-    });
+    // Při každém přiblížení znovu: shluky značek závisí na měřítku.
+    map.on("zoomend", render);
     fitStart();
-    lastDetailed = map.getZoom() >= DETAIL_ZOOM;
     render();
   }
 
