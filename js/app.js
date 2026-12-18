@@ -2527,6 +2527,7 @@
     var newSer = catchV ? V.newSeries(catchV, before, VEHICLES) : null;
     var ctx = catchContext();
     caught[key] = new Date().toISOString();
+    if (window.LM_STATS) window.LM_STATS.caught(ctx.places);
     var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
     var moments = M ? M.onCatch(before, caught, ctx, VEHICLES, locIds()) : [];
     rememberUndone(key, false);
@@ -2639,6 +2640,7 @@
     }
     if (!("geolocation" in navigator)) {
       locationState = "unavailable";
+      if (window.LM_STATS) window.LM_STATS.once("geoFail");
       onPositionUpdate();
       return;
     }
@@ -2651,6 +2653,7 @@
       },
       function (err) {
         locationState = err && err.code === 1 ? "denied" : "unavailable";
+        if (window.LM_STATS) window.LM_STATS.once(locationState === "denied" ? "geoDenied" : "geoFail");
         onPositionUpdate();
       },
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }

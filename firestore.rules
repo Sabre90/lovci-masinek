@@ -13,19 +13,36 @@ service cloud.firestore {
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 30;
     }
-    // Anonymní počítadlo používání (js/stats.js): stats/2026-12-13 a stats/2026-12.
-    // Z appky jde jen přičíst +1, číst se to dá jen ve Firebase konzoli.
+    // Anonymní počítadla (js/stats.js, popis v docs/pocitadlo.md):
+    // stats/2026-12-13 (den), stats/2026-12 (měsíc), statsPlaces/2026-12_<místo>.
+    // Z appky jde jen přičíst malé číslo, číst se to dá jen ve Firebase konzoli.
+    // Pole s limitem 1 jdou na jeden telefon nejvýš jednou za den/měsíc,
+    // úlovky můžou přijít naráz, když byl telefon venku bez signálu.
     match /stats/{period} {
       allow read, delete: if false;
       allow create: if period.matches('^20[0-9]{2}-[01][0-9](-[0-3][0-9])?$')
-        && request.resource.data.keys().hasOnly(['active', 'new'])
-        && request.resource.data.active == 1
-        && request.resource.data.get('new', 1) == 1;
-      allow update: if request.resource.data.keys().hasOnly(['active', 'new'])
-        && request.resource.data.active is int
-        && request.resource.data.active - resource.data.active in [0, 1]
-        && request.resource.data.get('new', 0) is int
-        && request.resource.data.get('new', 0) - resource.data.get('new', 0) in [0, 1];
+        && statsOk(false);
+      allow update: if statsOk(true);
+      function statsOk(old) {
+        return request.resource.data.keys().hasOnly(['active', 'new', 'back', 'home', 'installs',
+            'catches', 'geoDenied', 'geoFail', 'errors', 'returned'])
+          && up('active', 1, old) && up('new', 1, old) && up('back', 1, old)
+          && up('home', 1, old) && up('installs', 1, old) && up('catches', 50, old)
+          && up('geoDenied', 1, old) && up('geoFail', 1, old) && up('errors', 1, old)
+          && up('returned', 1, old);
+      }
+    }
+    match /statsPlaces/{id} {
+      allow read, delete: if false;
+      allow create: if id.matches('^20[0-9]{2}-[01][0-9]_[a-z0-9-]{1,80}$')
+        && request.resource.data.keys().hasOnly(['catches']) && up('catches', 50, false);
+      allow update: if request.resource.data.keys().hasOnly(['catches']) && up('catches', 50, true);
+    }
+    // Počítadlo smí jen stoupnout, a to nejvýš o max.
+    function up(f, max, old) {
+      let was = old ? resource.data.get(f, 0) : 0;
+      let now = request.resource.data.get(f, was);
+      return now is int && now - was >= 0 && now - was <= max;
     }
     // Upozornění na akce v okolí (js/notify.js, posílá tools/send-push.mjs).
     // Id = otisk adresy pro doručení, zná ho jen ten telefon. Uloží se jen
