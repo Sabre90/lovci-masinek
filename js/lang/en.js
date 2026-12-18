@@ -359,6 +359,7 @@
     "Dnes nic nejede ani není otevřeno. Kdy to bude, najdeš v jízdním řádu.": "Nothing is running or open today. The timetable shows when it will be.",
     "Polohu zatím neznám. Povol ji v nastavení prohlížeče.": "I don't know your location yet. Allow it in your browser settings.",
     "Mapu se teď nepodařilo načíst. Zkus to, až budeš na internetu.": "The map couldn't load right now. Try again when you're online.",
+    "Bez signálu: podklad mapy ukáže jen to, co telefon už dřív načetl. Místa a chytání fungují dál.": "No signal: the map background only shows areas this phone loaded before. Places and catching still work.",
 
     // ---------- Akce v okolí a upozornění ----------
     "Zítra": "Tomorrow",

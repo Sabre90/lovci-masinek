@@ -206,8 +206,62 @@
     });
   }
 
+  // Bez signálu (muzeum, údolí): nahrávky ukládá service worker (sw.js,
+  // schránka AUDIO_CACHE), jakmile je telefon jednou stáhne. Tady víme,
+  // které už v telefonu jsou, a reproduktor bez signálu ukážeme jen u nich.
+  // Na signálu se nahrávky právě otevřené karty stáhnou dopředu, takže
+  // místo prohlédnuté doma před výletem promluví i v muzeu bez signálu.
+  var AUDIO_CACHE = "lm-audio-v1";
+  var stored = {}; // soubor -> true
+  var fetching = {};
+
+  function cacheBox() {
+    try {
+      return root.caches && root.isSecureContext !== false ? root.caches.open(AUDIO_CACHE) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadStored() {
+    var box = cacheBox();
+    if (!box) return;
+    box
+      .then(function (c) {
+        return c.keys();
+      })
+      .then(function (keys) {
+        keys.forEach(function (r) {
+          stored[r.url.split("/").pop()] = true;
+        });
+      })
+      .catch(function () {});
+  }
+
+  function online() {
+    return !root.navigator || root.navigator.onLine !== false;
+  }
+
+  function prefetch(files) {
+    if (!online() || !root.navigator.serviceWorker || !root.navigator.serviceWorker.controller) return;
+    files.forEach(function (f) {
+      if (stored[f] || fetching[f]) return;
+      fetching[f] = true;
+      root
+        .fetch(DIR + f)
+        .then(function (r) {
+          if (r.ok) stored[f] = true;
+        })
+        .catch(function () {})
+        .then(function () {
+          delete fetching[f];
+        });
+    });
+  }
+
   var DIR = dir(I.lang());
   if (root.fetch && root.Audio) {
+    loadStored();
     root
       .fetch(DIR + "index.json")
       .then(function (r) {
@@ -251,21 +305,32 @@
 
   // Reproduktor jen když jsou nahrávky pro všechny věty.
   function canSay(texts) {
-    return (
+    var ok =
       enabled() &&
       !!have &&
       !!texts &&
       texts.length > 0 &&
       texts.every(function (t) {
         return have[t];
-      })
-    );
+      });
+    if (!ok) return false;
+    var files = texts.map(function (t) {
+      return have[t];
+    });
+    if (online()) {
+      prefetch(files);
+      return true;
+    }
+    return files.every(function (f) {
+      return stored[f];
+    });
   }
 
   function playNext() {
     var t = queue.shift();
     if (!t) return;
     player.src = DIR + have[t];
+    if (online()) stored[have[t]] = true; // sw.js si ji teď uloží
     var p = player.play();
     if (p && p.catch) p.catch(function () {});
   }
