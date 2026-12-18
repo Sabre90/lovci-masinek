@@ -2651,16 +2651,42 @@
       return;
     }
     locationState = "requesting";
+    // Uvnitř muzea nebo depa bez signálu GPS často nechytí. Poloha z doby
+    // před vstupem (nejvýš FIX_KEEP_MS stará) pak stačí: chyby „nejde
+    // zjistit“ jen přejdeme. Když ještě žádnou nemáme, zkusíme jednou
+    // polohu, kterou si telefon pamatuje z poslední chvíle.
+    var FIX_KEEP_MS = 20 * 60 * 1000;
+    var lastFixAt = 0;
+    var triedRemembered = false;
+    function onFix(pos) {
+      userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      lastFixAt = pos.timestamp || Date.now();
+      locationState = "granted";
+      onPositionUpdate();
+    }
+    function onFail(err) {
+      if (!(err && err.code === 1) && userPos && Date.now() - lastFixAt < FIX_KEEP_MS) return;
+      locationState = err && err.code === 1 ? "denied" : "unavailable";
+      if (window.LM_STATS) window.LM_STATS.once(locationState === "denied" ? "geoDenied" : "geoFail");
+      onPositionUpdate();
+    }
     navigator.geolocation.watchPosition(
-      function (pos) {
-        userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        locationState = "granted";
-        onPositionUpdate();
-      },
+      onFix,
       function (err) {
-        locationState = err && err.code === 1 ? "denied" : "unavailable";
-        if (window.LM_STATS) window.LM_STATS.once(locationState === "denied" ? "geoDenied" : "geoFail");
-        onPositionUpdate();
+        if (err && err.code !== 1 && !userPos && !triedRemembered) {
+          triedRemembered = true;
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              if (!userPos) onFix(pos);
+            },
+            function () {
+              if (!userPos) onFail(err);
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: FIX_KEEP_MS }
+          );
+          return;
+        }
+        onFail(err);
       },
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
     );
