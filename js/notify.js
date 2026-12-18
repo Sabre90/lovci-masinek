@@ -20,8 +20,15 @@
   var LIST_DAYS = 14;
   var LIST_MAX = 3;
   // Na počítači je vedle lístku místo, tak ukázat víc akcí.
+  function wide() {
+    return !!(window.matchMedia && window.matchMedia("(min-width: 1100px) and (min-height: 521px)").matches);
+  }
   function listMax() {
-    return window.matchMedia && window.matchMedia("(min-width: 1100px) and (min-height: 521px)").matches ? 5 : LIST_MAX;
+    return wide() ? 5 : LIST_MAX;
+  }
+  // …a dívat se dál dopředu, ať sloupec vedle lístku není prázdný.
+  function listDays() {
+    return wide() ? 45 : LIST_DAYS;
   }
 
   function load() {
@@ -70,14 +77,14 @@
       return;
     }
     var today = a.today();
-    var items = N.soon(a.events(), a.locById, o.pos, today, { days: LIST_DAYS, radiusKm: state.r });
+    var items = N.soon(a.events(), a.locById, o.pos, today, { days: listDays(), radiusKm: state.r });
     var html =
       '<h2 class="list-title nearby-title">' + t("Brzy v okolí") + ' <span class="muted">' +
       (o.home ? t("do {r} km od domova", { r: state.r }) : t("do {r} km", { r: state.r })) +
       "</span></h2>";
     if (!items.length) {
       html +=
-        '<p class="nearby-none">' + t("Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.") + " " +
+        '<p class="nearby-none">' + (wide() ? t("Na příštích šest týdnů tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.") : t("Na příští dva týdny tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.")) + " " +
         '<button type="button" class="btn-inline" data-nearby-more>' + t("Celý jízdní řád") + "</button></p>";
       box.innerHTML = html;
     } else {

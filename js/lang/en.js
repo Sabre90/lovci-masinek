@@ -151,6 +151,7 @@
     "Elektrické lokomotivy": "Electric locomotives",
     "Další stroje": "Other machines",
     "Prázdná políčka ({n})": "Empty spaces ({n})",
+    "Na příštích šest týdnů tu žádnou jízdu nemáme. Muzea ale fungují i bez akcí, vyber si níž.": "No rides near here in the next six weeks. Museums are open without events too, pick one below.",
     "Víc míst ({n}), přibliž": "{n} places, zoom in",
     "Vytisknout album": "Print album",
     "Vytiskne známky a deník výletů na papír, nebo je uloží jako PDF.": "Prints your stamps and trip diary on paper, or saves them as a PDF.",
