@@ -124,7 +124,7 @@ t("výchozí jazyk podle telefonu", () => {
 
 t("data: data/en.json zná jen existující id a přeložitelná pole", () => {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data/en.json"), "utf8"));
-  const FIELDS = { locations: ["desc"], vehicles: ["desc", "whereabouts"], events: ["title", "desc"] };
+  const FIELDS = { locations: ["desc", "tripHours", "tripParking", "trainNote"], vehicles: ["desc", "whereabouts"], events: ["title", "desc"] };
   const ids = {
     locations: new Set(require("../data/locations.json").map((x) => x.id)),
     vehicles: new Set(require("../data/vehicles.json").map((x) => x.id)),

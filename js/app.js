@@ -2121,6 +2121,7 @@
       placeCatchBlockHTML(loc) +
       placeVehiclesHTML(loc, ready) +
       sheetEventsHTML(loc) +
+      tripHTML(loc) +
       '<details class="nerd"><summary>' + t("Pro fajnšmekry") + "</summary><dl>" +
       rows
         .filter(function (r) {
@@ -2132,6 +2133,61 @@
         .join("") +
       (loc.source ? "<dt>" + t("Zdroj") + "</dt><dd>" + sourceLinkHTML(loc) + "</dd>" : "") +
       "</dl></details></div>"
+    );
+  }
+
+  // Plán výletu: otevírací doba, parkování, vlak a navigace. Sbalené, ať
+  // karta místa zůstane přehledná. Ukazuje jen to, co je ověřené v datech
+  // (tripHours/tripParking + tripSource, train z tools/nearest-station.py).
+  function tripTrainHTML(loc) {
+    if (loc.stops && loc.stops.length) {
+      return t("Tenhle vlak je sám výlet. Nastoupit můžeš v zastávkách: {list}.", {
+        list: loc.stops
+          .map(function (s) {
+            return s.name;
+          })
+          .join(", "),
+      });
+    }
+    var tr = loc.train;
+    if (!tr) return "";
+    var note = I.d("locations", loc, "trainNote") || tr.note;
+    var html;
+    if (tr.source) html = esc(tr.station) + (note ? ", " + esc(note) : "");
+    else if (tr.km <= 2) html = t("{station}, {km} vzdušnou čarou", { station: esc(tr.station), km: kmText(tr.km) });
+    else if (tr.km <= 6) html = t("Nejbližší vlak staví v {station}, {km} vzdušnou čarou. Dál pěšky, na kole nebo autobusem.", { station: esc(tr.station), km: kmText(tr.km) });
+    else html = t("Vlakem to nejde dobře, nejbližší stanice {station} je {km} vzdušnou čarou.", { station: esc(tr.station), km: kmText(tr.km) });
+    var idos = "https://idos.cz/vlakyautobusy/spojeni/?t=" + encodeURIComponent(tr.station);
+    return html + ' <a class="src" href="' + idos + '" target="_blank" rel="noopener">' + t("Najít spojení") + "</a>";
+  }
+
+  function tripHTML(loc) {
+    if (loc.status === "eventOnly" && !loc.stops && !loc.train) return "";
+    var hours = I.d("locations", loc, "tripHours");
+    var parking = I.d("locations", loc, "tripParking");
+    var train = tripTrainHTML(loc);
+    var rows = [];
+    var check = loc.tripSource || sourceHref(loc.source);
+    var checkLink = check ? ' <a class="src" href="' + check + '" target="_blank" rel="noopener">' + t("ověř před cestou") + "</a>" : "";
+    if (hours) rows.push([t("Otevřeno"), esc(hours) + checkLink]);
+    else if (!(loc.stops && loc.stops.length) && loc.status !== "eventOnly" && check) rows.push([t("Otevřeno"), t("Otevírací dobu najdeš na webu místa.") + checkLink]);
+    if (train) rows.push([t("Vlakem"), train]);
+    if (parking) rows.push([t("Parkování"), esc(parking)]);
+    if (!loc.stops || !loc.stops.length) {
+      var nav = "https://mapy.com/fnc/v1/route?end=" + loc.lon + "," + loc.lat;
+      rows.push([t("Autem"), '<a class="src" href="' + nav + '" target="_blank" rel="noopener">' + t("Navigovat v Mapy.com") + "</a>"]);
+    }
+    if (!rows.length) return "";
+    return (
+      '<details class="nerd plan"><summary>' + t("Plán výletu") + "</summary><dl>" +
+      rows
+        .map(function (r) {
+          return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>";
+        })
+        .join("") +
+      "</dl>" +
+      (loc.tripChecked ? '<p class="plan-note">' + t("Ověřeno {date}. Časy se mění, před cestou je radši zkontroluj.", { date: dateText(loc.tripChecked) }) + "</p>" : "") +
+      "</details>"
     );
   }
 

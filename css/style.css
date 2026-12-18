@@ -936,6 +936,8 @@ details.nerd dd { margin: 0; }
 details.tell { margin-top: 16px; padding-top: 10px; }
 details.tell p { margin: 8px 0 0; font-size: 0.95rem; }
 details.tell + details.nerd { margin-top: 12px; }
+details.nerd.plan + details.nerd { margin-top: 12px; }
+.plan-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* =====================================================================
    Rozvržení podle zařízení
