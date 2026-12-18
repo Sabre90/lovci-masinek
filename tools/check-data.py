@@ -134,6 +134,8 @@ for l in locs:
     ids.add(lid)
     if not in_cz(l.get("lat"), l.get("lon")):
         errors.append(f"{lid}: souřadnice mimo Česko ({l.get('lat')}, {l.get('lon')})")
+    if "retired" in l and l["retired"] is not True:
+        errors.append(f"{lid}: 'retired' smí být jen true (vyřazené místo zůstane kvůli razítkům v albu, ale v appce se nenabízí)")
     if l.get("status") not in STATUSES:
         errors.append(f"{lid}: neplatný status '{l.get('status')}'")
     elif l.get("rarity") != RARITY_RULE[l["status"]]:
@@ -183,12 +185,15 @@ for v in vehicles:
         warnings.append(f"lokomotiva {vid}: nemá místo ani 'whereabouts' (kde asi je)")
     check_source(f"lokomotiva {vid}", v.get("source"))
 
+retired = {l["id"] for l in locs if l.get("retired")}
 for e in events:
+    if e.get("locationId") in retired:
+        errors.append(f"akce {e.get('id')}: místo '{e.get('locationId')}' je vyřazené (retired)")
     for x in e.get("vehicles", []):
         if x not in vids:
             errors.append(f"akce {e.get('id')}: lokomotiva '{x}' neexistuje v vehicles.json")
 
-no_vehicles = [l["id"] for l in locs if l["id"] not in homes]
+no_vehicles = [l["id"] for l in locs if l["id"] not in homes and not l.get("retired")]
 if no_vehicles:
     warnings.append(f"{len(no_vehicles)} míst zatím nemá žádnou známou lokomotivu: " + ", ".join(no_vehicles))
 
