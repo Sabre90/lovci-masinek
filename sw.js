@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v56";
+const CACHE = "lovci-masinek-v57";
 // Nahrávky mají v názvu otisk obsahu (audio/ab12cd34.mp3), takže se nemění
 // a můžou zůstat i přes nové verze appky. Dlaždice mapy mají vlastní
 // omezenou schránku, ať telefon nezaplní.
@@ -21,28 +21,28 @@ const ASSETS = [
   "soukromi.html",
   "privacy.html",
   "css/doc.css",
-  "css/style.css",
-  "js/i18n.js",
-  "js/lang/en.js",
-  "js/schedule.js",
-  "js/photos.js",
-  "js/vehicles.js",
-  "js/sets.js",
-  "js/levels.js",
-  "js/pictures.js",
-  "js/moments.js",
-  "js/voice.js",
+  "css/style.css?v=57",
+  "js/i18n.js?v=57",
+  "js/lang/en.js?v=57",
+  "js/schedule.js?v=57",
+  "js/photos.js?v=57",
+  "js/vehicles.js?v=57",
+  "js/sets.js?v=57",
+  "js/levels.js?v=57",
+  "js/pictures.js?v=57",
+  "js/moments.js?v=57",
+  "js/voice.js?v=57",
   "audio/index.json",
   "audio/en/index.json",
-  "js/nearby.js",
-  "js/app.js",
-  "js/notify.js",
-  "js/map.js",
+  "js/nearby.js?v=57",
+  "js/app.js?v=57",
+  "js/notify.js?v=57",
+  "js/map.js?v=57",
   "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css",
-  "js/cloud.js",
-  "js/cloud-config.js",
-  "js/stats.js",
+  "js/cloud.js?v=57",
+  "js/cloud-config.js?v=57",
+  "js/stats.js?v=57",
   "data/locations.json",
   "data/events.json",
   "data/vehicles.json",
@@ -98,7 +98,9 @@ function networkFirst(event, url) {
   // se zeptat serveru, nezměněné soubory přijdou jako krátké 304.
   const req = url.origin === self.location.origin ? new Request(event.request, { cache: "no-cache" }) : event.request;
   // Spuštění z plochy s ?lat=… nebo jiným parametrem: stránka je pořád index.html.
-  const matchOpts = event.request.mode === "navigate" ? { ignoreSearch: true } : undefined;
+  // Soubory appky mají v adrese verzi (js/app.js?v=57), aby prohlížeč nevzal
+  // starou kopii; bez signálu ale poslouží i uložená kopie jiné verze.
+  const matchOpts = url.origin === self.location.origin ? { ignoreSearch: true } : undefined;
   const network = fetch(req).then((response) => {
     if (response.ok) {
       const clone = response.clone();
