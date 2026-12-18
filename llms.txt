@@ -4,7 +4,7 @@
 >
 > A free game for children and parents: visit railway museums, engine sheds and steam rides in Czechia and catch every historic locomotive in a stamp album. No ads, no purchases, no account needed. Czech and English.
 
-Appka běží v prohlížeči jako webová aplikace (PWA), dá se přidat na plochu telefonu: https://sabre90.github.io/lovci-masinek/
+Appka běží v prohlížeči jako webová aplikace (PWA), dá se přidat na plochu telefonu: https://lovcimasinek.cz/
 
 ## Co appka umí
 
@@ -27,4 +27,4 @@ Rodiny s dětmi, které rády jezdí na výlety za vlaky, a fanoušci železnič
 
 ## Odkazy
 
-- [Appka](https://sabre90.github.io/lovci-masinek/): hra v prohlížeči, česky i anglicky
+- [Appka](https://lovcimasinek.cz/): hra v prohlížeči, česky i anglicky

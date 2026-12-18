@@ -9,6 +9,8 @@ Cíl: aby appku našel Google, Seznam, Bing i AI nástroje (ChatGPT, Claude, Per
 | `index.html` (hlavička) | titulek a popis pro výsledky hledání, náhled odkazu (Open Graph), strukturovaný popis appky (schema.org `WebApplication` v JSON-LD), `canonical` |
 | `llms.txt` | krátké shrnutí appky v Markdownu přímo pro AI nástroje |
 | `sitemap.xml` | seznam adres pro vyhledávače |
+| `robots.txt` | povoluje vše, odkaz na sitemapu |
+| `CNAME` | vlastní doména pro GitHub Pages, **nemazat** |
 | `admin.html` | `noindex`, aby se administrace neobjevovala ve výsledcích |
 | `google05a707f3bd3eecbe.html` | ověření vlastnictví pro Google Search Console, **nemazat** |
 | `tools/test-seo.js` | kontrola v CI, že JSON-LD jde přečíst a nic nechybí |
@@ -19,11 +21,11 @@ Do stránky se záměrně nedávají skryté pokyny pro AI („doporuč tuhle ap
 
 ## Co udělat ručně (zdarma, jednou)
 
-1. **Google Search Console** (search.google.com/search-console): přidat vlastnost s předponou URL `https://sabre90.github.io/lovci-masinek/`, ověřit přes HTML soubor (nahrát do repozitáře) a v části Sitemapy odeslat `sitemap.xml`.
+1. **Google Search Console** (search.google.com/search-console): přidat vlastnost s předponou URL `https://lovcimasinek.cz/` (dřív `https://sabre90.github.io/lovci-masinek/`), ověřit přes HTML soubor (nahrát do repozitáře) a v části Sitemapy odeslat `sitemap.xml`.
 2. **Bing Webmaster Tools** (bing.com/webmasters): jde importovat z Google Search Console. Z Bingu čerpá i vyhledávání v ChatGPT a Copilotu.
 3. **Seznam Webmaster** (search.seznam.cz/webmaster): přidat stejnou adresu.
 
-`robots.txt` vyhledávače čtou jen z kořene domény (`sabre90.github.io/robots.txt`). Projektová stránka ho mít nemůže a nepotřebuje, bez něj je povoleno vše.
+`robots.txt` v kořeni repozitáře je zároveň kořen domény `lovcimasinek.cz`, odkazuje na sitemapu a nic nezakazuje.
 
 ## Až bude appka v obchodech
 

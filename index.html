@@ -2,18 +2,24 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8" />
+  <script>
+    // Poloha a instalace fungují jen přes https: adresu bez https hned přesměrovat.
+    if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+      location.replace("https:" + location.href.slice(5));
+    }
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Lovci mašinek – hra pro děti na výlety za historickými vlaky v Česku</title>
   <meta name="apple-mobile-web-app-title" content="Mašinky" />
   <meta name="description" content="Bezplatná hra pro děti a rodiče: vyrazte do železničních muzeí, výtopen a na parní jízdy po Česku a chyťte každou historickou lokomotivu do alba známek. Bez reklam, funguje bez účtu." />
-  <link rel="canonical" href="https://sabre90.github.io/lovci-masinek/" />
+  <link rel="canonical" href="https://lovcimasinek.cz/" />
   <link rel="alternate" type="text/plain" href="llms.txt" title="Shrnutí pro AI nástroje" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lovci mašinek" />
   <meta property="og:title" content="Lovci mašinek – výlety za historickými vlaky pro děti" />
   <meta property="og:description" content="Muzea, výtopny a parní jízdy po celém Česku. Každá lokomotiva je jedna známka v albu. Zdarma, bez reklam." />
-  <meta property="og:url" content="https://sabre90.github.io/lovci-masinek/" />
-  <meta property="og:image" content="https://sabre90.github.io/lovci-masinek/icons/icon-512.png" />
+  <meta property="og:url" content="https://lovcimasinek.cz/" />
+  <meta property="og:image" content="https://lovcimasinek.cz/icons/icon-512.png" />
   <meta property="og:locale" content="cs_CZ" />
   <meta property="og:locale:alternate" content="en_GB" />
   <meta name="twitter:card" content="summary" />
@@ -23,8 +29,8 @@
     "@type": "WebApplication",
     "name": "Lovci mašinek",
     "alternateName": ["Mašinky", "Engine Hunters"],
-    "url": "https://sabre90.github.io/lovci-masinek/",
-    "image": "https://sabre90.github.io/lovci-masinek/icons/icon-512.png",
+    "url": "https://lovcimasinek.cz/",
+    "image": "https://lovcimasinek.cz/icons/icon-512.png",
     "description": "Hra pro děti a rodiče na výlety za skutečnými historickými vlaky v Česku. V železničních muzeích, výtopnách a na parních jízdách dítě chytí každou lokomotivu do alba známek. Chytit ji jde jen na místě, když je otevřeno nebo vlak jede. Obsahuje mapu, jízdní řád akcí, odznaky za sady a kreslené obrázky mašinek. A game for children and parents: visit railway museums, engine sheds and steam rides in Czechia and catch every historic locomotive in a stamp album.",
     "applicationCategory": "GameApplication",
     "applicationSubCategory": "Rodinné výlety / Family trips",
@@ -77,10 +83,12 @@
     <main>
       <section class="panel active" id="panel-explore">
         <div id="locationBanner"></div>
+        <div id="introArea"></div>
         <div id="heroArea"></div>
         <div id="nearbyArea"></div>
         <div class="chips" id="exploreFilters" role="group" aria-label="Filtr"></div>
         <h2 class="list-title" id="exploreTitle">Kam dál za mašinkami</h2>
+        <p class="stars-legend" id="starLegend"></p>
         <div class="row-list" id="exploreList"></div>
       </section>
 
@@ -95,6 +103,7 @@
           </button>
         </div>
         <div class="map-box" id="mapBox" role="region" aria-label="Mapa míst s mašinkami"></div>
+        <p class="map-offline" id="mapOffline" hidden>Bez signálu: podklad mapy ukáže jen to, co telefon už dřív načetl. Místa a chytání fungují dál.</p>
         <ul class="map-legend" aria-label="Vysvětlivky">
           <li><span class="lg lg-now"></span>Teď otevřeno nebo jede</li>
           <li><span class="lg lg-today"></span>Dnes</li>
@@ -119,20 +128,13 @@
 
       <section class="panel" id="panel-settings">
         <h2 class="page-title">Nastavení</h2>
-        <p class="page-sub">Účet rodiče, akce v okolí, vzhled, hlas a jazyk appky a pravidla hry.</p>
-
         <section class="set-block" id="setAccount" aria-labelledby="setAccountH">
           <h3 class="set-head" id="setAccountH"><span class="set-no">1</span>Účet</h3>
           <div id="accountArea"></div>
         </section>
 
-        <section class="set-block" id="setNotify" aria-labelledby="setNotifyH">
-          <h3 class="set-head" id="setNotifyH"><span class="set-no">2</span>Akce v okolí</h3>
-          <div id="notifyArea"></div>
-        </section>
-
         <section class="set-block" aria-labelledby="setThemeH">
-          <h3 class="set-head" id="setThemeH"><span class="set-no">3</span>Vzhled</h3>
+          <h3 class="set-head" id="setThemeH"><span class="set-no">2</span>Vzhled</h3>
           <div class="seg" id="themeSwitch" role="group" aria-label="Vzhled">
             <button type="button" data-theme-choice="auto">Podle telefonu</button>
             <button type="button" data-theme-choice="light">Světlý</button>
@@ -140,6 +142,7 @@
           </div>
         </section>
 
+<<<<<<< HEAD
         <section class="set-block" id="setVoice" aria-labelledby="setVoiceH">
           <h3 class="set-head" id="setVoiceH"><span class="set-no">4</span>Hlas</h3>
           <div class="seg" id="voiceSwitch" role="group" aria-label="Hlas">
@@ -173,6 +176,95 @@
         </section>
 
         <p class="fine">Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.</p>
+=======
+        <div class="set-list" aria-label="Další nastavení">
+          <details class="set-more" id="setInstall">
+            <summary><span class="set-more-t">Přidat na plochu</span></summary>
+            <div class="set-more-body">
+              <p id="installDone" hidden>Mašinky už máte na ploše. Otevírejte je odtud, jako každou jinou appku.</p>
+              <div id="installHow">
+                <p>Mašinky se pak otevřou z ikony na ploše jako appka, na celou obrazovku a bez adresního řádku.</p>
+                <button type="button" class="btn-plain" id="installBtn" hidden>Přidat na plochu</button>
+                <div class="install-os" data-os="ios">
+                  <h4 class="install-h">iPhone a iPad</h4>
+                  <ol class="install-steps">
+                    <li>Otevřete lovcimasinek.cz v Safari.</li>
+                    <li>Klepněte na tlačítko Sdílet (čtvereček se šipkou nahoru).</li>
+                    <li>Vyberte Přidat na plochu a potvrďte Přidat.</li>
+                  </ol>
+                </div>
+                <div class="install-os" data-os="android">
+                  <h4 class="install-h">Android</h4>
+                  <ol class="install-steps">
+                    <li>Otevřete lovcimasinek.cz v Chrome.</li>
+                    <li>Klepněte na tři tečky vpravo nahoře.</li>
+                    <li>Vyberte Přidat na plochu (nebo Instalovat aplikaci) a potvrďte.</li>
+                  </ol>
+                </div>
+                <div class="install-os" data-os="pc">
+                  <h4 class="install-h">Počítač</h4>
+                  <ol class="install-steps">
+                    <li>V Chrome nebo Edge klepněte na ikonu instalace vpravo v adresním řádku.</li>
+                    <li>Potvrďte Instalovat.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </details>
+          <details class="set-more" id="setNotify">
+            <summary><span class="set-more-t">Akce v okolí</span></summary>
+            <div class="set-more-body">
+              <div id="notifyArea"></div>
+            </div>
+          </details>
+          <details class="set-more" id="setVoice">
+            <summary><span class="set-more-t">Hlas</span></summary>
+            <div class="set-more-body">
+              <div class="seg" id="voiceSwitch" role="group" aria-label="Hlas">
+                <button type="button" data-voice="on">Mluvit</button>
+                <button type="button" data-voice="off">Mlčet</button>
+              </div>
+              <p class="set-help" id="voiceHelp" hidden></p>
+            </div>
+          </details>
+          <details class="set-more" id="setLang">
+            <summary><span class="set-more-t"><span lang="cs">Jazyk</span> · <span lang="en">Language</span></span></summary>
+            <div class="set-more-body">
+              <div class="seg" id="langSwitch" role="group" aria-label="Jazyk / Language">
+                <button type="button" data-lang="cs" lang="cs">Čeština</button>
+                <button type="button" data-lang="en" lang="en">English</button>
+              </div>
+            </div>
+          </details>
+          <details class="set-more" id="setHelp">
+            <summary><span class="set-more-t">Jak to funguje</span></summary>
+            <div class="set-more-body">
+              <ol class="steps">
+                <li><strong>Vyber si výlet.</strong> V záložce Lovit jsou muzea, depa a výletní vlaky seřazené podle toho, jak daleko jsou. U každého místa uvidíš, které mašinky tam bydlí.</li>
+                <li><strong>Vyraz na místo.</strong> Do muzea, výtopny nebo na parní jízdu. Kdy co jezdí a které lokomotivy přijedou, najdeš v jízdním řádu.</li>
+                <li><strong>Chyť každou zvlášť!</strong> Až budeš do 300 metrů a místo bude otevřené (nebo vlak pojede), vyber mašinku, kterou máš před sebou, třeba 477.043 Papouška, a chyť ji. Na akci s dvaceti lokomotivami jich tak můžeš chytit dvacet. Když ji v seznamu nevidíš, najdi ji podle čísla.</li>
+                <li><strong>Plň album.</strong> Každá lokomotiva je jedna známka: běžné, vzácné i legendární. Zvládneš všech <span id="locationCountAbout">—</span>? A za každé navštívené místo si můžeš dát razítko.</li>
+              </ol>
+            </div>
+          </details>
+          <details class="set-more" id="setParents">
+            <summary><span class="set-more-t">Pro rodiče a bezpečnost</span></summary>
+            <div class="set-more-body">
+              <p><strong>Pro rodiče.</strong> Bez přihlášení appka neukládá žádné osobní údaje a album zůstává jen v tomto telefonu. Když se přihlásíte, uloží se do vašeho účtu jen seznam chycených mašinek a data úlovků. Fotky úlovků zůstávají vždy jen v tomto telefonu a nic je nevyhodnocuje. Poloha slouží jen k výpočtu vzdálenosti a nikam se neposílá. Jedinou výjimkou jsou upozornění na akce, pokud je zapnete: pak se uloží přibližné místo domova (na 10 km). Appka jen anonymně přičte jedničku do počítadla, kolik telefonů ji ten den otevřelo, bez jakéhokoli označení telefonu nebo dítěte.</p>
+              <p><strong>Bezpečnost.</strong> Mašinky chytáme v muzeích, depech a na akcích. Ke kolejím nikdy nechoďte.</p>
+              <p class="fine">Údaje o místech pocházejí z veřejných zdrojů. Termíny a otevírací doby se mění, před výletem je prosím ověřte u provozovatele.</p>
+            </div>
+          </details>
+          <details class="set-more" id="setContact">
+            <summary><span class="set-more-t">Napište nám</span></summary>
+            <div class="set-more-body">
+              <p>Něco nefunguje, chybí tu mašinka nebo máte nápad? Napište nám, každou zprávu si přečteme.</p>
+              <a class="btn-plain" id="contactBtn" href="mailto:lovcimasinek@gmail.com?subject=Lovci%20ma%C5%A1inek">Napsat e-mail</a>
+              <p class="fine">Adresa: <span class="contact-mail" lang="en">lovcimasinek@gmail.com</span></p>
+            </div>
+          </details>
+        </div>
+>>>>>>> origin/main
       </section>
     </main>
 
@@ -210,13 +302,18 @@
     </div>
     <div class="badge-fx" id="badgeFx" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="update-bar" id="updateBar" role="status" hidden>
+      <span class="update-text">Je tu nová verze aplikace.</span>
+      <button type="button" class="update-go" id="updateReload">Obnovit</button>
+      <button type="button" class="update-later" id="updateLater" aria-label="Teď ne">✕</button>
+    </div>
     <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
   </div>
 
   <script src="js/i18n.js"></script>
   <script src="js/lang/en.js"></script>
   <script src="js/cloud-config.js"></script>
-  <script src="js/stats.js" defer></script>
+  <script src="js/stats.js"></script>
   <script src="js/schedule.js"></script>
   <script src="js/photos.js"></script>
   <script src="js/vehicles.js"></script>

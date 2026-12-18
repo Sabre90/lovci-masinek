@@ -4,7 +4,7 @@ Pozor: klíče v `localStorage` mají kvůli starším instalacím předponu `vi
 
 Hra pro rodiny s dětmi: jeďte za skutečnými historickými vlaky v Česku, „chyťte“ je na místě a doplňte si album známek.
 
-Živá verze: https://sabre90.github.io/lovci-masinek/
+Živá verze: https://lovcimasinek.cz/
 
 ## Chytají se jednotlivé lokomotivy (od 13. 12. 2026)
 
@@ -88,7 +88,7 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas př
 
 ## Instalace do telefonu
 
-Appka běží z GitHub Pages na https://sabre90.github.io/lovci-masinek/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
+Appka běží z GitHub Pages na https://lovcimasinek.cz/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
 
 ## Jak to funguje
 
@@ -113,7 +113,7 @@ Pak otevřít http://localhost:8000. Polohu jde pro test podvrhnout parametry, n
 
 Záložka Mapa (`js/map.js`) ukazuje všechna místa jako malé lístky s kreslenou mašinkou (při oddálení jen barevné tečky), tratě výletních vlaků podle `stops` a polohu dítěte. Co je dnes otevřené nebo jede, má žlutý štítek „Dnes“, co právě teď zelený; přepínač „Jen dnes“ schová zbytek a pod mapou je seznam dnešních míst. Místa „po domluvě“ s jen odhadnutou dobou se jako „dnes“ neukazují. Klepnutí na značku otevře detail místa.
 
-Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, licence BSD) a načte se až při otevření mapy. Podklad jsou dlaždice OpenStreetMap (`tile.openstreetmap.org`) s povinným uvedením „© přispěvatelé OpenStreetMap“ v rohu mapy. Ty jsou zdarma jen pro malý provoz podle [pravidel OSM](https://operations.osmfoundation.org/policies/tiles/), dlaždice se proto neukládají do offline cache. Kdyby appka hodně vyrostla, je potřeba přejít na jiného poskytovatele dlaždic (stačí změnit `TILE_URL` v `js/map.js`).
+Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, licence BSD) a načte se až při otevření mapy. Podklad jsou dlaždice OpenStreetMap (`tile.openstreetmap.org`) s povinným uvedením „© přispěvatelé OpenStreetMap“ v rohu mapy. Ty jsou zdarma jen pro malý provoz podle [pravidel OSM](https://operations.osmfoundation.org/policies/tiles/), proto se nic nestahuje dopředu: `sw.js` si ukládá jen dlaždice, které si někdo v appce sám prohlédl (nejvýš 600, čerstvost podle hlaviček serveru), aby mapa aspoň částečně fungovala i bez signálu. Kdyby appka hodně vyrostla, je potřeba přejít na jiného poskytovatele dlaždic (stačí změnit `TILE_URL` v `js/map.js`).
 
 ## Struktura
 
@@ -128,7 +128,7 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
-- `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim
+- `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim (slabý signál: po 3,5 s uložená kopie; nahrávky a prohlédnuté dlaždice mapy se ukládají zvlášť; test `node tools/e2e-offline.js .`)
 - `admin.html` – lokální editor dat
 
 ## Co dál
@@ -137,9 +137,7 @@ Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, lic
 - Rozpoznávání vlaku z fotky by potřebovalo backend. Zatím odloženo.
 - Otevírací doby zatím nemá 56 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.
 
-## Obchody s aplikacemi (připraveno 13. 12. 2026)
+## Ochrana soukromí (od 18. 12. 2026)
 
-- **Ochrana soukromí a podmínky:** `soukromi.html` (česky) a `privacy.html` (anglicky), odkaz v Nastavení > Jak to funguje > Pro rodiče. Když appka začne posílat na internet něco nového, je potřeba upravit obě stránky i odpovědi v `store/README.md`.
-- **Smazání účtu:** Nastavení > Účet > Smazat účet (smaže `albums/{uid}` i přihlášení, album v telefonu zůstane). Obchody to vyžadují.
-- **Texty a obrázky:** `store/` (`node tools/store-assets.js`, `node tools/test-store.js`).
-- **Google Play:** `android/` (Trusted Web Activity z Bubblewrapu), sestavení workflow „Android balíček (Google Play)“. Co zbývá: `docs/google-play.md`.
+- **Ochrana soukromí a podmínky:** `soukromi.html` (česky) a `privacy.html` (anglicky), odkaz v Nastavení > Jak to funguje > Pro rodiče. Kontakt `lovcimasinek@gmail.com`. Když appka začne posílat na internet něco nového, je potřeba stránky upravit.
+- **Smazání účtu:** Nastavení > Účet > Smazat účet (smaže `albums/{uid}` i přihlášení, album v telefonu zůstane).

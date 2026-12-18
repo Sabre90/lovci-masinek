@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
-const URL = "https://sabre90.github.io/lovci-masinek/";
+const URL = "https://lovcimasinek.cz/";
 let fail = 0;
 const ok = (c, msg) => { if (!c) { console.error("CHYBA: " + msg); fail++; } };
 
@@ -24,7 +24,7 @@ if (m) {
 }
 const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
 ok(desc.length >= 70 && desc.length <= 200, "meta description má mít 70–200 znaků (má " + desc.length + ")");
-ok(/<link rel="canonical" href="https:\/\/sabre90\.github\.io\/lovci-masinek\/"/.test(html), "chybí canonical");
+ok(/<link rel="canonical" href="https:\/\/lovcimasinek\.cz\/"/.test(html), "chybí canonical");
 
 const llms = read("llms.txt");
 ok(/^# Lovci mašinek/.test(llms), "llms.txt musí začínat nadpisem # Lovci mašinek");

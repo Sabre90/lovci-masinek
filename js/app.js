@@ -16,7 +16,8 @@
     eventOnly: t("Pouze při akcích — sledujte kalendář"),
   };
 
-  var LOCATIONS = [];
+  var LOCATIONS = []; // jen aktivní místa (seznam, mapa, lovení)
+  var ALL_LOCATIONS = []; // i vyřazená místa ("retired"): ať razítka v albu nezmizí
   var EVENTS = [];
   var VEHICLES = [];
   var VEH_BY_ID = {};
@@ -69,7 +70,7 @@
     var r = V.migrate(
       album,
       VEHICLES,
-      LOCATIONS.map(function (l) {
+      ALL_LOCATIONS.map(function (l) {
         return l.id;
       }),
       undoneList()
@@ -151,6 +152,19 @@
 
   // Picture "kind" derived from the free-text traction field.
   function kindOf(loc) {
+    // Barva a obrázek podle mašinek, které tu opravdu bydlí, ať motorák
+    // není u výtopny s parními stroji.
+    var vs = V.at(VEHICLES, loc.id);
+    if (vs.length) {
+      var n = {};
+      vs.forEach(function (v) {
+        var k = vehicleKind(v);
+        n[k] = (n[k] || 0) + 1;
+      });
+      return Object.keys(n).sort(function (a, b) {
+        return n[b] - n[a];
+      })[0];
+    }
     var w = ((loc.wheel || "") + " " + (loc.code || "")).toLowerCase();
     if (/parn/.test(w)) return "steam";
     if (/elektr/.test(w)) return "electric";
@@ -217,7 +231,29 @@
 
   var STATE_LABEL = { operational: t("Jezdí"), repair: t("V opravě"), static: t("Vystavená") };
 
+  // Mašinka, kterou místo ukazuje: dnes ohlášená na akci, jinak první
+  // nechycená, jinak první. Bez mašinek null.
+  function placeVehicle(loc) {
+    var pick = todaysEventVehicles(loc)[0];
+    if (pick) return pick;
+    var vs = V.at(VEHICLES, loc.id);
+    return (
+      vs.filter(function (v) {
+        return !caught[V.key(v)];
+      })[0] ||
+      vs[0] ||
+      null
+    );
+  }
+
+  function placeArtSVG(loc) {
+    var v = placeVehicle(loc);
+    return v ? Pictures.svg(v) : ART[kindOf(loc)];
+  }
+
   function artHTML(loc, cls) {
+    var v = placeVehicle(loc);
+    if (v) return vArtHTML(v, cls);
     var k = kindOf(loc);
     return '<div class="art kind-' + k + (cls ? " " + cls : "") + '" aria-hidden="true">' + ART[k] + "</div>";
   }
@@ -340,6 +376,15 @@
     return t("Termín zatím neznáme");
   }
 
+  // Do seznamu: místo „Termín zatím neznáme“ říct, jak to tu chodí.
+  function rowWhen(loc, st) {
+    if (st.open || st.next) return whenLabel(loc, st);
+    if (loc.status === "eventOnly") return t("Jen při akcích");
+    if (loc.status === "byArrangement") return t("Po domluvě");
+    if (loc.status === "seasonal") return t("Mimo sezónu");
+    return "";
+  }
+
   function closedText(loc, st) {
     var ride = isRide(loc, st.next);
     if (!st.next)
@@ -364,6 +409,9 @@
   // ---------- Explore ----------
 
   var exploreFilter = "all";
+  // Seznam míst po kouscích: nejdřív nejbližších 10, další na tlačítko.
+  var EXPLORE_PAGE = 10;
+  var exploreShown = EXPLORE_PAGE;
   var FILTER_OPTIONS = [
     { key: "all", label: t("Vše") },
     { key: "reach", label: t("Tady a teď") },
@@ -390,6 +438,7 @@
       b.setAttribute("aria-pressed", exploreFilter === opt.key ? "true" : "false");
       b.addEventListener("click", function () {
         exploreFilter = opt.key;
+        exploreShown = EXPLORE_PAGE;
         renderExploreFilters();
         renderExplore();
       });
@@ -401,7 +450,10 @@
     var box = document.getElementById("locationBanner");
     var msg = null;
     if (locationState === "idle" || locationState === "requesting") msg = t("Hledám, kde právě jsi…");
-    else if (locationState === "denied") msg = t("Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.");
+    else if (locationState === "denied") {
+      msg = t("Bez polohy nevím, co je blízko. Povol ji v nastavení prohlížeče.");
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent)) msg += " " + t("Na iPhonu: Nastavení → Soukromí a zabezpečení → Polohové služby → prohlížeč → Při používání aplikace.");
+    }
     else if (locationState === "unavailable") msg = t("Polohu teď nejde zjistit. Zkus to venku nebo za chvíli.");
     box.innerHTML = msg ? '<p class="notice">' + msg + "</p>" : "";
   }
@@ -418,7 +470,7 @@
 
   function placeVehicleNote(l) {
     var vs = V.at(VEHICLES, l.id);
-    if (!vs.length) return "";
+    if (!vs.length) return t("Jen razítko místa");
     var got = vs.filter(function (v) {
       return caught[V.key(v)];
     }).length;
@@ -431,6 +483,10 @@
       return !placeDone(l);
     });
     items.sort(function (a, b) {
+      // Místa, kde zatím žádnou mašinku neznáme (jen razítko), až za ostatní.
+      var ea = V.at(VEHICLES, a.id).length ? 0 : 1,
+        eb = V.at(VEHICLES, b.id).length ? 0 : 1;
+      if (ea !== eb) return ea - eb;
       var da = distanceKm(a),
         db = distanceKm(b);
       if (da == null && db == null) return 0;
@@ -461,8 +517,8 @@
         "</span>" +
         starsHTML(loc.rarity) +
         "</div>" +
-        '<div class="ticket-art">' +
-        ART[kindOf(loc)] +
+        '<div class="ticket-art' + (placeVehicle(loc) ? " vpic" : "") + '">' +
+        placeArtSVG(loc) +
         "</div>" +
         '<div class="ticket-perf" aria-hidden="true"></div>' +
         '<div class="ticket-body">' +
@@ -496,9 +552,9 @@
   function rowHTML(loc) {
     var km = distanceKm(loc);
     var st = catchState(loc);
-    var sub = st.ready ? '<b class="here">' + t("Jsi tady, lov začíná!") + "</b>" : st.near ? closedText(loc, st) : whenLabel(loc, st);
+    var sub = st.ready ? '<b class="here">' + t("Jsi tady, lov začíná!") + "</b>" : st.near ? closedText(loc, st) : rowWhen(loc, st);
     var note = placeVehicleNote(loc);
-    if (note) sub += '<br><span class="row-veh">' + note + "</span>";
+    if (note) sub += (sub ? "<br>" : "") + '<span class="row-veh">' + note + "</span>";
     return (
       artHTML(loc) +
       '<div class="row-main"><div class="row-name">' +
@@ -516,6 +572,7 @@
 
   function renderExplore() {
     renderLocationBanner();
+    renderIntro();
     var all = sortedUncaught();
     var list = document.getElementById("exploreList");
     var title = document.getElementById("exploreTitle");
@@ -532,6 +589,13 @@
       return l !== hero;
     });
     title.textContent = hero ? t("Kam dál za mašinkami") : t("Nalezeno: {n}", { n: items.length });
+    var legend = document.getElementById("starLegend");
+    if (legend)
+      legend.innerHTML = ["common", "rare", "legendary"]
+        .map(function (r) {
+          return '<span class="sl-item">' + starsHTML(r) + " " + RARITY_NAME[r].toLowerCase() + "</span>";
+        })
+        .join("");
     if (items.length === 0) {
       list.innerHTML =
         exploreFilter === "reach"
@@ -539,16 +603,74 @@
           : '<p class="empty">' + t("Nic takového tu zatím nemáme.") + "</p>";
       return;
     }
-    items.forEach(function (loc) {
+    items.slice(0, exploreShown).forEach(function (loc) {
       var row = el("div", "row", rowHTML(loc));
       bindActivate(row, function () {
         openSheet(loc.id);
       });
       list.appendChild(row);
     });
+    var rest = items.length - exploreShown;
+    if (rest > 0) {
+      var more = el("button", "btn-plain explore-more", t("Ukázat další ({n})", { n: Math.min(rest, EXPLORE_PAGE) }));
+      more.type = "button";
+      more.addEventListener("click", function () {
+        exploreShown += EXPLORE_PAGE;
+        renderExplore();
+      });
+      list.appendChild(more);
+    }
+  }
+
+  // ---------- Úvod pro nové ----------
+  // Krátké „jak se hraje“ nahoře v Lovit, dokud nemá dítě první mašinku
+  // a dokud ho nezavřou. Celý návod je v Nastavení → Jak to funguje.
+  var INTRO_KEY = "vindobona_intro_seen";
+
+  function introSeen() {
+    try {
+      return window.localStorage.getItem(INTRO_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function renderIntro() {
+    var area = document.getElementById("introArea");
+    if (!area) return;
+    if (introSeen() || vehicleCount() > 0) {
+      area.innerHTML = "";
+      return;
+    }
+    area.innerHTML =
+      '<div class="intro">' +
+      '<h2 class="intro-title">' + t("Jak se hraje") + "</h2>" +
+      '<ol class="intro-steps">' +
+      "<li>" + t("Vyber si výlet. Nejbližší je hned pod tímhle.") + "</li>" +
+      "<li>" + t("Na místě, když je otevřeno nebo vlak jede, chyť mašinku, kterou vidíš.") + "</li>" +
+      "<li>" + t("Každá mašinka je jedna známka v albu. Hvězdičky říkají, jak je vzácná.") + "</li>" +
+      "</ol>" +
+      '<button type="button" class="btn-plain intro-ok" id="introOk">' + t("Rozumím") + "</button>" +
+      "</div>";
+    document.getElementById("introOk").addEventListener("click", function () {
+      try {
+        window.localStorage.setItem(INTRO_KEY, "1");
+      } catch (e) {}
+      area.innerHTML = "";
+    });
   }
 
   // ---------- Album ----------
+
+  var ALBUM_KINDS = [
+    { kind: "steam", label: t("Parní lokomotivy") },
+    { kind: "diesel", label: t("Motorové lokomotivy") },
+    { kind: "railcar", label: t("Motoráky") },
+    { kind: "electric", label: t("Elektrické lokomotivy") },
+    { kind: "other", label: t("Další stroje") },
+  ];
+  var ALBUM_KIND_SET = { steam: 1, diesel: 1, railcar: 1, electric: 1 };
+  var albumOpen = {}; // které sbalené části alba má dítě otevřené
 
   function renderCollection() {
     var area = document.getElementById("collectionArea");
@@ -582,7 +704,7 @@
     );
     var sc = V.seriesCount(caught, VEHICLES);
     area.appendChild(
-      el("p", "series-line", t("Řady mašinek v albu: {n} z {total}", { n: sc.got, total: sc.total }))
+      el("p", "series-line", t("Různé řady (typy) mašinek: {n} z {total}", { n: sc.got, total: sc.total }))
     );
     if (!vehicleCount()) {
       area.appendChild(el("p", "empty", t("Album je zatím prázdné. První mašinka čeká na tvůj výlet!")));
@@ -591,52 +713,96 @@
     renderBadgeStrip(area);
     renderMomentStrip(area);
     area.appendChild(el("h3", "small-title", t("Známky")));
-    var grid = el("div", "album");
-    // Pevné pořadí jako ve skutečném albu: chycená známka zaplní své
-    // políčko, takže dítě vidí, co mu ještě chybí.
-    VEHICLES.forEach(function (v, i) {
-      var k = V.key(v);
-      var r = vehicleRarity(v);
-      var card;
-      if (caught[k]) {
-        card = el(
-          "div",
-          "stamp r-" + r,
-          '<div class="stamp-inner">' +
-            '<div class="stamp-pic" data-photo="' +
-            v.id +
-            '">' +
-            vArtHTML(v) +
-            "</div>" +
-            '<div class="stamp-name">' +
-            (v.nickname || v.number) +
-            "</div>" +
-            (v.nickname ? '<div class="stamp-num">' + v.number + "</div>" : "") +
-            starsHTML(r) +
-            "</div>"
-        );
-      } else {
-        card = el(
-          "div",
-          "slot",
-          '<span class="slot-no">' + (i + 1) + "</span>" + '<div class="slot-art">' + Pictures.svg(v) + "</div>" + '<div class="slot-name">' + v.number + "</div>"
-        );
-        card.setAttribute("aria-label", t("Prázdné místo číslo {n}, {name}", { n: i + 1, name: V.label(v) }));
-      }
-      bindActivate(card, function () {
-        openVehicle(v.id);
+    // Album po druzích (parní, motorové, motoráky, elektrické). Chycené
+    // známky jsou vidět hned, prázdná políčka jsou sbalená, ať album
+    // není 137 prázdných okének pod sebou. Druh s nejvíc úlovky nahoře.
+    var groups = ALBUM_KINDS.map(function (g) {
+      var list = VEHICLES.filter(function (v) {
+        return g.kind === "other" ? !ALBUM_KIND_SET[v.kind] : v.kind === g.kind;
       });
-      grid.appendChild(card);
+      var got = list.filter(function (v) {
+        return caught[V.key(v)];
+      });
+      return { g: g, list: list, got: got.length };
+    }).filter(function (x) {
+      return x.list.length;
     });
-    area.appendChild(grid);
-    grid.querySelectorAll("[data-photo]").forEach(function (box) {
-      showPhotoIn(box, photoKeysFor(VEH_BY_ID[box.getAttribute("data-photo")]));
+    groups.sort(function (a, b) {
+      return b.got - a.got;
+    });
+    groups.forEach(function (x) {
+      var sec = el("section", "album-group");
+      sec.appendChild(
+        el(
+          "h4",
+          "ag-head",
+          '<span class="ag-name">' + x.g.label + '</span><span class="ag-n">' + x.got + "<small>/" + x.list.length + "</small></span>"
+        )
+      );
+      sec.appendChild(el("div", "ag-bar", '<span style="width:' + Math.round((100 * x.got) / x.list.length) + '%"></span>'));
+      var grid = el("div", "album");
+      var slots = el("div", "album");
+      x.list.forEach(function (v, i) {
+        var k = V.key(v);
+        var r = vehicleRarity(v);
+        var card;
+        if (caught[k]) {
+          card = el(
+            "div",
+            "stamp r-" + r,
+            '<div class="stamp-inner">' +
+              '<div class="stamp-pic" data-photo="' +
+              v.id +
+              '">' +
+              vArtHTML(v) +
+              "</div>" +
+              '<div class="stamp-name">' +
+              (v.nickname || v.number) +
+              "</div>" +
+              (v.nickname ? '<div class="stamp-num">' + v.number + "</div>" : "") +
+              starsHTML(r) +
+              "</div>"
+          );
+        } else {
+          card = el(
+            "div",
+            "slot",
+            '<span class="slot-no">' + (i + 1) + "</span>" + '<div class="slot-art">' + Pictures.svg(v) + "</div>" + '<div class="slot-name">' + v.number + "</div>"
+          );
+          card.setAttribute("aria-label", t("Prázdné místo číslo {n}, {name}", { n: i + 1, name: V.label(v) }));
+        }
+        bindActivate(card, function () {
+          openVehicle(v.id);
+        });
+        (caught[k] ? grid : slots).appendChild(card);
+      });
+      if (x.got) sec.appendChild(grid);
+      var empty = x.list.length - x.got;
+      if (empty) {
+        var det = el("details", "ag-empty");
+        if (albumOpen[x.g.kind]) det.open = true;
+        det.appendChild(el("summary", "", t("Prázdná políčka ({n})", { n: empty })));
+        det.appendChild(slots);
+        det.addEventListener("toggle", function () {
+          albumOpen[x.g.kind] = det.open;
+        });
+        sec.appendChild(det);
+      }
+      area.appendChild(sec);
+      grid.querySelectorAll("[data-photo]").forEach(function (box) {
+        showPhotoIn(box, photoKeysFor(VEH_BY_ID[box.getAttribute("data-photo")]));
+      });
     });
 
     // Razítka navštívených míst (sem patří i úlovky ze starší verze appky).
-    var visited = LOCATIONS.filter(function (l) {
+    var visited = ALL_LOCATIONS.filter(function (l) {
       return caught[l.id];
     });
+    var placesTotal =
+      LOCATIONS.length +
+      visited.filter(function (l) {
+        return l.retired;
+      }).length;
     renderDiary(area);
     if (vehicleCount() || visited.length) {
       var pb = el("button", "btn-plain print-btn", t("Vytisknout album"));
@@ -645,7 +811,7 @@
       area.appendChild(pb);
       area.appendChild(el("p", "catch-help left", t("Vytiskne známky a deník výletů na papír, nebo je uloží jako PDF.")));
     }
-    area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: LOCATIONS.length }) + "</small>"));
+    area.appendChild(el("h3", "small-title", t("Navštívená místa") + ' <small class="muted">' + t("{n} z {total}", { n: visited.length, total: placesTotal }) + "</small>"));
     if (!visited.length) {
       area.appendChild(el("p", "catch-help left", t("Na každém místě si můžeš orazítkovat návštěvu.")));
       return;
@@ -686,7 +852,7 @@
     return V.diary(
       caught,
       VEHICLES,
-      LOCATIONS.map(function (l) {
+      ALL_LOCATIONS.map(function (l) {
         return l.id;
       })
     );
@@ -794,7 +960,7 @@
       '</div><div class="pa-count">' +
       t("{n} z {total}", { n: got.length, total: VEHICLES.length }) +
       " · " +
-      t("Řady mašinek v albu: {n} z {total}", { n: sc.got, total: sc.total }) +
+      t("Různé řady (typy) mašinek: {n} z {total}", { n: sc.got, total: sc.total }) +
       "</div></div>" +
       '<div class="pa-grid">' +
       got
@@ -1570,7 +1736,7 @@
     var art = v
       ? '<div class="sheet-art vpic kind-' + vehicleKind(v) + '" id="sheetArt">' + Pictures.svg(v, task && task.mark ? { mark: task.mark } : null) + "</div>"
       : loc
-      ? '<div class="sheet-art kind-' + kindOf(loc) + '" id="sheetArt">' + ART[kindOf(loc)] + "</div>"
+      ? '<div class="sheet-art kind-' + kindOf(loc) + (placeVehicle(loc) ? " vpic" : "") + '" id="sheetArt">' + placeArtSVG(loc) + "</div>"
       : "";
     var html =
       art +
@@ -2228,6 +2394,8 @@
     document.getElementById("sheetContent").innerHTML = "";
     renderSheet();
     document.getElementById("sheet").scrollTop = 0;
+    // Stránka pod oknem se nesmí posouvat (kolečko myši, touchpad, prst).
+    document.documentElement.classList.add("sheet-open");
     document.getElementById("scrim").classList.add("show");
     document.getElementById("sheet").classList.add("show");
     document.getElementById("sheetClose").focus();
@@ -2241,6 +2409,7 @@
     showSheet({ type: "vehicle", id: id });
   }
   function closeSheet() {
+    document.documentElement.classList.remove("sheet-open");
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
     if (Voice) Voice.stop();
@@ -2364,6 +2533,7 @@
     var newSer = catchV ? V.newSeries(catchV, before, VEHICLES) : null;
     var ctx = catchContext();
     caught[key] = new Date().toISOString();
+    if (window.LM_STATS) window.LM_STATS.caught(ctx.places);
     var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
     var moments = M ? M.onCatch(before, caught, ctx, VEHICLES, locIds()) : [];
     rememberUndone(key, false);
@@ -2418,7 +2588,22 @@
     }, 200);
   }
 
+  // Záložka přežije obnovení stránky (F5, stažení dolů), ne zavření appky:
+  // po novém spuštění se začíná zase na Lovit.
+  var TAB_KEY = "vindobona_tab";
+  function savedTab() {
+    try {
+      var tab = window.sessionStorage.getItem(TAB_KEY);
+      return tab && document.getElementById("panel-" + tab) ? tab : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function selectTab(tab) {
+    try {
+      window.sessionStorage.setItem(TAB_KEY, tab);
+    } catch (e) {}
     document.querySelectorAll(".panel").forEach(function (p) {
       p.classList.remove("active");
     });
@@ -2461,28 +2646,92 @@
     }
     if (!("geolocation" in navigator)) {
       locationState = "unavailable";
+      if (window.LM_STATS) window.LM_STATS.once("geoFail");
       onPositionUpdate();
       return;
     }
     locationState = "requesting";
+    // Uvnitř muzea nebo depa bez signálu GPS často nechytí. Poloha z doby
+    // před vstupem (nejvýš FIX_KEEP_MS stará) pak stačí: chyby „nejde
+    // zjistit“ jen přejdeme. Když ještě žádnou nemáme, zkusíme jednou
+    // polohu, kterou si telefon pamatuje z poslední chvíle.
+    var FIX_KEEP_MS = 20 * 60 * 1000;
+    var lastFixAt = 0;
+    var triedRemembered = false;
+    function onFix(pos) {
+      userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      lastFixAt = pos.timestamp || Date.now();
+      locationState = "granted";
+      onPositionUpdate();
+    }
+    function onFail(err) {
+      if (!(err && err.code === 1) && userPos && Date.now() - lastFixAt < FIX_KEEP_MS) return;
+      locationState = err && err.code === 1 ? "denied" : "unavailable";
+      if (window.LM_STATS) window.LM_STATS.once(locationState === "denied" ? "geoDenied" : "geoFail");
+      onPositionUpdate();
+    }
     navigator.geolocation.watchPosition(
-      function (pos) {
-        userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        locationState = "granted";
-        onPositionUpdate();
-      },
+      onFix,
       function (err) {
-        locationState = err && err.code === 1 ? "denied" : "unavailable";
-        onPositionUpdate();
+        if (err && err.code !== 1 && !userPos && !triedRemembered) {
+          triedRemembered = true;
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              if (!userPos) onFix(pos);
+            },
+            function () {
+              if (!userPos) onFail(err);
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: FIX_KEEP_MS }
+          );
+          return;
+        }
+        onFail(err);
       },
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 5000 }
     );
   }
 
+  // Nová verze: sw.js se při každém vydání mění (CACHE v…), nový service
+  // worker se hned ujme stránky (skipWaiting + clients.claim) a tady
+  // přijde „controllerchange“. Běžící stránka má ale pořád starý kód,
+  // tak dole ukážeme lištu s tlačítkem Obnovit. Appka spuštěná z plochy
+  // se často jen vrací z pozadí a nenačítá se znovu, proto se o novou
+  // verzi ptáme i při každém návratu do popředí (nejvýš jednou za 30 min).
+  var UPDATE_CHECK_MS = 30 * 60 * 1000;
+
+  function showUpdateBar() {
+    var bar = document.getElementById("updateBar");
+    if (!bar || !bar.hidden) return;
+    bar.hidden = false;
+    document.getElementById("updateReload").addEventListener("click", function () {
+      window.location.reload();
+    });
+    document.getElementById("updateLater").addEventListener("click", function () {
+      bar.hidden = true;
+    });
+  }
+
   function registerServiceWorker() {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
-    }
+    if (!("serviceWorker" in navigator)) return;
+    // Bez řídicího workeru = první spuštění, to je už nejnovější verze.
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController) showUpdateBar();
+      hadController = true;
+    });
+    navigator.serviceWorker
+      .register("sw.js")
+      .then(function (reg) {
+        var lastCheck = Date.now();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState !== "visible") return;
+          if (Date.now() - lastCheck < UPDATE_CHECK_MS) return;
+          lastCheck = Date.now();
+          reg.update().catch(function () {});
+        });
+      })
+      .catch(function () {});
   }
 
   var THEME_STORAGE_KEY = "vindobona_theme";
@@ -2530,6 +2779,50 @@
         applyActiveState();
         applyThemeColor();
       });
+    });
+  }
+
+  // Nastavení > Přidat na plochu: návod pro zařízení, které rodič drží.
+  // Kde to prohlížeč umí (Chrome, Edge), nabídne i tlačítko instalace.
+  var installEvent = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    installEvent = e;
+    var b = document.getElementById("installBtn");
+    if (b) b.hidden = false;
+  });
+  function initInstall() {
+    var done = document.getElementById("installDone");
+    var how = document.getElementById("installHow");
+    var btn = document.getElementById("installBtn");
+    if (!done || !how) return;
+    function standalone() {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    }
+    if (standalone()) {
+      done.hidden = false;
+      how.hidden = true;
+      return;
+    }
+    var ua = navigator.userAgent;
+    var os = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      ? "ios" : /Android/.test(ua) ? "android" : "";
+    if (os) {
+      how.querySelectorAll(".install-os").forEach(function (el) {
+        el.hidden = el.getAttribute("data-os") !== os;
+      });
+    }
+    btn.hidden = !installEvent;
+    btn.addEventListener("click", function () {
+      if (!installEvent) return;
+      var ev = installEvent;
+      installEvent = null;
+      btn.hidden = true;
+      ev.prompt();
+    });
+    window.addEventListener("appinstalled", function () {
+      done.hidden = false;
+      how.hidden = true;
     });
   }
 
@@ -2595,6 +2888,7 @@
     renderProgress();
     initThemeSwitch();
     initVoiceSwitch();
+    initInstall();
     initLangSwitch();
     renderExploreFilters();
     renderExplore();
@@ -2613,6 +2907,8 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && active) closeSheet();
     });
+    var startTab = savedTab();
+    if (startTab && startTab !== "explore") selectTab(startTab);
 
     requestLocation();
     registerServiceWorker();
@@ -2654,6 +2950,7 @@
         return userPos;
       },
       today: todayISO,
+      kmText: kmText,
       openSheet: openSheet,
       selectTab: selectTab,
     };
@@ -2725,11 +3022,14 @@
           }),
   ])
     .then(function (results) {
-      LOCATIONS = results[0];
+      ALL_LOCATIONS = results[0];
+      LOCATIONS = ALL_LOCATIONS.filter(function (l) {
+        return !l.retired;
+      });
       EVENTS = results[1];
       VEHICLES = results[2];
       if (results[3]) I.addData(I.lang(), results[3]);
-      LOCATIONS.forEach(function (l) {
+      ALL_LOCATIONS.forEach(function (l) {
         LOC_BY_ID[l.id] = l;
       });
       VEHICLES.forEach(function (v) {
