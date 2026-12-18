@@ -478,6 +478,14 @@ details.nerd dd { margin: 0; }
 .set-more-body > p:last-child { margin-bottom: 0; }
 .set-more-body .steps { margin-top: 0; }
 .set-more-body .fine { margin: 12px 0 0; }
+.install-os { margin-top: 14px; }
+.install-os[hidden] { display: none; }
+.install-h { font-family: var(--display); font-size: 1.05rem; margin: 0 0 6px; }
+.install-steps { margin: 0; padding-left: 1.4em; }
+.install-steps li { margin: 0 0 4px; }
+#installBtn { margin: 12px 0 4px; }
+#installBtn[hidden] { display: none; }
+#installHow > p:first-child, #installDone { margin-top: 0; }
 
 /* ---------- Kreslené obrázky mašinek (js/pictures.js) ----------
    Obrázek je „vytištěný“ na papíře, proto má i v tmavém režimu světlé pozadí
