@@ -40,10 +40,13 @@ jobs:
         run: node tools/make-audio.mjs
       - name: Uložit do main
         run: |
+          # Jméno musí platit i pro rebase níž, ne jen pro commit (jinak
+          # rebase po souběžném sloučení PR spadne na „Committer identity unknown“).
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A audio
           if git diff --cached --quiet; then echo "Beze změny."; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "Nahrávky hlasu: $(git diff --cached --name-only -- 'audio/*.mp3' | wc -l) souborů"
+          git commit -q -m "Nahrávky hlasu: $(git diff --cached --name-only -- 'audio/*.mp3' | wc -l) souborů"
           for i in 1 2 3; do
             git push -q origin main && exit 0
             git fetch -q --depth=20 origin main && git rebase -q FETCH_HEAD || exit 1
