@@ -2644,13 +2644,17 @@
     }, 200);
   }
 
-  // Záložka přežije obnovení stránky (F5, stažení dolů), ne zavření appky:
-  // po novém spuštění se začíná zase na Lovit.
+  // Záložka přežije obnovení stránky i nové otevření appky: je v adrese
+  // (#album …, funguje v každém prohlížeči i v appce na ploše) a v localStorage.
   var TAB_KEY = "vindobona_tab";
+  function validTab(tab) {
+    return tab && /^[a-z]+$/.test(tab) && document.getElementById("panel-" + tab) ? tab : null;
+  }
   function savedTab() {
+    var fromHash = validTab(window.location.hash.replace(/^#/, ""));
+    if (fromHash) return fromHash;
     try {
-      var tab = window.sessionStorage.getItem(TAB_KEY);
-      return tab && document.getElementById("panel-" + tab) ? tab : null;
+      return validTab(window.localStorage.getItem(TAB_KEY));
     } catch (e) {
       return null;
     }
@@ -2658,7 +2662,12 @@
 
   function selectTab(tab) {
     try {
-      window.sessionStorage.setItem(TAB_KEY, tab);
+      window.localStorage.setItem(TAB_KEY, tab);
+    } catch (e) {}
+    try {
+      var hash = tab === "explore" ? "" : "#" + tab;
+      if (window.location.hash !== hash)
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
     } catch (e) {}
     document.querySelectorAll(".panel").forEach(function (p) {
       p.classList.remove("active");
