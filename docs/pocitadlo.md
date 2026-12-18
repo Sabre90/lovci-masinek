@@ -22,6 +22,11 @@ se nepočítá.
 | `geoDenied` | na kolika telefonech byla zakázaná poloha |
 | `geoFail` | na kolika telefonech se polohu nepodařilo zjistit (vypnutá GPS, slabý signál) |
 | `errors` | na kolika telefonech appka narazila na chybu v programu |
+| `bots` | kolikrát appku otevřel robot: vyhledávače (Google, Bing, Seznam…), náhledy odkazů, kontroly webu a automatické testy |
+
+**Lidé a roboti:** roboti se od 18. 12. 2026 počítají **jen** do `bots`. Všechna ostatní
+čísla (`active`, `new`, `catches`…) jsou tedy jen lidé. Dny před tím mají roboty
+přimíchané v `active` a `new` a zpětně se oddělit nedají.
 
 **Měsíc** – dokument `stats/2026-12`:
 

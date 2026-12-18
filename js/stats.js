@@ -11,6 +11,9 @@
 //     geoDenied   phones where the location permission was refused
 //     geoFail     phones where the location could not be found
 //     errors      phones where the app hit a JavaScript error
+//     bots        visits by robots: search engines (Googlebot, Bingbot, ...),
+//                 page checkers and automated browsers (our own tests too).
+//                 Robots are counted ONLY here, so every other number is people.
 //   stats/2026-12      one document per month
 //     active      phones that opened the app that month
 //     new         of them opened it for the very first time
@@ -30,6 +33,15 @@
   var off =
     !cfg || !cfg.apiKey || !cfg.projectId || !window.fetch || !window.localStorage ||
     cfg.emulator || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+  // Robots: search engines and page checkers say so in the user agent
+  // (not just "bot": Cubot is a phone brand),
+  // automated browsers (Playwright, Selenium, Lighthouse) set navigator.webdriver.
+  var BOT_UA = /compatible;[^)]*(bot|crawl|spider|slurp)|googlebot|bingbot|applebot|seznambot|yandexbot|duckduckbot|baiduspider|petalbot|ahrefsbot|semrushbot|headless|lighthouse|pagespeed|google-inspectiontool|googleother|mediapartners|feedfetcher|bingpreview|facebookexternalhit|meta-externalagent|phantomjs|puppeteer|playwright|selenium/i;
+  var bot = false;
+  try {
+    bot = navigator.webdriver === true || BOT_UA.test(navigator.userAgent || "");
+  } catch (e) {}
 
   var KEY = "vindobona_stats"; // { day, month, first, returned }
   var OKEY = "vindobona_stats_once"; // { day, done: ["errors", ...] }
@@ -56,7 +68,7 @@
   }
 
   function add(doc, field, n) {
-    if (off) return;
+    if (off || (bot && field !== "bots")) return;
     var q = read(QKEY) || {};
     q[doc] = q[doc] || {};
     q[doc][field] = (q[doc][field] || 0) + (n || 1);
@@ -85,6 +97,7 @@
   }
 
   function countVisit() {
+    if (bot) return once("bots");
     var day = today();
     var month = day.slice(0, 7);
     var s = read(KEY);
@@ -190,6 +203,7 @@
       });
     },
     once: once,
+    bot: bot,
   };
 
   if (off) return;
