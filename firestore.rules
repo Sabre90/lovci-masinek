@@ -25,11 +25,11 @@ service cloud.firestore {
       allow update: if statsOk(true);
       function statsOk(old) {
         return request.resource.data.keys().hasOnly(['active', 'new', 'back', 'home', 'installs',
-            'catches', 'geoDenied', 'geoFail', 'errors', 'returned'])
+            'catches', 'geoDenied', 'geoFail', 'errors', 'returned', 'bots'])
           && up('active', 1, old) && up('new', 1, old) && up('back', 1, old)
           && up('home', 1, old) && up('installs', 1, old) && up('catches', 50, old)
           && up('geoDenied', 1, old) && up('geoFail', 1, old) && up('errors', 1, old)
-          && up('returned', 1, old);
+          && up('returned', 1, old) && up('bots', 1, old);
       }
     }
     match /statsPlaces/{id} {
