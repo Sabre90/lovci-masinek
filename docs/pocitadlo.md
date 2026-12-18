@@ -1,25 +1,57 @@
-# Anonymní počítadlo používání
+# Anonymní počítadla
 
-Appka (`js/stats.js`) jednou za den a jednou za měsíc přičte +1 do Firestore:
+Appka (`js/stats.js`) přičítá +1 do sdílených počítadel ve Firestore. Neposílá se
+žádné ID, cookie, poloha, jméno ani nic z alba. Telefon si jen v `localStorage`
+pamatuje, co už započítal (`vindobona_stats`, `vindobona_stats_once`), a čísla,
+která zatím nešla odeslat (`vindobona_stats_q`, třeba když byl venku bez signálu).
+Ta odejdou, až bude telefon zase online. Den je podle českého času. Z `localhost`
+se nepočítá.
 
-| Dokument | Pole | Význam |
-|---|---|---|
-| `stats/2026-12-13` | `active` | kolik telefonů appku ten den otevřelo |
-| | `new` | z toho poprvé (nové telefony) |
-| `stats/2026-12` | `active` | kolik telefonů appku ten měsíc otevřelo |
+## Co se počítá
 
-Neposílá se žádné ID, cookie, poloha ani nic z alba. Telefon si jen v `localStorage`
-(`vindobona_stats`) pamatuje, za který den a měsíc už se započítal. Den je podle
-českého času. Z `localhost` se nepočítá.
+**Den** – dokument `stats/2026-12-18`:
 
-## Zapnutí (jednou)
+| Pole | Význam |
+|---|---|
+| `active` | kolik telefonů appku ten den otevřelo |
+| `new` | z toho poprvé (nové telefony) |
+| `back` | z toho telefony, které appku poprvé otevřely aspoň před 7 dny (vracejí se) |
+| `home` | z toho otevřeno z ikony na ploše (appka přidaná na plochu) |
+| `installs` | kolikrát někdo přidal appku na plochu tlačítkem prohlížeče (jen Android/PC, iPhone to neoznamuje) |
+| `catches` | kolik mašinek a razítek míst se ten den chytilo (všechny telefony dohromady) |
+| `geoDenied` | na kolika telefonech byla zakázaná poloha |
+| `geoFail` | na kolika telefonech se polohu nepodařilo zjistit (vypnutá GPS, slabý signál) |
+| `errors` | na kolika telefonech appka narazila na chybu v programu |
+
+**Měsíc** – dokument `stats/2026-12`:
+
+| Pole | Význam |
+|---|---|
+| `active` | kolik telefonů appku ten měsíc otevřelo |
+| `new` | z toho poprvé |
+| `returned` | z telefonů, které **poprvé přišly v tomto měsíci**, kolik se později vrátilo aspoň po 7 dnech |
+
+`returned / new` v jednom měsíci = kolik nových rodin se vrátilo. To je nejlepší
+ukazatel, jestli appka děti baví. Číslo za měsíc ještě roste i v dalších měsících,
+jak se lidé vracejí.
+
+**Místa** – kolekce `statsPlaces`, dokument `2026-12_<id místa>` s polem `catches`:
+kolik úlovků bylo ten měsíc na tom místě. Id místa je stejné jako v `data/locations.json`.
+
+Telefony, které appku používaly před přidáním `back`/`returned` (do 18. 12. 2026),
+mají jako první den ten poslední, kdy se započítaly, takže se vrátí „o něco později“.
+Pole `new` v měsíčním dokumentu se počítá až od 18. 12. 2026.
+
+## Zapnutí (po každé změně pravidel)
 
 Firebase konzole → projekt **lovci-masinek** → **Firestore Database** → záložka **Rules**
 → nahraď obsah textem z [`firestore.rules`](../firestore.rules) → **Publish**.
-Dokud pravidla nejsou nahraná, počítadlo tiše selže a zkusí to při dalším otevření.
+Dokud nová pravidla nejsou nahraná, nová čísla se neodešlou a telefon je zkusí poslat později
+(zůstane jich nejvýš 90 dokumentů).
 
 ## Kde čísla vidět
 
-Firebase konzole → **Firestore Database** → **Data** → kolekce `stats`.
+Firebase konzole → **Firestore Database** → **Data** → kolekce `stats` a `statsPlaces`.
 
 Pozn.: Kdo si smaže data prohlížeče nebo appku přeinstaluje, započítá se jako nový telefon.
+Dokud appku nepoužívají aspoň desítky rodin, čísla moc neřeknou.
