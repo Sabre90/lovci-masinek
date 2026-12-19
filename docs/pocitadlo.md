@@ -22,11 +22,18 @@ se nepočítá.
 | `geoDenied` | na kolika telefonech byla zakázaná poloha |
 | `geoFail` | na kolika telefonech se polohu nepodařilo zjistit (vypnutá GPS, slabý signál) |
 | `errors` | na kolika telefonech appka narazila na chybu v programu |
-| `bots` | kolikrát appku otevřel robot: vyhledávače (Google, Bing, Seznam…), náhledy odkazů, kontroly webu a automatické testy |
+| `bots` | kolikrát appku otevřel robot: vyhledávače (Google, Bing, Seznam…), kontroly webu a automatické testy. Navíc návštěvy, které se zavřely bez jediného dotyku (typicky kontrola odkazů v e-mailech) |
 
 **Lidé a roboti:** roboti se od 18. 12. 2026 počítají **jen** do `bots`. Všechna ostatní
 čísla (`active`, `new`, `catches`…) jsou tedy jen lidé. Dny před tím mají roboty
 přimíchané v `active` a `new` a zpětně se oddělit nedají.
+
+Od 19. 12. 2026 se návštěva započítá jako člověk až po prvním dotyku, kliknutí,
+posunutí nebo klávese (z ikony na ploše hned). Do té doby appka nic neposílá.
+Kdo appku zavře bez jediného dotyku, přičte se do `bots`.
+
+Pole se ve Firestore objeví až ve chvíli, kdy se do něj poprvé něco přičte.
+Když `bots` nebo `geoDenied` v dokumentu chybí, je to nula.
 
 **Měsíc** – dokument `stats/2026-12`:
 
