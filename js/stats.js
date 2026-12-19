@@ -14,6 +14,14 @@
 //     bots        visits by robots: search engines (Googlebot, Bingbot, ...),
 //                 page checkers and automated browsers (our own tests too).
 //                 Robots are counted ONLY here, so every other number is people.
+//                 Also visits closed without a single touch (see below).
+//
+// A visit counts as a person only once someone touches, clicks, scrolls or
+// types, or when the app was opened from the home screen. Mail link scanners
+// (museums' e-mail servers open every link) and robots that pretend to be a
+// normal phone never do that, so they are left out of every number. Until
+// then the counts wait in memory; the "bots" field gets them instead when the
+// page is closed without a single touch.
 //   stats/2026-12      one document per month
 //     active      phones that opened the app that month
 //     new         of them opened it for the very first time
@@ -67,8 +75,16 @@
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
   }
 
+  // Is there a person? true = yes, false = waiting for the first touch.
+  var human = false;
+  var waiting = []; // add() calls made before the first touch
+
   function add(doc, field, n) {
     if (off || (bot && field !== "bots")) return;
+    if (!human && field !== "bots") {
+      waiting.push([doc, field, n]);
+      return;
+    }
     var q = read(QKEY) || {};
     q[doc] = q[doc] || {};
     q[doc][field] = (q[doc][field] || 0) + (n || 1);
@@ -207,8 +223,37 @@
   };
 
   if (off) return;
+
+  function confirmHuman() {
+    if (human || bot) return;
+    human = true;
+    ["pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (t) {
+      window.removeEventListener(t, confirmHuman, true);
+    });
+    var w = waiting;
+    waiting = [];
+    w.forEach(function (a) {
+      if (a) add(a[0], a[1], a[2]);
+      else countVisit();
+    });
+  }
+  if (!bot) {
+    if (standalone()) human = true;
+    ["pointerdown", "touchstart", "keydown", "wheel", "scroll"].forEach(function (t) {
+      window.addEventListener(t, confirmHuman, { capture: true, passive: true });
+    });
+    // Closed without a single touch: most likely a robot, count it there.
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "hidden" || human || bot || !waiting.length) return;
+      waiting = [];
+      once("bots");
+      flush();
+    });
+  }
+
   function later() {
-    countVisit();
+    if (bot || human) countVisit();
+    else waiting.push(null); // the visit itself, counted on the first touch
     if (window.requestIdleCallback) requestIdleCallback(flush, { timeout: 5000 });
     else setTimeout(flush, 2000);
   }
