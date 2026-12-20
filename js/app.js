@@ -549,6 +549,12 @@
       });
   }
 
+  // V seznamu stačí název bez upřesnění v závorce na konci
+  // („Lokomotivní depo Praha-Vršovice (parní lokomotiva …)“). Celý název je v detailu.
+  function listName(name) {
+    var s = String(name || "").replace(/\s*\([^()]*\)\s*$/, "");
+    return s.length >= 6 ? s : name;
+  }
   function rowHTML(loc) {
     var km = distanceKm(loc);
     var st = catchState(loc);
@@ -558,7 +564,7 @@
     return (
       artHTML(loc) +
       '<div class="row-main"><div class="row-name">' +
-      loc.name +
+      listName(loc.name) +
       '</div><div class="row-sub">' +
       sub +
       "</div></div>" +
@@ -1536,7 +1542,7 @@
       html += '<p class="catch-help left">' + t("Počítá se každé místo, kde máš razítko nebo kde bydlí chycená mašinka.") + "</p>";
       html += visited
         .map(function (l) {
-          return '<div class="row" data-loc="' + l.id + '" role="button" tabindex="0">' + artHTML(l) + '<div class="row-main"><div class="row-name">' + l.name + "</div></div></div>";
+          return '<div class="row" data-loc="' + l.id + '" role="button" tabindex="0">' + artHTML(l) + '<div class="row-main"><div class="row-name">' + listName(l.name) + "</div></div></div>";
         })
         .join("");
     }
@@ -1858,7 +1864,7 @@
       }
       var loc = locationById(e.locationId);
       var vs = V.forEvent(e, VEH_BY_ID);
-      var place = (loc ? loc.name : "") + (vs.length ? " · " + t("jede {list}", { list: vs.map(V.label).join(", ") }) : "") + (sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
+      var place = (loc ? listName(loc.name) : "") + (vs.length ? " · " + t("jede {list}", { list: vs.map(V.label).join(", ") }) : "") + (!loc && sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
       var row = el("div", "tt-row", timetableRowHTML(e, I.d("events", e, "title") || (loc ? loc.name : ""), place));
       if (loc)
         bindActivate(row, function () {
@@ -2817,8 +2823,39 @@
     if (tab === "collection") renderCollection();
     if (tab === "calendar") renderCalendar();
     if (window.LM_MAP) window.LM_MAP.visible(tab === "map");
+    setTopTab(tab);
     window.scrollTo(0, tabScroll[tab] || 0);
+    updateCompactHeader();
   }
+
+  // Zmenšená hlavička: po odscrollování ukáže místo názvu appky název záložky.
+  // Dvě různé hranice (60 / 12 px), aby hlavička na hraně neposkakovala.
+  function setTopTab(tab) {
+    var head = document.querySelector("header.top");
+    var label = document.querySelector('nav.tabbar button[data-tab="' + tab + '"] span');
+    var el = document.getElementById("topTab");
+    if (!head || !el) return;
+    var has = tab !== "explore" && label;
+    el.textContent = has ? label.textContent : "";
+    head.classList.toggle("has-tab", !!has);
+  }
+  function updateCompactHeader() {
+    var head = document.querySelector("header.top");
+    if (!head) return;
+    var y = window.scrollY || 0;
+    var on = head.classList.contains("compact");
+    if (!on && y > 60) {
+      // Výška stránky se nesmí změnit (jinak by prohlížeč posunul scroll):
+      // o co je hlavička menší, o to dostane průhledný okraj dole.
+      var full = head.offsetHeight;
+      head.classList.add("compact");
+      head.style.marginBottom = Math.max(0, full - head.offsetHeight) + "px";
+    } else if (on && y < 12) {
+      head.classList.remove("compact");
+      head.style.marginBottom = "";
+    }
+  }
+  window.addEventListener("scroll", updateCompactHeader, { passive: true });
 
   function onPositionUpdate() {
     renderExplore();
