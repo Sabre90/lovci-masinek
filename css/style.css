@@ -67,7 +67,8 @@ button { font-family: inherit; color: inherit; }
 .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
 main { flex: 1; padding: 6px 18px calc(92px + env(safe-area-inset-bottom)); }
 .panel { display: none; }
-.panel.active { display: block; }
+.panel.active { display: block; animation: panel-in 0.18s ease-out; }
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------- Header ---------- */
 header.top {
@@ -300,7 +301,13 @@ header.top {
   padding: 6px 2px; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft);
   cursor: pointer;
 }
-.tabbar svg { width: 26px; height: 26px; }
+.tabbar svg { width: 26px; height: 26px; transition: transform 0.1s ease; }
+.tabbar button:active svg { transform: scale(0.86); }
+/* Dlouhý dotyk na ovládacích prvcích neoznačuje text (děti drží prst dlouho).
+   Fotky schválně ne: podržením si je rodič může uložit. */
+button, summary, .chip, .row, .vtile, .tt-row, .tabbar, .album-badge, .sheet-art svg, .seg {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
 .tabbar button[aria-selected="true"] { color: var(--ink); }
 .tabbar button[aria-selected="true"] span { background: var(--mustard); color: #22232e; padding: 0 6px; border-radius: 3px; }
 
@@ -318,6 +325,17 @@ header.top {
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 .sheet.show { transform: translate(-50%, 0); }
+/* Křížek zůstává vidět i při scrollování detailu: lepivý pruh nulové výšky. */
+.sheet-top { position: sticky; top: 0; height: 0; z-index: 3; }
+/* Úchyt: detail jde stáhnout prstem dolů (js/app.js, sheet drag). */
+.sheet-grip {
+  position: absolute; top: 8px; left: 50%; z-index: 3; transform: translateX(-50%);
+  width: 44px; height: 6px; border-radius: 3px;
+  background: var(--paper); border: 2px solid var(--ink); box-sizing: content-box;
+  pointer-events: none;
+}
+.sheet.dragging { transition: none; }
+.scrim.dragging { transition: none; }
 .sheet-close {
   position: absolute; top: 12px; right: 12px; z-index: 2;
   width: 40px; height: 40px; border-radius: 50%;
