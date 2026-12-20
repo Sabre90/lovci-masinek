@@ -2442,10 +2442,60 @@
     if (say) say.addEventListener("click", speakActive);
   }
 
+  // Systémové „zpět“ (gesto na Androidu, tlačítko, tah od okraje v Safari)
+  // nesmí zavřít celou appku, když je otevřený detail. Otevřený detail má proto
+  // v historii prohlížeče jeden svůj záznam: „zpět“ ho sebere a detail zavře,
+  // nebo udělá totéž co tlačítko „← …“ uvnitř detailu, pokud tam je.
+  var sheetHist = false; // náš záznam je v historii navrchu
+  var popPending = false; // history.back() od nás, popstate ještě nepřišel
+  var pushAfterPop = false;
+  function pushSheetState() {
+    if (sheetHist) return;
+    if (popPending) {
+      pushAfterPop = true;
+      return;
+    }
+    try {
+      window.history.pushState({ lmSheet: 1 }, "", window.location.href);
+      sheetHist = true;
+    } catch (e) {}
+  }
+  function popSheetState() {
+    pushAfterPop = false;
+    if (!sheetHist) return;
+    sheetHist = false;
+    popPending = true;
+    try {
+      window.history.back();
+    } catch (e) {
+      popPending = false;
+    }
+  }
+  window.addEventListener("popstate", function () {
+    if (popPending) {
+      popPending = false;
+      if (pushAfterPop && active) {
+        pushAfterPop = false;
+        pushSheetState();
+      }
+      return;
+    }
+    if (!sheetHist || !active) return;
+    sheetHist = false;
+    var back = document.getElementById("sheetBackBtn");
+    if (back) {
+      back.click();
+      if (active) pushSheetState();
+      return;
+    }
+    closeSheet();
+  });
+
   var lastFocus = null;
   function showSheet(target) {
     var wasOpen = !!active;
     if (!wasOpen) lastFocus = document.activeElement;
+    pushSheetState();
     active = target;
     document.getElementById("sheetContent").innerHTML = "";
     renderSheet();
@@ -2465,6 +2515,7 @@
     showSheet({ type: "vehicle", id: id });
   }
   function closeSheet() {
+    popSheetState();
     document.documentElement.classList.remove("sheet-open");
     document.getElementById("scrim").classList.remove("show");
     document.getElementById("sheet").classList.remove("show");
@@ -2472,6 +2523,75 @@
     active = null;
     sheetBack = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // Detail jde zavřít stažením prstem dolů, jako v nativních appkách.
+  // Tah se chytí jen tehdy, když je detail odscrollovaný úplně nahoru a prst
+  // jde dolů; jinak se detail normálně scrolluje. Krátký nebo pomalý tah
+  // detail vrátí zpátky, aby se nezavřel omylem.
+  function bindSheetDrag() {
+    var sheet = document.getElementById("sheet");
+    var scrim = document.getElementById("scrim");
+    var g = null;
+    function reset() {
+      sheet.classList.remove("dragging");
+      scrim.classList.remove("dragging");
+      sheet.style.transform = "";
+      scrim.style.opacity = "";
+    }
+    sheet.addEventListener(
+      "touchstart",
+      function (ev) {
+        if (!active || ev.touches.length !== 1) return (g = null);
+        var tch = ev.touches[0];
+        g = { x: tch.clientX, y: tch.clientY, top: sheet.scrollTop <= 0, mode: null, dy: 0, t: Date.now(), lastY: tch.clientY, lastT: Date.now(), v: 0 };
+      },
+      { passive: true }
+    );
+    sheet.addEventListener(
+      "touchmove",
+      function (ev) {
+        if (!g || ev.touches.length !== 1) return;
+        var tch = ev.touches[0];
+        var dx = tch.clientX - g.x;
+        var dy = tch.clientY - g.y;
+        if (!g.mode) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          g.mode = g.top && dy > 0 && Math.abs(dy) > Math.abs(dx) && sheet.scrollTop <= 0 ? "drag" : "scroll";
+          if (g.mode === "drag") {
+            sheet.classList.add("dragging");
+            scrim.classList.add("dragging");
+          }
+        }
+        if (g.mode !== "drag") return;
+        ev.preventDefault();
+        g.dy = Math.max(0, dy);
+        var now = Date.now();
+        if (now > g.lastT) g.v = (tch.clientY - g.lastY) / (now - g.lastT);
+        g.lastY = tch.clientY;
+        g.lastT = now;
+        sheet.style.transform = "translate(-50%, " + g.dy + "px)";
+        scrim.style.opacity = String(Math.max(0, 1 - g.dy / (sheet.offsetHeight || 600)));
+      },
+      { passive: false }
+    );
+    function end() {
+      if (!g) return;
+      var drag = g.mode === "drag";
+      var close = drag && (g.dy > Math.min(140, sheet.offsetHeight * 0.3) || (g.v > 0.6 && g.dy > 40));
+      g = null;
+      if (!drag) return;
+      reset();
+      if (close) {
+        if (navigator.vibrate) navigator.vibrate(10);
+        closeSheet();
+      }
+    }
+    sheet.addEventListener("touchend", end);
+    sheet.addEventListener("touchcancel", function () {
+      g = null;
+      reset();
+    });
   }
 
   function showToast(msg) {
@@ -2660,7 +2780,25 @@
     }
   }
 
+  // Každá záložka si pamatuje, kam jsi v ní odscrolloval. Ťuknutí na už
+  // otevřenou záložku vyjede nahoru (jako v nativních appkách).
+  var tabScroll = {};
+  function currentTab() {
+    var p = document.querySelector(".panel.active");
+    return p ? p.id.replace(/^panel-/, "") : null;
+  }
   function selectTab(tab) {
+    var from = currentTab();
+    if (from === tab) {
+      tabScroll[tab] = 0;
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
+    if (from) tabScroll[from] = window.scrollY || 0;
     try {
       window.localStorage.setItem(TAB_KEY, tab);
     } catch (e) {}
@@ -2679,7 +2817,7 @@
     if (tab === "collection") renderCollection();
     if (tab === "calendar") renderCalendar();
     if (window.LM_MAP) window.LM_MAP.visible(tab === "map");
-    window.scrollTo(0, 0);
+    window.scrollTo(0, tabScroll[tab] || 0);
   }
 
   function onPositionUpdate() {
@@ -2965,6 +3103,7 @@
       });
     });
     document.getElementById("scrim").addEventListener("click", closeSheet);
+    bindSheetDrag();
     document.getElementById("sheetClose").addEventListener("click", closeSheet);
     document.getElementById("progressRing").addEventListener("click", function () {
       selectTab("collection");
