@@ -231,19 +231,38 @@
 
   var STATE_LABEL = { operational: t("Jezdí"), repair: t("V opravě"), static: t("Vystavená") };
 
-  // Mašinka, kterou místo ukazuje: dnes ohlášená na akci, jinak první
-  // nechycená, jinak první. Bez mašinek null.
+  // Mašinka, kterou místo ukazuje: dnes ohlášená na akci, jinak ta
+  // nejzajímavější z nechycených (vzácnější, s přezdívkou), jinak z chycených.
+  // Bez mašinek null.
   function placeVehicle(loc) {
     var pick = todaysEventVehicles(loc)[0];
     if (pick) return pick;
     var vs = V.at(VEHICLES, loc.id);
-    return (
-      vs.filter(function (v) {
-        return !caught[V.key(v)];
-      })[0] ||
-      vs[0] ||
-      null
-    );
+    var left = vs.filter(function (v) {
+      return !caught[V.key(v)];
+    });
+    return mostInteresting(left.length ? left : vs);
+  }
+
+  function mostInteresting(vs) {
+    var best = null,
+      bestScore = -1;
+    vs.forEach(function (v) {
+      var sc = (RARITY_STARS[vehicleRarity(v)] || 1) * 2 + (v.nickname ? 1 : 0);
+      if (sc > bestScore) {
+        best = v;
+        bestScore = sc;
+      }
+    });
+    return best;
+  }
+
+  // Obrázek v řádku seznamu míst: větší, papír podle vzácnosti místa
+  // a pod ním přezdívka mašinky (pokud ji má).
+  function rowArtHTML(loc) {
+    var v = placeVehicle(loc);
+    var nick = v && v.nickname ? '<span class="row-nick">' + esc(v.nickname) + "</span>" : "";
+    return '<div class="row-pic r-' + (loc.rarity || "common") + '">' + artHTML(loc) + nick + "</div>";
   }
 
   function placeArtSVG(loc) {
@@ -562,7 +581,7 @@
     var note = placeVehicleNote(loc);
     if (note) sub += (sub ? "<br>" : "") + '<span class="row-veh">' + note + "</span>";
     return (
-      artHTML(loc) +
+      rowArtHTML(loc) +
       '<div class="row-main"><div class="row-name">' +
       listName(loc.name) +
       '</div><div class="row-sub">' +
