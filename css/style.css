@@ -974,6 +974,11 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 details.tell { margin-top: 16px; padding-top: 10px; }
 details.tell p { margin: 8px 0 0; font-size: 0.95rem; }
 details.tell + details.nerd { margin-top: 12px; }
+details.tell details.tell-ans { margin-top: 4px; }
+details.tell details.tell-ans summary { display: inline-block; font-weight: 700; font-size: 0.85rem; color: var(--ink-soft); text-decoration: underline dotted; text-underline-offset: 3px; list-style: none; padding: 10px 16px 10px 0; }
+details.tell details.tell-ans summary::-webkit-details-marker { display: none; }
+details.tell details.tell-ans[open] summary { display: none; }
+details.tell details.tell-ans p { margin-top: 0; }
 details.nerd.plan + details.nerd { margin-top: 12px; }
 .plan-note { margin: 8px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
 

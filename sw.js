@@ -1,4 +1,4 @@
-const CACHE = "lovci-masinek-v63";
+const CACHE = "lovci-masinek-v64";
 // Nahrávky mají v názvu otisk obsahu (audio/ab12cd34.mp3), takže se nemění
 // a můžou zůstat i přes nové verze appky. Dlaždice mapy mají vlastní
 // omezenou schránku, ať telefon nezaplní.
@@ -21,28 +21,28 @@ const ASSETS = [
   "soukromi.html",
   "privacy.html",
   "css/doc.css",
-  "css/style.css?v=63",
-  "js/i18n.js?v=63",
-  "js/lang/en.js?v=63",
-  "js/schedule.js?v=63",
-  "js/photos.js?v=63",
-  "js/vehicles.js?v=63",
-  "js/sets.js?v=63",
-  "js/levels.js?v=63",
-  "js/pictures.js?v=63",
-  "js/moments.js?v=63",
-  "js/voice.js?v=63",
+  "css/style.css?v=64",
+  "js/i18n.js?v=64",
+  "js/lang/en.js?v=64",
+  "js/schedule.js?v=64",
+  "js/photos.js?v=64",
+  "js/vehicles.js?v=64",
+  "js/sets.js?v=64",
+  "js/levels.js?v=64",
+  "js/pictures.js?v=64",
+  "js/moments.js?v=64",
+  "js/voice.js?v=64",
   "audio/index.json",
   "audio/en/index.json",
-  "js/nearby.js?v=63",
-  "js/app.js?v=63",
-  "js/notify.js?v=63",
-  "js/map.js?v=63",
+  "js/nearby.js?v=64",
+  "js/app.js?v=64",
+  "js/notify.js?v=64",
+  "js/map.js?v=64",
   "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css",
-  "js/cloud.js?v=63",
-  "js/cloud-config.js?v=63",
-  "js/stats.js?v=63",
+  "js/cloud.js?v=64",
+  "js/cloud-config.js?v=64",
+  "js/stats.js?v=64",
   "data/locations.json",
   "data/events.json",
   "data/vehicles.json",
@@ -98,7 +98,7 @@ function networkFirst(event, url) {
   // se zeptat serveru, nezměněné soubory přijdou jako krátké 304.
   const req = url.origin === self.location.origin ? new Request(event.request, { cache: "no-cache" }) : event.request;
   // Spuštění z plochy s ?lat=… nebo jiným parametrem: stránka je pořád index.html.
-  // Soubory appky mají v adrese verzi (js/app.js?v=63), aby prohlížeč nevzal
+  // Soubory appky mají v adrese verzi (js/app.js?v=64), aby prohlížeč nevzal
   // starou kopii; bez signálu ale poslouží i uložená kopie jiné verze.
   const matchOpts = url.origin === self.location.origin ? { ignoreSearch: true } : undefined;
   const network = fetch(req).then((response) => {

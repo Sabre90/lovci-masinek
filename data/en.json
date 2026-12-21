@@ -263,7 +263,7 @@
  },
  "vehicles": {
   "477-043": {
-   "desc": "A colourful express steam locomotive. It got its nickname (Parrot) from its bright paint, which looks like a parrot."
+   "desc": "A deep blue express steam locomotive. Its nickname (Parrot) comes from its colour, like a macaw's."
   },
   "498-022": {
    "desc": "A big express engine with a long boiler. The Albatrosses pulled the fastest trains between Prague and Bratislava."
@@ -323,7 +323,7 @@
    "desc": "Brejlovec has cab windows that look like glasses."
   },
   "t-669-0001": {
-   "desc": "A heavy diesel locomotive that buzzes like a bumblebee."
+   "desc": "A heavy diesel shunting locomotive."
   },
   "t-679-1600": {
    "desc": "A huge diesel locomotive built in the Soviet Union."
@@ -338,7 +338,7 @@
    "desc": "A small battery locomotive — it runs on batteries."
   },
   "m-152-0002": {
-   "desc": "A little railcar that rattles and jingles like a whole orchestra as it goes."
+   "desc": "A little railcar nicknamed Orchestrion."
   },
   "m-240-0100": {
    "desc": "A railcar called Singrovka, after Singer sewing machines."
@@ -522,22 +522,22 @@
    "desc": "A big diesel locomotive that pulls KŽC excursion expresses with red carriages."
   },
   "m-152-0232": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-152-0060": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-152-0381": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-152-0517": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-152-0535": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-152-0656": {
-   "desc": "A little railcar from Studénka nicknamed Orchestrion, because everything jingles as it goes."
+   "desc": "A little railcar from Studénka nicknamed Orchestrion."
   },
   "m-262-056": {
    "desc": "A big boxy railcar, called Kredenc (the Dresser)."
@@ -630,7 +630,7 @@
    "desc": "A stronger shunting locomotive with the cab in the middle. In Turnov it still works."
   },
   "810-604": {
-   "desc": "A red railcar called Orchestrion, because everything inside it jingles and rattles as it goes."
+   "desc": "A red railcar called Orchestrion."
   },
   "m-131-1009": {
    "desc": "The little wine-red railcar Hurvínek. It pulls the museum train to Zubrnice."
