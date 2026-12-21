@@ -991,16 +991,18 @@
     "wheel": "úzkorozchodná dráha 760 mm",
     "built": "nádraží 1906, výtopna přistavěna po 2. světové válce",
     "operator": "Jindřichohradecké místní dráhy, o.p.s. / obec Kamenice nad Lipou",
-    "lat": 49.4167,
-    "lon": 15.0667,
+    "lat": 49.2952,
+    "lon": 15.0756,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Nádraží, které v anketě roku 2008 obsadilo druhé místo mezi nejkrásnějšími v zemi, léta dřímalo beze stopy páry — teď se úzkokolejka mezi jarem a podzimem znovu probouzí a vlaky se vracejí až do Obrataně.",
     "source": "https://www.newstream.cz/enjoy/jindrichohradecka-uzkokolejka-znovu-zije-nadrazi-se-meni-na-apartmany-i-skolu",
-    "verifyNote": "První záznam pro kraj Vysočina. Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná stanice/depo. Souřadnice přibližné; obnovení sezónního provozu pro 2026 doporučeno ověřit blíže datu.",
+    "verifyNote": "První záznam pro kraj Vysočina. Součást stejné sítě jako \"jhmd-uzkokolejka\", ale fyzicky samostatná stanice/depo. Souřadnice = zastávka „Kamenice nad Lipou, železniční stanice“ (CIS JŘ GTFS), opraveno 2026-12-21 (dřív o ~13 km vedle); obnovení sezónního provozu pro 2026 doporučeno ověřit blíže datu.",
     "train": {
-      "station": "Nová Cerekev",
-      "km": 3.8
+      "station": "Kamenice nad Lipou",
+      "km": 0.1,
+      "note": "sezónní úzkokolejka JHMD, v zimním jízdním řádu chybí",
+      "source": "https://www.newstream.cz/enjoy/jindrichohradecka-uzkokolejka-znovu-zije-nadrazi-se-meni-na-apartmany-i-skolu"
     }
   },
   {
