@@ -265,14 +265,21 @@
     return '<div class="row-pic r-' + (loc.rarity || "common") + '">' + artHTML(loc) + nick + "</div>";
   }
 
+  // Obrázek místa = jeho mašinka před kulisou podle druhu místa (muzeum,
+  // výtopna, hory…, viz Pictures.sceneFor). Obal s třídou "scene" kulisu ořízne.
   function placeArtSVG(loc) {
     var v = placeVehicle(loc);
-    return v ? Pictures.svg(v) : ART[kindOf(loc)];
+    return v ? Pictures.svg(v, { scene: Pictures.sceneFor(loc) }) : ART[kindOf(loc)];
   }
 
   function artHTML(loc, cls) {
     var v = placeVehicle(loc);
-    if (v) return vArtHTML(v, cls);
+    if (v)
+      return (
+        '<div class="art vpic scene kind-' + vehicleKind(v) + (cls ? " " + cls : "") + '" aria-hidden="true">' +
+        Pictures.svg(v, { scene: Pictures.sceneFor(loc) }) +
+        "</div>"
+      );
     var k = kindOf(loc);
     return '<div class="art kind-' + k + (cls ? " " + cls : "") + '" aria-hidden="true">' + ART[k] + "</div>";
   }
@@ -536,7 +543,7 @@
         "</span>" +
         starsHTML(loc.rarity) +
         "</div>" +
-        '<div class="ticket-art' + (placeVehicle(loc) ? " vpic" : "") + '">' +
+        '<div class="ticket-art' + (placeVehicle(loc) ? " vpic scene" : "") + '">' +
         placeArtSVG(loc) +
         "</div>" +
         '<div class="ticket-perf" aria-hidden="true"></div>' +
@@ -1761,7 +1768,7 @@
     var art = v
       ? '<div class="sheet-art vpic kind-' + vehicleKind(v) + '" id="sheetArt">' + Pictures.svg(v, task && task.mark ? { mark: task.mark } : null) + "</div>"
       : loc
-      ? '<div class="sheet-art kind-' + kindOf(loc) + (placeVehicle(loc) ? " vpic" : "") + '" id="sheetArt">' + placeArtSVG(loc) + "</div>"
+      ? '<div class="sheet-art kind-' + kindOf(loc) + (placeVehicle(loc) ? " vpic scene" : "") + '" id="sheetArt">' + placeArtSVG(loc) + "</div>"
       : "";
     var html =
       art +
@@ -2128,8 +2135,9 @@
     return (
       '<div class="sheet-art kind-' +
       k +
+      (nVeh ? " vpic scene" : "") +
       '" id="sheetArt">' +
-      ART[k] +
+      placeArtSVG(loc) +
       "</div>" +
       '<div class="sheet-body">' +
       '<div class="sheet-meta"><span>' +
