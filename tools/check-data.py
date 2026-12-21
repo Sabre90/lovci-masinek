@@ -16,6 +16,10 @@ Lokomotivy (data/vehicles.json): chyby při chybějícím poli, neznámém druhu
 nebo stavu, odkazu na neexistující místo, duplicitním id nebo čísle; akce
 smí v `vehicles` uvádět jen existující lokomotivy. Varování: místa, kde
 nebydlí žádná známá lokomotiva, lokomotivy bez místa i bez popisu, kde jsou.
+
+Místa „jen na akci“ (eventOnly) bez budoucí akce: vypíše je a varuje u těch,
+kde se další termín nehledal přes 4 týdny (`eventsChecked`), nebo kde poslední
+akce (`lastEvent`) byla před víc než 13 měsíci (nejspíš skončila, zvaž `retired`).
 """
 import datetime as dt
 import json
@@ -165,6 +169,8 @@ for l in locs:
         errors.append(f"{lid}: souřadnice mimo Česko ({l.get('lat')}, {l.get('lon')})")
     if "retired" in l and l["retired"] is not True:
         errors.append(f"{lid}: 'retired' smí být jen true (vyřazené místo zůstane kvůli razítkům v albu, ale v appce se nenabízí)")
+    if "touring" in l and (l["touring"] is not True or l.get("status") != "eventOnly" or l.get("stops")):
+        errors.append(f"{lid}: 'touring' (putovní akce) smí být jen true, jen u eventOnly a bez 'stops'")
     if "scene" in l and l["scene"] not in SCENES:
         errors.append(f"{lid}: neznámá kulisa 'scene' {l['scene']!r} (povolené: {', '.join(sorted(SCENES))}; viz js/pictures.js)")
     if l.get("status") not in STATUSES:
@@ -229,6 +235,40 @@ no_vehicles = [l["id"] for l in locs if l["id"] not in homes and not l.get("reti
 if no_vehicles:
     warnings.append(f"{len(no_vehicles)} míst zatím nemá žádnou známou lokomotivu: " + ", ".join(no_vehicles))
 
+# Místa „jen na akci“ bez běžící nebo budoucí akce: appka je dá dozadu a nabídne
+# jiný výlet, ale někdo musí hlídat, jestli akce neskončila nadobro.
+EVENTS_RECHECK_DAYS = 28
+EVENTS_GONE_DAYS = 400
+
+
+def opt_date(lid, l, key):
+    if key not in l:
+        return None
+    try:
+        return dt.date.fromisoformat(l[key])
+    except (TypeError, ValueError):
+        errors.append(f"{lid}: '{key}' musí být YYYY-MM-DD, je '{l[key]}'")
+        return None
+
+
+today_iso = dt.date.today().isoformat()
+with_event = {e.get("locationId") for e in events if str(e.get("endDate") or e.get("date") or "") >= today_iso}
+dormant, to_check, maybe_gone = [], [], []
+for l in locs:
+    lid = l.get("id", "?")
+    checked, last = opt_date(lid, l, "eventsChecked"), opt_date(lid, l, "lastEvent")
+    if l.get("status") != "eventOnly" or l.get("retired") or l.get("hours") or lid in with_event:
+        continue
+    dormant.append(lid)
+    if not checked or (dt.date.today() - checked).days > EVENTS_RECHECK_DAYS:
+        to_check.append(lid)
+    if last and (dt.date.today() - last).days > EVENTS_GONE_DAYS:
+        maybe_gone.append(f"{lid} (naposledy {last})")
+if to_check:
+    warnings.append(f"{len(to_check)} míst „jen na akci“ nemá budoucí akci a termín se nehledal přes {EVENTS_RECHECK_DAYS} dní (najdi termín, nebo zapiš eventsChecked): " + ", ".join(to_check))
+if maybe_gone:
+    warnings.append(f"{len(maybe_gone)} míst „jen na akci“ je přes 13 měsíců bez akce, nejspíš skončila (ověř a zvaž retired): " + ", ".join(maybe_gone))
+
 today = dt.date.today()
 upcoming_quarter = 0
 past = 0
@@ -244,6 +284,14 @@ for e in events:
         continue
     if "lat" in e and not in_cz(e.get("lat"), e.get("lon")):
         errors.append(f"akce {eid}: souřadnice mimo Česko")
+    home = next((l for l in locs if l.get("id") == e.get("locationId")), None)
+    if home and in_cz(e.get("lat"), e.get("lon")) and not e.get("place"):
+        if all(km((p["lat"], p["lon"]), (e["lat"], e["lon"])) > 1 for p in [home] + home.get("stops", [])):
+            errors.append(f"akce {eid}: koná se jinde než obvykle (přes 1 km od místa i zastávek), chybí 'place' (kde to je)")
+    if home and home.get("touring") and not (e.get("place") and "lat" in e):
+        errors.append(f"akce {eid}: '{home['id']}' je putovní akce, musí mít 'place' a 'lat'/'lon'")
+    if "place" in e and (not isinstance(e["place"], str) or not e["place"].strip() or "lat" not in e):
+        errors.append(f"akce {eid}: 'place' musí být text a patří k němu 'lat'/'lon'")
     if "time" in e and not (range_ok(e["time"]) or (isinstance(e["time"], str) and TIME_ONE.match(e["time"]))):
         errors.append(f"akce {eid}: 'time' musí být 'HH:MM' nebo 'HH:MM-HH:MM', je '{e['time']}'")
     if "endDate" in e:
@@ -279,6 +327,7 @@ if en_path.exists():
 
 with_hours = sum(1 for l in locs if l.get("hours"))
 print(f"Místa: {len(locs)} (s ověřenou dobou: {with_hours}), lokomotivy: {len(vehicles)}, akce: {len(events)} (s ohlášenými lokomotivami: {sum(1 for e in events if e.get('vehicles'))}), akce v příštích 3 měsících: {upcoming_quarter}")
+print(f"Místa „jen na akci“ bez budoucí akce: {len(dormant)}" + (" (" + ", ".join(dormant) + ")" if dormant else ""))
 for w in warnings:
     print("VAROVÁNÍ:", w)
 for e in errors:

@@ -101,6 +101,34 @@
     return [{ lat: loc.lat, lon: loc.lon, name: loc.name }].concat(loc.stops || []);
   }
 
+  // Akce se koná jinde než obvykle: má vlastní souřadnice dál než 1 km od místa
+  // i od všech jeho zastávek (`place` pak říká, kde to je).
+  var ELSEWHERE_KM = 1;
+  function isElsewhere(loc, e) {
+    if (!e || typeof e.lat !== "number") return false;
+    if (loc.touring) return true; // putovní akce nemá žádné „obvykle“
+    return ownPlaces(loc).every(function (p) {
+      var dy = (p.lat - e.lat) * 111.2;
+      var dx = (p.lon - e.lon) * 111.2 * Math.cos((e.lat * Math.PI) / 180);
+      return Math.sqrt(dx * dx + dy * dy) > ELSEWHERE_KM;
+    });
+  }
+
+  // Místo „jen na akci“, jehož všechny ohlášené akce jsou jinde (třeba se
+  // festival přestěhoval). Na obvyklém místě pak není co chytat.
+  function isMoved(loc, events, today) {
+    if (loc.status !== "eventOnly" || (loc.hours && loc.hours.length)) return false;
+    var own = (events || []).filter(function (e) {
+      return e.locationId === loc.id && (e.endDate || e.date) >= today;
+    });
+    return (
+      own.length > 0 &&
+      own.every(function (e) {
+        return isElsewhere(loc, e);
+      })
+    );
+  }
+
   function hoursFor(loc) {
     if (loc.hours && loc.hours.length) return { rules: loc.hours, approx: false };
     return { rules: FALLBACK[loc.status] || [], approx: true };
@@ -141,7 +169,7 @@
         start: at(day, span[0]),
         end: at(day, span[1]),
         kind: "event",
-        places: typeof e.lat === "number" ? [{ lat: e.lat, lon: e.lon, name: e.title }] : ownPlaces(loc),
+        places: typeof e.lat === "number" ? [{ lat: e.lat, lon: e.lon, name: e.place || e.title }] : ownPlaces(loc),
         approx: !e.time,
         event: e,
       });
@@ -180,12 +208,24 @@
     return null;
   }
 
+  // Místo „jen na akci“, kde teď nic neběží a žádná další akce není ohlášená.
+  // Appka tam dítě neposílá a nabídne mu něco jiného.
+  function isDormant(loc, events, now) {
+    if (loc.status !== "eventOnly" || (loc.hours && loc.hours.length)) return false;
+    var own = (events || []).filter(function (e) {
+      return e.locationId === loc.id;
+    });
+    if (!own.length) return true;
+    return !openNow(loc, own, now).length && !nextWindow(loc, own, now);
+  }
+
   // Všechna místa, kde se mašinka kdy dá chytit (pro výpočet vzdálenosti).
   function allPlaces(loc, events, today) {
-    var places = ownPlaces(loc);
+    // Putovní akce (`touring`, např. Den železnice) stálé místo nemá.
+    var places = loc.touring || isMoved(loc, events, today) ? [] : ownPlaces(loc);
     (events || []).forEach(function (e) {
       if (e.locationId === loc.id && (e.endDate || e.date) >= today && typeof e.lat === "number") {
-        places.push({ lat: e.lat, lon: e.lon, name: e.title });
+        places.push({ lat: e.lat, lon: e.lon, name: e.place || e.title });
       }
     });
     return places;
@@ -234,6 +274,9 @@
     windowsOn: windowsOn,
     openNow: openNow,
     nextWindow: nextWindow,
+    isDormant: isDormant,
+    isElsewhere: isElsewhere,
+    isMoved: isMoved,
     allPlaces: allPlaces,
     hoursFor: hoursFor,
     isHoliday: isHoliday,

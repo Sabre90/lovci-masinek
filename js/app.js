@@ -356,7 +356,9 @@
 
   function distanceKm(loc) {
     if (!userPos) return null;
-    var t = nearestPlace(S.allPlaces(loc, EVENTS, todayISO()));
+    var places = S.allPlaces(loc, EVENTS, todayISO());
+    if (!places.length) return null; // putovní akce bez ohlášeného místa
+    var t = nearestPlace(places);
     return haversineKm(userPos.lat, userPos.lon, t.lat, t.lon);
   }
 
@@ -383,6 +385,10 @@
     };
   }
 
+  function isDormant(loc) {
+    return S.isDormant(loc, EVENTS, now());
+  }
+
   function canCatch(loc) {
     return catchState(loc).ready;
   }
@@ -390,6 +396,11 @@
   // Muzeum je "zavřené", vlak "nejede".
   function isRide(loc, w) {
     return (w && w.kind === "event") || !!(loc.stops && loc.stops.length) || loc.status === "eventOnly";
+  }
+
+  // Akce, kvůli které se jede jinam než obvykle ({ place, lat, lon }), jinak null.
+  function elsewhereEvent(loc, w) {
+    return w && w.kind === "event" && w.event.place && S.isElsewhere(loc, w.event) ? w.event : null;
   }
 
   // Krátký text do seznamu a na lístek.
@@ -404,8 +415,11 @@
 
   // Do seznamu: místo „Termín zatím neznáme“ říct, jak to tu chodí.
   function rowWhen(loc, st) {
-    if (st.open || st.next) return whenLabel(loc, st);
-    if (loc.status === "eventOnly") return t("Jen při akcích");
+    if (st.open || st.next) {
+      var away = elsewhereEvent(loc, st.open || st.next);
+      return whenLabel(loc, st) + (away ? ", " + esc(away.place) : "");
+    }
+    if (loc.status === "eventOnly") return t("Jen při akcích, další zatím není ohlášená");
     if (loc.status === "byArrangement") return t("Po domluvě");
     if (loc.status === "seasonal") return t("Mimo sezónu");
     return "";
@@ -416,6 +430,9 @@
     if (!st.next)
       return ride ? t("Teď tu nic nejede. Další jízdu zatím neznáme, sleduj jízdní řád.") : t("Teď je tu zavřeno. Další jízdu zatím neznáme, sleduj jízdní řád.");
     var when = S.whenText(st.next.start, now());
+    // Dítě stojí u místa, ale příští akce je jinde: neposílat ho zpátky sem.
+    var away = elsewhereEvent(loc, st.next);
+    if (away && !nearAny(st.next.places)) return t("Teď tu nic nejede. Příští akce je {when} jinde: {place}.", { when: when, place: esc(away.place) });
     return ride ? t("Teď tu nic nejede, přijď {when}.", { when: when }) : t("Teď je tu zavřeno, přijď {when}.", { when: when });
   }
 
@@ -508,7 +525,14 @@
     var items = LOCATIONS.filter(function (l) {
       return !placeDone(l);
     });
+    // Místa bez ohlášené akce úplně dozadu, ať dítě nejede nadarmo. Když u něj
+    // ale zrovna stojí, zůstane nahoře a dozví se, že tu teď nic nejede.
+    var asleep = {};
+    items.forEach(function (l) {
+      asleep[l.id] = isDormant(l) && !nearAny(S.allPlaces(l, EVENTS, todayISO())) ? 1 : 0;
+    });
     items.sort(function (a, b) {
+      if (asleep[a.id] !== asleep[b.id]) return asleep[a.id] - asleep[b.id];
       // Místa, kde zatím žádnou mašinku neznáme (jen razítko), až za ostatní.
       var ea = V.at(VEHICLES, a.id).length ? 0 : 1,
         eb = V.at(VEHICLES, b.id).length ? 0 : 1;
@@ -1890,7 +1914,7 @@
       }
       var loc = locationById(e.locationId);
       var vs = V.forEvent(e, VEH_BY_ID);
-      var place = (loc ? listName(loc.name) : "") + (vs.length ? " · " + t("jede {list}", { list: vs.map(V.label).join(", ") }) : "") + (!loc && sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
+      var place = (loc ? listName(loc.name) : "") + (loc && e.place && S.isElsewhere(loc, e) ? " · " + esc(e.place) : "") + (vs.length ? " · " + t("jede {list}", { list: vs.map(V.label).join(", ") }) : "") + (!loc && sourceLinkHTML(e) ? " · " + sourceLinkHTML(e) : "");
       var row = el("div", "tt-row", timetableRowHTML(e, I.d("events", e, "title") || (loc ? loc.name : ""), place));
       if (loc)
         bindActivate(row, function () {
@@ -2062,9 +2086,14 @@
     }
     var km = distanceKm(loc);
     var label, help;
-    if (st.near) {
+    if (isDormant(loc)) {
+      label = st.near ? t("Teď tu nic nejede") : t("Zatím bez termínu");
+      if (loc.touring) help = t("Tahle akce je pokaždé jinde. Kde a kdy bude příště, zatím není ohlášené. Až bude, najdeš to tady.");
+      else help = t("Mašinky tu jdou chytit jen při akcích a další zatím není ohlášená. Až bude, termín najdeš tady.");
+    } else if (st.near) {
       label = isRide(loc, st.next) ? t("Teď tu nic nejede") : t("Teď je zavřeno");
       help = st.next ? t("Přijď {when}.", { when: S.whenText(st.next.start, now()) }) : t("Další termín zatím neznáme, sleduj jízdní řád.");
+      if (elsewhereEvent(loc, st.next) && !nearAny(st.next.places)) help = closedText(loc, st);
       if (st.next && st.next.approx) help += " " + t("Čas je jen orientační, ověř ho u provozovatele.");
     } else if (km != null) {
       label = t("Ještě {km}", { km: kmText(km) });
@@ -2089,6 +2118,58 @@
     return '<button class="btn-catch big" disabled>' + label + '</button><p class="catch-help">' + help + "</p>" + stamp;
   }
 
+  // Akce je tentokrát jinde: napsat kde a dát navigaci rovnou tam.
+  function elsewhereHTML(loc) {
+    var st = catchState(loc);
+    var e = elsewhereEvent(loc, st.open || st.next);
+    if (!e) return "";
+    var nav = "https://mapy.com/fnc/v1/route?end=" + e.lon + "," + e.lat;
+    return (
+      '<p class="notice elsewhere"><strong>' +
+      (loc.touring
+        ? t("Tahle akce je pokaždé jinde. {date} bude tady: {place}.", { date: dateText(e.date), place: esc(e.place) })
+        : t("Pozor, akce {date} je jinde než obvykle: {place}.", { date: dateText(e.date), place: esc(e.place) })) +
+      "</strong> " +
+      '<a class="src" href="' + nav + '" target="_blank" rel="noopener">' + t("Navigovat v Mapy.com") + "</a></p>"
+    );
+  }
+
+  // Místo bez ohlášené akce není slepá ulička: nabídneme nejbližší místa, kde
+  // je do dvou týdnů otevřeno nebo něco jede a je tam co chytit.
+  var INSTEAD_DAYS = 14;
+  function insteadHTML(loc) {
+    if (!isDormant(loc)) return "";
+    var from = userPos || loc;
+    var limit = new Date(now().getTime() + INSTEAD_DAYS * 86400000);
+    var km = {};
+    var list = LOCATIONS.filter(function (l) {
+      if (l === loc || l.status === "byArrangement" || placeDone(l) || !V.at(VEHICLES, l.id).length) return false;
+      var st = catchState(l);
+      if (!st.open && !(st.next && st.next.start <= limit)) return false;
+      km[l.id] = Math.min.apply(
+        null,
+        S.allPlaces(l, EVENTS, todayISO()).map(function (p) {
+          return haversineKm(from.lat, from.lon, p.lat, p.lon);
+        })
+      );
+      return true;
+    })
+      .sort(function (a, b) {
+        return km[a.id] - km[b.id];
+      })
+      .slice(0, 2);
+    if (!list.length) return "";
+    return (
+      '<h3 class="sheet-h">' + t("Kam zatím místo toho") + '</h3><div class="row-list">' +
+      list
+        .map(function (l) {
+          return '<div class="row small" data-loc="' + l.id + '">' + rowHTML(l) + "</div>";
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
   function sheetEventsHTML(loc) {
     var events = upcomingEventsFor(loc.id);
     if (!events.length) return "";
@@ -2102,6 +2183,7 @@
     if (typeof e.lat === "number" && userPos) {
       place = t("{km} odsud", { km: kmText(haversineKm(userPos.lat, userPos.lon, e.lat, e.lon)) }) + (place ? " · " + place : "");
     }
+    if (loc && e.place && S.isElsewhere(loc, e)) place = esc(e.place) + (place ? " · " + place : "");
     var vs = V.forEvent(e, VEH_BY_ID);
     if (vs.length) place = t("Jede: {list}", { list: vs.map(V.label).join(", ") }) + (place ? " · " + place : "");
     return '<div class="tt-row static">' + timetableRowHTML(e, I.d("events", e, "title") || (loc ? loc.name : ""), place) + "</div>";
@@ -2156,11 +2238,13 @@
       (km != null ? "<div><dt>" + t("Daleko") + "</dt><dd>" + kmText(km) + "</dd></div>" : "") +
       (nVeh ? "<div><dt>" + t("Mašinky") + "</dt><dd>" + t("{n} z {total}", { n: nGot, total: nVeh }) + "</dd></div>" : "") +
       "</dl>" +
-      (loc.stops && loc.stops.length ? '<p class="stops-note">' + t("Chytat můžeš na kterékoli zastávce trasy.") + "</p>" : "") +
+      (loc.stops && loc.stops.length && !S.isMoved(loc, EVENTS, todayISO()) ? '<p class="stops-note">' + t("Chytat můžeš na kterékoli zastávce trasy.") + "</p>" : "") +
+      elsewhereHTML(loc) +
       placeCatchBlockHTML(loc) +
+      insteadHTML(loc) +
       placeVehiclesHTML(loc, ready) +
       sheetEventsHTML(loc) +
-      tripHTML(loc) +
+      (isDormant(loc) || S.isMoved(loc, EVENTS, todayISO()) ? "" : tripHTML(loc)) + // bez akce tady není proč sem jet
       '<details class="nerd"><summary>' + t("Pro fajnšmekry") + "</summary><dl>" +
       rows
         .filter(function (r) {
@@ -2230,6 +2314,18 @@
     );
   }
 
+  // Všechna místa mašinky jsou bez ohlášené akce a jinde ohlášená taky není.
+  function vehicleAsleep(v) {
+    var places = v.places || [];
+    return (
+      places.length > 0 &&
+      !upcomingEventsWithVehicle(v).length &&
+      places.every(function (id) {
+        return !LOC_BY_ID[id] || LOC_BY_ID[id].retired || isDormant(LOC_BY_ID[id]);
+      })
+    );
+  }
+
   function vehicleCatchBlockHTML(v) {
     var k = V.key(v);
     if (caught[k]) {
@@ -2250,6 +2346,7 @@
     }
     var help;
     if (locationState === "denied") help = t("Povol polohu, jinak nepoznáme, že jsi na místě.");
+    else if (vehicleAsleep(v)) help = t("Teď nikde nejezdí a další akce s ní zatím není ohlášená. Zkus zatím jinou mašinku.");
     else if ((v.places || []).length) help = t("Chytit ji půjde, až budeš u ní a bude tam otevřeno nebo pojede. Kde bydlí, najdeš níž.");
     else if (upcomingEventsWithVehicle(v).length) help = t("Chytit ji půjde na akci, kde je ohlášená. Termíny najdeš níž.");
     else help = t("Kde teď je, nevíme. Až ji uvidíš na nějaké akci nebo v muzeu, najdeš ji v hledání.");
@@ -2480,6 +2577,11 @@
           doUncatch(loc.id, t("razítko: {name}", { name: loc.name }));
         });
       bindVehicleRows(content);
+      content.querySelectorAll(".row[data-loc]").forEach(function (row) {
+        bindActivate(row, function () {
+          openSheet(row.getAttribute("data-loc"));
+        });
+      });
       var input = document.getElementById("vSearch");
       if (input) {
         input.value = searchVal;
@@ -3283,6 +3385,7 @@
     },
     placeDone: placeDone,
     catchState: catchState,
+    isDormant: isDormant,
     isRide: isRide,
     rowHTML: rowHTML,
     bindActivate: bindActivate,
@@ -3318,7 +3421,8 @@
     .then(function (results) {
       ALL_LOCATIONS = results[0];
       LOCATIONS = ALL_LOCATIONS.filter(function (l) {
-        return !l.retired;
+        // Putovní akce se v nabídce objeví, až když je ohlášené kde a kdy.
+        return !l.retired && !(l.touring && S.isDormant(l, results[1], now()));
       });
       EVENTS = results[1];
       VEHICLES = results[2];

@@ -71,6 +71,32 @@ t("Benešov v prosinci bez akce: nic", () => {
   assert.equal(S.openNow(legend, [], d("2026-12-12T11:00")).length, 0);
   assert.equal(S.nextWindow(legend, [], d("2026-12-12T11:00")), null);
 });
+t("isDormant: jen místo na akci bez běžící i budoucí akce", () => {
+  assert.equal(S.isDormant(legend, [], d("2026-12-12T11:00")), true);
+  assert.equal(S.isDormant(legend, ev, d("2026-12-12T11:00")), false); // akce teprve bude
+  assert.equal(S.isDormant(legend, ev, d("2027-10-02T12:00")), false); // poslední akce právě běží
+  assert.equal(S.isDormant(legend, ev, d("2027-10-02T18:00")), true); // hodinu po poslední akci
+  assert.equal(S.isDormant(seasonal, [], d("2026-12-12T11:00")), false); // sezóna začne sama
+});
+t("přestěhovaná akce: chytá se jen na novém místě", () => {
+  const e = [{ id: "e", locationId: "l", date: "2027-09-25", lat: 49.95, lon: 15.27, place: "Kolín", title: "Festival" }];
+  assert.ok(S.isElsewhere(legend, e[0]));
+  assert.ok(S.isMoved(legend, e, "2027-09-01"));
+  assert.ok(!S.isMoved(legend, e, "2027-09-26")); // po akci zase obvyklé místo
+  assert.deepEqual(S.allPlaces(legend, e, "2027-09-01").map((p) => p.name), ["Kolín"]);
+  assert.equal(S.openNow(legend, e, d("2027-09-25T12:00"))[0].places[0].name, "Kolín");
+  const both = e.concat({ id: "f", locationId: "l", date: "2027-10-01", title: "Doma" });
+  assert.ok(!S.isMoved(legend, both, "2027-09-01")); // jedna akce doma: obvyklé místo platí dál
+  assert.ok(!S.isElsewhere(legend, { lat: 49.7801, lon: 14.681 })); // u zastávky = není jinde
+});
+t("putovní akce: stálé místo nemá, platí jen ohlášené", () => {
+  const tour = { id: "z", name: "Den železnice", lat: 50.07, lon: 12.38, status: "eventOnly", touring: true };
+  const e = [{ id: "e", locationId: "z", date: "2027-09-25", lat: 50.07, lon: 12.38, place: "Cheb", title: "Den železnice" }];
+  assert.deepEqual(S.allPlaces(tour, [], "2027-09-01"), []);
+  assert.ok(S.isDormant(tour, [], d("2027-09-01T10:00")));
+  assert.ok(S.isMoved(tour, e, "2027-09-01")); // i když je to zase ve stejném městě
+  assert.equal(S.allPlaces(tour, e, "2027-09-01").length, 1);
+});
 t("texty kdy", () => {
   const now = d("2027-05-03T10:00"); // pondělí
   assert.equal(S.whenText(d("2027-05-08T10:00"), now), "v sobotu v 10:00");

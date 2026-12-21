@@ -766,6 +766,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 }
 .lm-done svg { width: 14px; height: 14px; }
 .lm-pin.is-done .lm-pic { opacity: 0.55; }
+.lm-pin.is-dormant, .lm-dot.is-dormant { opacity: 0.5; }
 
 /* Tečka při oddálení */
 .lm-dot {

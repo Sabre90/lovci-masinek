@@ -144,7 +144,7 @@
     if (items.length === 1) {
       var it = items[0];
       var names = vehicleNames(it.event, vehById);
-      var body = titleOf(it) + (it.loc && it.event.title ? " (" + it.loc.name + ")" : "") + ".";
+      var body = titleOf(it) + (it.event.place || (it.loc && it.event.title) ? " (" + (it.event.place || it.loc.name) + ")" : "") + ".";
       if (names.length)
         body +=
           " " +

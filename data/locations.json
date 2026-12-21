@@ -156,6 +156,7 @@
     "lon": 15.473,
     "rarity": "legendary",
     "status": "eventOnly",
+    "touring": true,
     "desc": "O vybraných sobotách vypravují heritage dráhy po celé zemi skutečné parní zvláštní vlaky — aktuální trasu na tento víkend sledujte v sezónním kalendáři.",
     "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kalendar-parnich-vlaku/",
     "verifyNote": "Souhrnný kalendář parních jízd – konkrétní termíny jsou v events.json."
@@ -171,6 +172,7 @@
     "lon": 14.4656,
     "rarity": "legendary",
     "status": "eventOnly",
+    "touring": true,
     "desc": "Placené nostalgické vlaky, které ČD vypravují přes léto na hlavních tratích — pohodlné, naplánované a snadno se k nim dá postavit celý výlet.",
     "source": "https://www.cd.cz/cs/e-shop/nostalgicke-vlaky/default.htm",
     "verifyNote": "Přehled nostalgických vlaků ČD; konkrétní jízdy jsou v events.json."
@@ -410,6 +412,7 @@
     "lon": 14.677,
     "rarity": "legendary",
     "status": "eventOnly",
+    "lastEvent": "2026-08-29",
     "desc": "Elinka, nejstarší provozuschopný elektrický vůz v Česku z roku 1903, jezdí po vůbec první čistě elektrifikované trati v celém Rakousku-Uhersku mezi Táborem a Bechyní. Na její nostalgické jízdy se čeká celý rok.",
     "source": "https://www.kudyznudy.cz/akce/elinka-nostalgicke-jizdy-historickym-vlackem",
     "verifyNote": "Sezóna 2026 (soboty 4.7.–29.8.) už skončila; termíny pro rok 2027 zatím nejsou vyhlášené, obvykle je NTM/ČD zveřejní až na jaře — doplnit do events.json, jakmile budou známé. M 400.001 jezdí z nádraží Tábor jen o sobotách 4. 7.–29. 8. 2026.",
@@ -811,7 +814,7 @@
   },
   {
     "id": "depo-benesov-festival-parnich-lokomotiv",
-    "name": "Festival parních lokomotiv (Depo Benešov)",
+    "name": "Depo Benešov (Posázavský pacifik)",
     "code": "sbírka parních a motorových lokomotiv",
     "wheel": "— (depo s vozidly různých řad a rozchodů)",
     "built": "—",
@@ -820,9 +823,11 @@
     "lon": 14.6832,
     "rarity": "legendary",
     "status": "eventOnly",
-    "desc": "Necelých sto padesát metrů od benešovského nádraží ožívá stará výtopna, domovský stan spolku Posázavský pacifik — o květnovém setkání a zářijovém Festivalu parních lokomotiv se tu sjíždějí páry z celé republiky i ze zahraničí.",
-    "source": "https://www.festivalparnichlokomotiv.cz/program/",
-    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice = stanice Benešov u Prahy (CIS JŘ GTFS); depo je do 150 m, takže ho pokryje 300m okruh. Opraveno 2026-12-21 (dřív o ~730 m vedle). POZOR: pořadatelé na webu oznamují, že festival po sedmi letech končí (legislativa, ETCS). Další ročník není ohlášen.",
+    "lastEvent": "2026-09-20",
+    "eventsChecked": "2026-12-21",
+    "desc": "Necelých sto padesát metrů od benešovského nádraží stojí stará výtopna, domov spolku Posázavský pacifik. Velký Festival parních lokomotiv tu v září 2026 skončil, ale 1. května tu bývá menší Májové setkání.",
+    "source": "https://www.kudyznudy.cz/akce/majove-setkani-s-posazavskym-pacifikem",
+    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice = stanice Benešov u Prahy (CIS JŘ GTFS); depo je do 150 m, takže ho pokryje 300m okruh. Opraveno 2026-12-21 (dřív o ~730 m vedle). Festival parních lokomotiv po sedmi letech skončil (oznámení na festivalparnichlokomotiv.cz, důvody: legislativa, ETCS). Nevyřazovat: Májové setkání v depu bývá každý rok 1. 5. (kudyznudy.cz), termín 2027 k 21. 12. 2026 neohlášen.",
     "train": {
       "station": "Benešov u Prahy",
       "km": 0.0
@@ -1016,6 +1021,7 @@
     "lon": 15.5806,
     "rarity": "legendary",
     "status": "eventOnly",
+    "lastEvent": "2026-06-06",
     "desc": "Jednou za čas se z Pardubic přes Chrudim, Hlinsko a Chotěboř k Havlíčkovu Brodu prořítí dvouseté tuny válečná Němka — ozvěna Kriegslok, která přežila i angažmá v jugoslávských dolech.",
     "source": "https://www.kudyznudy.cz/akce/oslavy-155-let-zeleznice-v-chotebori-a-trati-pardu",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Vlak, ne pevné místo — ukotveno na Havlíčkově Brodu jako konečné stanici trasy. Jízda s „Němkou“ na oslavách 155 let trati 6. 6. 2026 (kudyznudy); číslo lokomotivy stránka neuvádí, 555.0153 je podle ČT24 deponována v Lužné.",
@@ -1247,6 +1253,7 @@
     "lon": 15.4517,
     "rarity": "legendary",
     "status": "eventOnly",
+    "lastEvent": "2026-08-09",
     "desc": "O letních víkendech ožívá lokálka mezi Kostelcem, Telčí, Dačicemi a Slavonicemi funěním legendárního Kafemlejnku — spolek nadšenců k tomu na stanicích chystá programy pro celé rodiny.",
     "source": "https://www.kudyznudy.cz/akce/telcske-parni-leto",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Kudyznudy uvádí jízdy 1.–2. a 8.–9. 8. 2026 (Společnost telčské místní dráhy), lokomotivu jmenovitě neuvádí.",
@@ -1789,6 +1796,7 @@
     "lon": 13.4936,
     "rarity": "legendary",
     "status": "eventOnly",
+    "lastEvent": "2026-12-04",
     "desc": "Rychlík vyjíždí brzy odpoledne z Prahy přes Kladno a Rakovník na severní Plzeňsko do Kralovic, zpět se vrací až večer. Jezdí jen pětkrát do roka.",
     "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=kralovicky_rychlik",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12. (kalendář KŽC 2026).",
@@ -1966,6 +1974,7 @@
     "lon": 14.85,
     "rarity": "legendary",
     "status": "eventOnly",
+    "lastEvent": "2026-12-05",
     "desc": "Vyjíždí ze stanice Praha-Vysočany do Čelákovic a pak na opuštěnou místní trať do Mochova, kde kromě něj žádný jiný osobní vlak nejezdí. V roce 2026 jede jen jednou.",
     "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=mochovsky_motoracek",
     "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termín 2026: sobota 5. 12.",
@@ -2032,5 +2041,23 @@
       "station": "Chrášťany",
       "km": 1.6
     }
+  },
+  {
+    "id": "narodni-den-zeleznice",
+    "name": "Národní den železnice",
+    "code": "historické i moderní vlaky, každý rok jiné",
+    "wheel": "putovní železniční slavnost",
+    "built": "—",
+    "operator": "České dráhy",
+    "lat": 50.07367,
+    "lon": 12.38077,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "touring": true,
+    "lastEvent": "2026-09-13",
+    "eventsChecked": "2026-12-21",
+    "desc": "Největší železniční svátek roku se každé září stěhuje do jiného města. Sjedou se tam desítky historických i moderních vlaků.",
+    "source": "https://www.ceskedrahy.cz/tiskove-centrum/tiskove-zpravy/nejvetsi-akce-roku-na-kolejich-cheb-uvita-narodni-den-zeleznice",
+    "verifyNote": "Putovní akce: 2025 Nymburk, 12.–13. 9. 2026 Cheb. Město a termín 2027 k 21. 12. 2026 neohlášeny (denzeleznice.cz). Souřadnice = nádraží Cheb (poslední ročník), appka je nepoužívá."
   }
 ]
