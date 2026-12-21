@@ -1352,13 +1352,13 @@
     "wheel": "Co'Co', elektrická (Škoda, 1960)",
     "built": "1960",
     "operator": "ČD Cargo – SOKV Ústí nad Labem",
-    "lat": 50.655,
-    "lon": 14.013,
+    "lat": 50.65541,
+    "lon": 14.01259,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu opravny kolejových vozidel ČD Cargo stojí od roku 2003 jako pomník elektrická lokomotiva řady 121 — jediný lokomotivní pomník v Česku, který připomíná elektrickou trakci místo obvyklé páry.",
     "source": "https://cs.wikipedia.org/wiki/Lokomotiva_121",
-    "verifyNote": "Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem.",
+    "verifyNote": "Souřadnice ověřeny 2026-12-21 podle Mapy.com (Elektrická lokomotiva E469.110, před depem kolejových vozidel). Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem.",
     "train": {
       "station": "Ústí nad Labem západ",
       "km": 1.3
