@@ -1582,7 +1582,8 @@
     "status": "byArrangement",
     "desc": "Poslední parní lokomotiva, která ještě v roce 1970 jezdila po kolejích ostravské huti, stojí od roku 1971 jako ctěná památka před ředitelstvím dopravy v areálu dnešní Liberty Ostrava.",
     "source": "https://libertysteelgroup.com/cz/news/the-steam-locomotive-operation-in-the-ostrava-steelworks-ended-50-years-ago/?lang=en",
-    "verifyNote": "Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou.",
+    "verifyNote": "Vyřazeno 2026-12-21 (Tomas): stojí uvnitř uzavřeného areálu huti před závodem Doprava, veřejnost se k ní nedostane a přesné místo není známé. Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou.",
+    "retired": true,
     "train": {
       "station": "Ostrava-Kunčičky",
       "km": 1.0
