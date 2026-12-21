@@ -98,6 +98,7 @@
           .filter(Boolean);
         var lab = N.dayLabel(it.day, today);
         var sub = it.loc ? esc(it.loc.name) : "";
+        if (it.event.place) sub += (sub ? " · " : "") + esc(it.event.place);
         if (vs.length) sub += (sub ? " · " : "") + esc(t("jede {list}", { list: vs.map(window.LM_VEHICLES.label).join(", ") }));
         html +=
           '<div class="tt-row nearby-row" role="button" tabindex="0" data-nearby="' + i + '">' +

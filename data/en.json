@@ -1,6 +1,9 @@
 {
  "_note": "Anglické texty k datům (js/i18n.js d()). Jen popisy, názvy akcí, whereabouts a plán výletu (tripHours, tripParking, trainNote); jména míst a mašinek zůstávají česky. Co tu chybí, ukáže se česky.",
  "locations": {
+  "narodni-den-zeleznice": {
+   "desc": "The biggest railway celebration of the year moves to a different town every September. Dozens of historic and modern trains gather there."
+  },
   "ntm": {
    "desc": "The transport hall of the National Technical Museum in Prague keeps a changing line-up of giant steam engines under one big glass roof — the easiest first catch in the whole country.",
    "tripHours": "Tue–Sun 9–18, closed on Mondays (open on public holidays)",
@@ -111,7 +114,7 @@
    "tripHours": "May–September Tue–Sun and holidays 10–16; March, April, October and November Sat, Sun and holidays only 10–16"
   },
   "depo-benesov-festival-parnich-lokomotiv": {
-   "desc": "Less than 150 metres from Benešov station, an old engine shed, home of the Posázavský pacifik club, comes alive. For the May meet-up and the September Steam Locomotive Festival, steam engines arrive from all over the country and from abroad."
+   "desc": "Less than 150 metres from Benešov station stands an old engine shed, home of the Posázavský pacifik club. The big Steam Locomotive Festival ended in September 2026, but there is usually a smaller May meet-up here on 1 May."
   },
   "depo-praha-vrsovice-ctyrkolak": {
    "desc": "Since October 2020 the hundred-year-old Čtyřkolák has had its home stable in the Vršovice depot. Once a year it wakes up for Prague's Railway Day and runs a circular trip via Smíchov and Radotín with a historic train."

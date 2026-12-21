@@ -90,6 +90,7 @@
       return info.ride ? t("Jede {when}", { when: when }) : t("Otevře {when}", { when: when });
     }
     if (info.event) return t("Dnes byla akce");
+    if (A.isDormant(loc)) return t("Zatím bez termínu");
     return "";
   }
 
@@ -112,7 +113,7 @@
 
   function markerIcon(loc, info, detailed) {
     var done = A.placeDone(loc);
-    var state = info.now ? " is-now" : info.today ? " is-today" : "";
+    var state = info.now ? " is-now" : info.today ? " is-today" : A.isDormant(loc) ? " is-dormant" : "";
     if (!detailed) {
       return L.divIcon({
         className: "lm-pin-wrap",
@@ -236,10 +237,16 @@
       var info = todayInfo(loc);
       if (info.today) todayCount++;
       if (onlyToday && !info.today) return;
-      drawRoute(loc, info);
-      var pts = [[loc.lat, loc.lon]];
+      // Všechny akce jsou jinde: značka patří tam, ne na obvyklé místo.
+      var moved = S.isMoved(loc, A.events(), A.todayISO());
+      if (!moved) drawRoute(loc, info);
+      var pts = moved
+        ? S.allPlaces(loc, A.events(), A.todayISO()).map(function (p) {
+            return [p.lat, p.lon];
+          })
+        : [[loc.lat, loc.lon]];
       // Akce s vlastním místem (např. jiné nádraží) dostane vlastní značku.
-      eventsToday(loc).forEach(function (e) {
+      if (!moved) eventsToday(loc).forEach(function (e) {
         if (typeof e.lat === "number") pts.push([e.lat, e.lon]);
       });
       pts.forEach(function (p) {
