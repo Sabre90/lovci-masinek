@@ -145,4 +145,22 @@ t("řekni dítěti: věta a otázka pro každou mašinku", () => {
   assert.ok(M.tell({ kind: "diesel", state: "operational" }, 2026).ask.indexOf("výlet") > 0);
 });
 
+t("řekni dítěti: na „proč“ a na rok je vždy odpověď, bez ověřeného původu se „proč“ neptá", () => {
+  vehicles.forEach((v) => {
+    const x = M.tell(v, 2026);
+    if (/^Proč|v roce/.test(x.ask)) assert.ok(x.answer, "chybí odpověď: " + v.id + " " + x.ask);
+  });
+  const p = M.tell({ kind: "steam", nickname: "Papoušek", built: "1955" }, 2026);
+  assert.ok(p.answer.indexOf("modr") >= 0);
+  const m = M.tell({ kind: "steam", nickname: "Matylda" }, 2026);
+  assert.ok(!/^Proč/.test(m.ask), m.ask);
+  assert.equal(M.tell({ kind: "diesel", built: "1963" }, 2026).answer, "Je jí 63 let. Kdo z rodiny je starší?");
+  // Každá vysvětlená přezdívka patří aspoň jedné mašince (překlep by tiše zmizel).
+  const nicks = new Set(vehicles.map((v) => v.nickname).filter(Boolean));
+  ["Kladno", "Kafemlejnek", "Bardotka", "Orchestrion", "Tisícovka"].forEach((n) => {
+    assert.ok(nicks.has(n), n);
+    assert.ok(M.nickWhy(n), n);
+  });
+});
+
 console.log("ok", n, "testů zážitků");

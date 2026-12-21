@@ -274,7 +274,60 @@
   // ---------- Řekni dítěti ----------
   // Pro rodiče: jedna věta, co dítěti o mašince říct, a jedna otázka, na
   // kterou se ho zeptat. Skládá se z ověřených dat (druh, přezdívka, rok
-  // výroby), takže ji má každá mašinka a nic se nevymýšlí.
+  // výroby), takže ji má každá mašinka a nic se nevymýšlí. Má-li otázka
+  // odpověď, vrací ji v `answer` (rodič si ji rozklikne); otázky bez jedné
+  // správné odpovědi (kam na výlet, jaká přezdívka) ji nemají.
+  // Odkud má přezdívka jméno. Jen ověřené: většina podle sloupce
+  // „Vysvětlení“ v článku Seznam přezdívek českých a slovenských
+  // železničních vozidel (cs.wikipedia.org, prosinec 2026); Kladno, Polaun
+  // a Komárek podle článků Lokomotiva Kladno, Lokomotiva 404.0 a Parní vůz
+  // M 124.0; Pětka, Jednička, Tisícovka a Osmsetdesítka podle čísla
+  // (zdroje ve vehicles.json). Přezdívka, která tu není, se „proč“ neptá.
+  // Kredenc chybí schválně: Wikipedie ho uvádí u M 131.1 a M 262.1, ne u M 262.0.
+  function nickWhy(nick) {
+    var w = {
+      "Papoušek": I.t("Podle sytě modrého nátěru, jaký mají papoušci ara."),
+      "Albatros": I.t("Podle ptáka albatrosa: měla být elegantní a rychlá jako on."),
+      "Všudybylka": I.t("Bylo jich hodně a jezdily skoro všude."),
+      "Kafemlejnek": I.t("Podle zvuku: při jízdě bublá, jako by říkala „ka-fe-me-lu“."),
+      "Mikádo": I.t("Komín má tvar jako japonský dámský účes, kterému se říká mikádo."),
+      "Heligón": I.t("Podle tvaru komína, připomíná hudební nástroj heligón."),
+      "Velký Bejček": I.t("Na malých tratích byla silná jako býček."),
+      "Kremák": I.t("Měla obrovský rošt na oheň, železničáři ho přirovnávali ke krematoriu."),
+      "Štokr": I.t("Podle stokeru: přístroje, který do ohně sám přikládá uhlí. Byla mezi prvními, které ho měly."),
+      "Němka": I.t("Postavili ji v Německu."),
+      "Hrboun": I.t("Kotel se směrem ke kabině zvedá, takže má hrb."),
+      "Ventilovka": I.t("Strojvedoucí u ní řídí sílu ventily."),
+      "Čtyřkolák": I.t("Má čtyři hnané nápravy, tedy čtyři páry kol, které roztáčí pára."),
+      "Rosnička": I.t("Podle zeleného nátěru, jako má žabka rosnička."),
+      "Šlechtična": I.t("Byla to jedna z nejlepších lokomotiv, proto ta vznešená přezdívka."),
+      "Komárek": I.t("Původní kotel pro něj vyrobila vídeňská firma Komarek."),
+      "Kladno": I.t("Kladno je její jméno od roku 1855, dostala ho podle města Kladna. Jezdila na Buštěhradské dráze, která vozila hlavně uhlí."),
+      "Polaun": I.t("Jméno dostala už v roce 1901: Polaun je německy Polubný, obec u Kořenova, kam vede ozubnicová trať."),
+      "Prasátko": I.t("U části těchto mašinek připomíná otvor pro chladicí vzduch prasečí čumák. Podívejte se, jestli ho má i tahle."),
+      "Hektor": I.t("Větším a silnějším mašinám se říká Velký Hektor, tahle menší je Malý Hektor."),
+      "Karkulka": I.t("Podle červeného nátěru, jako má Karkulka."),
+      "Pilštyk": I.t("Má motor od francouzské firmy Pielstick."),
+      "Brejlovec": I.t("Přední okna jsou vystouplá a vypadají jako brýle."),
+      "Bardotka": I.t("Z boku má vypouklé tvary, které železničářům připomínaly herečku Brigitte Bardot."),
+      "Čmelák": I.t("Ruské označení tohoto typu je ČME3. Čte se to skoro jako čmelák."),
+      "Sergej": I.t("Je to ruské jméno. Mašinu postavili v Sovětském svazu."),
+      "Bobina": I.t("Podle toho, jak má nápravy: odborně se to píše Bo′Bo′."),
+      "Šestikolák": I.t("Má šest náprav, tedy šest párů kol."),
+      "Elinka": I.t("Podle elektrického pohonu."),
+      "Rakušanka": I.t("Pochází z Rakouska."),
+      "Hurvínek": I.t("Má dřevěné lavice a světla, které připomínají loutku Hurvínka."),
+      "Orchestrion": I.t("Vtip ze seriálu Chalupáři: jeden z prvních těchto motoráků prý nastartoval, až když někdo kopl do rozvaděče."),
+      "Singrovka": I.t("Při jízdě zní jako šicí stroj značky Singer."),
+      "Věžák": I.t("Strojvedoucí sedí ve vyvýšené kabině na střeše, jako ve věžičce."),
+      "Osmsetdesítka": I.t("Podle nového čísla řady: dnes se tyto motoráky označují 810."),
+      "Tisícovka": I.t("Podle čísla: celým jménem je 1435 EP 1000."),
+      "Pětka": I.t("Podle čísla: v Mladějově jezdí jako lokomotiva číslo 5."),
+      "Jednička": I.t("Podle čísla: v Mladějově je lokomotiva číslo 1."),
+    }[nick];
+    return w || "";
+  }
+
   function tell(v, year) {
     var fact = {
       steam: I.t("Parní mašina jezdí na uhlí a vodu: oheň ohřeje vodu na páru a pára roztáčí kola."),
@@ -283,17 +336,24 @@
       electric: I.t("Elektrická lokomotiva jezdí na elektřinu, kterou většinou bere z drátu nad tratí."),
     }[v.kind];
     var built = parseInt(v.built, 10);
-    var ask;
-    if (v.nickname) ask = I.t("Proč jí asi říkají {nickname}?", { nickname: v.nickname });
-    else if (built && year && year - built >= 10)
+    var why = v.nickname ? nickWhy(v.nickname) : "";
+    var ask,
+      answer = "";
+    if (why) {
+      ask = I.t("Proč jí asi říkají {nickname}?", { nickname: v.nickname });
+      answer = why;
+    } else if (built && year && year - built >= 10) {
       ask = I.t("Postavili ji v roce {year}. Byl už tehdy na světě někdo z naší rodiny?", { year: built });
-    else if (v.state === "operational") ask = I.t("Kam bychom se s ní vydali na výlet?");
+      answer = I.t("Je jí {n} let. Kdo z rodiny je starší?", { n: year - built });
+    } else if (v.state === "operational") ask = I.t("Kam bychom se s ní vydali na výlet?");
+    else if (v.nickname) ask = I.t("Říká se jí {nickname}. Jakou přezdívku bychom jí dali my?", { nickname: v.nickname });
     else ask = I.t("Jakou přezdívku jí vymyslíme?");
-    return { fact: fact || "", ask: ask };
+    return { fact: fact || "", ask: ask, answer: answer };
   }
 
   var api = {
     tell: tell,
+    nickWhy: nickWhy,
     PREFIX: PREFIX,
     PICTS: PICTS,
     list: list,

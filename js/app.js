@@ -2263,7 +2263,9 @@
     var x = M.tell(v, now().getFullYear());
     return (
       '<details class="nerd tell"><summary>' + t("Řekni dítěti") + "</summary>" +
-      "<p>" + x.fact + "</p><p><strong>" + t("Zeptej se:") + "</strong> " + esc(x.ask) + "</p></details>"
+      "<p>" + x.fact + "</p><p><strong>" + t("Zeptej se:") + "</strong> " + esc(x.ask) + "</p>" +
+      (x.answer ? '<details class="tell-ans"><summary>' + t("Odpověď") + "</summary><p>" + esc(x.answer) + "</p></details>" : "") +
+      "</details>"
     );
   }
 

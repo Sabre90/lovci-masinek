@@ -9,7 +9,7 @@
     "places": [
       "luzna"
     ],
-    "desc": "Barevná rychlíková parní lokomotiva. Přezdívku dostala podle pestrého nátěru, který připomíná papouška.",
+    "desc": "Sytě modrá rychlíková parní lokomotiva. Přezdívku dostala podle barvy, jakou mají papoušci ara.",
     "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
     "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
   },
@@ -288,7 +288,7 @@
     "places": [
       "luzna"
     ],
-    "desc": "Těžká motorová lokomotiva, která bzučí jako čmelák.",
+    "desc": "Těžká posunovací motorová lokomotiva.",
     "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
     "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
   },
@@ -358,7 +358,7 @@
     "places": [
       "luzna"
     ],
-    "desc": "Motoráček, který při jízdě hraje a cinká jako celý orchestr.",
+    "desc": "Malý motoráček, kterému se přezdívá Orchestrion.",
     "source": "https://en.wikipedia.org/wiki/%C4%8Cesk%C3%A9_dr%C3%A1hy_Museum",
     "verifyNote": "Podle seznamu exponátů muzea v Lužné na anglické Wikipedii; sbírka se obměňuje, ověřit na místě."
   },
@@ -1160,7 +1160,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=809_232-2/M152.0232",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1173,7 +1173,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_060-4/M152.0060",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1186,7 +1186,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_381-4/M152.0381",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1199,7 +1199,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_517-3/M152.0517",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1212,7 +1212,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_535-5/M152.0535",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1225,7 +1225,7 @@
     "places": [
       "posazavsky-motoracek"
     ],
-    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion, protože při jízdě všechno cinká.",
+    "desc": "Malý motoráček ze Studénky, kterému se přezdívá Orchestrion.",
     "source": "https://www.kzc.cz/?sekce=vozidla&stranka=motorove_vozy&vozidlo=810_656-9/M152.0656",
     "verifyNote": "Ve vozidlech KŽC. Posázavský motoráček podle KŽC střídá řadu M 152.0 a M 262.0; konkrétní vůz neuvádí."
   },
@@ -1583,7 +1583,7 @@
     "places": [
       "depo-turnov-kolej-klub"
     ],
-    "desc": "Červený motorák, kterému se říká Orchestrion, protože za jízdy všechno v něm cinká a drnčí.",
+    "desc": "Červený motorák, kterému se říká Orchestrion.",
     "source": "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_810",
     "verifyNote": "Seznam vozů řady 810 na české Wikipedii: 810.604 (Kolej-klub, depo Turnov). Provozní stav neuveden."
   },
