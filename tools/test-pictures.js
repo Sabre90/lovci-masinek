@@ -22,7 +22,8 @@ t("každá mašinka má obrázek se známým tvarem a nátěrem", () => {
     assert.ok(look.colors && look.colors.body, v.id + ": chybí barva");
     if (v.look && typeof v.look.livery === "string") assert.ok(P.LIVERIES[v.look.livery], v.id + ": neznámý nátěr " + v.look.livery);
     const s = P.svg(v);
-    assert.ok(/^<svg [^>]*viewBox="0 0 120 72"/.test(s) && /<\/svg>$/.test(s), v.id);
+    const m = /^<svg [^>]*viewBox="0 0 (\d+) 72"/.exec(s);
+    assert.ok(m && +m[1] >= 100 && +m[1] <= 220 && /<\/svg>$/.test(s), v.id + ": viewBox");
     assert.ok(!/undefined|NaN/.test(s), v.id + ": v SVG je undefined/NaN");
   });
 });
@@ -35,7 +36,7 @@ t("skutečné barvy známých mašinek", () => {
   assert.strictEqual(P.lookFor({ number: "M 131.1454", kind: "railcar" }).livery, "wine");
 });
 t("neznámá řada dostane výchozí podle druhu", () => {
-  assert.strictEqual(P.lookFor({ number: "999.999", kind: "steam" }).shape, "steamTank");
+  assert.strictEqual(P.lookFor({ number: "Neznámá 1", kind: "steam" }).shape, "steamTank");
   assert.strictEqual(P.lookFor({ number: "X 1", kind: "railcar" }).shape, "railcar");
   assert.strictEqual(P.lookFor({ number: "X 1", kind: "nesmysl" }).shape, "steamTank");
 });
@@ -46,5 +47,38 @@ t("look ve vehicles.json přebije pravidlo", () => {
   const l2 = P.lookFor({ number: "475.111", kind: "steam", look: { livery: { body: "#123456" } } });
   assert.strictEqual(l2.colors.body, "#123456");
   assert.strictEqual(l2.colors.wheels, P.LIVERIES.black.wheels);
+});
+t("parní řady ČSD mají pojezd podle čísla a skutečného uspořádání", () => {
+  const g = (number) => {
+    const l = P.lookFor({ number, kind: "steam" });
+    assert.strictEqual(l.shape, "steam", number);
+    return [l.lead, l.drivers, l.trail, !!l.tank].join("-");
+  };
+  assert.strictEqual(g("310.072"), "0-3-0-true"); // Kafemlejnek C
+  assert.strictEqual(g("375.007"), "1-3-2-false"); // Hrboun 1'C2'
+  assert.strictEqual(g("387.043"), "2-3-1-false"); // Mikádo 2'C1'
+  assert.strictEqual(g("475.101"), "2-4-1-false"); // Šlechtična 2'D1'
+  assert.strictEqual(g("477.043"), "2-4-2-true"); // Papoušek 2'D2't
+  assert.strictEqual(g("498.022"), "2-4-2-false"); // Albatros 2'D2'
+  assert.strictEqual(g("556.0506"), "1-5-0-false"); // Štokr 1'E
+  assert.strictEqual(g("354.195"), "2-3-1-true"); // 354.1 2'C1't
+  assert.strictEqual(g("354.7152"), "1-3-1-false"); // 354.7 1'C1'
+  assert.strictEqual(g("423.094"), "1-4-1-true"); // Velký Bejček 1'D1't
+  // úzkokolejky a nejstarší mašina zůstávají u svých tvarů
+  assert.strictEqual(P.lookFor({ number: "U 46.101", kind: "steam" }).shape, "steamTank");
+  assert.strictEqual(P.lookFor({ number: "I.103", kind: "steam" }).shape, "steamOld");
+  // ruční look.shape přebije pojezd
+  assert.strictEqual(P.lookFor({ number: "310.072", kind: "steam", look: { shape: "steamTank" } }).shape, "steamTank");
+});
+t("kroužek u kol obepíná jen velká kola a leží v obrázku", () => {
+  vehicles.forEach((v) => {
+    const sp = P.spots(v);
+    const m = /viewBox="0 0 (\d+) 72"/.exec(P.svg(v));
+    for (const k in sp) {
+      const [cx, cy, rx, ry] = sp[k];
+      assert.ok([cx, cy, rx, ry].every(Number.isFinite), v.id + " " + k);
+      assert.ok(cx - rx >= -4 && cx + rx <= +m[1] + 4 && cy - ry >= -6 && cy + ry <= 76, v.id + ": " + k + " mimo obrázek");
+    }
+  });
 });
 console.log("Obrázky: " + n + " testů prošlo");

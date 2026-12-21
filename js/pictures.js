@@ -96,6 +96,43 @@
     railcar: { shape: "railcar", livery: "redCream" },
   };
 
+  // Pojezd parních lokomotiv ČSD. Počet spřažených (velkých) kol je přímo
+  // v čísle řady: první číslice (475 = 4 spřažené nápravy). Druhá číslice dává
+  // rychlost ((n+3)×10 km/h) a z ní velikost kol. Běhouny vpředu/vzadu a jestli
+  // jde o tendrovku podle de.wikipedia „Liste in Tschechien vorhandener
+  // Dampflokomotiven“ (Achsfolge, „t“ = tendrovka). Neznámé řady: bez běhounů, tendrovka.
+  var GEAR = [
+    [/^252\./, { lead: 2, trail: 0 }],
+    [/^322\./, { lead: 0, trail: 0 }],
+    [/^354\.1/, { lead: 2, trail: 1, tank: true }],
+    [/^354\.7/, { lead: 1, trail: 1 }],
+    [/^375\./, { lead: 1, trail: 2, hump: true }],
+    [/^387\./, { lead: 2, trail: 1 }],
+    [/^404\./, { lead: 0, trail: 1, tank: true }],
+    [/^414\./, { lead: 0, trail: 0 }],
+    [/^434\./, { lead: 1, trail: 0 }],
+    [/^(423|431|433)\./, { lead: 1, trail: 1, tank: true }],
+    [/^(464|477)\./, { lead: 2, trail: 2, tank: true }],
+    [/^475\./, { lead: 2, trail: 1 }],
+    [/^498\./, { lead: 2, trail: 2 }],
+    [/^(534|555|556)\./, { lead: 1, trail: 0 }],
+    [/^\d{3}\./, { lead: 0, trail: 0, tank: true }],
+  ];
+  // poloměr velkých kol podle rychlosti řady
+  var DRIVER_R = [6, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 9.5];
+
+  function gearFor(number) {
+    for (var i = 0; i < GEAR.length; i++) {
+      if (GEAR[i][0].test(number)) {
+        var g = assign({}, GEAR[i][1]);
+        g.drivers = +number[0];
+        g.dr = DRIVER_R[+number[1]];
+        return g.drivers >= 1 && g.drivers <= 5 ? g : null;
+      }
+    }
+    return null;
+  }
+
   function lookFor(v) {
     var look = null;
     for (var i = 0; i < RULES.length; i++) {
@@ -110,6 +147,14 @@
       for (var k in o) if (k !== "livery") look[k] = o[k];
       if (typeof o.livery === "string") look.livery = o.livery;
       else if (o.livery) look.custom = o.livery;
+    }
+    // parní ČSD řady kreslíme podle skutečného pojezdu (kromě úzkokolejek a ručního „look.shape“)
+    if (v.kind === "steam" && !look.narrow && look.shape !== "steamOld" && !(v.look && v.look.shape)) {
+      var g = gearFor(v.number || "");
+      if (g) {
+        look.shape = "steam";
+        for (var gk in g) look[gk] = g[gk];
+      }
     }
     var base = LIVERIES[look.livery] || LIVERIES[(DEFAULTS[v.kind] || DEFAULTS.steam).livery];
     look.colors = assign(assign({}, base), look.custom || {});
@@ -149,7 +194,88 @@
     return r(x - 8, 13, 16, 3, INK, 1) + p("M" + (x - 6) + " 13 L" + x + " 5 L" + (x + 6) + " 13M" + (x - 9) + " 4h18");
   }
 
+  // Rozměry parní lokomotivy skládané z pojezdu (tvar "steam"). Plátno je
+  // vysoké 72 a široké podle délky mašiny (nejméně 100), malé mašinky jsou
+  // menší a stojí uprostřed, dlouhé (Albatros, Štokr) plátno prodlouží.
+  function steamLayout(o) {
+    var SM = 5, SP = 12, dp = o.dr * 2 + 3;
+    var small = o.tank && o.drivers <= 3 && o.dr <= 7;
+    var len = 6 + o.lead * SP + 3 + o.drivers * dp + o.trail * SP + (o.tank ? 16 : 8);
+    var tenderAxles = o.drivers >= 4 ? 3 : 2;
+    var tW = o.tank ? 0 : tenderAxles === 3 ? 40 : 30;
+    var total = len + (tW ? tW + 4 : 0);
+    var W = Math.max(100, Math.ceil(total + 8));
+    var x0 = (W - total) / 2;
+    var x = x0 + 6;
+    var wheels = [];
+    var i;
+    for (i = 0; i < o.lead; i++) {
+      wheels.push([x + SM, SM, false]);
+      x += SP;
+    }
+    x += 3;
+    var d0 = x + o.dr;
+    for (i = 0; i < o.drivers; i++) {
+      wheels.push([x + o.dr, o.dr, true]);
+      x += dp;
+    }
+    var d1 = x - dp + o.dr;
+    for (i = 0; i < o.trail; i++) {
+      wheels.push([x + SM, SM, false]);
+      x += SP;
+    }
+    var end = x0 + len;
+    var cabW = small ? 20 : 24;
+    var cabX = end - (o.tank ? 14 : 2) - cabW;
+    var bTop = small ? 29 : 27;
+    return {
+      W: W, x0: x0, end: end, wheels: wheels, d0: d0, d1: d1, small: small,
+      cabX: cabX, cabW: cabW, cabTop: small ? 15 : 18, bTop: bTop,
+      tX: end + 4, tW: tW, tenderAxles: tenderAxles,
+    };
+  }
+
   var SHAPES = {
+    // Parní lokomotiva podle skutečného pojezdu (viz GEAR a steamLayout)
+    steam: function (col, o) {
+      var L = steamLayout(o);
+      var s = "";
+      var x0 = L.x0, bTop = L.bTop, bH = 47 - bTop, i;
+      if (L.tW) {
+        s += r(L.tX, 28, L.tW, 26, col.body, 2) + r(L.tX, 24, L.tW, 5, INK, 1.5) + r(L.tX, 40, L.tW, 3, col.accent, 0);
+        for (i = 0; i < L.tenderAxles; i++) s += wheel(L.tX + 7 + (i * (L.tW - 14)) / (L.tenderAxles - 1), 5, col.wheels);
+        s += r(L.end - 1, 47, 6, 3, INK, 1); // spřáhlo
+      }
+      s += r(x0 + 2, 47, L.end - x0 - 2, 6, col.frame, 1.5); // rám
+      s += r(x0 + 10, bTop, L.cabX - x0 - 8, bH, col.body, 9); // kotel
+      s += r(x0 + 4, bTop, 12, bH, INK, 4); // dýmnice
+      var chX = x0 + 7, chH = L.small ? 15 : 13;
+      s += p("M" + (chX + 1) + " " + bTop + "V" + (bTop - chH) + "h8v" + chH + "z", INK) + r(chX - 1, bTop - chH - 3, 12, 4, INK, 1.5); // komín
+      var mid = (x0 + 16 + L.cabX) / 2;
+      if (o.hump) {
+        // Hrboun: dva domy spojené trubkou do „hrbu“ na hřbetě kotle
+        s += p("M" + (mid - 18) + " " + bTop + "c0-9 8-9 8-4h18c0-5 8-5 8 4z", col.body);
+      } else {
+        s += p("M" + (mid - 9) + " " + bTop + "c0-6 10-6 10 0z", col.body);
+        if (!L.small) s += p("M" + (mid + 7) + " " + bTop + "c0-5 8-5 8 0z", col.body);
+      }
+      if (o.tank) {
+        // boční nádrže a zásobník uhlí za budkou
+        s += r(mid - 8, bTop + 4, L.cabX - mid + 8, bH - 4, col.body, 2) + r(mid - 8, 38, L.cabX - mid + 8, 3, col.accent, 0);
+        if (col.stripe2) s += r(mid - 8, 41, L.cabX - mid + 8, 2.5, col.stripe2, 0);
+        var bx = L.cabX + L.cabW;
+        s += r(bx, 26, L.end - bx - 1, 21, col.body, 1.5) + r(bx, 23, L.end - bx - 1, 4, INK, 1);
+      }
+      s += r(L.cabX, L.cabTop, L.cabW, 47 - L.cabTop, col.body, 1.5) + r(L.cabX - 2, L.cabTop - 3, L.cabW + 4, 4, INK, 1.5) + win(L.cabX + 6, L.cabTop + 4, L.cabW - 12, 10); // budka
+      if (col.stripe2) s += r(L.cabX, 38, L.cabW, 3, col.stripe2, 0);
+      s += r(L.cabX, 35, L.cabW, 3, col.accent, 0);
+      if (o.deflectors) s += p("M" + (x0 + 3) + " " + (bTop - 4) + "h5v" + (51 - bTop) + "h-5z", col.body); // kouřové plechy
+      s += r(x0, 45, 4, 8, col.frame, 1);
+      if (!L.tW) s += r(L.end, 45, 4, 8, col.frame, 1);
+      for (i = 0; i < L.wheels.length; i++) s += wheel(L.wheels[i][0], L.wheels[i][1], col.wheels, L.wheels[i][2]);
+      if (o.drivers > 1) s += p("M" + L.d0 + " " + (64 - o.dr + 3) + "H" + L.d1); // spojnice
+      return s;
+    },
     // Parní lokomotiva s vlečným tendrem (Albatros, Šlechtična, Štokr…)
     steamTender: function (col, o) {
       var s = "";
@@ -330,6 +456,17 @@
   // Část, kterou tvar nemá, chybí, a úkol se pak nenabídne.
   var WHEELS_LONG = [60, 56, 56, 10];
   var SPOTS = {
+    steam: function (o) {
+      var L = steamLayout(o);
+      var sp = {
+        chimney: [L.x0 + 12, L.bTop - (L.small ? 10 : 9), 9, 10],
+        cab: [L.cabX + L.cabW / 2, L.cabTop + 9, 9, 9],
+        // jen velká (spřažená) kola, ať je spočítá
+        wheels: [(L.d0 + L.d1) / 2, 64 - o.dr, (L.d1 - L.d0) / 2 + o.dr + 2, o.dr + 1],
+      };
+      if (L.tW) sp.tender = [L.tX + L.tW / 2, 37, L.tW / 2 + 2, 16];
+      return sp;
+    },
     steamTender: function () {
       return { chimney: [18, 16, 9, 10], cab: [75.5, 27, 9, 9], tender: [100, 37, 17, 16], wheels: WHEELS_LONG };
     },
@@ -383,10 +520,13 @@
     var look = lookFor(v);
     var body = SHAPES[look.shape](look.colors, look);
     var mark = opts && opts.mark ? spots(v)[opts.mark] : null;
+    var W = look.shape === "steam" ? steamLayout(look).W : 120;
+    var dash = "";
+    for (var dx = 6; dx < W; dx += 18) dash += "M" + dx + " 69h8";
     return (
-      '<svg viewBox="0 0 120 72" class="vpic-svg" aria-hidden="true" focusable="false"' + (mark ? ' overflow="visible"' : "") + ">" +
-      '<path d="M0 66h120" stroke="' + INK + '" stroke-width="2.5"/>' +
-      '<path d="M6 69h8M24 69h8M42 69h8M60 69h8M78 69h8M96 69h8" stroke="' + INK + '" stroke-width="2" opacity=".35"/>' +
+      '<svg viewBox="0 0 ' + W + ' 72" class="vpic-svg" aria-hidden="true" focusable="false"' + (mark ? ' overflow="visible"' : "") + ">" +
+      '<path d="M0 66h' + W + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="' + dash + '" stroke="' + INK + '" stroke-width="2" opacity=".35"/>' +
       '<g stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
       body +
       "</g>" +
@@ -399,7 +539,7 @@
     );
   }
 
-  var api = { svg: svg, spots: spots, lookFor: lookFor, LIVERIES: LIVERIES, SHAPES: SHAPES };
+  var api = { svg: svg, spots: spots, lookFor: lookFor, gearFor: gearFor, LIVERIES: LIVERIES, SHAPES: SHAPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Pictures = api;
 })(this);

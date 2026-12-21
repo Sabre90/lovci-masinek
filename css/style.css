@@ -197,6 +197,12 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 }
 .row:active { transform: scale(0.985); background: var(--paper); }
 .row .art { width: 74px; height: 54px; padding: 4px 6px; background: var(--k); }
+/* Obrázek mašinky v řádku míst: větší, papír podle vzácnosti, přezdívka pod ním */
+.row-pic { flex: none; display: flex; flex-direction: column; align-items: center; }
+.row .row-pic .art { width: 108px; height: 58px; padding: 3px 5px; }
+.row-pic.r-rare .art.vpic { background: #dce8f2; }
+.row-pic.r-legendary .art.vpic { background: #f7df9c; border-color: #8a5a12; box-shadow: inset 0 0 0 2px #fffaf0; }
+.row-nick { margin-top: -8px; position: relative; max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-size: 0.72rem; line-height: 1; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px; padding: 1px 5px 2px; }
 .row-main { flex: 1; min-width: 0; }
 .row-name { font-family: var(--display); font-size: 1.1rem; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .row-sub { font-size: 0.85rem; color: var(--ink-soft); margin-top: 3px; }
