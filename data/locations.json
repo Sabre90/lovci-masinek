@@ -101,16 +101,16 @@
     "wheel": "0-8-0 (D), parní",
     "built": "1896",
     "operator": "Spolek LOKO-MOTIV",
-    "lat": 50.486,
-    "lon": 13.3015,
+    "lat": 50.48977,
+    "lon": 13.27598,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Nejstarší lokomotiva v tomto seznamu — rakousko-uherský veterán z roku 1896 z vídeňské lokomotivky StEG. Zatím nejezdí, dobrovolníci ze spolku LOKO-MOTIV na její opravu teprve shánějí peníze; do výtopny hluboko v Krušných horách se dá podívat po domluvě.",
     "source": "https://www.loko-motiv.cz/loko-414-407/",
-    "verifyNote": "Podle webu spolku je nejstarší lokomotivou ve Křimově 414.407 (kkStB 175.07, StEG 1896), není provozuschopná; návštěva jen po domluvě (https://www.loko-motiv.cz/kontakt/).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM stanice Křimov (výtopna u stanice)), dřív o 1.9 km vedle. Podle webu spolku je nejstarší lokomotivou ve Křimově 414.407 (kkStB 175.07, StEG 1896), není provozuschopná; návštěva jen po domluvě (https://www.loko-motiv.cz/kontakt/).",
     "train": {
-      "station": "Křimov zastávka",
-      "km": 0.5
+      "station": "Křimov",
+      "km": 0.0
     }
   },
   {
@@ -586,16 +586,16 @@
     "wheel": "různé, normální rozchod",
     "built": "—",
     "operator": "Spolek železniční nostalgie Česká Lípa (ve spolupráci s Centrem historických vozidel ČD Lužná u Rakovníka)",
-    "lat": 50.6875,
-    "lon": 14.5389,
+    "lat": 50.67689,
+    "lon": 14.53254,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V depu u českolipského nádraží pečuje parta nadšenců o parní Děčínskou Lízu 475.179 a další stroje. Líza je teď v opravě, ale na akcích spolku se tu ukazují i hostující parní mašiny.",
     "source": "https://zdopravy.cz/do-ceske-lipy-se-vrati-slechticna-misto-odstavene-lizy-prijede-nahrada-z-vrutek-178043/",
-    "verifyNote": "Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Lokomotiva je v opravě (zdopravy.cz).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM Česká Lípa hl. n. (depo u nádraží)), dřív o 1.3 km vedle. Podle zdopravy.cz má v depu domov 475.179 „Děčínská Líza“ (v opravě); Lokomotiva je v opravě (zdopravy.cz).",
     "train": {
-      "station": "Česká Lípa střelnice",
-      "km": 0.7
+      "station": "Česká Lípa hlavní nádraží",
+      "km": 0.0
     }
   },
   {
@@ -605,16 +605,16 @@
     "wheel": "parní lokomotiva řady 328.0, normální rozchod",
     "built": "1906 (budova výtopny) / 1956 (lokomotiva)",
     "operator": "Letohradský železniční klub, z.s.",
-    "lat": 50.1494,
-    "lon": 16.4696,
+    "lat": 50.16017,
+    "lon": 16.46624,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "V roubené výtopně z roku 1906 sídlí muzeum lokálky Doudleby–Vamberk–Rokytnice, jehož srdcem je opravená Vendulka 328.011 – klubáci ji čas od času vyvezou přímo na trať pod horami.",
     "source": "https://www.rokytnicevoh.cz/informace/muzeum-zeleznice/",
-    "verifyNote": "Železniční muzeum Rokytnice v Orlických horách",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM muzeum), dřív o 1.2 km vedle. Železniční muzeum Rokytnice v Orlických horách",
     "train": {
       "station": "Rokytnice v Orlických horách",
-      "km": 1.4
+      "km": 0.2
     }
   },
   {
@@ -624,19 +624,19 @@
     "wheel": "úzkorozchodné, 600 mm",
     "built": "trať cca 1918, muzeum založeno v 90. letech 20. stol.",
     "operator": "Muzeum průmyslových železnic, z.s.",
-    "lat": 49.761,
-    "lon": 16.584,
+    "lat": 49.8249,
+    "lon": 16.58665,
     "rarity": "rare",
     "status": "seasonal",
     "desc": "Jedenáct kilometrů úzkokolejky mezi bývalými šamotkami a lomy u Hřebče ožívá párou lokomotiv z let 1918 a 1929 – jízda průmyslovým muzeem v Mladějově je výletem do éry, kdy vlaky vozily hlínu, ne turisty.",
     "source": "https://www.mladejov.cz/muzeum",
-    "verifyNote": "Otevírací doba: https://www.mladejov.cz/oteviraci-doba-muzea",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM Průmyslové muzeum Mladějov), dřív o 7.1 km vedle. Otevírací doba: https://www.mladejov.cz/oteviraci-doba-muzea",
     "tripHours": "1. 5.–30. 9.; květen, červen a září út–ne, v červenci a srpnu denně; obvykle 10–16, v neděli 10–15",
     "tripSource": "https://www.mladejov.cz/oteviraci-doba-muzea",
     "tripChecked": "2026-12-18",
     "train": {
-      "station": "Kunčina",
-      "km": 5.5
+      "station": "Mladějov na Moravě",
+      "km": 0.1
     }
   },
   {
@@ -646,19 +646,19 @@
     "wheel": "různé, včetně úzkorozchodných průmyslových lokomotiv",
     "built": "—",
     "operator": "soukromé muzeum (areál bývalé textilky Vonwiller)",
-    "lat": 50.0836,
-    "lon": 16.4638,
+    "lat": 50.09579,
+    "lon": 16.45866,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu bývalé textilky Vonwiller v Žamberku se na jednom místě sešly desítky parních strojů, lokomobil i úzkorozchodných lokomotiv – v létě se tu dokonce svezete po tovární úzkokolejce.",
     "source": "https://www.starestroje.eu/tovarni-zeleznice",
-    "verifyNote": "Otevřeno při akcích, jinak po telefonické domluvě: https://www.starestroje.eu/oteviraci-doba-a-vstupne",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM muzeum), dřív o 1.4 km vedle. Otevřeno při akcích, jinak po telefonické domluvě: https://www.starestroje.eu/oteviraci-doba-a-vstupne",
     "tripHours": "prohlídky v sezoně od dubna do října, mimo sezonu po telefonické domluvě aspoň den předem",
     "tripSource": "https://www.starestroje.eu/oteviraci-doba-a-vstupne",
     "tripChecked": "2026-12-18",
     "train": {
       "station": "Žamberk",
-      "km": 1.5
+      "km": 2.5
     }
   },
   {
@@ -668,16 +668,16 @@
     "wheel": "různé, parní i motorové",
     "built": "—",
     "operator": "Letohradský železniční klub, z.s.",
-    "lat": 50.0224,
-    "lon": 16.4362,
+    "lat": 50.03138,
+    "lon": 16.50791,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Jednou v roce, o Podorlické parní sobotě, vyjede z letohradského depa naráz až tucet historických strojů – po zbytek roku tu klub potichu opravuje Vendulku, Velkého Bejčka a další legendy páry.",
     "source": "https://lzkclub.estranky.cz/clanky/o-nas/",
-    "verifyNote": "Letohradský železniční klub",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM stanice Letohrad (depo u stanice)), dřív o 5.2 km vedle. Letohradský železniční klub",
     "train": {
-      "station": "Hnátnice",
-      "km": 2.9
+      "station": "Letohrad",
+      "km": 0.0
     }
   },
   {
@@ -730,15 +730,16 @@
     "wheel": "parní lokomotiva, normální rozchod",
     "built": "1924 (lokomotiva), klub cca 1983",
     "operator": "Valašská společnost historických kolejových vozidel, z.s.",
-    "lat": 49.4719,
-    "lon": 17.9711,
+    "lat": 49.47862,
+    "lon": 17.96378,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Ve valašskomeziříčském depu se o Velkého Bejčka 423.041 stará parta nadšenců z VSHKV – lokomotiva se probouzí k životu hlavně během Rožnovského parního léta na trati k Radhošti.",
+    "verifyNote": "Souřadnice opraveny 2026-12-21: staré depo u Nákladního nádraží (49°28′43″N 17°57′50″E, dodal Tomas; sedí s ulicí U Nákladního nádraží v OSM), dřív o 0,9 km vedle.",
     "source": "http://lokomotiva.inext.cz/423041tp.html",
     "train": {
       "station": "Valašské Meziříčí",
-      "km": 0.8
+      "km": 0.5
     }
   },
   {
@@ -748,16 +749,16 @@
     "wheel": "úzkorozchodná lesní dráha (rozchod dle dobových pramenů nejasný)",
     "built": "1905 (původní trať), obnova od cca 2007",
     "operator": "dobrovolnické sdružení nadšenců",
-    "lat": 49.4159,
-    "lon": 17.7267,
+    "lat": 49.40403,
+    "lon": 17.81306,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Zbytek lesní úzkokolejky z roku 1905, která kdysi svážela dříví z Hostýnských vrchů, obnovuje kousek po kousku parta nadšenců – projížďku si domluvíte předem, vstupné je na dobrovolnou dlaň.",
     "source": "https://www.kudyznudy.cz/aktivity/lesni-historicka-zeleznice-v-rajnochovicich",
-    "verifyNote": "Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle Mapy.com (Rajnochovická lesní železnice), dřív o 6,4 km vedle. Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
     "train": {
-      "station": "Loukov",
-      "km": 1.1
+      "station": "Podhradní Lhota",
+      "km": 2.3
     }
   },
   {
@@ -840,16 +841,16 @@
     "wheel": "parní lokomotiva, tendrová, 4 hnací nápravy",
     "built": "1917 (přestavba 1936, generální oprava 2018–2020)",
     "operator": "České dráhy – DKV Praha / ČD Nostalgie",
-    "lat": 50.0672,
-    "lon": 14.4586,
+    "lat": 50.06069,
+    "lon": 14.45971,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Ve vršovickém depu má od října 2020 domovskou stáj stoletý Čtyřkolák — jednou za rok se probouzí k pražskému Dni železnice a s historickou soupravou vyjíždí na okružní jízdu přes Smíchov a Radotín.",
     "source": "https://desitka.cz/2020/10/16/legendarni-parni-lokomotiva-ctyrkolak-se-vraci-do-vrsovic/",
-    "verifyNote": "Potvrzeno jako \"domovské depo v Praze Vršovicích\" (zdopravy.cz, článek z 2020) — bez konkrétní ulice/adresy. Souřadnice zůstávají přibližné (na úrovni čtvrti/depa); doporučeno upřesnit, pokud se najde přesnější zdroj.",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM Depo kolejových vozidel Praha-Vršovice), dřív o 0.7 km vedle. Potvrzeno jako \"domovské depo v Praze Vršovicích\" (zdopravy.cz, článek z 2020) — bez konkrétní ulice/adresy. Souřadnice zůstávají přibližné (na úrovni čtvrti/depa); doporučeno upřesnit, pokud se najde přesnější zdroj.",
     "train": {
       "station": "Praha-Vršovice",
-      "km": 0.9
+      "km": 1.0
     }
   },
   {
@@ -882,16 +883,16 @@
     "wheel": "motorová lokomotiva, normální rozchod 1435 mm",
     "built": "řada 754 vyráběna 1975–1980",
     "operator": "Nýřanská historická železnice / IDPK Nostalgie",
-    "lat": 49.7167,
-    "lon": 13.2167,
+    "lat": 49.71494,
+    "lon": 13.20949,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Po bývalých uhelných vlečkách mezi Plzní, Nýřany, Zbůchem a Stodem se při zvláštních jízdách prohání brýlatý Brejlovec — připomínka 160 let hornické železnice na Plzeňsku.",
     "source": "https://www.imcplzen.cz/cz/mdraha1.php",
-    "verifyNote": "Souřadnice přibližné (na úrovni obce); trasa a jízdní řád ověřeny jen z regionálního tisku, doporučeno dohledat před publikací. Stránka IMC Plzeň o Uhelné dráze DIOSS Nýřany; stránka idpk.cz/nostalgie byla prázdná.",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (stanice Nýřany (GTFS)), dřív o 0.6 km vedle. Souřadnice přibližné (na úrovni obce); trasa a jízdní řád ověřeny jen z regionálního tisku, doporučeno dohledat před publikací. Stránka IMC Plzeň o Uhelné dráze DIOSS Nýřany; stránka idpk.cz/nostalgie byla prázdná.",
     "train": {
       "station": "Nýřany",
-      "km": 0.6
+      "km": 0.0
     }
   },
   {
@@ -1060,16 +1061,16 @@
     "wheel": "normální rozchod 1435 mm, různá uspořádání",
     "built": "1880",
     "operator": "Výtopna Zlíchov, z.s.",
-    "lat": 50.0568,
-    "lon": 14.4021,
+    "lat": 50.0508,
+    "lon": 14.40862,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Bývalá výtopna Pražsko-duchcovské dráhy na hranici Smíchova a Zlíchova skrývá sbírku parních i motorových lokomotiv a vagon Orient Expressu. Nadšenci tu na dnech otevřených dveří ožívají historii údržby a oprav parních strojů přímo v původní hale.",
     "source": "https://www.vytopnazlichov.cz/inpage/vytopna-zlichov-historie-a-soucastnost/",
-    "verifyNote": "Web nemá otevírací dobu ani seznam vozidel; kontakt +420 602 656 320.",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM Výtopna Zlíchov), dřív o 0.8 km vedle. Web nemá otevírací dobu ani seznam vozidel; kontakt +420 602 656 320.",
     "train": {
-      "station": "Praha-Smíchov",
-      "km": 0.6
+      "station": "Praha-Žvahov",
+      "km": 0.7
     }
   },
   {
@@ -1153,13 +1154,13 @@
     "wheel": "motorová posunovací lokomotiva, dvounápravová",
     "built": "1960",
     "operator": "Město Nymburk",
-    "lat": 50.18,
-    "lon": 15.035,
+    "lat": 50.20308,
+    "lon": 15.0359,
     "rarity": "common",
     "status": "permanent",
     "desc": "Řidiče přijíždějící do Nymburka od Všechlap vítá na kruhovém objezdu odlehčená motorová lokomotiva vyzdvižená na násep — město si tak připomíná svou dlouhou železniční tradici.",
     "source": "https://zdopravy.cz/nymburk-ma-druhou-lokomotivu-na-prijezdu-do-mesta-pripomina-jeho-zeleznicni-historii-130706/",
-    "verifyNote": "Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena.",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM Lokomotiva 702 514-6), dřív o 2.6 km vedle. Upřesněno: lokomotiva měla stát po pravé straně při příjezdu do Nymburka od Všechlap, vedle kruhového objezdu (ne uprostřed — to povoleno nebylo) — Nymburský deník, článek z srpna 2022 psaný v budoucím čase (instalace plánována na konec září 2022). Nenašel se žádný novější zdroj potvrzující, že lokomotiva na místě skutečně stojí — doporučeno ověřit před publikací, zda byla instalace dokončena.",
     "hours": [
       {
         "time": "06:00-22:00"
@@ -1171,8 +1172,8 @@
     "tripSource": "https://zdopravy.cz/nymburk-ma-druhou-lokomotivu-na-prijezdu-do-mesta-pripomina-jeho-zeleznicni-historii-130706/",
     "tripChecked": "2026-12-18",
     "train": {
-      "station": "Nymburk město",
-      "km": 0.6
+      "station": "Nymburk hlavní nádraží",
+      "km": 1.3
     }
   },
   {
@@ -1352,13 +1353,13 @@
     "wheel": "Co'Co', elektrická (Škoda, 1960)",
     "built": "1960",
     "operator": "ČD Cargo – SOKV Ústí nad Labem",
-    "lat": 50.655,
-    "lon": 14.013,
+    "lat": 50.65541,
+    "lon": 14.01259,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "V areálu opravny kolejových vozidel ČD Cargo stojí od roku 2003 jako pomník elektrická lokomotiva řady 121 — jediný lokomotivní pomník v Česku, který připomíná elektrickou trakci místo obvyklé páry.",
     "source": "https://cs.wikipedia.org/wiki/Lokomotiva_121",
-    "verifyNote": "Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem.",
+    "verifyNote": "Souřadnice ověřeny 2026-12-21 podle Mapy.com (Elektrická lokomotiva E469.110, před depem kolejových vozidel). Přístup je omezený na areál dopravce ČD Cargo — ověřit možnost návštěvy předem.",
     "train": {
       "station": "Ústí nad Labem západ",
       "km": 1.3
@@ -1389,14 +1390,14 @@
     "wheel": "různé, důlní úzkorozchodné/závěsné dráhy (přesný rozchod neověřen)",
     "built": "—",
     "operator": "Podkrušnohorské technické muzeum, o.p.s.",
-    "lat": 50.5119,
-    "lon": 13.6449,
+    "lat": 50.5557,
+    "lon": 13.621,
     "rarity": "rare",
     "status": "seasonal",
     "scene": "museum",
     "desc": "V areálu bývalého hlubinného dolu Julius III se hornický skanzen věnuje těžbě hnědého uhlí — nádvoří muzea postupně zaplňují opravené důlní lokomotivy a vozíky a od roku 2021 tu funguje i unikátní závěsná důlní dráha simulující jízdu hlubinnou chodbou.",
     "source": "https://www.podkrusnohorskemuzeum.cz/cz/expozice",
-    "verifyNote": "Otevírací doba: https://www.podkrusnohorskemuzeum.cz/cz/oteviraci-doba-a-vstupne",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM muzeum), dřív o 5.2 km vedle. Otevírací doba: https://www.podkrusnohorskemuzeum.cz/cz/oteviraci-doba-a-vstupne",
     "tripHours": "1. 3.–31. 10. út–ne 9–15, v pondělí a o svátcích zavřeno",
     "tripSource": "https://www.podkrusnohorskemuzeum.cz/cz/oteviraci-doba-a-vstupne",
     "tripChecked": "2026-12-18",
@@ -1526,16 +1527,16 @@
     "wheel": "parní tendrová lokomotiva s 5 spřaženými nápravami (EP 1000); motorová lokomotiva Bo'Bo' (T478.1)",
     "built": "1956 (EP 1000, ČKD) / 1964 (T478.1002)",
     "operator": "Společnost železniční, výtopna Veselí nad Moravou, z. s.",
-    "lat": 48.9503,
-    "lon": 17.3729,
+    "lat": 48.9476,
+    "lon": 17.38375,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Parta bývalých i současných zaměstnanců depa vrací k životu jedinečnou parní lokomotivu 1435 EP 1000 — jediný dochovaný exemplář svého druhu na světě, po 23 letech oprav znovu v páře od roku 2018. Vedle ní ve výtopně bydlí i oblíbená motorová Cecula T478.1002.",
     "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-ep-1000/parni-lokomotiva-1435-ep-1000-ckd.html",
-    "verifyNote": "Souřadnice přibližné (na úrovni stanice/depa).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle OpenStreetMap (OSM lokomotivní depo (roundhouse)), dřív o 0.8 km vedle. Souřadnice přibližné (na úrovni stanice/depa).",
     "train": {
       "station": "Veselí nad Moravou",
-      "km": 0.7
+      "km": 0.2
     }
   },
   {
@@ -1581,7 +1582,8 @@
     "status": "byArrangement",
     "desc": "Poslední parní lokomotiva, která ještě v roce 1970 jezdila po kolejích ostravské huti, stojí od roku 1971 jako ctěná památka před ředitelstvím dopravy v areálu dnešní Liberty Ostrava.",
     "source": "https://libertysteelgroup.com/cz/news/the-steam-locomotive-operation-in-the-ostrava-steelworks-ended-50-years-ago/?lang=en",
-    "verifyNote": "Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou.",
+    "verifyNote": "Vyřazeno 2026-12-21 (Tomas): stojí uvnitř uzavřeného areálu huti před závodem Doprava, veřejnost se k ní nedostane a přesné místo není známé. Upřesněno: lokomotiva stojí jako památník před závodem \"Doprava\" v areálu Liberty Ostrava (ČT24, duben 2025). Byla součástí výprodeje neklíčového majetku huti, ale nakonec byla vyřazena z prodeje a vrácena do kmenového majetku závodu jako jeho symbol. Firma Liberty Ostrava ale dlouhodobě čelí insolvenčním problémům — přístupnost a budoucnost památníku je proto nejistá a doporučeno ověřovat aktuální stav před každou sezónou, ne jen jednou.",
+    "retired": true,
     "train": {
       "station": "Ostrava-Kunčičky",
       "km": 1.0
@@ -2058,6 +2060,10 @@
     "eventsChecked": "2026-12-21",
     "desc": "Největší železniční svátek roku se každé září stěhuje do jiného města. Sjedou se tam desítky historických i moderních vlaků.",
     "source": "https://www.ceskedrahy.cz/tiskove-centrum/tiskove-zpravy/nejvetsi-akce-roku-na-kolejich-cheb-uvita-narodni-den-zeleznice",
-    "verifyNote": "Putovní akce: 2025 Nymburk, 12.–13. 9. 2026 Cheb. Město a termín 2027 k 21. 12. 2026 neohlášeny (denzeleznice.cz). Souřadnice = nádraží Cheb (poslední ročník), appka je nepoužívá."
+    "verifyNote": "Putovní akce: 2025 Nymburk, 12.–13. 9. 2026 Cheb. Město a termín 2027 k 21. 12. 2026 neohlášeny (denzeleznice.cz). Souřadnice = nádraží Cheb (poslední ročník), appka je nepoužívá.",
+    "train": {
+      "station": "Cheb",
+      "km": 0.0
+    }
   }
 ]
