@@ -816,16 +816,16 @@
     "wheel": "— (depo s vozidly různých řad a rozchodů)",
     "built": "—",
     "operator": "Posázavský pacifik – doprava s.r.o.",
-    "lat": 49.7838,
-    "lon": 14.6897,
+    "lat": 49.7787,
+    "lon": 14.6832,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Necelých sto padesát metrů od benešovského nádraží ožívá stará výtopna, domovský stan spolku Posázavský pacifik — o květnovém setkání a zářijovém Festivalu parních lokomotiv se tu sjíždějí páry z celé republiky i ze zahraničí.",
     "source": "https://www.festivalparnichlokomotiv.cz/program/",
-    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice přibližné (na úrovni nádraží). POZOR: pořadatelé na webu oznamují, že festival po sedmi letech končí (legislativa, ETCS). Další ročník není ohlášen.",
+    "verifyNote": "Odlišné od záznamu \"posazavsky-pacifik\" (parní jízda z Prahy-Braníku provozovaná Valenta Rail) — toto je domovské depo jiného spolku v Benešově. Souřadnice = stanice Benešov u Prahy (CIS JŘ GTFS); depo je do 150 m, takže ho pokryje 300m okruh. Opraveno 2026-12-21 (dřív o ~730 m vedle). POZOR: pořadatelé na webu oznamují, že festival po sedmi letech končí (legislativa, ETCS). Další ročník není ohlášen.",
     "train": {
       "station": "Benešov u Prahy",
-      "km": 0.7
+      "km": 0.0
     }
   },
   {
