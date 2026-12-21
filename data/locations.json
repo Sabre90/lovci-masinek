@@ -748,16 +748,16 @@
     "wheel": "úzkorozchodná lesní dráha (rozchod dle dobových pramenů nejasný)",
     "built": "1905 (původní trať), obnova od cca 2007",
     "operator": "dobrovolnické sdružení nadšenců",
-    "lat": 49.4159,
-    "lon": 17.7267,
+    "lat": 49.40403,
+    "lon": 17.81306,
     "rarity": "rare",
     "status": "byArrangement",
     "desc": "Zbytek lesní úzkokolejky z roku 1905, která kdysi svážela dříví z Hostýnských vrchů, obnovuje kousek po kousku parta nadšenců – projížďku si domluvíte předem, vstupné je na dobrovolnou dlaň.",
     "source": "https://www.kudyznudy.cz/aktivity/lesni-historicka-zeleznice-v-rajnochovicich",
-    "verifyNote": "Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21 podle Mapy.com (Rajnochovická lesní železnice), dřív o 6,4 km vedle. Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
     "train": {
-      "station": "Loukov",
-      "km": 1.1
+      "station": "Podhradní Lhota",
+      "km": 2.3
     }
   },
   {
