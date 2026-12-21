@@ -2394,10 +2394,34 @@
     if (Voice) Voice.say(activePhrases());
   }
 
+  // Klíč rozbalovacího bloku: třída + text nadpisu (obsah okna se mění, pořadí
+  // bloků taky, ale „Řekni dítěti“ zůstane „Řekni dítěti“).
+  function detailsKey(d) {
+    var sum = d.querySelector("summary");
+    return d.className + "|" + (sum ? sum.textContent.trim() : "");
+  }
+  function openDetailsKeys(root) {
+    var keys = [];
+    root.querySelectorAll("details[open]").forEach(function (d) {
+      keys.push(detailsKey(d));
+    });
+    return keys;
+  }
+  function reopenDetails(root, keys) {
+    if (!keys.length) return;
+    root.querySelectorAll("details").forEach(function (d) {
+      if (keys.indexOf(detailsKey(d)) >= 0) d.open = true;
+    });
+  }
+
   function renderSheet() {
     if (!active) return;
     var content = document.getElementById("sheetContent");
-    var openNerd = content.querySelector("details.nerd[open]");
+    // Okno se překresluje i samo (nová poloha z GPS, odpočet času), takže si
+    // pamatujeme všechna rozbalená „details“ a po překreslení je zase otevřeme.
+    // Dřív se vracelo jen první, a na telefonu se tak „Odpověď“ nebo
+    // „Pro fajnšmekry“ hned po rozbalení zase zabalily.
+    var openKeys = openDetailsKeys(content);
     var searchVal = document.getElementById("vSearch") ? document.getElementById("vSearch").value : "";
     var searchFocused = document.activeElement && document.activeElement.id === "vSearch";
     if (active.type === "set" || active.type === "badges" || active.type === "moment") return renderSetSheet(content);
@@ -2472,7 +2496,7 @@
         openVehicle(id, active && active.type === "place" ? { type: "place", id: active.id, label: LOC_BY_ID[active.id].name } : null);
       });
     });
-    if (openNerd && content.querySelector("details.nerd")) content.querySelector("details.nerd").open = true;
+    reopenDetails(content, openKeys);
     var say = document.getElementById("sayBtn");
     if (say) say.addEventListener("click", speakActive);
   }
