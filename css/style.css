@@ -1057,6 +1057,8 @@ details.nerd.plan + details.nerd { margin-top: 12px; }
     transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s;
   }
   .sheet-art { height: 220px; }
+  /* Okno je úzké (max 580 px): řádky míst v něm vždy pod sebou, ne ve 2–3 sloupcích */
+  .sheet .row-list { display: flex; flex-direction: column; gap: 12px; }
   .toast, .update-bar { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 

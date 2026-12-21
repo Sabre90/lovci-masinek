@@ -12,6 +12,8 @@ const MIME = { '.html':'text/html','.js':'text/javascript','.mjs':'text/javascri
 const srv = http.createServer((q, r) => { let p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html';
   fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(8766);
 const problems = [];
+// Zmáčknuté řádky: text řádku (název, termín) užší než 120 px = řádky ve sloupcích, na které není místo.
+const SQUEEZED = (sel) => { const r = []; document.querySelectorAll(sel + ' .row .row-main').forEach(e => { const w = e.getBoundingClientRect().width; if (w && w < 120) r.push(Math.round(w)); }); return r; };
 function bad(ctx, msg) { problems.push(ctx + ': ' + msg); }
 const CONFIGS = [
   { name: 'pc', opts: { viewport: { width: 1440, height: 900 } } },
@@ -45,6 +47,7 @@ const only = process.env.ONLY;
         // prvky přesahující vpravo
         const over = await p.evaluate(() => { const iw = innerWidth; const r = []; document.querySelectorAll('.panel.active *').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.right > iw + 2 && getComputedStyle(e).position !== 'fixed' && !e.closest('.chips') && !e.closest('.map-box') && !e.closest('.scene')) r.push((e.className||e.tagName)+':'+Math.round(b.right)); }); return r.slice(0, 5); });
         if (over.length) bad(C, `záložka ${tab}: prvky za okrajem ${over.join(', ')}`);
+        const sq = await p.evaluate(`(${SQUEEZED})('.panel.active')`); if (sq.length) bad(C, `záložka ${tab}: zmáčknuté řádky (${sq.join(', ')} px)`);
         if (tab === 'settings') await p.evaluate(() => document.querySelectorAll('details.set-more').forEach(d => d.open = true));
         await p.screenshot({ path: `${out}/${cfg.name}-${variant}-${tab}.png`, fullPage: true });
       }
@@ -94,6 +97,7 @@ const only = process.env.ONLY;
           if (!ok.t) bad(C, `mašinka ${vid}: okno bez nadpisu`);
           if (!ok.back) bad(C, `mašinka ${vid}: chybí tlačítko zpět`);
           if (ok.sw > ok.cw + 1) bad(C, `mašinka ${vid}: obsah okna přetéká do šířky`);
+          const sq = await p.evaluate(`(${SQUEEZED})('#sheetContent')`); if (sq.length) bad(C, `mašinka ${vid}: zmáčknuté řádky míst (${sq.join(', ')} px)`);
           if (n === 1 && vid === vids[0]) await p.screenshot({ path: `${out}/${cfg.name}-${variant}-sheet-vehicle.png` });
         }
         await p.keyboard.press('Escape'); await p.waitForTimeout(30);
