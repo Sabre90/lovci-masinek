@@ -730,15 +730,15 @@
     "wheel": "parní lokomotiva, normální rozchod",
     "built": "1924 (lokomotiva), klub cca 1983",
     "operator": "Valašská společnost historických kolejových vozidel, z.s.",
-    "lat": 49.4719,
-    "lon": 17.9711,
+    "lat": 49.47862,
+    "lon": 17.96378,
     "rarity": "legendary",
     "status": "eventOnly",
     "desc": "Ve valašskomeziříčském depu se o Velkého Bejčka 423.041 stará parta nadšenců z VSHKV – lokomotiva se probouzí k životu hlavně během Rožnovského parního léta na trati k Radhošti.",
     "source": "http://lokomotiva.inext.cz/423041tp.html",
     "train": {
       "station": "Valašské Meziříčí",
-      "km": 0.8
+      "km": 0.5
     }
   },
   {
@@ -754,7 +754,7 @@
     "status": "byArrangement",
     "desc": "Zbytek lesní úzkokolejky z roku 1905, která kdysi svážela dříví z Hostýnských vrchů, obnovuje kousek po kousku parta nadšenců – projížďku si domluvíte předem, vstupné je na dobrovolnou dlaň.",
     "source": "https://www.kudyznudy.cz/aktivity/lesni-historicka-zeleznice-v-rajnochovicich",
-    "verifyNote": "Souřadnice opraveny 2026-12-21 podle Mapy.com (Rajnochovická lesní železnice), dřív o 6,4 km vedle. Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
+    "verifyNote": "Souřadnice opraveny 2026-12-21: staré depo u Nákladního nádraží (49°28′43″N 17°57′50″E, dodal Tomas; sedí s ulicí U Nákladního nádraží v OSM), dřív o 0,9 km vedle.Souřadnice opraveny 2026-12-21 podle Mapy.com (Rajnochovická lesní železnice), dřív o 6,4 km vedle. Provoz je dobrovolnický a nepravidelný (jízdy jen po domluvě) — ověřit aktuální dostupnost před plánováním výletu. Rajnochovická lesní železnice Původní dráha zanikla 1921–1925, spolek ji obnovuje; otevřeno jen příležitostně při akcích (kudyznudy).",
     "train": {
       "station": "Podhradní Lhota",
       "km": 2.3
