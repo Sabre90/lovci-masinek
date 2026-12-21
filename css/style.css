@@ -174,10 +174,10 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 .catch-help { text-align: center; color: var(--ink-soft); font-size: 0.9rem; margin: 8px 0 0; }
 
 /* ---------- Filter chips ---------- */
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 22px -18px 0; padding: 2px 18px 6px; }
+.chips { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 22px -18px 0; padding: 2px 18px 6px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; padding: 7px 13px;
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px;
   background: var(--card); border: 2px solid var(--ink); border-radius: 999px;
   font-size: 0.9rem; font-weight: 700; cursor: pointer;
 }
