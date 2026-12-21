@@ -577,6 +577,8 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
    Obrázek je „vytištěný“ na papíře, proto má i v tmavém režimu světlé pozadí
    a skutečné barvy nátěru mašinky. */
 .vpic-svg { width: 100%; height: 100%; display: block; }
+/* Kulisa místa za mašinkou přesahuje obrázek do stran; obal ji ořízne (js/pictures.js sceneSVG) */
+.scene { overflow: hidden; }
 .art.vpic, .stamp .art.vpic, .row .art.vpic, .vrow .art.vpic { background: #f6ead2; }
 .sheet-art.vpic { background: #f6ead2; padding: 18px 28px 10px; }
 .slot-art { width: 82%; opacity: 1; filter: none; }

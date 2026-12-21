@@ -43,7 +43,7 @@ const only = process.env.ONLY;
         await p.click(`nav.tabbar button[data-tab="${tab}"]`); await p.waitForTimeout(400);
         const w = await W(); if (w.sw > w.iw + 1) bad(C, `záložka ${tab}: vodorovné přetečení ${w.sw}>${w.iw}`);
         // prvky přesahující vpravo
-        const over = await p.evaluate(() => { const iw = innerWidth; const r = []; document.querySelectorAll('.panel.active *').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.right > iw + 2 && getComputedStyle(e).position !== 'fixed' && !e.closest('.chips') && !e.closest('.map-box')) r.push((e.className||e.tagName)+':'+Math.round(b.right)); }); return r.slice(0, 5); });
+        const over = await p.evaluate(() => { const iw = innerWidth; const r = []; document.querySelectorAll('.panel.active *').forEach(e => { const b = e.getBoundingClientRect(); if (b.width && b.right > iw + 2 && getComputedStyle(e).position !== 'fixed' && !e.closest('.chips') && !e.closest('.map-box') && !e.closest('.scene')) r.push((e.className||e.tagName)+':'+Math.round(b.right)); }); return r.slice(0, 5); });
         if (over.length) bad(C, `záložka ${tab}: prvky za okrajem ${over.join(', ')}`);
         if (tab === 'settings') await p.evaluate(() => document.querySelectorAll('details.set-more').forEach(d => d.open = true));
         await p.screenshot({ path: `${out}/${cfg.name}-${variant}-${tab}.png`, fullPage: true });

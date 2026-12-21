@@ -81,4 +81,25 @@ t("kroužek u kol obepíná jen velká kola a leží v obrázku", () => {
     }
   });
 });
+t("kulisy míst: každé místo má známou kulisu, obrázek s kulisou je platné SVG", () => {
+  const locs = require("../data/locations.json");
+  const v = vehicles[0];
+  locs.forEach((l) => {
+    const k = P.sceneFor(l);
+    assert.ok(P.SCENES.includes(k), l.id + ": " + k);
+    const s = P.svg(v, { scene: k });
+    assert.ok(/class="vpic-svg has-scene"/.test(s) && !/undefined|NaN/.test(s), l.id);
+  });
+  const by = (name) => P.sceneFor({ name });
+  assert.strictEqual(by("Nár. technické muzeum – Doprava"), "museum");
+  assert.strictEqual(by("ČD Muzeum Lužná u Rakovníka"), "depot");
+  assert.strictEqual(by("Zubačka Tanvald–Kořenov"), "mountains");
+  assert.strictEqual(by("Jindřichohradecké úzkokolejky (JHMD)"), "forest");
+  assert.strictEqual(by("Pomníková lokomotiva 702.521-6 Nymburk"), "monument");
+  assert.strictEqual(by("Festival parních lokomotiv (Depo Benešov)"), "event");
+  assert.strictEqual(by("Rakovnický rychlík"), "hills");
+  assert.strictEqual(P.sceneFor({ name: "Muzeum X", scene: "forest" }), "forest");
+  assert.strictEqual(P.sceneFor({ name: "Muzeum X", scene: "nesmysl" }), "museum");
+  assert.ok(!/has-scene/.test(P.svg(v)), "bez kulisy, když se nechce");
+});
 console.log("Obrázky: " + n + " testů prošlo");

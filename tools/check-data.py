@@ -149,6 +149,9 @@ V_KINDS = {"steam", "diesel", "electric", "railcar"}
 V_STATES = {"operational", "repair", "static"}
 V_KEYS = set(V_REQUIRED) | {"nickname", "built", "whereabouts", "verifyNote", "look"}  # look = obrázek, viz js/pictures.js
 
+# kulisa za mašinkou na obrázku místa (nepovinné, jinak se pozná z názvu), viz js/pictures.js sceneFor
+SCENES = {"museum", "depot", "mountains", "forest", "monument", "event", "hills"}
+
 ids = set()
 for l in locs:
     lid = l.get("id", "?")
@@ -162,6 +165,8 @@ for l in locs:
         errors.append(f"{lid}: souřadnice mimo Česko ({l.get('lat')}, {l.get('lon')})")
     if "retired" in l and l["retired"] is not True:
         errors.append(f"{lid}: 'retired' smí být jen true (vyřazené místo zůstane kvůli razítkům v albu, ale v appce se nenabízí)")
+    if "scene" in l and l["scene"] not in SCENES:
+        errors.append(f"{lid}: neznámá kulisa 'scene' {l['scene']!r} (povolené: {', '.join(sorted(SCENES))}; viz js/pictures.js)")
     if l.get("status") not in STATUSES:
         errors.append(f"{lid}: neplatný status '{l.get('status')}'")
     elif l.get("rarity") != RARITY_RULE[l["status"]]:

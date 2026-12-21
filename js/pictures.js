@@ -514,17 +514,102 @@
     return SPOTS[look.shape] ? SPOTS[look.shape](look) : {};
   }
 
+  // ---------- kulisy míst ----------
+  // Za mašinkou na obrázku místa stojí kulisa podle druhu místa. Jsou to
+  // obecné kulisy (ne kresby skutečných budov), tlumené barvy a tenčí obrys,
+  // ať mašinka zůstane hlavní. Druh místa: pole "scene" v locations.json,
+  // jinak se pozná z názvu (sceneFor).
+  var SCENE_RULES = [
+    [/pomník|lokomotiva (adolf|bufan|ld2)|průmyslovka/i, "monument"],
+    [/festival|parní sobota/i, "event"],
+    [/zubačka|krušnohor|kozí dráha|malá morávka|orlických horách|jizerskohor/i, "mountains"],
+    [/výtopn|depo\b|depo |depozitář|lužná/i, "depot"],
+    [/úzkokolej|lesní|osoblaž|heřmanička|mladějov|zbýšov|řepařská/i, "forest"],
+    [/muzeum|muzea|expozice|skanzen|museální/i, "museum"],
+  ];
+  var SCENES_LIST = ["museum", "depot", "mountains", "forest", "monument", "event", "hills"];
+
+  function sceneFor(loc) {
+    if (loc && loc.scene && SCENES_LIST.indexOf(loc.scene) >= 0) return loc.scene;
+    var n = (loc && loc.name) || "";
+    for (var i = 0; i < SCENE_RULES.length; i++) if (SCENE_RULES[i][0].test(n)) return SCENE_RULES[i][1];
+    return "hills"; // trať
+  }
+
+  var SCENE_M = 130; // o kolik kulisa přesahuje mašinku na každou stranu (okraj ořízne rámeček)
+
+  function sceneSVG(kind, W) {
+    var L = -SCENE_M,
+      R = W + SCENE_M,
+      cx = W / 2,
+      s = "",
+      x,
+      i,
+      h;
+    var house = function (x, w, h) {
+      return p("M" + x + " 66V" + (66 - h) + "l" + w / 2 + " -8l" + w / 2 + " 8V66z", "#e4dccb") + r(x + w / 2 - 3, 72 - h, 6, 7, "#cfe0ea");
+    };
+    if (kind === "museum") {
+      // hala muzea: štít s půlkulatým oknem, okna po stranách
+      var hw = W / 2 + 40;
+      s += r(cx - hw, 14, hw * 2, 52, "#e4dccb") + p("M" + (cx - hw - 4) + " 16L" + cx + " 2L" + (cx + hw + 4) + " 16z", "#c9c2b3");
+      s += p("M" + (cx - 16) + " 30a16 16 0 0 1 32 0z", "#cfe0ea") + p("M" + cx + " 14v16M" + (cx - 11) + " 19l4 11M" + (cx + 11) + " 19l-4 11");
+      for (x = cx + 26; x < cx + hw - 6; x += 13) s += r(x - 4, 20, 8, 12, "#cfe0ea", 1) + r(2 * cx - x - 4, 20, 8, 12, "#cfe0ea", 1);
+    } else if (kind === "depot" || kind === "event") {
+      // výtopna: cihlová budova s vysokými vraty, komín, vodojem
+      var dw = W / 2 + 26;
+      s += r(cx - dw, 16, dw * 2, 50, "#e7c7ad") + p("M" + (cx - dw - 4) + " 16h" + (dw * 2 + 8));
+      for (x = cx - dw + 20; x <= cx + dw - 20; x += 38) s += p("M" + (x - 14) + " 66V28a14 10 0 0 1 28 0V66z", "#d2a98a");
+      s += r(cx + dw - 22, 2, 7, 14, "#b98466");
+      s += r(cx - dw - 30, 18, 16, 13, "#c9c2b3", 2) + p("M" + (cx - dw - 27) + " 31v35M" + (cx - dw - 17) + " 31v35");
+    } else if (kind === "mountains") {
+      s += p("M" + L + " 66L" + (cx - 70) + " 26L" + (cx - 40) + " 10L" + (cx - 10) + " 40L" + (cx + 22) + " 4L" + (cx + 70) + " 30L" + R + " 50V66z", "#d7e2cd");
+      s += p("M" + (cx - 40) + " 10l-8 10l8-3l7 4zM" + (cx + 22) + " 4l-8 10l8-3l8 4z", "#fffaf0");
+      s += p("M" + L + " 66Q" + (cx - 60) + " 36 " + cx + " 52T" + R + " 44V66z", "#bcd3a4");
+    } else if (kind === "forest") {
+      s += p("M" + L + " 66Q" + cx + " 30 " + R + " 50V66z", "#cfe0bb");
+      for (x = L + 8, i = 0; x < R; x += 19, i++) {
+        h = [34, 46, 30, 42, 38][i % 5];
+        s += p("M" + x + " " + (66 - h) + "l9 " + h * 0.45 + "h-4l7 " + h * 0.4 + "h-24l7 " + -h * 0.4 + "h-4z", "#9cbf86");
+      }
+    } else if (kind === "monument") {
+      for (x = L + 4, i = 0; x < R - 10; x += 26, i++) s += house(x, [22, 18, 20, 22][i % 4], [30, 38, 34, 26][i % 4]);
+    } else {
+      // trať krajinou: zvlněné kopce a pár stromků
+      s += p("M" + L + " 66Q" + (cx - 80) + " 30 " + (cx - 10) + " 46T" + R + " 40V66z", "#d7e2cd");
+      s += p("M" + L + " 66Q" + (cx - 20) + " 44 " + (cx + 60) + " 54T" + R + " 52V66z", "#bcd3a4");
+      for (x = L + 30, i = 0; x < R; x += 46, i++) s += c(x, 44 + (i % 3) * 4, 6, "#9cbf86") + p("M" + x + " " + (50 + (i % 3) * 4) + "v6");
+    }
+    var out = '<g class="vpic-scene" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round" opacity=".9">' + s + "</g>";
+    if (kind === "event") {
+      // praporky nad výtopnou
+      var fl = p("M" + L + " 4Q" + cx + " 22 " + R + " 4"),
+        cols = [RED, "#e6ad2e", "#2a5d9f", "#3d7f4f"],
+        span = R - L;
+      for (x = L + 10, i = 0; x < R; x += 14, i++) {
+        var tt = (x - L) / span,
+          y = 4 + 36 * tt * (1 - tt);
+        fl += p("M" + (x - 4) + " " + y + "h8l-4 8z", cols[i % 4]);
+      }
+      out += '<g stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round">' + fl + "</g>";
+    }
+    return out;
+  }
+
   // SVG obrázek mašinky. Pozadí kreslí CSS (papír), sem patří jen kolej a vozidlo.
   // opts.mark = část, kterou ukázat kroužkem ("chimney", "cab", "tender", "panto", "wheels").
+  // opts.scene = kulisa místa za mašinkou (viz sceneFor); okraj ořízne obal s overflow: hidden.
   function svg(v, opts) {
     var look = lookFor(v);
     var body = SHAPES[look.shape](look.colors, look);
     var mark = opts && opts.mark ? spots(v)[opts.mark] : null;
+    var scene = opts && opts.scene && SCENES_LIST.indexOf(opts.scene) >= 0 ? opts.scene : null;
     var W = look.shape === "steam" ? steamLayout(look).W : 120;
     var dash = "";
     for (var dx = 6; dx < W; dx += 18) dash += "M" + dx + " 69h8";
     return (
-      '<svg viewBox="0 0 ' + W + ' 72" class="vpic-svg" aria-hidden="true" focusable="false"' + (mark ? ' overflow="visible"' : "") + ">" +
+      '<svg viewBox="0 0 ' + W + ' 72" class="vpic-svg' + (scene ? " has-scene" : "") + '" aria-hidden="true" focusable="false"' + (mark || scene ? ' overflow="visible"' : "") + ">" +
+      (scene ? sceneSVG(scene, W) : "") +
       '<path d="M0 66h' + W + '" stroke="' + INK + '" stroke-width="2.5"/>' +
       '<path d="' + dash + '" stroke="' + INK + '" stroke-width="2" opacity=".35"/>' +
       '<g stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
@@ -539,7 +624,7 @@
     );
   }
 
-  var api = { svg: svg, spots: spots, lookFor: lookFor, gearFor: gearFor, LIVERIES: LIVERIES, SHAPES: SHAPES };
+  var api = { svg: svg, spots: spots, lookFor: lookFor, gearFor: gearFor, sceneFor: sceneFor, SCENES: SCENES_LIST, LIVERIES: LIVERIES, SHAPES: SHAPES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Pictures = api;
 })(this);
