@@ -487,6 +487,28 @@ details.nerd dd { margin: 0; }
 .album-cloud { display: block; width: 100%; margin: 0 0 16px; text-align: left; font: inherit; font-size: 0.9rem; color: var(--ink-soft); background: none; cursor: pointer; }
 .album-cloud strong { color: var(--ink); text-decoration: underline; }
 
+/* ---------- Půjčené album ---------- */
+.lend { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 12px; }
+.lend p { margin: 0; font-size: 0.92rem; }
+.lend-item { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.lend-until strong { display: block; }
+.lend-form .lend-q { font-family: var(--display); font-size: 1.15rem; }
+.lend-seg button { padding: 11px 4px; }
+.lend-qr { align-self: center; width: 100%; max-width: 240px; border: 2.5px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+.lend-qr svg { display: block; width: 100%; height: auto; }
+.loan-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 9px 12px; background: var(--mustard); color: #22232e; border: 2.5px solid var(--ink); border-radius: 10px; }
+.loan-txt { min-width: 0; font-size: 0.88rem; line-height: 1.3; }
+.loan-txt strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
+.loan-txt span { display: block; }
+.loan-wait { font-weight: 700; }
+.loan-bar .btn-mini { flex: none; background: #fffaf0; border-color: #22232e; box-shadow: 2px 2px 0 #22232e; }
+.loan-ask { margin-top: 8px; padding: 12px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 10px; }
+.loan-ask p { margin: 0 0 10px; }
+.loan-card p { margin: 0 0 12px; line-height: 1.4; }
+.loan-card .loan-name { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; overflow-wrap: anywhere; }
+.loan-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.loan-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); border-radius: 6px; }
+
 /* ---------- Jednotlivé lokomotivy ---------- */
 .vnum { font-family: var(--text); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-soft); white-space: nowrap; }
 .vnum-big { margin: -6px 0 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-soft); }

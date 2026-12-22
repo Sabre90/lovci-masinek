@@ -13,6 +13,36 @@ service cloud.firestore {
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '').size() <= 30;
     }
+    // Půjčené album (js/lend.js, js/loan.js, popis v docs/pujceni-alba.md).
+    // Id = náhodný kód z odkazu. Kdo ho má, přečte album a smí jen připisovat
+    // do `added`, a to bez přihlášení. K účtu rodiče se nedostane: úlovky si
+    // odtud přebere telefon rodiče. Vypsat půjčky smí jen jejich majitel.
+    match /loans/{token} {
+      allow get: if owns(resource.data) || request.time < resource.data.until;
+      allow list, delete: if owns(resource.data);
+      allow create: if token.matches('^[A-Za-z0-9_-]{22,43}$')
+        && validLoan() && request.resource.data.added.size() == 0
+        && request.resource.data.until > request.time;
+      // Druhá možnost: úlovky odjinud. Týden po konci se dají doposlat ty,
+      // které čekaly v telefonu na signál.
+      allow update: if (owns(resource.data) && validLoan())
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['added'])
+          && request.resource.data.added is map
+          && request.resource.data.added.size() < 500
+          && request.time < resource.data.until + duration.value(7, 'd'));
+      function owns(d) {
+        return request.auth != null && d.owner == request.auth.uid;
+      }
+      function validLoan() {
+        let d = request.resource.data;
+        return owns(d)
+          && d.keys().hasOnly(['owner', 'name', 'until', 'createdAt', 'base', 'added'])
+          && d.name is string && d.name.size() <= 30
+          && d.until is timestamp && d.until < request.time + duration.value(32, 'd')
+          && d.base is map && d.base.size() < 1000
+          && d.added is map && d.added.size() < 500;
+      }
+    }
     // Anonymní počítadla (js/stats.js, popis v docs/pocitadlo.md):
     // stats/2026-12-13 (den), stats/2026-12 (měsíc), statsPlaces/2026-12_<místo>.
     // Z appky jde jen přičíst malé číslo, číst se to dá jen ve Firebase konzoli.
