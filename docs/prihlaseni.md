@@ -5,6 +5,7 @@ Album se dál ukládá v telefonu (localStorage) a appka jde používat bez při
 - **Sloučení:** při prvním přihlášení na telefonu se úlovky z telefonu přidají k těm v účtu (nic se neztratí, u stejné mašinky zůstane dřívější datum).
 - **Offline:** chycení bez signálu se uloží v telefonu a do účtu se pošle, až bude připojení.
 - **Odhlášení:** album zůstane v telefonu, jen se přestane synchronizovat.
+- **Půjčení alba** do telefonu bez přihlášení: [pujceni-alba.md](pujceni-alba.md).
 - **Co se ukládá:** ID chycených mašinek, datum úlovku a jméno na průkazu lovce, pokud ho dítě vyplnilo (pole `name`, nanejvýš 30 znaků; stačí křestní jméno nebo přezdívka). Žádná poloha, žádné fotky.
 
 | Způsob | Co je potřeba | Cena |

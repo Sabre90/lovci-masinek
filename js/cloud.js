@@ -12,6 +12,7 @@ const cfg = window.LOVCI_CLOUD || {};
 const I = window.LM_I18N;
 const t = I.t;
 const area = document.getElementById("accountArea");
+const Lend = window.LM_LEND; // půjčení alba do cizího telefonu (js/lend.js)
 const albumNote = document.getElementById("albumCloudNote");
 
 const PROVIDER_LABEL = {
@@ -95,7 +96,7 @@ function signedOutHTML() {
         <p class="pass-lead">${t("Album je teď jen v tomto telefonu. Po přihlášení se uloží do účtu, přežije výměnu telefonu a jde mít na více zařízeních.")}</p>
         <div class="acc-list">${buttons}${email}</div>
         ${messageHTML()}
-        <p class="pass-fine">${t("Přihlašuje se rodič. Dítě účet nepotřebuje a appka jde dál používat i bez přihlášení.")}</p>
+        <p class="pass-fine">${t("Přihlašuje se rodič. Dítě účet nepotřebuje a appka jde dál používat i bez přihlášení.")} ${t("Po přihlášení můžete album půjčit třeba dědovi do jeho telefonu.")}</p>
       </div>
     </div>`;
 }
@@ -114,6 +115,7 @@ function signedInHTML() {
         <div class="pass-perf"></div>
         <p class="pass-sync"><span class="dot ${syncState}"></span>${esc(state)}</p>
         ${messageHTML()}
+        ${Lend.html()}
         <button type="button" class="btn-link" id="accSignOut">${t("Odhlásit")}</button>
         ${deleteHTML(via)}
       </div>
@@ -145,6 +147,12 @@ function render() {
     if (albumNote) albumNote.innerHTML = "";
     return;
   }
+  if (window.LM_LOAN.active()) {
+    // Půjčené album: vlastní účet tohoto telefonu se do něj nesmí zapsat.
+    area.innerHTML = `<div class="note"><p>${t("Teď lovíte do půjčeného alba. Účet se tu zase ukáže, až ho vrátíte.")}</p></div>`;
+    if (albumNote) albumNote.innerHTML = "";
+    return;
+  }
   if (!fb) {
     area.innerHTML = `<div class="note"><p>${message ? esc(message.text) : t("Načítám…")}</p></div>`;
     return;
@@ -158,6 +166,7 @@ function render() {
     if (b) b.addEventListener("click", goToAccount);
   }
   bind();
+  if (user) Lend.bind(area);
 }
 
 function goToAccount() {
@@ -315,6 +324,7 @@ async function resetPassword(email) {
 }
 
 async function signOut() {
+  Lend.stop();
   if (unsubscribeAlbum) unsubscribeAlbum();
   unsubscribeAlbum = null;
   try {
@@ -347,6 +357,7 @@ async function deleteAccount(password) {
     // Stop mirroring first, or the emptied account would empty this phone's album.
     if (unsubscribeAlbum) unsubscribeAlbum();
     unsubscribeAlbum = null;
+    await Lend.removeAll();
     await f.deleteDoc(f.doc(fb.db, "albums", u.uid));
     await a.deleteUser(u);
     try {
@@ -480,6 +491,7 @@ async function startSync(u) {
     }
   }
 
+  Lend.start({ f, db: fb.db, uid: u.uid, album, render });
   if (unsubscribeAlbum) unsubscribeAlbum();
   unsubscribeAlbum = f.onSnapshot(
     ref,
@@ -493,6 +505,7 @@ async function startSync(u) {
         if (data.name) album.setName(data.name);
         else if (cleanName(album.name()) && !snap.metadata.fromCache) onName({ detail: { name: album.name() } });
       }
+      if (!snap.metadata.fromCache) Lend.sync();
       const next = snap.metadata.hasPendingWrites || snap.metadata.fromCache ? (navigator.onLine ? "syncing" : "offline") : "synced";
       if (next !== syncState) {
         syncState = next;
@@ -550,7 +563,7 @@ function onName(ev) {
 
 async function boot() {
   render();
-  if (!cfg.firebase || !cfg.firebase.apiKey) return;
+  if (!cfg.firebase || !cfg.firebase.apiKey || window.LM_LOAN.active()) return;
   try {
     const [app, auth, fs] = await Promise.all([
       import(SDK + "firebase-app.js"),
@@ -598,6 +611,7 @@ async function boot() {
     } else {
       if (unsubscribeAlbum) unsubscribeAlbum();
       unsubscribeAlbum = null;
+      Lend.stop();
       syncState = "idle";
     }
     render();

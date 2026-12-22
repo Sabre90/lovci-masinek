@@ -119,6 +119,10 @@ Záložka Mapa (`js/map.js`) ukazuje všechna místa jako malé lístky s kresle
 
 Mapová knihovna Leaflet 1.9.4 je přímo v repozitáři (`vendor/leaflet/`, licence BSD) a načte se až při otevření mapy. Podklad jsou dlaždice OpenStreetMap (`tile.openstreetmap.org`) s povinným uvedením „© přispěvatelé OpenStreetMap“ v rohu mapy. Ty jsou zdarma jen pro malý provoz podle [pravidel OSM](https://operations.osmfoundation.org/policies/tiles/), proto se nic nestahuje dopředu: `sw.js` si ukládá jen dlaždice, které si někdo v appce sám prohlédl (nejvýš 600, čerstvost podle hlaviček serveru), aby mapa aspoň částečně fungovala i bez signálu. Kdyby appka hodně vyrostla, je potřeba přejít na jiného poskytovatele dlaždic (stačí změnit `TILE_URL` v `js/map.js`).
 
+## Půjčení alba (od 22. 12. 2026)
+
+Rodič může album na zvolenou dobu půjčit do jiného telefonu (třeba dědovi) odkazem nebo QR kódem. Děda se nepřihlašuje a jeho vlastní album zůstane stranou. Jak to funguje a co je potřeba ve Firebase: [`docs/pujceni-alba.md`](docs/pujceni-alba.md). Test: `node tools/e2e-loan.js .` (potřebuje emulátor Firebase).
+
 ## Struktura
 
 - `index.html`, `css/style.css`, `js/app.js` – appka

@@ -26,6 +26,7 @@
   var Sets = window.LM_SETS;
   var SETS = []; // sady a odznaky (js/sets.js), počítají se z dat po načtení
   var Voice = window.LM_VOICE;
+  var Loan = window.LM_LOAN; // půjčené album (js/loan.js): vlastní se zatím nečte ani nepřepisuje
   var M = window.LM_MOMENTS; // zážitky a úkoly po chycení (js/moments.js)
   // Album: "v:<id>" = chycená lokomotiva, id místa = razítko navštíveného
   // místa (i všechny úlovky ze starší verze, kdy se chytala místa).
@@ -37,7 +38,19 @@
   // idle | requesting | granted | denied | unavailable | override
   var locationState = "idle";
 
+  function onLoan() {
+    return !!(Loan && Loan.active());
+  }
+
+  function loanLocked(key) {
+    return onLoan() && Loan.locked(key);
+  }
+
   function loadState() {
+    if (onLoan()) {
+      caught = Loan.album();
+      return;
+    }
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) caught = JSON.parse(raw) || {};
@@ -55,6 +68,7 @@
     }
   }
   function rememberUndone(k, on) {
+    if (onLoan()) return;
     var l = undoneList().filter(function (x) {
       return x !== k;
     });
@@ -67,6 +81,7 @@
   // Starší alba: za chycené místo s jedinou známou lokomotivou přidá i její
   // známku. Přidané úlovky ohlásí, ať je záloha v účtu taky dostane.
   function migrateAlbum(album) {
+    if (onLoan()) return album;
     var r = V.migrate(
       album,
       VEHICLES,
@@ -97,6 +112,7 @@
     }).length;
   }
   function saveState() {
+    if (onLoan()) return; // úlovky si z událostí ukládá js/loan.js
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(caught));
     } catch (e) {}
@@ -1109,6 +1125,7 @@
   var NAME_MAX = 30;
 
   function hunterName() {
+    if (onLoan()) return Loan.name();
     try {
       return (window.localStorage.getItem(NAME_KEY) || "").slice(0, NAME_MAX);
     } catch (e) {
@@ -1202,12 +1219,7 @@
     );
   }
 
-  function renderHunterCard(area) {
-    var st = Levels.status(caught, LOC_BY_ID);
-    area.appendChild(el("h3", "small-title", t("Průkaz lovce")));
-    var cardBox = el("div", "hcard-wrap", hunterCardHTML(st, hunterName()));
-    area.appendChild(cardBox);
-
+  function renderNameInput(area, cardBox) {
     var label = el("label", "hname", '<span class="hname-l">' + t("Jméno na průkazu a diplomu") + "</span>");
     var input = document.createElement("input");
     input.type = "text";
@@ -1224,6 +1236,16 @@
     label.appendChild(input);
     area.appendChild(label);
     area.appendChild(el("p", "catch-help left", t("Stačí křestní jméno nebo přezdívka. S přihlášeným účtem se jméno uloží i do účtu, jinak zůstane jen v tomhle telefonu.")));
+  }
+
+  function renderHunterCard(area) {
+    var st = Levels.status(caught, LOC_BY_ID);
+    area.appendChild(el("h3", "small-title", t("Průkaz lovce")));
+    var cardBox = el("div", "hcard-wrap", hunterCardHTML(st, hunterName()));
+    area.appendChild(cardBox);
+
+    // V půjčeném albu jméno nastavuje jen ten, komu patří.
+    if (!onLoan()) renderNameInput(area, cardBox);
 
     var pb = el("button", "btn-plain", t("Vytisknout průkaz"));
     pb.type = "button";
@@ -2075,7 +2097,7 @@
     var stamp = caught[loc.id]
       ? '<p class="place-stamp">' +
         t("Razítko místa máš z {date}.", { date: dateText(caught[loc.id]) }) +
-        ' <button type="button" class="btn-link inline" id="uncatchPlaceBtn">' + t("Omyl? Vrátit") + "</button></p>"
+        (loanLocked(loc.id) ? "" : ' <button type="button" class="btn-link inline" id="uncatchPlaceBtn">' + t("Omyl? Vrátit") + "</button>") + "</p>"
       : "";
     if (st.ready) {
       return (
@@ -2333,7 +2355,7 @@
         '<div class="caught-stamp">' +
         t("Uloveno {date}", { date: dateText(caught[k]) }) +
         "</div>" +
-        '<button type="button" class="btn-link" id="uncatchBtn">' + t("Omyl? Vrátit zpět") + "</button>"
+        (loanLocked(k) ? "" : '<button type="button" class="btn-link" id="uncatchBtn">' + t("Omyl? Vrátit zpět") + "</button>")
       );
     }
     var ctx = readyContexts();
