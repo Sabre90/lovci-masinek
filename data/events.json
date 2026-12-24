@@ -248,15 +248,18 @@
     "date": "2027-03-27",
     "title": "Ozubnicová Rakušanka na Zubačce",
     "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "source": "https://zubacka.cz/jizdy/jizdy-s-ozubnicovou-lokomotivou"
   },
   {
     "id": "zubacka-2027-04-17-parni",
     "locationId": "zubacka",
     "date": "2027-04-17",
     "title": "Parní vlak Kořenov–Harrachov",
-    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem. Táhne ho parní lokomotiva 312.3629.",
+    "source": "https://zubacka.cz/jizdy/parni-vlaky-korenov-harrachov",
+    "vehicles": [
+      "312-3629"
+    ]
   },
   {
     "id": "posazavsky-pacifik-2027-04-24",
@@ -273,23 +276,37 @@
     "date": "2027-05-01",
     "title": "Ozubnicová Rakušanka na Zubačce",
     "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "source": "https://zubacka.cz/jizdy/jizdy-s-ozubnicovou-lokomotivou"
   },
   {
     "id": "zubacka-2027-05-15-parni",
     "locationId": "zubacka",
     "date": "2027-05-15",
     "title": "Parní vlak Kořenov–Harrachov",
-    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem. Táhne ho parní lokomotiva 312.3629.",
+    "source": "https://zubacka.cz/jizdy/parni-vlaky-korenov-harrachov",
+    "vehicles": [
+      "312-3629"
+    ]
+  },
+  {
+    "id": "zubacka-2027-05-29-den-deti",
+    "locationId": "zubacka",
+    "date": "2027-05-29",
+    "title": "Den dětí na Zubačce",
+    "desc": "Na Den dětí vyjede na nejstrmější trať v Česku ozubnicová lokomotiva Rakušanka.",
+    "source": "https://zubacka.cz/jizdy/den-deti-na-zubacce"
   },
   {
     "id": "zubacka-2027-06-12-parni",
     "locationId": "zubacka",
     "date": "2027-06-12",
     "title": "Parní vlak Kořenov–Harrachov",
-    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem. Táhne ho parní lokomotiva 312.3629.",
+    "source": "https://zubacka.cz/jizdy/parni-vlaky-korenov-harrachov",
+    "vehicles": [
+      "312-3629"
+    ]
   },
   {
     "id": "zubacka-2027-06-19-rakusanka",
@@ -297,6 +314,26 @@
     "date": "2027-06-19",
     "title": "Ozubnicová Rakušanka na Zubačce",
     "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
-    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+    "source": "https://zubacka.cz/jizdy/jizdy-s-ozubnicovou-lokomotivou"
+  },
+  {
+    "id": "zubacka-2027-07-02-parni",
+    "locationId": "zubacka",
+    "date": "2027-07-02",
+    "title": "Parní vlaky a motoráček na Zubačce",
+    "desc": "Historický motoráček vyveze výletníky z Tanvaldu do Kořenova. Tam se přestupuje na parní vlak do Harrachova, který táhne lokomotiva 312.3629.",
+    "source": "https://zubacka.cz/jizdy/parni-vlaky-a-motoracek",
+    "vehicles": [
+      "312-3629"
+    ]
+  },
+  {
+    "id": "zubacka-2027-07-03-polsko",
+    "locationId": "zubacka",
+    "date": "2027-07-03",
+    "endDate": "2027-07-04",
+    "title": "Parní vlak z Kořenova do Polska, 3.–4. 7.",
+    "desc": "Parní vlak pojede z Kořenova přes hranice do polské stanice Szklarska Poręba Górna. Jízdní řád pořadatel ještě nezveřejnil.",
+    "source": "https://zubacka.cz/jizdy/parni-vlaky-korenov-szklarska-poreba-gorna"
   }
 ]
