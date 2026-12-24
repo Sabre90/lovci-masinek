@@ -410,6 +410,7 @@
     "Pojede {list}.": "Running: {list}.",
     "{day} jedou mašinky {km}": "{day}: engines running {km}",
     "…a další v jízdním řádu": "…and more in the timetable",
+    "{n} akce": ["{n} event", "{n} events"],
     "{n} akce s mašinkami ve vašem okolí": ["{n} event with engines near you", "{n} events with engines near you"],
     "Brzy v okolí": "Coming up nearby",
     "do {r} km od domova": "within {r} km of home",

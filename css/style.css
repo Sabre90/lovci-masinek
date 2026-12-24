@@ -280,6 +280,18 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 .tt-row { display: flex; gap: 14px; padding: 11px 14px; border-top: 1.5px solid var(--rule); cursor: pointer; }
 .tt-head + .tt-row, .timetable > .tt-row:first-child { border-top: 0; }
 .tt-row.static { cursor: default; }
+.tt-month > summary { display: flex; align-items: center; gap: 12px; padding: 11px 14px; list-style: none; cursor: pointer; text-transform: none; }
+.tt-month:not([open]) { background: var(--ink); }
+.tt-month > summary::-webkit-details-marker { display: none; }
+.tt-month > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin: 0 3px;
+  border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.tt-month[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.tt-month > summary:focus-visible { outline: 3px solid var(--paper); outline-offset: -6px; }
+.tt-month-name { flex: 1; min-width: 0; text-transform: capitalize; }
+.tt-count { flex: none; font-family: var(--text); font-size: 0.85rem; font-weight: 700; }
 .tt-date { flex: none; width: 44px; text-align: center; border-right: 2px solid var(--rule); padding-right: 10px; }
 .tt-d { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1; color: var(--red); }
 .tt-w { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }

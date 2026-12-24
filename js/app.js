@@ -1929,6 +1929,10 @@
       : t("Naposledy aktualizováno {last}", { last: day(u.last) });
   }
 
+  // Měsíce jsou sbalovací. Otevřený je na začátku jen nejbližší měsíc;
+  // co si člověk otevře nebo zavře, platí do zavření appky.
+  var monthOpen = {};
+
   function renderCalendar() {
     renderCalendarUpdated();
     var area = document.getElementById("calendarArea");
@@ -1939,14 +1943,35 @@
         '<p class="empty">' + t("Teď nemáme potvrzené žádné jízdy. Muzea ale fungují celý rok, podívej se do záložky Lovit.") + "</p>";
       return;
     }
+    var monthOf = function (d) {
+      return d.getFullYear() * 12 + d.getMonth();
+    };
+    var perMonth = {};
+    events.forEach(function (e) {
+      var mk = monthOf(new Date(e.date + "T00:00:00"));
+      perMonth[mk] = (perMonth[mk] || 0) + 1;
+    });
+    // Akce na víc dní mohla začít už minulý měsíc, proto i všechno do dneška.
+    var openUntil = Math.max(monthOf(new Date(events[0].date + "T00:00:00")), monthOf(now()));
     var lastMonth = null,
       board = null;
     events.forEach(function (e) {
       var d = new Date(e.date + "T00:00:00");
-      var mk = d.getFullYear() * 12 + d.getMonth();
+      var mk = monthOf(d);
       if (mk !== lastMonth) {
-        board = el("div", "timetable");
-        board.appendChild(el("div", "tt-head", I.month(d.getMonth()) + " " + d.getFullYear()));
+        board = el("details", "timetable tt-month");
+        board.open = mk in monthOpen ? monthOpen[mk] : mk <= openUntil;
+        board.addEventListener("toggle", function () {
+          monthOpen[mk] = this.open;
+        });
+        board.appendChild(
+          el(
+            "summary",
+            "tt-head",
+            '<span class="tt-month-name">' + I.month(d.getMonth()) + " " + d.getFullYear() + "</span>" +
+              '<span class="tt-count">' + tn(perMonth[mk], "{n} akce", "{n} akce", "{n} akcí") + "</span>"
+          )
+        );
         area.appendChild(board);
         lastMonth = mk;
       }
