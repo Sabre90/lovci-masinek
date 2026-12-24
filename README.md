@@ -92,6 +92,11 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas př
 4. `tools/check-data.py`, `node tools/test-schedule.js`, `node tools/test-vehicles.js`, `node tools/test-pictures.js`, `node tools/test-voice.js` a `node tools/test-sets.js` musí projít. Kontrola hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
 5. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Datum kontroly se pokaždé zapíše do `data/updated.json`, i když se jinak nic nezměnilo: appka podle něj v jízdním řádu píše, kdy se naposledy aktualizovalo a kdy zas (nejbližší čtvrtek, počítá `updateInfo` v `js/schedule.js`; když se kontrola zpozdí, další datum se neukáže). Při změně dne úlohy je potřeba změnit i `UPDATE_WEEKDAY`.
 
+## Hlídání webu a odkazů
+
+- **Živý web, každý den ráno:** `.github/workflows/hlidani-webu.yml` spustí `tools/check-live.mjs`. V Chromu otevře web a ověří, že se appka spustí, že všechny soubory appky jsou stejné jako v `main`, že kalendář není starší než 8 dní a že nekončí certifikát. Při potížích to zkusí třikrát po 6 minutách, pak založí issue přiřazené Sabre90 (přijde e-mail). Po nápravě se issue samo zavře. Zkouška upozornění: Actions → Hlídání webu → Run workflow → zaškrtnout zkoušku.
+- **Odkazy, jednou měsíčně:** úloha v Claude spustí `.github/workflows/odkazy.yml` (`tools/check-links.mjs`), ručně ověří, co neprošlo, a data opraví. Samotný neúspěch nestačí, některé weby automatické návštěvy blokují.
+
 ## Instalace do telefonu
 
 Appka běží z GitHub Pages na https://lovcimasinek.cz/ (HTTPS je pro instalaci PWA nutné). V telefonu otevřít adresu v Safari / Chrome a zvolit „Přidat na plochu“.
