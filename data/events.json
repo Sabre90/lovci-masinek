@@ -1,55 +1,79 @@
 [
   {
-    "id": "kromeriz-2026-12-19-olomouc",
-    "locationId": "zeleznicni-muzeum-kromeriz",
-    "date": "2026-12-19",
-    "title": "Vánoční okružní jízdy Olomoucí",
-    "desc": "Historické motoráčky objíždějí centrum Olomouce, nastoupit jde na hlavním nádraží, Nové Ulici, Olomouci městě i v Řepčíně.",
-    "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
-    "place": "Olomouc",
-    "lat": 49.5925,
-    "lon": 17.2785,
-    "coordsApprox": true,
-    "vehicles": [
-      "m-131-1454",
-      "m-152-0486"
-    ]
-  },
-  {
     "id": "kromeriz-2026-12-27-vizovice",
     "locationId": "zeleznicni-muzeum-kromeriz",
     "date": "2026-12-27",
     "title": "Vánoční motoráčky Otrokovice–Zlín–Vizovice",
-    "desc": "Historické motorové vozy Kroměřížské dráhy jezdí mezi svátky z Otrokovic přes Zlín do Vizovic.",
+    "desc": "Vánočně ozdobené motoráčky Kroměřížské dráhy jezdí celý den z Otrokovic přes Zlín do Vizovic. Ze Zlína do Vizovic v 9:16, 13:16 a 15:16.",
     "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
-    "place": "Zlín",
-    "lat": 49.2265,
-    "lon": 17.6625,
-    "coordsApprox": true,
+    "place": "Zlín střed, nádraží",
+    "lat": 49.226265,
+    "lon": 17.657951,
     "vehicles": [
       "m-131-1454",
       "m-152-0486"
-    ]
+    ],
+    "time": "07:55-21:33"
   },
   {
     "id": "posazavsky-pacifik-2026-12-27-vanocni",
     "locationId": "valenta-rail-vyletni-rychliky",
     "date": "2026-12-27",
     "title": "Vánoční jízda Posázavím",
-    "desc": "Zvláštní vlak s motorovou lokomotivou Bardotkou projede celé Posázaví až do Ledče nad Sázavou. Jízdenky jsou vyprodané, ale vlak se dá zahlédnout z trati.",
-    "source": "https://valenta-rail.cz/vyletni-vlaky/vanocni-jizda/"
+    "desc": "Zvláštní vlak s motorovou lokomotivou Bardotkou odjíždí z Prahy hl. n. v 10:17 a projede celé Posázaví až do Ledče nad Sázavou. Jízdenky jsou vyprodané, ale vlak se dá zahlédnout na nádraží.",
+    "source": "https://valenta-rail.cz/vyletni-vlaky/vanocni-jizda/",
+    "time": "10:17",
+    "lat": 50.08309,
+    "lon": 14.43598
+  },
+  {
+    "id": "zbysov-2026-12-27-zimni",
+    "locationId": "muzeum-prumyslovych-zeleznic-zbysov",
+    "date": "2026-12-27",
+    "title": "Zimní jízdy úzkokolejky ve Zbýšově",
+    "desc": "Úzkokolejný vláček s motorovou lokomotivou jezdí ze Zbýšova do Zastávky u Brna. Ve vagonech topí kamna.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-jizda-uzkokolejky-zbysov/",
+    "time": "10:00-17:05"
+  },
+  {
+    "id": "jemnicka-draha-2026-12-27",
+    "locationId": "jemnicka-draha",
+    "date": "2026-12-27",
+    "title": "Vánoční vlak na Jemnické dráze",
+    "desc": "Vlak jede z Jemnice v 10:00 a 14:00, z Moravských Budějovic v 11:10 a 15:10. Na nádraží v Jemnici bude otevřené malé železniční muzeum.",
+    "source": "https://www.svd-jzm.cz/products/vanocni-vlak-2026/",
+    "time": "10:00-16:00"
+  },
+  {
+    "id": "chrustenice-2026-12-27-vanocni",
+    "locationId": "chrustenicka-sachta",
+    "date": "2026-12-27",
+    "title": "Vánoční jízdy v Chrustenické šachtě",
+    "desc": "Důlní vláček veze návštěvníky do podzemí starého železnorudného dolu, nejméně každou hodinu.",
+    "source": "https://www.chrustenickasachta.cz/akce-27-12-2026",
+    "time": "10:00-15:00"
+  },
+  {
+    "id": "zubacka-2026-12-28-rakusanka",
+    "locationId": "zubacka",
+    "date": "2026-12-28",
+    "title": "Ozubnicová Rakušanka na Zubačce",
+    "desc": "Ozubnicová lokomotiva Rakušanka vyveze vlak z Tanvaldu přes Kořenov do Harrachova. Z Tanvaldu vyjíždí v 10:32.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zubacka-korenov-jizdy-historickych-vlaku/",
+    "time": "10:32-17:52"
   },
   {
     "id": "zubacka-2026-12-29",
     "locationId": "zubacka",
     "date": "2026-12-29",
     "title": "Vánoční parní jízdy na Zubačce, 29.–30. 12.",
-    "desc": "Sváteční parní vlak mezi Kořenovem a Harrachovem, táhne ho Kafemlejnek 310.0134.",
-    "source": "https://www.kudyznudy.cz/aktuality/muzeum-ozubnicove-drahy-na-nadrazi-v-korenove-je-o",
+    "desc": "Sváteční parní vlak jezdí několikrát za den mezi Kořenovem a Harrachovem. Táhne ho parní lokomotiva 312.3629.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zubacka-korenov-jizdy-historickych-vlaku/",
     "endDate": "2026-12-30",
     "vehicles": [
-      "310-0134"
-    ]
+      "312-3629"
+    ],
+    "time": "10:07-15:40"
   },
   {
     "id": "jhmd-2026-12-31-silvestr",
@@ -70,6 +94,48 @@
     "source": "https://www.reparskadrazka.cz/aktuality/#udalosti"
   },
   {
+    "id": "kubova-hut-2026-12-31-silvestr",
+    "locationId": "stifteruv-posumavsky-zeleznicni-spolek-vimperk",
+    "date": "2026-12-31",
+    "title": "Silvestrovské expresy na Kubovu Huť",
+    "desc": "Bardotka T 478.1002 vyveze vlak z Českých Budějovic přes Vimperk na nejvýš položené nádraží v Česku. Mezi Vimperkem a Kubovou Hutí pak jezdí kyvadlově.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/silvestrovske-expresy-kubova-hut/",
+    "time": "09:38-14:18",
+    "vehicles": [
+      "t-478-1002"
+    ],
+    "place": "Kubova Huť, nádraží",
+    "lat": 48.98291,
+    "lon": 13.774942
+  },
+  {
+    "id": "kralovicky-rychlik-2026-12-31",
+    "locationId": "kralovicky-rychlik",
+    "date": "2026-12-31",
+    "title": "Silvestrovský Kralovický rychlík",
+    "desc": "Bardotka s bufetovým vozem jede z Prahy přes Kladno a Rakovník do Kralovic. Z Rakovníka odjíždí v 16:04, z Kralovic zpátky v 18:18.",
+    "source": "https://www.kzc.cz/download/2026-12-31_plakat.pdf",
+    "time": "13:46-21:18"
+  },
+  {
+    "id": "mayrau-2026-12-31-silvestr",
+    "locationId": "hornicky-skanzen-mayrau",
+    "date": "2026-12-31",
+    "title": "Silvestrovská jízda ve skanzenu Mayrau",
+    "desc": "Projížďka oběma úzkokolejnými vláčky skanzenu a hornické občerstvení. Vstupenky jen předem na internetu.",
+    "source": "https://dul-mayrau.cz/uncategorized/silvestrovska-jizda-s-prekvapenim-2/",
+    "time": "13:00-16:00"
+  },
+  {
+    "id": "plzenecka-2026-12-31-silvestr",
+    "locationId": "plzenecka-zeleznice",
+    "date": "2026-12-31",
+    "title": "Silvestrovské vláčky ve Starém Plzenci",
+    "desc": "Úzkokolejný vláček jezdí v areálu dětského tábora na Andrejškách.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
+    "time": "12:00-15:00"
+  },
+  {
     "id": "mladejov-2027-01-01-novorocni",
     "locationId": "muzeum-prumyslovych-zeleznic-mladejov",
     "date": "2027-01-01",
@@ -79,16 +145,91 @@
     "time": "12:00"
   },
   {
-    "id": "kromeriz-2027-01-09-zdounky",
-    "locationId": "zeleznicni-muzeum-kromeriz",
-    "date": "2027-01-09",
-    "title": "Motoráčkem do Zdounek na rozhlednu Zdenička",
-    "desc": "Historické motoráčky Kroměřížské dráhy jedou do Zdounek, odkud se jde pěšky na rozhlednu Zdenička.",
-    "source": "https://www.kmdraha.cz/index.php/akce/115-vanocni-jizdy",
+    "id": "klet-2027-01-01-novorocni",
+    "locationId": "nostalgic",
+    "date": "2027-01-01",
+    "title": "Novoroční rychlík Kleť",
+    "desc": "Bardotka T 478.1002 jede z Českých Budějovic (9:10) přes Český Krumlov do Kájova. Tam čeká od 10:11 a zpátky vyráží ve 14:19.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/novorocni-rychlik-klet/",
+    "time": "10:11-14:19",
     "vehicles": [
-      "m-131-1454",
-      "m-152-0486"
-    ]
+      "t-478-1002"
+    ],
+    "place": "Kájov, nádraží",
+    "lat": 48.81292,
+    "lon": 14.264616
+  },
+  {
+    "id": "valenta-2027-01-01-jedlova",
+    "locationId": "valenta-rail-vyletni-rychliky",
+    "date": "2027-01-01",
+    "title": "Novoroční jízda Hydry do Lužických hor",
+    "desc": "Motorový vůz Hydra jede z Prahy přes Mladou Boleslav do Jedlové. Odjezd z Prahy hl. n. v 8:24, jízdenky jsou vyprodané, ale podívat se na nádraží můžete.",
+    "source": "https://valenta-rail.cz/vyletni-vlaky/novorocni-jizda/",
+    "time": "08:24",
+    "lat": 50.08309,
+    "lon": 14.43598
+  },
+  {
+    "id": "plzenecka-2027-01-01-novorocni",
+    "locationId": "plzenecka-zeleznice",
+    "date": "2027-01-01",
+    "title": "Novoroční vláčky ve Starém Plzenci",
+    "desc": "První jízdy roku na malé úzkokolejce ve Starém Plzenci.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
+    "time": "12:00-15:00"
+  },
+  {
+    "id": "zubacka-2027-02-05-motoracek",
+    "locationId": "zubacka",
+    "date": "2027-02-05",
+    "title": "Zimní motoráček na Zubačce, 5.–6. 2.",
+    "desc": "Historický motoráček jede v zimě po nejstrmější trati v Česku. O jarních prázdninách jezdí i další pátky a soboty.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-traktory-a-dalsimi-stroji/jarni-prazdniny-2027-s-detmi/",
+    "endDate": "2027-02-06"
+  },
+  {
+    "id": "dolni-lipka-2027-02-20-semmering",
+    "locationId": "vytopna-dolni-lipka",
+    "date": "2027-02-20",
+    "title": "Dvě Němky na Slezském Semmeringu",
+    "desc": "Parní lokomotivy 555.129 a 555.0153 spolu vyvezou vlak přes horské sedlo Ramzová do Lipové-lázní. Časy zatím nejsou, před cestou je ověřte u pořadatele.",
+    "source": "https://www.railwaytouring.net/winter-steam-and-luxury-trains-in-bohemia-2027",
+    "vehicles": [
+      "555-129",
+      "555-0153"
+    ],
+    "place": "Lipová-lázně, nádraží",
+    "lat": 50.228462,
+    "lon": 17.131088
+  },
+  {
+    "id": "osef-2027-02-27-novy-bor",
+    "locationId": "parni-sobota",
+    "date": "2027-02-27",
+    "title": "Parní vlak z Německa v Novém Boru",
+    "desc": "Německá parní lokomotiva 52 8141 přiveze zvláštní vlak přes Liberec a Českou Lípu do Nového Boru, kde stojí přes dvě hodiny. Časy zatím nejsou.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-parni-vlaky-osef-novy-bor-sluknov/",
+    "vehicles": [
+      "52-8141"
+    ],
+    "place": "Nový Bor, nádraží",
+    "lat": 50.760799,
+    "lon": 14.547481
+  },
+  {
+    "id": "osef-2027-02-28-sluknov",
+    "locationId": "parni-sobota",
+    "date": "2027-02-28",
+    "title": "Parní vlak Šluknovským výběžkem",
+    "desc": "Německá parní lokomotiva 52 8141 projede Rumburk, Mikulášovice a Šluknov. Časy zatím nejsou.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-parni-vlaky-osef-novy-bor-sluknov/",
+    "vehicles": [
+      "52-8141"
+    ],
+    "place": "Šluknov, nádraží",
+    "lat": 51.006474,
+    "lon": 14.461469
   },
   {
     "id": "valenta-2027-03-06-marianske-lazne",
@@ -102,6 +243,22 @@
     "lon": 14.43598
   },
   {
+    "id": "zubacka-2027-03-27-rakusanka",
+    "locationId": "zubacka",
+    "date": "2027-03-27",
+    "title": "Ozubnicová Rakušanka na Zubačce",
+    "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+  },
+  {
+    "id": "zubacka-2027-04-17-parni",
+    "locationId": "zubacka",
+    "date": "2027-04-17",
+    "title": "Parní vlak Kořenov–Harrachov",
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+  },
+  {
     "id": "posazavsky-pacifik-2027-04-24",
     "locationId": "posazavsky-pacifik",
     "date": "2027-04-24",
@@ -109,5 +266,37 @@
     "title": "Posázavský pacifik z Prahy-Braníku",
     "desc": "Parní vlak vyjede z Braníku třikrát za den: ráno přes měchenický most do Bojanovic, odpoledne přes Davle a tunely do Jílového u Prahy.",
     "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/posazavsky-pacifik-parni-vlak-branik/"
+  },
+  {
+    "id": "zubacka-2027-05-01-rakusanka",
+    "locationId": "zubacka",
+    "date": "2027-05-01",
+    "title": "Ozubnicová Rakušanka na Zubačce",
+    "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+  },
+  {
+    "id": "zubacka-2027-05-15-parni",
+    "locationId": "zubacka",
+    "date": "2027-05-15",
+    "title": "Parní vlak Kořenov–Harrachov",
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+  },
+  {
+    "id": "zubacka-2027-06-12-parni",
+    "locationId": "zubacka",
+    "date": "2027-06-12",
+    "title": "Parní vlak Kořenov–Harrachov",
+    "desc": "Parní vlak jezdí po horské trati mezi Kořenovem a Harrachovem.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
+  },
+  {
+    "id": "zubacka-2027-06-19-rakusanka",
+    "locationId": "zubacka",
+    "date": "2027-06-19",
+    "title": "Ozubnicová Rakušanka na Zubačce",
+    "desc": "Ozubnicová lokomotiva Rakušanka se zakousne do ozubnice a vyšplhá z Tanvaldu do Kořenova.",
+    "source": "https://www.hravestroje.cz/kam-s-detmi-za-vlaky-parni-jizdy-muzea-zeleznice/zubacka-korenov/"
   }
 ]

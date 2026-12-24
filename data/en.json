@@ -262,6 +262,23 @@
   },
   "zeleznicni-muzeum-knezeves": {
    "desc": "On a former siding in Kněževes near Rakovník stands a collection of old steam and diesel engines and carriages. You can see it during historic train rides or by phoning ahead."
+  },
+  "vytopna-dolni-lipka": {
+   "desc": "An engine shed from 1873 below Králický Sněžník, where steam trains set off across the Orlické hory foothills. It is being rebuilt into a railway museum, due to open in 2028."
+  },
+  "hornicky-skanzen-mayrau": {
+   "desc": "Real miners' trains run in this mining museum near Kladno: one from the mine, the other from the Poldi steelworks. It looks as if the miners left only yesterday.",
+   "tripHours": "daily, April–October 9–17, November–March 9–15; the little trains run on Saturdays from May to September"
+  },
+  "chrustenicka-sachta": {
+   "desc": "A mine train carries you underground into an old iron-ore mine near Beroun. There are several kinds of mining locomotive to see.",
+   "tripHours": "July and August Thu, Sat and Sun 10–15, other times by arrangement"
+  },
+  "jemnicka-draha": {
+   "desc": "Regular trains stopped running to Jemnice in 2010, but enthusiasts bring the line back to life for special days. There is a little railway museum at Jemnice station."
+  },
+  "plzenecka-zeleznice": {
+   "desc": "A tiny narrow-gauge railway in a children's summer camp near Plzeň. Little mine diesels pull the trains on running days."
   }
  },
  "vehicles": {
@@ -669,7 +686,7 @@
    "desc": "A steam engine with water tanks on the sides of its boiler, built by ČKD for factory sidings. The only one of its kind in the world."
   },
   "t-478-1002": {
-   "desc": "The diesel locomotive Bardotka in the blue-grey paint it once wore to a trade fair."
+   "desc": "The diesel locomotive Bardotka in the blue-grey paint it once wore to a trade fair. Today it pulls special trains for Czech Railways again."
   },
   "317-lupene": {
    "desc": "A class 317 steam locomotive on the embankment of a closed line. Next to it stands a water crane that once filled up the engines."
@@ -704,12 +721,63 @@
   "m-131-1513": {
    "desc": "A small red Hurvínek railcar from the Křimov engine shed. It runs every year at the Nýřany railway days.",
    "whereabouts": "Křimov engine shed (LOKO-MOTIV club); also runs at events in Vimperk"
+  },
+  "t-426-001": {
+   "desc": "The second surviving Rakušanka (Austrian lady). It climbs the steepest line in the country with the help of a cogwheel."
+  },
+  "312-3629": {
+   "desc": "A small steam engine that once worked at a sugar factory. Now it pulls steam trains from Kořenov to Harrachov."
+  },
+  "t-435-0111": {
+   "desc": "The diesel locomotive Hektor from 1961. It lives in the mountains by the rack railway."
+  },
+  "714-015": {
+   "desc": "A diesel locomotive with a funny nickname: Veselá kráva (the merry cow)."
+  },
+  "701-460": {
+   "desc": "A little shunter from 1959. People call it Prasátko (piglet) or Zapalovač (cigarette lighter)."
+  },
+  "810-157": {
+   "desc": "A railcar that came to Kořenov in 2025 and got a historic coat of paint."
+  },
+  "m-152-0453": {
+   "desc": "A railcar bought in Slovakia. It is red and cream again, and enthusiasts are still finishing the inside."
+  },
+  "810-617": {
+   "desc": "A railcar with an orange stripe that helps out on the mountain line."
+  },
+  "854-225": {
+   "desc": "A big railcar nicknamed Hydra, on the rails since 1969."
+  },
+  "m-240-0056": {
+   "desc": "A railcar nicknamed Singrovka that came to the mountains from the museum in Lužná."
+  },
+  "m-240-0057": {
+   "desc": "Singrovka's twin. It does not run any more, but lends spare parts to its sister."
+  },
+  "555-129": {
+   "desc": "A big wartime locomotive with ten driving wheels. It pulls steam trains from Dolní Lipka into the mountains."
+  },
+  "t-478-1004": {
+   "desc": "A diesel locomotive that helps the steam engines from Dolní Lipka."
+  },
+  "556-0298": {
+   "desc": "A powerful freight engine nicknamed Štokr, waiting for the new museum in Dolní Lipka.",
+   "whereabouts": "The Pardubice Region acquired it for the museum in Dolní Lipka, due to open in 2028"
+  },
+  "331-059": {
+   "desc": "A steam engine called Maďarka (Hungarian lady), because it came from Hungary. It travels from one celebration to another.",
+   "whereabouts": "Travels to events, in 2026 for example to Letohrad"
+  },
+  "52-8141": {
+   "desc": "A German steam engine that sometimes comes to visit Czechia with a special train.",
+   "whereabouts": "At home in Löbau, Germany, with the OSEF club; comes to Czechia only on special trips"
+  },
+  "bnd30-2247": {
+   "desc": "A little mine locomotive from 1954. It worked underground, now it pulls children in Starý Plzenec."
   }
  },
  "events": {
-  "kromeriz-2026-12-19-olomouc": {
-   "title": "Christmas circular rides around Olomouc"
-  },
   "kromeriz-2026-12-27-vizovice": {
    "title": "Christmas railcars Otrokovice–Zlín–Vizovice"
   },
@@ -731,11 +799,71 @@
   "valenta-2027-03-06-marianske-lazne": {
    "title": "By the Hydra railcar to Mariánské Lázně"
   },
-  "kromeriz-2027-01-09-zdounky": {
-   "title": "By historic railcar to Zdounky and the Zdenička lookout tower"
-  },
   "posazavsky-pacifik-2027-04-24": {
    "title": "Posázavský pacifik steam train from Praha-Braník"
+  },
+  "zubacka-2026-12-28-rakusanka": {
+   "title": "Rakušanka rack locomotive on the Zubačka"
+  },
+  "zubacka-2027-02-05-motoracek": {
+   "title": "Winter railcar on the Zubačka, 5–6 Feb"
+  },
+  "zubacka-2027-03-27-rakusanka": {
+   "title": "Rakušanka rack locomotive on the Zubačka"
+  },
+  "zubacka-2027-05-01-rakusanka": {
+   "title": "Rakušanka rack locomotive on the Zubačka"
+  },
+  "zubacka-2027-06-19-rakusanka": {
+   "title": "Rakušanka rack locomotive on the Zubačka"
+  },
+  "zubacka-2027-04-17-parni": {
+   "title": "Steam train Kořenov–Harrachov"
+  },
+  "zubacka-2027-05-15-parni": {
+   "title": "Steam train Kořenov–Harrachov"
+  },
+  "zubacka-2027-06-12-parni": {
+   "title": "Steam train Kořenov–Harrachov"
+  },
+  "zbysov-2026-12-27-zimni": {
+   "title": "Winter narrow-gauge rides in Zbýšov"
+  },
+  "kubova-hut-2026-12-31-silvestr": {
+   "title": "New Year's Eve expresses to Kubova Huť"
+  },
+  "kralovicky-rychlik-2026-12-31": {
+   "title": "New Year's Eve Kralovický rychlík"
+  },
+  "klet-2027-01-01-novorocni": {
+   "title": "New Year's Day express Kleť"
+  },
+  "valenta-2027-01-01-jedlova": {
+   "title": "New Year's Day ride by the Hydra railcar to the Lusatian Mountains"
+  },
+  "jemnicka-draha-2026-12-27": {
+   "title": "Christmas train on the Jemnice line"
+  },
+  "chrustenice-2026-12-27-vanocni": {
+   "title": "Christmas rides in the Chrustenice mine"
+  },
+  "mayrau-2026-12-31-silvestr": {
+   "title": "New Year's Eve ride at the Mayrau mining museum"
+  },
+  "plzenecka-2026-12-31-silvestr": {
+   "title": "New Year's Eve trains in Starý Plzenec"
+  },
+  "plzenecka-2027-01-01-novorocni": {
+   "title": "New Year's Day trains in Starý Plzenec"
+  },
+  "dolni-lipka-2027-02-20-semmering": {
+   "title": "Two Němka steam engines on the Silesian Semmering"
+  },
+  "osef-2027-02-27-novy-bor": {
+   "title": "Steam train from Germany in Nový Bor"
+  },
+  "osef-2027-02-28-sluknov": {
+   "title": "Steam train through the Šluknov Hook"
   }
  }
 }

@@ -132,7 +132,7 @@ Rodič může album na zvolenou dobu půjčit do jiného telefonu (třeba dědov
 - `js/cloud.js`, `js/cloud-config.js` – volitelné přihlášení rodiče a záloha alba (Firebase), načítá se jen po vyplnění konfigurace
 - `firestore.rules` – pravidla Firestore (každý účet vidí jen své `albums/{uid}`)
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
-- `data/locations.json` – 76 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
+- `data/locations.json` – 81 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
@@ -143,7 +143,7 @@ Rodič může album na zvolenou dobu půjčit do jiného telefonu (třeba dědov
 
 - U míst s poznámkou `verifyNote` je něco k ověření (např. Depo Turnov, Depo Praha-Vršovice, pomník v Nymburce mají jen přibližnou polohu, muzeum v Nové Bystřici možná nefunguje).
 - Rozpoznávání vlaku z fotky by potřebovalo backend. Zatím odloženo.
-- Otevírací doby zatím nemá 56 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.
+- Otevírací doby zatím nemá 61 míst (běží na náhradní době). Doplňovat postupně, hlavně muzea a úzkokolejky.
 
 ## Ochrana soukromí (od 18. 12. 2026)
 
