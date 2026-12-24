@@ -27,3 +27,4 @@ jobs:
       - run: node tools/test-i18n.js
       - run: node tools/test-seo.js
       - run: node tools/test-version.js
+      - run: node tools/test-icons.js
