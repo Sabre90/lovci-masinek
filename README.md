@@ -88,7 +88,7 @@ Pořadatelé nevydávají termíny jednou za rok, ale průběžně, a občas př
 3. **Lokomotivy:** doplní ověřené lokomotivy do `data/vehicles.json` (hlavně u míst, kde zatím žádná není), opraví stav a místo, když se lokomotiva přestěhovala nebo šla do opravy, a k akcím zapíše do `vehicles`, které lokomotivy pořadatel ohlásil.
    **Místa „jen na akci“ bez budoucí akce:** kontrola je vypíše. Úloha u nich hledá další termín a datum hledání zapíše do `eventsChecked` (kontrola varuje po 4 týdnech bez hledání). Když maže proběhlou akci, zapíše její datum do `lastEvent` (varování po 13 měsících bez akce). Když pořadatel konec potvrdí a na místě už není co chytit, dostane místo `"retired": true`: zmizí z nabídky, razítka v albech zůstanou. Vyřazená místa se nevracejí.
 4. `tools/check-data.py`, `node tools/test-schedule.js`, `node tools/test-vehicles.js`, `node tools/test-pictures.js`, `node tools/test-voice.js` a `node tools/test-sets.js` musí projít. Kontrola hlásí, když na příští 3 měsíce zbývají méně než 3 akce.
-5. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Když se týden nic nezměnilo, nic se necommituje.
+5. Když kontrola projde, změna jde rovnou do `main` a appka se sama nasadí. Nic se neschvaluje. Datum kontroly se pokaždé zapíše do `data/updated.json`, i když se jinak nic nezměnilo: appka podle něj v jízdním řádu píše, kdy se naposledy aktualizovalo a kdy zas (nejbližší čtvrtek, počítá `updateInfo` v `js/schedule.js`; když se kontrola zpozdí, další datum se neukáže). Při změně dne úlohy je potřeba změnit i `UPDATE_WEEKDAY`.
 
 ## Instalace do telefonu
 
@@ -134,6 +134,7 @@ Rodič může album na zvolenou dobu půjčit do jiného telefonu (třeba dědov
 - `tools/seznam-worker/` – Cloudflare Worker pro přihlášení přes Seznam
 - `data/locations.json` – 81 ověřených míst (muzea, depa, úzkokolejky, výletní vlaky, pomníkové lokomotivy)
 - `data/events.json` – termíny akcí pro jízdní řád (s ohlášenými lokomotivami)
+- `data/updated.json` – den poslední kontroly kalendáře
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim (slabý signál: po 3,5 s uložená kopie; nahrávky a prohlédnuté dlaždice mapy se ukládají zvlášť; test `node tools/e2e-offline.js .`)

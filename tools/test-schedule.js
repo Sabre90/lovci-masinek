@@ -103,4 +103,13 @@ t("texty kdy", () => {
   assert.equal(S.whenText(d("2027-05-15T10:00"), now), "v sobotu 15. 5. v 10:00");
   assert.equal(S.whenShort(d("2027-05-08T09:30"), now), "so 9:30");
 });
+t("kdy se kalendář kontroloval a kdy zas", () => {
+  const next = (c, n) => { const u = S.updateInfo(c, d(n)); return u.next && S.isoDate(u.next); };
+  assert.equal(S.isoDate(S.updateInfo("2026-12-24", d("2026-12-24T12:00")).last), "2026-12-24");
+  assert.equal(next("2026-12-24", "2026-12-24T12:00"), "2026-12-31"); // čtvrtek → další čtvrtek
+  assert.equal(next("2026-12-28", "2026-12-28T12:00"), "2026-12-31"); // mimořádně v pondělí
+  assert.equal(next("2026-12-24", "2026-12-31T23:00"), "2026-12-31"); // v den kontroly ještě platí
+  assert.equal(next("2026-12-24", "2027-01-01T08:00"), null); // zpožděná kontrola: nic neslibovat
+  assert.equal(S.updateInfo(undefined, d("2026-12-24T12:00")), null);
+});
 console.log("schedule: " + n + " testů prošlo");

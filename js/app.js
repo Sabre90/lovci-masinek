@@ -19,6 +19,7 @@
   var LOCATIONS = []; // jen aktivní místa (seznam, mapa, lovení)
   var ALL_LOCATIONS = []; // i vyřazená místa ("retired"): ať razítka v albu nezmizí
   var EVENTS = [];
+  var UPDATED = null; // den poslední kontroly kalendáře (data/updated.json)
   var VEHICLES = [];
   var VEH_BY_ID = {};
   var LOC_BY_ID = {};
@@ -1914,7 +1915,22 @@
     );
   }
 
+  // „Naposledy aktualizováno 24. 12. 2026, …“ pod nadpisem jízdního řádu.
+  function renderCalendarUpdated() {
+    var u = S.updateInfo(UPDATED, now());
+    var box = document.getElementById("calendarUpdated");
+    box.hidden = !u;
+    if (!u) return;
+    var day = function (x) {
+      return I.dm(x.getDate(), x.getMonth()) + " " + x.getFullYear();
+    };
+    box.textContent = u.next
+      ? t("Naposledy aktualizováno {last}, další aktualizace {next}", { last: day(u.last), next: day(u.next) })
+      : t("Naposledy aktualizováno {last}", { last: day(u.last) });
+  }
+
   function renderCalendar() {
+    renderCalendarUpdated();
     var area = document.getElementById("calendarArea");
     var events = upcomingEvents();
     area.innerHTML = "";
@@ -3439,6 +3455,13 @@
           .catch(function () {
             return null;
           }),
+    fetch("data/updated.json", { cache: "no-cache" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .catch(function () {
+        return null;
+      }),
   ])
     .then(function (results) {
       ALL_LOCATIONS = results[0];
@@ -3448,6 +3471,7 @@
       });
       EVENTS = results[1];
       VEHICLES = results[2];
+      UPDATED = results[4] && results[4].checked;
       if (results[3]) I.addData(I.lang(), results[3]);
       ALL_LOCATIONS.forEach(function (l) {
         LOC_BY_ID[l.id] = l;
