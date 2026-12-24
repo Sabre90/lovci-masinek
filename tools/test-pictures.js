@@ -34,6 +34,8 @@ t("skutečné barvy známých mašinek", () => {
   assert.strictEqual(c("464.202", "steam"), P.LIVERIES.green.body);
   assert.strictEqual(P.lookFor({ number: "T 478.1006", kind: "diesel" }).shape, "box");
   assert.strictEqual(P.lookFor({ number: "M 131.1454", kind: "railcar" }).livery, "wine");
+  assert.strictEqual(P.lookFor({ number: "714.015", kind: "diesel" }).livery, "purpleGrey");
+  assert.strictEqual(P.lookFor({ number: "854.225", kind: "railcar" }).livery, "hydra");
 });
 t("neznámá řada dostane výchozí podle druhu", () => {
   assert.strictEqual(P.lookFor({ number: "Neznámá 1", kind: "steam" }).shape, "steamTank");
@@ -64,6 +66,8 @@ t("parní řady ČSD mají pojezd podle čísla a skutečného uspořádání", 
   assert.strictEqual(g("354.195"), "2-3-1-true"); // 354.1 2'C1't
   assert.strictEqual(g("354.7152"), "1-3-1-false"); // 354.7 1'C1'
   assert.strictEqual(g("423.094"), "1-4-1-true"); // Velký Bejček 1'D1't
+  assert.strictEqual(g("331.059"), "1-3-1-true"); // Maďarka 1'C1't
+  assert.strictEqual(g("312.3629"), "0-2-0-true"); // Zubačka, B
   // úzkokolejky a nejstarší mašina zůstávají u svých tvarů
   assert.strictEqual(P.lookFor({ number: "U 46.101", kind: "steam" }).shape, "steamTank");
   assert.strictEqual(P.lookFor({ number: "I.103", kind: "steam" }).shape, "steamOld");
