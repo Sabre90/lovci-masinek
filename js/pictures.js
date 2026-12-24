@@ -127,7 +127,10 @@
     [/^331\./, { lead: 1, trail: 1, tank: true }],
     // 312.3629 (Zubačka): cukrovarská, uspořádání B = dvě spřažené nápravy (zubacka.cz)
     [/^312\.3/, { lead: 0, trail: 0, tank: true, drivers: 2 }],
-    [/^\d{3}\./, { lead: 0, trail: 0, tank: true }],
+    // ověřené tendrovky bez běhounů (C, D) podle téhož seznamu
+    [/^(310\.0|313\.4|314\.3|403\.3|422\.0)/, { lead: 0, trail: 0, tank: true }],
+    // ostatní: jen odhad z čísla řady (počet spřažených kol), běhouny neověřené
+    [/^\d{3}\./, { lead: 0, trail: 0, tank: true, guess: true }],
   ];
   // poloměr velkých kol podle rychlosti řady
   var DRIVER_R = [6, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 9.5];
@@ -152,8 +155,10 @@
         break;
       }
     }
+    var generic = !look; // žádné pravidlo pro řadu = obecný obrázek podle druhu
     look = assign({}, look || DEFAULTS[v.kind] || DEFAULTS.steam);
     if (v.look) {
+      generic = false;
       var o = v.look;
       for (var k in o) if (k !== "livery") look[k] = o[k];
       if (typeof o.livery === "string") look.livery = o.livery;
@@ -163,6 +168,7 @@
     if (v.kind === "steam" && !look.narrow && look.shape !== "steamOld" && !(v.look && v.look.shape)) {
       var g = gearFor(v.number || "");
       if (g) {
+        generic = !!g.guess;
         look.shape = "steam";
         for (var gk in g) look[gk] = g[gk];
       }
@@ -170,6 +176,7 @@
     var base = LIVERIES[look.livery] || LIVERIES[(DEFAULTS[v.kind] || DEFAULTS.steam).livery];
     look.colors = assign(assign({}, base), look.custom || {});
     if (!SHAPES[look.shape]) look.shape = (DEFAULTS[v.kind] || DEFAULTS.steam).shape;
+    look.generic = generic; // true = obrázek není podle skutečné řady (tools/obrazky-obecne.js)
     return look;
   }
 
