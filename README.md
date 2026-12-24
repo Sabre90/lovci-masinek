@@ -57,6 +57,8 @@ V záložce Lovit je „Brzy v okolí“ (akce na 14 dní do zvolené vzdálenos
 
 ## Pravidla dat (od 12. 12. 2026)
 
+- **Pořadí v albu se neurčuje ručně:** uvnitř druhu se řadí podle řady a čísla (`albumOrder` v `js/vehicles.js`), takže nová mašinka se ve `vehicles.json` prostě přidá na konec. Přeznačené řady (810, 701…) stojí hned za původní řadou.
+- **Mašinka jen na vyřazených místech** (`retired`) se v albu, počtech, sadách ani hledání neukazuje, dokud ji nehlásí akce. Komu už v albu je, tomu zůstane.
 - **Vzácnost se neurčuje ručně**, plyne z dostupnosti: `permanent` = běžná, `seasonal` a `byArrangement` = vzácná, `eventOnly` = legendární. `tools/check-data.py` hlásí, když to nesedí.
 - **Tratě mají zastávky.** Výletní vlaky (rychlíky, motoráčky, úzkokolejky) mají pole `stops` se seznamem stanic. Chytit je jde do 300 m od kterékoli z nich, nejen na konečné. Souřadnice stanic jsou z veřejných jízdních řádů CIS JŘ (GTFS export v repozitáři tangero/jizdni-rady-czech-republic).
 - **Kontrola před vydáním:** `python3 tools/check-data.py`. Běží i automaticky na GitHubu při každém pushi a pull requestu.

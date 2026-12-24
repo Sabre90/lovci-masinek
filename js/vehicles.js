@@ -101,6 +101,58 @@
     return m ? m[1] : null;
   }
 
+  // Pořadí v albu: podle řady a čísla, ať jsou všechny Bardotky vedle sebe
+  // a nová mašinka nepřijde až na konec. Stroje přeznačené v roce 1988 (a
+  // německá 52, u nás 555.0) patří hned za svou původní řadu:
+  // M 152.0 → 810, T 211.0 → 700 a 701…
+  var OLD_CLASS = {
+    52: "555",
+    121: "E 469",
+    700: "T 211",
+    701: "T 211",
+    702: "T 212",
+    710: "T 334",
+    810: "M 152",
+    854: "M 296",
+  };
+  // Klíč pro řazení: [skupina, písmena řady, řada, přeznačená řada, číslo].
+  // Skupiny: 0 řady ČSD, 1 úzkokolejky (U), 2 průmyslové stroje bez řady.
+  function orderKey(v) {
+    var m = /^(?:([TMEU]) )?(\d{2,3})(?:\.(\d+)| \(| \d{4}$)/.exec(v.number || "");
+    if (!m) return [2, "", 0, 0, 0];
+    var old = !m[1] && OLD_CLASS[m[2]] ? OLD_CLASS[m[2]].split(" ") : null;
+    var letters = old ? (old.length > 1 ? old[0] : "") : m[1] || "";
+    var cls = old ? +old[old.length - 1] : +m[2];
+    // Novější řady bez staré obdoby (714) až za řadami s písmenem.
+    var isNew = !letters && v.kind !== "steam";
+    return [letters === "U" ? 1 : 0, isNew ? "~" : letters, cls, old ? +m[2] : 0, parseInt((/\.(\d+)$/.exec(v.number) || / (\d{4})$/.exec(v.number) || [0, 0])[1], 10)];
+  }
+  function albumOrder(vehicles) {
+    return vehicles
+      .map(function (v, i) {
+        return { v: v, k: orderKey(v), i: i };
+      })
+      .sort(function (a, b) {
+        for (var n = 0; n < a.k.length; n++) if (a.k[n] !== b.k[n]) return a.k[n] < b.k[n] ? -1 : 1;
+        return a.v.number.localeCompare(b.v.number, "cs", { numeric: true }) || a.i - b.i;
+      })
+      .map(function (x) {
+        return x.v;
+      });
+  }
+
+  // Mašinka, která bydlí jen na vyřazených místech (`retired`), nejde chytit.
+  // (Mašinky úplně bez místa čekají na akci, ty vyřazené nejsou.)
+  function retired(v, locById) {
+    var ps = v.places || [];
+    return (
+      ps.length > 0 &&
+      ps.every(function (id) {
+        return locById[id] && locById[id].retired;
+      })
+    );
+  }
+
   // Je mašinka první chycená ze své řady? (`caught` je album bez ní.)
   // Vrací řadu, nebo null. Inspirace: „first of class“ v LocoSnap a
   // „první pozorování druhu“ v Seek.
@@ -202,6 +254,8 @@
     search: search,
     migrate: migrate,
     series: series,
+    albumOrder: albumOrder,
+    retired: retired,
     newSeries: newSeries,
     seriesCount: seriesCount,
     localDay: localDay,
