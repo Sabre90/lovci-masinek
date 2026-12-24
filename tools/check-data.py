@@ -311,6 +311,17 @@ if past:
 if upcoming_quarter < 3:
     warnings.append(f"na příští 3 měsíce jsou jen {upcoming_quarter} akce — čas doplnit kalendář")
 
+# Den poslední kontroly kalendáře, appka ho ukazuje v jízdním řádu.
+try:
+    checked = dt.date.fromisoformat(json.loads((ROOT / "data/updated.json").read_text(encoding="utf-8"))["checked"])
+    # o den dopředu nevadí: CI běží v UTC, úloha v pražském čase
+    if checked > today + dt.timedelta(days=1):
+        errors.append(f"data/updated.json: 'checked' {checked} je v budoucnosti")
+    elif (today - checked).days > 8:
+        warnings.append(f"kalendář se naposledy kontroloval {checked} (data/updated.json)")
+except (OSError, ValueError, KeyError, TypeError) as ex:
+    errors.append(f"data/updated.json: chybí nebo má špatné 'checked' (YYYY-MM-DD): {ex}")
+
 if generic_sources:
     warnings.append(f"{len(generic_sources)} zdrojů vede jen na úvodní stránku webu: " + ", ".join(generic_sources))
 

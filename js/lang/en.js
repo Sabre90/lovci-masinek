@@ -24,6 +24,8 @@
     "Každá chycená lokomotiva je jedna známka. Kolik prázdných políček ještě zaplníš?":
       "Every locomotive you catch is one stamp. How many empty spaces can you fill?",
     "Jízdní řád": "Timetable",
+    "Naposledy aktualizováno {last}, další aktualizace {next}": "Last updated {last}, next update {next}",
+    "Naposledy aktualizováno {last}": "Last updated {last}",
     "Dny, kdy mašinky vyjíždějí ven. Nejlepší chvíle chytit vzácný kus.": "Days when the engines come out. The best time to catch a rare one.",
     "Nastavení": "Settings",
     "Účet": "Account",

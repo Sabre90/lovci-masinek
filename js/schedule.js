@@ -268,7 +268,20 @@
     return I.weekdayShort(d.getDay()) + " " + I.dm(d.getDate(), d.getMonth());
   }
 
+  // Kalendář se kontroluje každý čtvrtek (týdenní úloha, viz README).
+  // checked = den poslední kontroly z data/updated.json. next = nejbližší
+  // čtvrtek po ní; když už minul (kontrola se zpozdila), radši nic neslibujeme.
+  var UPDATE_WEEKDAY = 4;
+  function updateInfo(checked, now) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(checked || "")) return null;
+    var last = parseISODate(checked);
+    var next = parseISODate(checked);
+    next.setDate(next.getDate() + ((UPDATE_WEEKDAY - next.getDay() + 7) % 7 || 7));
+    return { last: last, next: isoDate(next) >= isoDate(now) ? next : null };
+  }
+
   var api = {
+    updateInfo: updateInfo,
     FALLBACK: FALLBACK,
     EVENT_MARGIN_MIN: EVENT_MARGIN_MIN,
     windowsOn: windowsOn,
