@@ -144,6 +144,56 @@
     } catch (e) {}
   }
 
+  // ---------- Album nesmí zmizet ----------
+  // Bez účtu je album jen v úložišti prohlížeče. Safari ho po 7 dnech
+  // používání bez klepnutí na náš web smaže, jiné prohlížeče při nedostatku
+  // místa. Proto prohlížeč požádáme o trvalé uložení (navigator.storage.persist).
+  // Safari a Chrome rozhodnou samy bez dotazu, Firefox se zeptá: tam jen
+  // jednou a až po úlovku.
+  var PERSIST_KEY = "vindobona_persist_asked";
+  var OFFER_KEY = "vindobona_save_offer";
+  function keepStorage(afterCatch) {
+    var st = navigator.storage;
+    if (!st || !st.persist || !st.persisted) return;
+    if (/Firefox\//.test(navigator.userAgent)) {
+      if (!afterCatch) return;
+      try {
+        if (window.localStorage.getItem(PERSIST_KEY)) return;
+        window.localStorage.setItem(PERSIST_KEY, "1");
+      } catch (e) {
+        return;
+      }
+    }
+    st.persisted()
+      .then(function (ok) {
+        return ok || st.persist();
+      })
+      .catch(function () {});
+  }
+
+  // Safari na Macu a každý prohlížeč na iPhonu a iPadu, mimo appku na ploše.
+  function browserMayForget() {
+    var ua = navigator.userAgent;
+    var ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var safari = /Safari\//.test(ua) && !/Chrome|Chromium|Android|Edg/.test(ua);
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    return (ios || safari) && !standalone;
+  }
+
+  // Nabídka uložit album do účtu rodiče: jednou, po úlovku, jen bez přihlášení
+  // (klíč vindobona_cloud_uid zapisuje js/cloud.js po přihlášení).
+  function takeSaveOffer() {
+    var cfg = window.LOVCI_CLOUD;
+    if (onLoan() || !cfg || !cfg.firebase || !cfg.firebase.apiKey) return false;
+    try {
+      if (window.localStorage.getItem("vindobona_cloud_uid") || window.localStorage.getItem(OFFER_KEY)) return false;
+      window.localStorage.setItem(OFFER_KEY, "1");
+    } catch (e) {
+      return false;
+    }
+    return true;
+  }
+
   function haversineKm(lat1, lon1, lat2, lon2) {
     var R = 6371,
       toRad = function (d) {
@@ -1869,13 +1919,44 @@
       '<h3 class="small-title">' + t("Jaké je počasí?") + "</h3>" +
       pickChipsHTML("weather", d) +
       '<p class="catch-help left">' + t("Nepovinné. Pro rodiče: uloží se jen případný odznak, ne kdo s kým byl.") + "</p>" +
+      (d.offer ? saveOfferHTML() : "") +
       '<button type="button" class="btn-catch big done-btn" id="doneBtn">' + t("Hotovo, jdeme na výlet") + "</button>" +
       (d.back ? '<button type="button" class="btn-link" id="doneMoreBtn">' + t("Chytit tady další mašinku") + "</button>" : "") +
       "</div>";
     return html;
   }
 
+  function saveOfferHTML() {
+    return (
+      '<div class="save-offer" id="saveOffer">' +
+      "<p><strong>" + t("Pro rodiče: album je zatím jen v tomto prohlížeči.") + "</strong> " +
+      (browserMayForget()
+        ? t("Když appku týden neotevřete, může ho prohlížeč smazat. V účtu rodiče zůstane.")
+        : t("V účtu rodiče přežije i ztrátu nebo výměnu telefonu.")) +
+      "</p>" +
+      '<button type="button" class="btn-plain" id="saveOfferYes">' + t("Uložit do účtu rodiče") + "</button>" +
+      '<button type="button" class="btn-link" id="saveOfferNo">' + t("Teď ne") + "</button>" +
+      "</div>"
+    );
+  }
+
   function bindDoneSheet(content, d) {
+    var yes = document.getElementById("saveOfferYes");
+    if (yes)
+      yes.addEventListener("click", function () {
+        closeSheet();
+        // Až zavření okna vrátí svůj záznam v historii (popSheetState).
+        window.setTimeout(function () {
+          emitAlbum("account", {});
+        }, 100);
+      });
+    var no = document.getElementById("saveOfferNo");
+    if (no)
+      no.addEventListener("click", function () {
+        d.offer = false;
+        document.getElementById("saveOffer").remove();
+        document.getElementById("doneBtn").focus();
+      });
     var tb = document.getElementById("taskDoneBtn");
     if (tb)
       tb.addEventListener("click", function () {
@@ -2977,7 +3058,8 @@
     // Zpátky k místu se dá dojít odkazem, nikdo dítě nepostrkuje.
     var back = active && active.type === "vehicle" ? sheetBack : active && active.type === "place" ? { type: "place", id: active.id, label: LOC_BY_ID[active.id].name } : null;
     sheetBack = null;
-    showSheet({ type: "done", key: key, label: label, back: back && back.type === "place" ? back : null, picked: {} });
+    showSheet({ type: "done", key: key, label: label, back: back && back.type === "place" ? back : null, picked: {}, offer: takeSaveOffer() });
+    keepStorage(true);
     window.setTimeout(function () {
       renderExplore();
       renderCollection();
@@ -3402,6 +3484,7 @@
 
     requestLocation();
     registerServiceWorker();
+    if (Object.keys(caught).length) keepStorage(false);
     // Otevírací doby se mění s časem, tak jednou za minutu překreslit.
     window.setInterval(function () {
       renderExplore();

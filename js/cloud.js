@@ -563,6 +563,7 @@ function onName(ev) {
 
 async function boot() {
   render();
+  document.addEventListener("lovci:account", goToAccount); // nabídka po úlovku (js/app.js)
   if (!cfg.firebase || !cfg.firebase.apiKey || window.LM_LOAN.active()) return;
   try {
     const [app, auth, fs] = await Promise.all([
