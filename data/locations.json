@@ -141,9 +141,14 @@
         "name": "Kořenov",
         "lat": 50.76971,
         "lon": 15.36542
+      },
+      {
+        "name": "Harrachov",
+        "lat": 50.771332,
+        "lon": 15.393837
       }
     ],
-    "verifyNote": "Pravidelné vlaky jezdí bez ozubnice; T 426.003 „Rakušanka“ jezdí na zvláštních vlacích. Kalendář: https://zubacka.cz/kalendar-jizd"
+    "verifyNote": "Pravidelné vlaky jezdí bez ozubnice; na zvláštních vlacích jezdí T 426.001 a T 426.003 „Rakušanka“, parní vlaky Kořenov–Harrachov táhne 312.3629 (od 2025). Kalendář: https://zubacka.cz/kalendar-jizd"
   },
   {
     "id": "parni-sobota",
@@ -432,7 +437,8 @@
         "lat": 49.30007,
         "lon": 14.47713
       }
-    ]
+    ],
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "posazavsky-pacifik",
@@ -678,7 +684,9 @@
     "train": {
       "station": "Letohrad",
       "km": 0.0
-    }
+    },
+    "eventsChecked": "2026-12-24",
+    "lastEvent": "2026-10-03"
   },
   {
     "id": "zeleznicni-depozitar-ntm-chomutov",
@@ -740,7 +748,9 @@
     "train": {
       "station": "Valašské Meziříčí",
       "km": 0.5
-    }
+    },
+    "eventsChecked": "2026-12-24",
+    "lastEvent": "2026-08-08"
   },
   {
     "id": "rajnochovicka-lesni-zeleznice",
@@ -851,7 +861,8 @@
     "train": {
       "station": "Praha-Vršovice",
       "km": 1.0
-    }
+    },
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "muzeum-zeleznice-bezdruzice",
@@ -893,7 +904,8 @@
     "train": {
       "station": "Nýřany",
       "km": 0.0
-    }
+    },
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "hornicke-muzeum-krasno",
@@ -1052,7 +1064,8 @@
         "lat": 49.59792,
         "lon": 15.5889
       }
-    ]
+    ],
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "vytopna-zlichov",
@@ -1071,7 +1084,8 @@
     "train": {
       "station": "Praha-Žvahov",
       "km": 0.7
-    }
+    },
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "vtm-lesany-zeleznicni-expozice",
@@ -1279,7 +1293,8 @@
         "lat": 48.99607,
         "lon": 15.34839
       }
-    ]
+    ],
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "muzejni-expozice-moldavske-drahy-osek",
@@ -1801,7 +1816,7 @@
     "lastEvent": "2026-12-04",
     "desc": "Rychlík vyjíždí brzy odpoledne z Prahy přes Kladno a Rakovník na severní Plzeňsko do Kralovic, zpět se vrací až večer. Jezdí jen pětkrát do roka.",
     "source": "https://www.kzc.cz?sekce=pravidelne_verejne_vlaky&stranka=kralovicky_rychlik",
-    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12. (kalendář KŽC 2026).",
+    "verifyNote": "Trasa: chytá se u kterékoli zastávky ze seznamu „stops“ (souřadnice stanic z CIS JŘ). Termíny 2026: 2.1., 26.6., 24.7., 16.11., 4.12. (kalendář KŽC 2026) a navíc 31.12. (plakát KŽC).",
     "stops": [
       {
         "name": "Kladno",
@@ -1996,7 +2011,8 @@
         "lat": 50.13646,
         "lon": 14.7947
       }
-    ]
+    ],
+    "eventsChecked": "2026-12-24"
   },
   {
     "id": "valenta-rail-vyletni-rychliky",
@@ -2064,6 +2080,144 @@
     "train": {
       "station": "Cheb",
       "km": 0.0
+    }
+  },
+  {
+    "id": "vytopna-dolni-lipka",
+    "name": "Výtopna Dolní Lipka",
+    "code": "555.129 „Němka“, T 478.1004 „Bardotka“",
+    "wheel": "parní a motorové lokomotivy",
+    "built": "1873",
+    "operator": "Muzeum starých strojů a technologií Žamberk",
+    "lat": 50.08923,
+    "lon": 16.721092,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "desc": "Výtopna z roku 1873 pod Králickým Sněžníkem, odkud vyjíždějí parní vlaky do Podorlicka. Přestavuje se na železniční muzeum, které má otevřít v roce 2028.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kralicky-expres-parni-vlak/",
+    "verifyNote": "Souřadnice uvádí web výtopny (vytopnadolnilipka.cz). Do otevření muzea (plán červen 2028, oiktv.cz 20. 5. 2026) je to staveniště, přístup jen při akcích. Termíny Králického expresu 2027 k 24. 12. 2026 nezveřejněny.",
+    "train": {
+      "station": "Dolní Lipka",
+      "km": 0.0
+    }
+  },
+  {
+    "id": "hornicky-skanzen-mayrau",
+    "name": "Hornický skanzen Mayrau (Vinařice u Kladna)",
+    "code": "úzkokolejná důlní dráha a dráha z hutě Poldi",
+    "wheel": "úzkorozchodné vláčky, 590 a 800 mm",
+    "built": "—",
+    "operator": "Sládečkovo vlastivědné muzeum v Kladně",
+    "lat": 50.1660614,
+    "lon": 14.0839005,
+    "rarity": "common",
+    "status": "permanent",
+    "desc": "V hornickém skanzenu u Kladna jezdí opravdové vláčky: jeden z dolu a druhý z hutě Poldi. Vypadá to tu, jako by horníci odešli teprve včera.",
+    "source": "https://www.kudyznudy.cz/aktivity/dulni-uzkorozchodna-draha-v-hornickem-skanzenu-may",
+    "hours": [
+      {
+        "from": "04-01",
+        "to": "10-31",
+        "time": "09:00-17:00"
+      },
+      {
+        "from": "11-01",
+        "to": "03-31",
+        "time": "09:00-15:00"
+      }
+    ],
+    "hoursSource": "https://dul-mayrau.cz — duben až říjen denně 9–17, listopad až březen denně 9–15",
+    "hoursChecked": "2026-12-24",
+    "tripHours": "denně, duben–říjen 9–17, listopad–březen 9–15; vláčky jezdí v sobotu od května do září",
+    "tripSource": "https://www.kudyznudy.cz/aktivity/dulni-uzkorozchodna-draha-v-hornickem-skanzenu-may",
+    "tripChecked": "2026-12-24",
+    "verifyNote": "Souřadnice z odkazu na navigaci na slevomat.cz. Otevření o vánočních svátcích ověřit. Čísla lokomotiv žádný otevřený zdroj neuvádí.",
+    "train": {
+      "station": "Kladno-Ostrovec",
+      "km": 2.1
+    }
+  },
+  {
+    "id": "chrustenicka-sachta",
+    "name": "Chrustenická šachta (důlní muzeum)",
+    "code": "důlní vláček a důlní lokomotivy",
+    "wheel": "důlní úzkokolejka",
+    "built": "—",
+    "operator": "PŽS Chrustenická železnorudná šachta, z. s.",
+    "lat": 50.0042742,
+    "lon": 14.16472,
+    "rarity": "rare",
+    "status": "seasonal",
+    "desc": "Důlní vláček vás sveze do podzemí starého železnorudného dolu u Berouna. K vidění je i několik druhů důlních lokomotiv.",
+    "source": "https://www.kudyznudy.cz/aktivity/muzealni-dulni-expozice-chrustenicka-sachta",
+    "hours": [
+      {
+        "from": "07-01",
+        "to": "08-31",
+        "days": [
+          4,
+          6,
+          7
+        ],
+        "time": "10:00-15:00"
+      }
+    ],
+    "hoursSource": "https://www.kudyznudy.cz/aktivity/muzealni-dulni-expozice-chrustenicka-sachta — 1. 7.–31. 8. čt, so, ne 10–15",
+    "hoursChecked": "2026-12-24",
+    "tripHours": "v červenci a srpnu čt, so a ne 10–15, jindy po domluvě",
+    "tripSource": "https://www.kudyznudy.cz/aktivity/muzealni-dulni-expozice-chrustenicka-sachta",
+    "tripChecked": "2026-12-24",
+    "verifyNote": "Souřadnice z článku hravestroje.cz o vánočních jízdách 2026. Typy lokomotiv zdroje nejmenují. Vstup pro děti od 6 let.",
+    "train": {
+      "station": "Loděnice",
+      "km": 1.3
+    }
+  },
+  {
+    "id": "jemnicka-draha",
+    "name": "Jemnická dráha (Moravské Budějovice – Jemnice)",
+    "code": "výletní vlak na lokální trati",
+    "wheel": "normální rozchod",
+    "built": "1896",
+    "operator": "Spolek pro veřejnou dopravu na jihozápadní Moravě",
+    "lat": 49.01601,
+    "lon": 15.581161,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "desc": "Pravidelné vlaky do Jemnice přestaly jezdit v roce 2010, ale nadšenci trať o vybraných dnech znovu oživují. Na nádraží v Jemnici je malé železniční muzeum.",
+    "source": "https://www.kudyznudy.cz/aktivity/jemnicka-draha",
+    "stops": [
+      {
+        "name": "Moravské Budějovice",
+        "lat": 49.057762,
+        "lon": 15.809917
+      },
+      {
+        "name": "Jemnice",
+        "lat": 49.01601,
+        "lon": 15.581161
+      }
+    ],
+    "verifyNote": "Rok 1896 podle oslav 130 let dráhy v září 2026 (hravestroje.cz). Souřadnice stanic z CIS JŘ. Vozidlo se liší: v adventu 2024 motorový vůz řady 810 (Railway Capital), na oslavách 2026 parní lokomotiva; pro vánoční vlak 2026 pořadatel vozidlo nejmenuje."
+  },
+  {
+    "id": "plzenecka-zeleznice",
+    "name": "Plzenecká železnice (Starý Plzenec)",
+    "code": "důlní lokomotivy BN 30 a BND 30",
+    "wheel": "úzkorozchodná, 600 mm",
+    "built": "—",
+    "operator": "Plzenecká železnice z.s. a Pionýr Starý Plzenec z.s.",
+    "lat": 49.6913858,
+    "lon": 13.4652461,
+    "rarity": "legendary",
+    "status": "eventOnly",
+    "scene": "forest",
+    "desc": "Malá úzkokolejka v areálu dětského tábora kousek od Plzně. O jízdních dnech tu vláčky tahají malé důlní motorové lokomotivy.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/plzenecka-zeleznice-jizdy/",
+    "verifyNote": "Souřadnice z industryopen.cz. Termíny Vánoc 2026 podle článku ověřeného v září 2026; mimo akce jízdy po domluvě.",
+    "train": {
+      "station": "Starý Plzenec",
+      "km": 1.0
     }
   }
 ]

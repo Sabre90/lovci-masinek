@@ -188,11 +188,12 @@
     "state": "operational",
     "places": [
       "luzna",
-      "parni-vlak-nemka-havlickuv-brod-pardubice"
+      "parni-vlak-nemka-havlickuv-brod-pardubice",
+      "vytopna-dolni-lipka"
     ],
     "desc": "Válečná lokomotiva z Německa, která pak sloužila i v jugoslávských dolech. Dnes jezdí na zvláštních vlacích.",
     "source": "https://ct24.ceskatelevize.cz/clanek/regiony/vrchol-sezony-parnich-lokomotiv-ozvlastni-nemky-277498",
-    "verifyNote": "Podle ČT24 deponována v Lužné."
+    "verifyNote": "Podle ČT24 deponována v Lužné; v létě 2026 vozila Králický expres z Dolní Lipky (hravestroje.cz)."
   },
   {
     "id": "m-124-001",
@@ -853,7 +854,8 @@
     ],
     "desc": "Ozubnicová motorová lokomotiva, umí vyjet na nejstrmější trať v Česku.",
     "source": "https://zubacka.cz/vozidla/ozubnicova-lokomotiva-rady-715",
-    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+    "verifyNote": "Podle webu Zubačky provozní, stojí v Kořenově; od roku 2002 v původních barvách.",
+    "built": "1961"
   },
   {
     "id": "m-262-1183",
@@ -1734,11 +1736,12 @@
     "number": "T 478.1002",
     "kind": "diesel",
     "built": "1964",
-    "state": "static",
+    "state": "operational",
     "places": [
-      "vytopna-veseli-nad-moravou"
+      "vytopna-veseli-nad-moravou",
+      "nostalgic"
     ],
-    "desc": "Motorová lokomotiva Bardotka v modrošedém nátěru, ve kterém kdysi jezdila na veletrh.",
+    "desc": "Motorová lokomotiva Bardotka v modrošedém nátěru, ve kterém kdysi jezdila na veletrh. Dnes zase tahá zvláštní vlaky Českých drah.",
     "nickname": "Bardotka",
     "look": {
       "livery": {
@@ -1746,8 +1749,8 @@
         "accent": "#d7d9de"
       }
     },
-    "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-t478.1002/motorova-lokomotiva-t478.1002.html",
-    "verifyNote": "Web Společnosti železniční: v LD Veselí nad Moravou od 8. 7. 2011 na obnovu, muzejní exponát, modrošedý veletržní nátěr."
+    "source": "https://dopravacek.eu/2025/04/18/bardotka-vyrazi-v-sobotu-v-cele-zvlastniho-vlaku-z-ceskych-budejovic-pres-krivoklat-do-luzne-u-rakovnika/",
+    "verifyNote": "Patří Českým drahám, deponována ve Veselí nad Moravou (dopravacek.eu, 2025). Dřív vedena jako nepojízdný exponát, v letech 2025–2026 ale vozí nostalgické vlaky ČD. Kudyznudy má u silvestrovské jízdy na Kubovu Huť v popisku fotky číslo T478.1001, hravestroje.cz podle ČD Nostalgie T478.1002."
   },
   {
     "id": "317-lupene",
@@ -1889,5 +1892,237 @@
     "desc": "Malý červený motoráček Hurvínek z výtopny Křimov. Pravidelně jezdí na Nýřanském železničním září.",
     "source": "https://www.loko-motiv.cz/akce-2024/",
     "verifyNote": "„Pravidelným účastníkem těchto historických jízd pořádaných klubem IMC Plzeň je také Hurvínek M131.1513 z výtopny Křimov.“"
+  },
+  {
+    "id": "t-426-001",
+    "number": "T 426.001",
+    "nickname": "Rakušanka",
+    "kind": "diesel",
+    "built": "1961",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Druhá zachovaná Rakušanka. Do nejstrmější trati v Česku se zakousne ozubeným kolem.",
+    "source": "https://zubacka.cz/vozidla/ozubnicova-lokomotiva-rady-715",
+    "verifyNote": "Nové číslo 715 001-4, stojí v Kořenově."
+  },
+  {
+    "id": "312-3629",
+    "number": "312.3629",
+    "kind": "steam",
+    "built": "1957",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Malá parní lokomotiva, která dřív pracovala v cukrovaru. Teď vozí parní vlaky z Kořenova do Harrachova.",
+    "source": "https://zubacka.cz/vozidla/parni-lokomotiva-cs-400",
+    "verifyNote": "Typ ČKD CS 400, inventární číslo 312 3629-8; po generální opravě 2023, na Zubačce jezdí od 2025."
+  },
+  {
+    "id": "t-435-0111",
+    "number": "T 435.0111",
+    "nickname": "Hektor",
+    "kind": "diesel",
+    "built": "1961",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motorová lokomotiva Hektor z roku 1961. Bydlí v horách u ozubnicové dráhy.",
+    "source": "https://zubacka.cz/vozidla/motorova-lokomotiva-rady-720",
+    "verifyNote": "Nové číslo 720 111-4, web Zubačky ji vede jako provozní."
+  },
+  {
+    "id": "714-015",
+    "number": "714.015",
+    "nickname": "Veselá kráva",
+    "kind": "diesel",
+    "built": "1995",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motorová lokomotiva s veselou přezdívkou, říká se jí Veselá kráva.",
+    "source": "https://zubacka.cz/vozidla/motorova-lokomotiva-rady-714",
+    "verifyNote": "Číslo 714 015-5, web Zubačky ji vede jako provozní."
+  },
+  {
+    "id": "701-460",
+    "number": "701.460",
+    "nickname": "Prasátko",
+    "kind": "diesel",
+    "built": "1959",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "look": {
+      "shape": "shunter",
+      "livery": "redCream"
+    },
+    "desc": "Malá posunovací lokomotiva z roku 1959. Říká se jí Prasátko nebo také Zapalovač.",
+    "source": "https://zubacka.cz/vozidla/motorova-lokomotiva-701",
+    "verifyNote": "Číslo 701 460-8, původně řada T 211.0; web Zubačky ji vede jako provozní."
+  },
+  {
+    "id": "810-157",
+    "number": "810.157",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motoráček, který přijel do Kořenova v roce 2025 a dostal historický nátěr.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-810",
+    "verifyNote": "Inventární číslo 810 157-8, řada původně M 152.0; koupen od ČD v lednu 2025."
+  },
+  {
+    "id": "m-152-0453",
+    "number": "M 152.0453",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "repair",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motoráček koupený na Slovensku. Už je zase červeno-krémový, vnitřek ještě nadšenci dodělávají.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-810",
+    "verifyNote": "Nové číslo 810 453-1; web Zubačky ho v přehledu vede jako provozní, v popisu ale píše, že interiér z velké části chybí. Číslo M 152.0453 je z plánu expozice výtopny Kořenov."
+  },
+  {
+    "id": "810-617",
+    "number": "810.617",
+    "nickname": "Orchestrion",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motoráček s oranžovým pruhem, který pomáhá na horské trati.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-810",
+    "verifyNote": "Inventární číslo 810 617-1, koupen od ČD v květnu 2025."
+  },
+  {
+    "id": "854-225",
+    "number": "854.225",
+    "nickname": "Hydra",
+    "kind": "railcar",
+    "built": "1969",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Velký motorový vůz s přezdívkou Hydra, na kolejích od roku 1969.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-854",
+    "verifyNote": "Původně M 296.2025, přestavba na 854.225 v roce 2005; web Zubačky ho vede jako provozní. Není ověřeno, zda jde o Hydru, se kterou jezdí Valenta Rail."
+  },
+  {
+    "id": "m-240-0056",
+    "number": "M 240.0056",
+    "nickname": "Singrovka",
+    "kind": "railcar",
+    "state": "operational",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Motorový vůz Singrovka, který do hor přijel z muzea v Lužné.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-820",
+    "verifyNote": "Nové číslo 820 056-0 (web ho píše i jako M 240.056); v Tanvaldu od 2007."
+  },
+  {
+    "id": "m-240-0057",
+    "number": "M 240.0057",
+    "nickname": "Singrovka",
+    "kind": "railcar",
+    "state": "static",
+    "places": [
+      "zubacka"
+    ],
+    "desc": "Dvojče Singrovky. Už nejezdí, ale půjčuje sestře náhradní díly.",
+    "source": "https://zubacka.cz/vozidla/motorovy-vuz-rady-820",
+    "verifyNote": "Nové číslo 820 057-8, neprovozní, na náhradní díly."
+  },
+  {
+    "id": "555-129",
+    "number": "555.129",
+    "nickname": "Němka",
+    "kind": "steam",
+    "built": "1942",
+    "state": "operational",
+    "places": [
+      "vytopna-dolni-lipka"
+    ],
+    "desc": "Velká válečná lokomotiva s deseti hnacími koly. Vozí parní vlaky z Dolní Lipky do hor.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kralicky-expres-parni-vlak/",
+    "verifyNote": "Králický expres 2026 (hravestroje.cz); rok 1942 uvádí railwaytouring.net."
+  },
+  {
+    "id": "t-478-1004",
+    "number": "T 478.1004",
+    "nickname": "Bardotka",
+    "kind": "diesel",
+    "state": "operational",
+    "places": [
+      "vytopna-dolni-lipka"
+    ],
+    "desc": "Motorová lokomotiva, která v Dolní Lipce pomáhá parním mašinkám.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/kralicky-expres-parni-vlak/",
+    "verifyNote": "Pardubický kraj ji pořídil pro muzeum v Dolní Lipce (oiktv.cz 20. 5. 2026, tam s přezdívkou „Zamračená“); v čele Králického expresu např. 27. 6. 2026."
+  },
+  {
+    "id": "556-0298",
+    "number": "556.0298",
+    "nickname": "Štokr",
+    "kind": "steam",
+    "built": "1955",
+    "state": "static",
+    "places": [],
+    "whereabouts": "Pardubický kraj ji pořídil pro muzeum v Dolní Lipce, které má otevřít v roce 2028",
+    "desc": "Silná nákladní lokomotiva Štokr, která čeká na nové muzeum v Dolní Lipce.",
+    "source": "https://www.oiktv.cz/zpravy/pardubicky-kraj-stavi-v-dolni-lipce-nove-zeleznicni-muzeum-za-250-milionu/",
+    "verifyNote": "Kde teď stojí, článek neuvádí; seznam na německé Wikipedii ji vedl odstavenou v Lužné (odtud i rok 1955)."
+  },
+  {
+    "id": "331-059",
+    "number": "331.059",
+    "nickname": "Maďarka",
+    "kind": "steam",
+    "state": "operational",
+    "places": [],
+    "whereabouts": "Jezdí po akcích, v roce 2026 třeba v Letohradě",
+    "desc": "Parní lokomotiva Maďarka, která přišla z Maďarska. Jezdí z jedné slavnosti na druhou.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/podorlicka-parni-sobota-letohrad/",
+    "verifyNote": "Domovské depo se nepodařilo ověřit. Původ (maďarská tendrovka, dráha GYSEV) podle programu railwaytouring.net."
+  },
+  {
+    "id": "52-8141",
+    "number": "52 8141",
+    "kind": "steam",
+    "state": "operational",
+    "places": [],
+    "look": {
+      "shape": "steamTender",
+      "livery": "black"
+    },
+    "whereabouts": "Doma je v německém Löbau u spolku OSEF, do Česka jezdí jen se zvláštními vlaky",
+    "desc": "Německá parní lokomotiva, která k nám občas přijede na návštěvu se zvláštním vlakem.",
+    "source": "https://www.hravestroje.cz/kalendar-dopravnich-akci/zimni-parni-vlaky-osef-novy-bor-sluknov/",
+    "verifyNote": "Číslo 52 8141-5 podle plakátu pořadatele OSEF."
+  },
+  {
+    "id": "bnd30-2247",
+    "number": "BND 30 č. 2247",
+    "kind": "diesel",
+    "built": "1954",
+    "state": "operational",
+    "places": [
+      "plzenecka-zeleznice"
+    ],
+    "desc": "Malá důlní lokomotiva z roku 1954. Dřív jezdila v dole, teď vozí děti ve Starém Plzenci.",
+    "source": "https://uzkorozchodky.cz/test/databaze/bnd30/bnd30_004.php",
+    "verifyNote": "Výrobní číslo 2247, Plzenecké železnici patří od roku 2002. Aktuální provozní stav databáze neuvádí; typ BND 30 podle industryopen.cz tahá vlaky."
   }
 ]
