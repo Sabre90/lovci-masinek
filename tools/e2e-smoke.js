@@ -50,6 +50,18 @@ const only = process.env.ONLY;
         const sq = await p.evaluate(`(${SQUEEZED})('.panel.active')`); if (sq.length) bad(C, `záložka ${tab}: zmáčknuté řádky (${sq.join(', ')} px)`);
         if (tab === 'settings') await p.evaluate(() => document.querySelectorAll('details.set-more').forEach(d => d.open = true));
         await p.screenshot({ path: `${out}/${cfg.name}-${variant}-${tab}.png`, fullPage: true });
+        if (tab === 'calendar') {
+          // Měsíce: otevřený jen první, druhý jde rozbalit a zůstane tak i po přepnutí záložky.
+          const months = () => p.$$eval('#calendarArea details.tt-month', l => l.map(d => d.open));
+          const m = await months();
+          if (!m[0] || m.slice(1).some(Boolean)) bad(C, 'kalendář: na začátku má být otevřený jen první měsíc: ' + m);
+          if (m.length > 1) {
+            await p.click('#calendarArea details.tt-month:nth-of-type(2) > summary'); await p.waitForTimeout(100);
+            if (!(await p.isVisible('#calendarArea details.tt-month:nth-of-type(2) .tt-row'))) bad(C, 'kalendář: měsíc nejde rozbalit');
+            await p.click('nav.tabbar button[data-tab="settings"]'); await p.click('nav.tabbar button[data-tab="calendar"]');
+            if (!(await months())[1]) bad(C, 'kalendář: rozbalený měsíc se po přepnutí záložky zavřel');
+          }
+        }
       }
       // Všechna místa: otevřít okno, zkontrolovat, že je vidět a pozadí se nehýbe.
       await p.click('nav.tabbar button[data-tab="explore"]');
