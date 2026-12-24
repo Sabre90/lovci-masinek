@@ -102,8 +102,8 @@ async function check(browser) {
     if (got.error) failed.push(`${file} (${got.error})`);
     else if (got.hash !== sha(mainFile(file))) different.push(file);
   }
-  if (failed.length) problems.push("Nenačetly se soubory: " + failed.join(", ") + ".");
-  if (different.length) problems.push("Na webu je jiný obsah než v main: " + different.join(", ") + ".");
+  if (failed.length) problems.push("Nenačetly se soubory: " + [...new Set(failed)].join(", ") + ".");
+  if (different.length) problems.push("Na webu je jiný obsah než v main: " + [...new Set(different)].join(", ") + ".");
 
   try {
     const { checked } = JSON.parse(site.files["data/updated.json"].text);
