@@ -133,4 +133,30 @@ t("deník výletů po dnech", () => {
   assert.deepEqual(d2[0].places, ["depo"]);
 });
 
+t("album: podle řady, přeznačené hned za původní řadou", () => {
+  const num = (kind, list) => V.albumOrder(list.map((number, i) => ({ id: String(i), number, kind }))).map((v) => v.number);
+  assert.deepEqual(num("diesel", ["714.015", "BND 30", "T 478.3101", "701.460", "T 478.1215", "T 36.002", "BN 60 H", "T 211.0533", "T 478.1006", "700.618", "T 211.0101"]),
+    ["T 36.002", "T 211.0101", "T 211.0533", "700.618", "701.460", "T 478.1006", "T 478.1215", "T 478.3101", "714.015", "BN 60 H", "BND 30"]);
+  assert.deepEqual(num("railcar", ["810.157", "M 262.056", "M 152.0517", "854.225", "M 262.1168", "M 152.0002", "M 262.0124", "M 286.1008"]),
+    ["M 152.0002", "M 152.0517", "810.157", "M 262.056", "M 262.0124", "M 262.1168", "M 286.1008", "854.225"]);
+  assert.deepEqual(num("steam", ["Krauss 7485", "U 46.002", "900 BS 200", "BS 80 (ČKD 3195)", "556.0271", "52 8141", "Krauss 1518", "555.129", "555.0153", "317 (Lupěné)", "310.901", "317.123", "310.0134"]),
+    ["310.0134", "310.901", "317 (Lupěné)", "317.123", "555.129", "555.0153", "52 8141", "556.0271", "U 46.002", "900 BS 200", "BS 80 (ČKD 3195)", "Krauss 1518", "Krauss 7485"]);
+});
+t("skutečná data: v albu nic nechybí a stejná řada je pohromadě", () => {
+  for (const kind of V.KINDS) {
+    const list = real.filter((v) => v.kind === kind);
+    const out = V.albumOrder(list);
+    assert.deepEqual(out.map((v) => v.id).sort(), list.map((v) => v.id).sort());
+    const runs = out.map(V.series).filter((s, i, a) => s && s !== a[i - 1]);
+    assert.equal(new Set(runs).size, runs.length, kind + ": " + runs.join(", "));
+  }
+});
+t("vyřazená je jen mašinka, která má všechna místa vyřazená", () => {
+  const l = { a: { id: "a", retired: true }, b: { id: "b" } };
+  assert.equal(V.retired({ places: ["a"] }, l), true);
+  assert.equal(V.retired({ places: ["a", "b"] }, l), false);
+  assert.equal(V.retired({ places: [] }, l), false);
+  assert.equal(V.retired({}, l), false);
+});
+
 console.log("Lokomotivy: " + n + " testů prošlo");

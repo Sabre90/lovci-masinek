@@ -25,7 +25,8 @@
   var LOC_BY_ID = {};
   var V = window.LM_VEHICLES;
   var Sets = window.LM_SETS;
-  var SETS = []; // sady a odznaky (js/sets.js), počítají se z dat po načtení
+  var SETS = []; // sady a odznaky (js/sets.js), počítají se z dat, viz allSets()
+  var setsFor = null; // pro které mašinky jsou SETS spočítané
   var Voice = window.LM_VOICE;
   var Loan = window.LM_LOAN; // půjčené album (js/loan.js): vlastní se zatím nečte ani nepřepisuje
   var M = window.LM_MOMENTS; // zážitky a úkoly po chycení (js/moments.js)
@@ -102,6 +103,30 @@
       }, 0);
     }
     return r.album;
+  }
+
+  // Mašinky, které patří do alba: bez těch, co už nejde chytit (stojí jen na
+  // vyřazeném místě a žádná akce je nehlásí). Kdo takovou má, tomu zůstane
+  // a počítá se mu dál.
+  function albumVehicles() {
+    return VEHICLES.filter(function (v) {
+      return caught[V.key(v)] || !V.retired(v, LOC_BY_ID) || upcomingEventsWithVehicle(v).length;
+    });
+  }
+  // Sady jen z mašinek, které v albu jsou (přepočítají se, když se to změní).
+  function allSets() {
+    if (!Sets) return [];
+    var vs = albumVehicles();
+    var k = vs
+      .map(function (v) {
+        return v.id;
+      })
+      .join();
+    if (k !== setsFor) {
+      SETS = Sets.build(vs, LOC_BY_ID);
+      setsFor = k;
+    }
+    return SETS;
   }
 
   function vehicleCount() {
@@ -457,13 +482,14 @@
 
   function renderProgress() {
     var n = vehicleCount();
+    var total = albumVehicles().length;
     document.getElementById("progressCount").textContent = n;
-    document.getElementById("progressTotal").textContent = VEHICLES.length;
-    document.getElementById("progressRing").setAttribute("aria-label", t("Moje album: {n} mašinek z {total}", { n: n, total: VEHICLES.length }));
+    document.getElementById("progressTotal").textContent = total;
+    document.getElementById("progressRing").setAttribute("aria-label", t("Moje album: {n} mašinek z {total}", { n: n, total: total }));
     // Úroveň počítá mašinky i razítka míst, ať nikdo po přechodu nespadne níž.
     document.getElementById("levelName").textContent = Levels.status(caught, LOC_BY_ID).title;
     var about = document.getElementById("locationCountAbout");
-    if (about) about.textContent = VEHICLES.length;
+    if (about) about.textContent = total;
   }
 
   // ---------- Explore ----------
@@ -749,7 +775,8 @@
     var area = document.getElementById("collectionArea");
     area.innerHTML = "";
     var counts = { common: [0, 0], rare: [0, 0], legendary: [0, 0] };
-    VEHICLES.forEach(function (v) {
+    var inAlbum = V.albumOrder(albumVehicles());
+    inAlbum.forEach(function (v) {
       var c = counts[vehicleRarity(v)];
       c[1]++;
       if (caught[V.key(v)]) c[0]++;
@@ -775,7 +802,7 @@
           .join("")
       )
     );
-    var sc = V.seriesCount(caught, VEHICLES);
+    var sc = V.seriesCount(caught, inAlbum);
     area.appendChild(
       el("p", "series-line", t("Různé řady (typy) mašinek: {n} z {total}", { n: sc.got, total: sc.total }))
     );
@@ -788,9 +815,10 @@
     area.appendChild(el("h3", "small-title", t("Známky")));
     // Album po druzích (parní, motorové, motoráky, elektrické). Chycené
     // známky jsou vidět hned, prázdná políčka jsou sbalená, ať album
-    // není 137 prázdných okének pod sebou. Druh s nejvíc úlovky nahoře.
+    // není 137 prázdných okének pod sebou. Druh s nejvíc úlovky nahoře,
+    // uvnitř druhu podle řady (V.albumOrder).
     var groups = ALBUM_KINDS.map(function (g) {
-      var list = VEHICLES.filter(function (v) {
+      var list = inAlbum.filter(function (v) {
         return g.kind === "other" ? !ALBUM_KIND_SET[v.kind] : v.kind === g.kind;
       });
       var got = list.filter(function (v) {
@@ -1022,7 +1050,8 @@
     got.sort(function (a, b) {
       return caught[V.key(a)] < caught[V.key(b)] ? -1 : 1;
     });
-    var sc = V.seriesCount(caught, VEHICLES);
+    var inAlbum = albumVehicles();
+    var sc = V.seriesCount(caught, inAlbum);
     var html =
       '<div class="pa-head"><div class="pa-title">' +
       t("Moje album") +
@@ -1031,7 +1060,7 @@
       " · " +
       new Date().toLocaleDateString(I.locale()) +
       '</div><div class="pa-count">' +
-      t("{n} z {total}", { n: got.length, total: VEHICLES.length }) +
+      t("{n} z {total}", { n: got.length, total: inAlbum.length }) +
       " · " +
       t("Různé řady (typy) mašinek: {n} z {total}", { n: sc.got, total: sc.total }) +
       "</div></div>" +
@@ -1405,7 +1434,8 @@
   }
 
   function setById(id) {
-    for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i];
+    var sets = allSets();
+    for (var i = 0; i < sets.length; i++) if (sets[i].id === id) return sets[i];
     return null;
   }
 
@@ -1512,8 +1542,9 @@
   }
 
   function renderBadgeStrip(area) {
-    if (!SETS.length) return;
-    var rows = Sets.ordered(SETS, caught, VEHICLES, LOC_BY_ID);
+    var sets = allSets();
+    if (!sets.length) return;
+    var rows = Sets.ordered(sets, caught, VEHICLES, LOC_BY_ID);
     var nDone = rows.filter(function (r) {
       return r.p.done;
     }).length;
@@ -1554,7 +1585,7 @@
     var got = M ? M.earned(caught) : [];
     if (got.length) html += '<h3 class="small-title">' + t("Zážitky") + '</h3><div class="badges">' + got.map(momentCardHTML).join("") + "</div>";
     // Ze stupňů jen hotové a nejbližší další: další kroky jsou překvapení.
-    var vis = Sets.visible(SETS, caught, VEHICLES, LOC_BY_ID).map(function (r) {
+    var vis = Sets.visible(allSets(), caught, VEHICLES, LOC_BY_ID).map(function (r) {
       return r.set;
     });
     ["family", "kind", "place", "trips", "legend"].forEach(function (g) {
@@ -2507,7 +2538,7 @@
     var input = document.getElementById("vSearch");
     var box = document.getElementById("vSearchResults");
     if (!input || !box) return;
-    var hits = V.search(VEHICLES, input.value).slice(0, 8);
+    var hits = V.search(albumVehicles(), input.value).slice(0, 8);
     box.innerHTML = input.value.trim()
       ? hits.length
         ? vGridHTML(hits, true)
@@ -2934,7 +2965,7 @@
     var ctx = catchContext();
     caught[key] = new Date().toISOString();
     if (window.LM_STATS) window.LM_STATS.caught(ctx.places);
-    var won = Sets ? Sets.newlyDone(SETS, before, caught, VEHICLES, LOC_BY_ID) : [];
+    var won = Sets ? Sets.newlyDone(allSets(), before, caught, VEHICLES, LOC_BY_ID) : [];
     var moments = M ? M.onCatch(before, caught, ctx, VEHICLES, locIds()) : [];
     rememberUndone(key, false);
     saveState();
@@ -3504,7 +3535,6 @@
       VEHICLES.forEach(function (v) {
         VEH_BY_ID[v.id] = v;
       });
-      SETS = Sets ? Sets.build(VEHICLES, LOC_BY_ID) : [];
       start();
     })
     .catch(function (err) {
