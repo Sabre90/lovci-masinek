@@ -145,6 +145,7 @@ Rodič může album na zvolenou dobu půjčit do jiného telefonu (třeba dědov
 - `data/vehicles.json` – jednotlivé lokomotivy a motoráky, `js/vehicles.js` – jejich vzácnost, hledání a převod starších alb
 - `tools/check-data.py` – kontrola dat, běží i v GitHub Actions
 - `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` – instalace do telefonu a offline režim (slabý signál: po 3,5 s uložená kopie; nahrávky a prohlédnuté dlaždice mapy se ukládají zvlášť; test `node tools/e2e-offline.js .`)
+- `node tools/e2e-ulozeni.js .` – test, že appka po úlovku požádá prohlížeč o trvalé uložení alba a jednou nabídne účet rodiče, a že barevné písmo v tmavém režimu má dost kontrastu
 - `admin.html` – lokální editor dat
 
 ## Co dál

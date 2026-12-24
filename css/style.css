@@ -17,6 +17,10 @@
   --blue: #2a5d9f;
   --green: #3d7f4f;
   --mustard: #e6ad2e;
+  /* Barvy pro písmo; v tmavém režimu světlejší, ať jdou přečíst. */
+  --red-text: var(--red);
+  --blue-text: var(--blue);
+  --green-text: var(--green);
   --steam: #c8372a;
   --diesel: #3d7f4f;
   --electric: #2a5d9f;
@@ -32,6 +36,9 @@
     --ink: #f1e6cf;
     --ink-soft: #b3aa99;
     --rule: #45414c;
+    --red-text: #f0796b;
+    --blue-text: #8ab4ea;
+    --green-text: #7fc292;
     color-scheme: dark;
   }
 }
@@ -41,6 +48,9 @@
   --ink: #f1e6cf;
   --ink-soft: #b3aa99;
   --rule: #45414c;
+  --red-text: #f0796b;
+  --blue-text: #8ab4ea;
+  --green-text: #7fc292;
   color-scheme: dark;
 }
 
@@ -79,7 +89,7 @@ header.top {
   border-bottom: 2.5px solid var(--ink);
 }
 .app-name { margin: 0; font-family: var(--display); font-size: 1.75rem; line-height: 1; letter-spacing: -0.01em; }
-.level { margin: 4px 0 0; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); }
+.level { margin: 4px 0 0; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red-text); }
 .album-badge {
   display: flex; flex-direction: column; align-items: center;
   background: var(--mustard); color: #22232e;
@@ -138,7 +148,7 @@ header.top.compact .ab-num { font-size: 1.1rem; }
   cursor: pointer;
 }
 .ticket-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 0; }
-.ticket-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); }
+.ticket-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red-text); }
 .ticket-art { background: var(--k); margin: 10px 16px 0; border: 2.5px solid #22232e; border-radius: 8px; padding: 14px 24px 8px; height: 150px; }
 .ticket-art.vpic { background: #f6ead2; }
 .ticket-perf { position: relative; margin: 16px 0 0; border-top: 2.5px dashed var(--ink); }
@@ -207,7 +217,7 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 .row-main { flex: 1; min-width: 0; }
 .row-name { font-family: var(--display); font-size: 1.1rem; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .row-sub { font-size: 0.85rem; color: var(--ink-soft); margin-top: 3px; }
-.row-sub .here { color: var(--green); }
+.row-sub .here { color: var(--green-text); }
 .row-side { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .dist { font-family: var(--display); font-size: 1.15rem; white-space: nowrap; }
 .explore-more { margin-top: 4px; }
@@ -224,7 +234,7 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 .intro { margin-top: 14px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); padding: 14px 16px 16px; }
 .intro-title { font-family: var(--display); font-size: 1.3rem; margin: 0 0 6px; }
 .intro-steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; line-height: 1.35; }
-.intro-steps li::marker { font-family: var(--display); font-weight: 700; color: var(--red); }
+.intro-steps li::marker { font-family: var(--display); font-weight: 700; color: var(--red-text); }
 .intro-ok { margin-top: 12px; }
 
 /* Album po druzích */
@@ -293,11 +303,11 @@ header.top.compact .ab-num { font-size: 1.1rem; }
 .tt-month-name { flex: 1; min-width: 0; text-transform: capitalize; }
 .tt-count { flex: none; font-family: var(--text); font-size: 0.85rem; font-weight: 700; }
 .tt-date { flex: none; width: 44px; text-align: center; border-right: 2px solid var(--rule); padding-right: 10px; }
-.tt-d { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1; color: var(--red); }
+.tt-d { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1; color: var(--red-text); }
 .tt-w { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }
 .tt-title { font-weight: 700; line-height: 1.25; }
 .tt-place { font-size: 0.85rem; color: var(--ink-soft); margin-top: 2px; }
-.src { color: var(--blue); font-weight: 700; }
+.src { color: var(--blue-text); font-weight: 700; }
 
 /* ---------- About ---------- */
 .steps { list-style: none; counter-reset: s; padding: 0; margin: 8px 0 0; }
@@ -388,7 +398,7 @@ button, summary, .chip, .row, .vtile, .tt-row, .tabbar, .album-badge, .sheet-art
 .sheet-h { font-family: var(--display); font-size: 1.25rem; margin: 24px 0 8px; }
 .caught-stamp {
   margin: 16px auto 0; width: max-content;
-  font-family: var(--display); font-size: 1.4rem; color: var(--red);
+  font-family: var(--display); font-size: 1.4rem; color: var(--red-text);
   border: 3px double var(--red); border-radius: 8px; padding: 6px 16px;
   transform: rotate(-4deg);
 }
@@ -460,7 +470,7 @@ details.nerd dd { margin: 0; }
 .pass { background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
 .pass-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 2.5px solid var(--ink); background: var(--paper); }
 .pass-state { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); border: 2px solid currentColor; border-radius: 4px; padding: 1px 6px; }
-.pass-state.on { color: var(--green); transform: rotate(-4deg); }
+.pass-state.on { color: var(--green-text); transform: rotate(-4deg); }
 .pass-body { padding: 12px 14px 14px; }
 .pass-lead { margin: 0 0 12px; font-size: 0.92rem; }
 .pass-fine { margin: 12px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
@@ -535,7 +545,7 @@ details.nerd dd { margin: 0; }
 .vrow .row-name { font-size: 1rem; }
 .vrow.is-caught { border-style: dashed; }
 .got {
-  font-family: var(--display); font-size: 0.95rem; color: var(--red);
+  font-family: var(--display); font-size: 0.95rem; color: var(--red-text);
   border: 2px solid var(--red); border-radius: 5px; padding: 1px 7px; transform: rotate(-6deg);
 }
 .btn-mini {
@@ -544,8 +554,8 @@ details.nerd dd { margin: 0; }
   box-shadow: 2px 2px 0 var(--ink); cursor: pointer;
 }
 .btn-mini:active { transform: translate(2px, 2px); box-shadow: none; }
-.btn-back { display: inline-block; margin: 0 0 8px; padding: 4px 0; background: none; border: 0; font: inherit; font-weight: 800; color: var(--blue); cursor: pointer; text-align: left; }
-.hunt-now { margin: 14px 0 0; padding: 10px 12px; border: 2.5px solid var(--green); border-radius: 10px; font-weight: 800; color: var(--green); background: var(--card); }
+.btn-back { display: inline-block; margin: 0 0 8px; padding: 4px 0; background: none; border: 0; font: inherit; font-weight: 800; color: var(--blue-text); cursor: pointer; text-align: left; }
+.hunt-now { margin: 14px 0 0; padding: 10px 12px; border: 2.5px solid var(--green); border-radius: 10px; font-weight: 800; color: var(--green-text); background: var(--card); }
 .place-stamp { margin: 12px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 .btn-link.inline { display: inline; margin: 0; padding: 0 2px; }
 .catch-help.left { text-align: left; }
@@ -683,7 +693,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 .set-head-big { text-align: center; margin-bottom: 14px; }
 .set-head-big .sheet-title { margin-top: 10px; }
 .set-sub { margin: 2px 0 0; color: var(--ink-soft); font-weight: 700; }
-.set-done { margin: 6px 0 0; font-family: var(--display); font-size: 1.15rem; color: var(--red); }
+.set-done { margin: 6px 0 0; font-family: var(--display); font-size: 1.15rem; color: var(--red-text); }
 
 .badge-fx { position: fixed; inset: 0; z-index: 61; display: grid; place-items: center; pointer-events: none; opacity: 0; }
 .badge-fx.play { animation: badgefade 2.6s ease forwards; }
@@ -696,7 +706,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 }
 .badge-fx.play .badge-fx-card { animation: medalpop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
 @keyframes medalpop { to { transform: scale(1) rotate(0); } }
-.badge-fx-title { margin-top: 10px; font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--red); text-transform: uppercase; }
+.badge-fx-title { margin-top: 10px; font-family: var(--display); font-size: 1.6rem; line-height: 1; color: var(--red-text); text-transform: uppercase; }
 .badge-fx-name { margin-top: 4px; font-weight: 800; }
 .set-sheet { padding-top: 18px; }
 .set-sheet > .sheet-title:first-child { margin-right: 52px; }
@@ -718,13 +728,13 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 .timetable.nearby { margin-bottom: 4px; box-shadow: 4px 4px 0 var(--ink); }
 .nearby-row { align-items: center; }
 .nearby-row .tt-date { width: 58px; display: flex; flex-direction: column; justify-content: center; gap: 1px; white-space: nowrap; }
-.nearby-row .tt-w { color: var(--red); font-size: 0.8rem; }
+.nearby-row .tt-w { color: var(--red-text); font-size: 0.8rem; }
 .nb-date { font-family: var(--display); font-size: 1.05rem; line-height: 1.05; }
 .nearby-row .tt-main { flex: 1; min-width: 0; }
 .nb-km { flex: none; font-family: var(--display); font-size: 1.1rem; white-space: nowrap; }
 .nearby-more { margin-top: 2px; }
 .nearby-none { margin: 0; padding: 10px 12px; border: 2px dashed var(--ink-soft); border-radius: 8px; font-size: 0.92rem; color: var(--ink-soft); }
-.btn-inline { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--blue); text-decoration: underline; cursor: pointer; }
+.btn-inline { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--blue-text); text-decoration: underline; cursor: pointer; }
 .set-lead { margin: 0 0 10px; font-size: 0.92rem; color: var(--ink-soft); }
 .nb-pass { margin-top: 14px; }
 .nb-pass .btn-catch { margin-top: 4px; }
@@ -767,7 +777,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 .map-box.leaflet-container .leaflet-bar a { width: 36px; height: 36px; line-height: 34px; font-family: var(--display); font-size: 1.3rem; background: var(--card); color: var(--ink); border-bottom-color: var(--ink); }
 .map-box.leaflet-container .leaflet-bar a.leaflet-disabled { color: var(--ink-soft); background: var(--card); opacity: 0.6; }
 .map-box.leaflet-container .leaflet-control-attribution { background: var(--card); color: var(--ink-soft); font-size: 0.68rem; border-top-left-radius: 6px; padding: 1px 6px; }
-.map-box.leaflet-container .leaflet-control-attribution a { color: var(--blue); }
+.map-box.leaflet-container .leaflet-control-attribution a { color: var(--blue-text); }
 
 /* Značka místa: malý lístek s kresbou mašinky a špičkou dolů */
 .lm-pin-wrap { background: none; border: 0; }
@@ -869,10 +879,10 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 
 /* ---------- Průkaz lovce a diplomy ---------- */
 .rank-stamp { display: block; width: 100%; height: auto; overflow: visible; }
-.rank-stamp .rk-ring { fill: none; stroke: var(--red); stroke-width: 4; }
+.rank-stamp .rk-ring { fill: none; stroke: var(--red-text); stroke-width: 4; }
 .rank-stamp .rk-ring.thin { stroke-width: 1.8; }
-.rank-stamp .rk-arc { fill: var(--red); font-family: var(--display); font-size: 11px; letter-spacing: 0.08em; }
-.rank-stamp .rk-mid { fill: var(--red); font-family: var(--display); font-size: 12.5px; }
+.rank-stamp .rk-arc { fill: var(--red-text); font-family: var(--display); font-size: 11px; letter-spacing: 0.08em; }
+.rank-stamp .rk-mid { fill: var(--red-text); font-family: var(--display); font-size: 12.5px; }
 .hcard-wrap { max-width: 420px; }
 .hcard {
   position: relative; background: var(--card); border: 2.5px solid var(--ink); border-radius: 12px;
@@ -909,7 +919,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 .dl-text { flex: 1; min-width: 0; }
 .dl-title { display: block; font-family: var(--display); font-size: 1.05rem; }
 .dl-sub { display: block; font-size: 0.8rem; font-weight: 700; }
-.dl-act { font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); }
+.dl-act { font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red-text); }
 .level-fx-stamp { width: 150px; margin: 0 auto; transform: rotate(-10deg); }
 
 /* ---------- Tisk alba ---------- */
@@ -917,7 +927,7 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 @media print {
   body > *:not(#printArea) { display: none !important; }
   body { background: #fff !important; }
-  #printArea { display: block; color: #22232e; font-family: var(--text); --ink: #22232e; --ink-soft: #555; --card: #fff; --paper: #fff; --rule: #999; }
+  #printArea { display: block; color: #22232e; font-family: var(--text); --ink: #22232e; --ink-soft: #555; --card: #fff; --paper: #fff; --rule: #999; --red-text: #c8372a; --blue-text: #2a5d9f; --green-text: #3d7f4f; }
   .pa-head { text-align: center; border: 3px double #22232e; padding: 10px; margin-bottom: 14px; }
   .pa-title { font-family: var(--display); font-size: 28pt; }
   .pa-title.small { font-size: 18pt; margin: 18px 0 8px; }
@@ -990,10 +1000,10 @@ a.btn-plain { box-sizing: border-box; text-align: center; text-decoration: none;
 .task-card.ok { border-style: dashed; box-shadow: none; }
 .task-pict { flex: 0 0 56px; height: 56px; padding: 6px; background: #f6ead2; border: 2px solid var(--ink); border-radius: 10px; }
 .task-main { flex: 1; min-width: 0; }
-.task-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); }
+.task-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red-text); }
 .task-text { margin: 4px 0 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.15; }
 .task-btn { width: auto; display: inline-block; margin-top: 10px; padding: 8px 18px; }
-.task-ok { display: inline-block; margin-top: 10px; padding: 4px 12px; border: 3px double var(--green); border-radius: 6px; color: var(--green); font-family: var(--display); font-size: 1.2rem; transform: rotate(-4deg); }
+.task-ok { display: inline-block; margin-top: 10px; padding: 4px 12px; border: 3px double var(--green); border-radius: 6px; color: var(--green-text); font-family: var(--display); font-size: 1.2rem; transform: rotate(-4deg); }
 .pick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pick {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -1178,3 +1188,8 @@ details.nerd.plan + details.nerd { margin-top: 12px; }
   .row-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .privacy-link { color: var(--ink); font-weight: 700; }
+
+/* Nabídka uložit album do účtu (okno „Hotovo“, jednou po úlovku) */
+.save-offer { margin-top: 20px; padding: 12px; border: 2px dashed var(--ink-soft); border-radius: 12px; font-size: 0.92rem; }
+.save-offer p { margin: 0; }
+.save-offer .btn-link { margin-top: 2px; }
