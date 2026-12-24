@@ -41,6 +41,10 @@
     blue: { body: "#2a5d9f", accent: CREAM, frame: INK, wheels: BLACK, roof: GREY },
     brownCream: { body: "#7a3b2a", accent: CREAM, frame: INK, wheels: BLACK, roof: GREY },
     yellow: { body: "#e6ad2e", accent: INK, frame: INK, wheels: BLACK, roof: GREY },
+    // řada 714 („Veselá kráva“): tovární fialová RAL 4005, šedý rám RAL 7024
+    purpleGrey: { body: "#6c4a7a", accent: "#c9c4cf", frame: "#474a51", wheels: BLACK, roof: "#474a51" },
+    // Hydra M 296.2 / 854.225: původní nátěr, červený spodek, krémový vršek, černé pruhy
+    hydra: { body: CREAM, lower: RED, accent: INK, frame: INK, wheels: BLACK, roof: GREY },
   };
 
   // Pravidla podle čísla (první shoda vyhrává). shape viz SHAPES.
@@ -68,6 +72,8 @@
     [/^T 444/, { shape: "centerCab", livery: "redCream" }],
     [/^T 426/, { shape: "centerCab", livery: "redCream" }],
     [/^T (466|448|669)/, { shape: "hoodCab", livery: "redCream" }],
+    // 714 = přestavba 735: dlouhá kapota, věžová kabina blíž kratšímu konci (atlaslokomotiv.net)
+    [/^714\./, { shape: "hoodCab", livery: "purpleGrey" }],
     [/^(T (211|212|334)|70[02]\.|710\.)/, { shape: "shunter", livery: "redCream" }],
     [/^LD ?2/, { shape: "shunter", livery: "greenCream" }],
     [/^T (47|36|29)\./, { shape: "shunter", livery: "greenCream", narrow: true }],
@@ -87,6 +93,7 @@
     [/^M 120/, { shape: "railcar", livery: "redCream", tower: true, axles: 2 }],
     [/^(M 152|810\.)/, { shape: "railcar", livery: "redCream", axles: 2 }],
     [/^M (240|262|286)/, { shape: "railcar", livery: "redCream" }],
+    [/^(M 296|85[24]\.)/, { shape: "railcar", livery: "hydra" }],
   ];
 
   var DEFAULTS = {
@@ -116,6 +123,10 @@
     [/^475\./, { lead: 2, trail: 1 }],
     [/^498\./, { lead: 2, trail: 2 }],
     [/^(534|555|556)\./, { lead: 1, trail: 0 }],
+    // Maďarka 331.0 = MÁV 375, 1'C1' tendrovka
+    [/^331\./, { lead: 1, trail: 1, tank: true }],
+    // 312.3629 (Zubačka): cukrovarská, uspořádání B = dvě spřažené nápravy (zubacka.cz)
+    [/^312\.3/, { lead: 0, trail: 0, tank: true, drivers: 2 }],
     [/^\d{3}\./, { lead: 0, trail: 0, tank: true }],
   ];
   // poloměr velkých kol podle rychlosti řady
@@ -125,7 +136,7 @@
     for (var i = 0; i < GEAR.length; i++) {
       if (GEAR[i][0].test(number)) {
         var g = assign({}, GEAR[i][1]);
-        g.drivers = +number[0];
+        g.drivers = g.drivers || +number[0];
         g.dr = DRIVER_R[+number[1]];
         return g.drivers >= 1 && g.drivers <= 5 ? g : null;
       }
@@ -431,7 +442,8 @@
       var w = x1 - x0;
       s += p("M" + x0 + " 51V24c0-5 3-8 8-8h" + (w - 16) + "c5 0 8 3 8 8v27z", col.body);
       s += p("M" + (x0 + 4) + " 17c4-5 8-5 12-5h" + (w - 32) + "c4 0 8 0 12 5z", col.roof);
-      s += r(x0, 40, w, 5, col.accent, 0);
+      if (col.lower) s += p("M" + x0 + " 38h" + w + "v13h-" + w + "z", col.lower); // dvoubarevný nátěr: spodek jinou barvou
+      s += r(x0, col.lower ? 36 : 40, w, col.lower ? 3 : 5, col.accent, 0);
       s += win(x0 + 4, 22, 9, 10) + win(x1 - 13, 22, 9, 10);
       var n = Math.floor((w - 40) / 13);
       var start = x0 + 20 + (w - 40 - n * 13) / 2;
