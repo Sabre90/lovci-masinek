@@ -125,8 +125,11 @@
     [/^(534|555|556)\./, { lead: 1, trail: 0 }],
     // Maďarka 331.0 = MÁV 375, 1'C1' tendrovka
     [/^331\./, { lead: 1, trail: 1, tank: true }],
-    // 312.3629 (Zubačka): cukrovarská, uspořádání B = dvě spřažené nápravy (zubacka.cz)
-    [/^312\.3/, { lead: 0, trail: 0, tank: true, drivers: 2 }],
+    // průmyslové ČKD: typ BS 200 = B (213.9), CS 400 = C (312.3, 313.9); písmeno typu = počet
+    // spřažených náprav, stejně jako číslo řady (EP 1000 má podle Společnosti železniční pět).
+    // Zdroje: kudyznudy.cz (213.901 BS 200), novinky.cz (313.902 1435 CS 400), zubacka.cz (312.3629 CS 400).
+    // Pozor: stránka zubacka.cz píše u 312.3629 „0-4-0 (řada B)“, typ CS 400 i číslo řady ale říkají C.
+    [/^(213\.9|312\.3|313\.9)/, { lead: 0, trail: 0, tank: true }],
     // ověřené tendrovky bez běhounů (C, D) podle téhož seznamu
     [/^(310\.0|313\.4|314\.3|403\.3|422\.0)/, { lead: 0, trail: 0, tank: true }],
     // ostatní: jen odhad z čísla řady (počet spřažených kol), běhouny neověřené

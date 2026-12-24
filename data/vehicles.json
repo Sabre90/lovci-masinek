@@ -789,7 +789,15 @@
     ],
     "desc": "Malá tendrovka z roku 1882 před Technickým muzeem Liberec.",
     "source": "https://www.drobnepamatky.cz/node/65977",
-    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí.",
+    "look": {
+      "shape": "steam",
+      "lead": 0,
+      "drivers": 3,
+      "trail": 0,
+      "tank": true,
+      "dr": 6.5
+    }
   },
   {
     "id": "bufan-krnov",
@@ -802,7 +810,15 @@
     ],
     "desc": "Průmyslová lokomotiva řady 200.0 před krnovským nádražím.",
     "source": "https://ct24.ceskatelevize.cz/clanek/regiony/do-krnova-se-vratila-historicka-parni-lokomotiva-symbol-mistniho-nadrazi-ceka-oprava-33319",
-    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí."
+    "verifyNote": "Podle zdroje místa, kde lokomotiva stojí.",
+    "look": {
+      "shape": "steam",
+      "lead": 0,
+      "drivers": 2,
+      "trail": 0,
+      "tank": true,
+      "dr": 6
+    }
   },
   {
     "id": "317-015",
@@ -1729,7 +1745,15 @@
     ],
     "desc": "Parní mašinka s vodními nádržemi po stranách kotle, postavená v ČKD pro tovární vlečky. Jediná svého druhu na světě.",
     "source": "https://spolecnost-zeleznicni.estranky.cz/clanky/lokomotiva-ep-1000/parni-lokomotiva-1435-ep-1000-ckd.html",
-    "verifyNote": "Web Společnosti železniční (2012) popisuje rekonstrukci od 1994; podle záznamu místa je od 2018 znovu v páře – ověřit aktuální stav."
+    "verifyNote": "Web Společnosti železniční (2012) popisuje rekonstrukci od 1994; podle záznamu místa je od 2018 znovu v páře – ověřit aktuální stav.",
+    "look": {
+      "shape": "steam",
+      "lead": 0,
+      "drivers": 5,
+      "trail": 0,
+      "tank": true,
+      "dr": 6.5
+    }
   },
   {
     "id": "t-478-1002",
@@ -1827,7 +1851,15 @@
     ],
     "desc": "Parní mašinka pro úzkou kolej z roku 1899, patří Klubu historie kolejové dopravy.",
     "source": "https://de.wikipedia.org/wiki/Liste_in_Tschechien_vorhandener_Dampflokomotiven",
-    "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (majitel Herkules KHKD, stanoviště Kněževes, stav neuveden); ověřit na místě."
+    "verifyNote": "Jen podle seznamu zachovaných parních lokomotiv na německé Wikipedii (majitel Herkules KHKD, stanoviště Kněževes, stav neuveden); ověřit na místě.",
+    "look": {
+      "shape": "steam",
+      "lead": 0,
+      "drivers": 3,
+      "trail": 1,
+      "tank": true,
+      "dr": 5.5
+    }
   },
   {
     "id": "bnd30-rajnochovice",
