@@ -70,8 +70,9 @@ jobs:
               gh issue create --title "Na lovcimasinek.cz něco nesedí" --label hlidani-webu --assignee Sabre90 --body-file zprava.md
             fi
           elif [ -n "$open" ]; then
-            gh issue close "$open" --comment "Web je zase v pořádku."
+            gh issue close "$open"
           fi
+      # Na main by neúspěšný běh poslal druhý e-mail, a to každý den. Stačí issue.
       - name: Výsledek
-        if: steps.web.outputs.code != '0'
+        if: github.event_name == 'pull_request' && steps.web.outputs.code != '0'
         run: exit 1
